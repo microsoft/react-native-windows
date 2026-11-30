@@ -266,7 +266,7 @@ class TouchableNativeFeedback extends React.Component<
     this.state.pressability.configure(this._createPressabilityConfig());
   }
 
-  componentDidMount(): unknown {
+  componentDidMount(): void {
     this.state.pressability.configure(this._createPressabilityConfig());
   }
 
@@ -275,6 +275,32 @@ class TouchableNativeFeedback extends React.Component<
   }
 }
 
+<<<<<<< Upstream
+const getBackgroundProp =
+  Platform.OS === 'android'
+    ? /* $FlowFixMe[missing-local-annot] The type annotation(s) required by
+       * Flow's LTI update could not be added via codemod */
+      (background, useForeground: boolean) =>
+        useForeground && TouchableNativeFeedback.canUseNativeForeground()
+          ? {nativeForegroundAndroid: background}
+          : {nativeBackgroundAndroid: background}
+    : (background, useForeground: boolean) => null;
+
+||||||| base
+const getBackgroundProp =
+  Platform.OS === 'android'
+    ? /* $FlowFixMe[missing-local-annot] The type annotation(s) required by
+       * Flow's LTI update could not be added via codemod */
+      (background, useForeground: boolean) =>
+        useForeground && TouchableNativeFeedback.canUseNativeForeground()
+          ? {nativeForegroundAndroid: background}
+          : {nativeBackgroundAndroid: background}
+    : /* $FlowFixMe[missing-local-annot] The type annotation(s) required by
+       * Flow's LTI update could not be added via codemod */
+      (background, useForeground: boolean) => null;
+
+=======
+>>>>>>> Override
 TouchableNativeFeedback.displayName = 'TouchableNativeFeedback';
 
 export type TouchableNativeFeedbackInstance = TouchableNativeFeedback;

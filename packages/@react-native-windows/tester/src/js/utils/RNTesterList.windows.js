@@ -491,7 +491,6 @@ const APIs: Array<RNTesterModuleInfo> = (
       module: require('../examples/TurboModule/TurboCxxModuleExample'),
     },
     // Basic check to detect the availability of the IntersectionObserver API.
-    // $FlowExpectedError[cannot-resolve-name]
     ...(typeof IntersectionObserver === 'function'
       ? [
           {
@@ -502,7 +501,6 @@ const APIs: Array<RNTesterModuleInfo> = (
         ]
       : []),
     // Basic check to detect the availability of the MutationObserver API.
-    // $FlowExpectedError[cannot-resolve-name]
     ...(typeof MutationObserver === 'function'
       ? [
           {
@@ -512,9 +510,16 @@ const APIs: Array<RNTesterModuleInfo> = (
           },
         ]
       : []),
+<<<<<<< Upstream
+    // Basic check to detect the availability of the ResizeObserver API.
+||||||| base
+    // Basic check to detect the availability of the ResizeObserver API.
+    // $FlowExpectedError[cannot-resolve-name]
+=======
     // ResizeObserverIndex is not published in @react-native/tester for this nightly.
     // Keep the entry commented until the example is vendored, matching other missing examples.
     /*
+>>>>>>> Override
     ...(typeof ResizeObserver === 'function'
       ? [
           {

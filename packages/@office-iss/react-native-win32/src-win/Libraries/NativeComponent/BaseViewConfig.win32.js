@@ -240,8 +240,22 @@ const validAttributesForNonEventProps = {
   role: true,
   borderRadius: true,
   borderColor: colorAttribute,
+<<<<<<< Upstream
+  borderBlockColor: colorAttribute,
+  borderInlineColor: colorAttribute,
+||||||| base
+  borderBlockColor: colorAttribute,
+=======
+>>>>>>> Override
   borderCurve: true,
   borderWidth: true,
+<<<<<<< Upstream
+  borderBlockWidth: true,
+  borderInlineWidth: true,
+||||||| base
+  borderBlockWidth: true,
+=======
+>>>>>>> Override
   borderStyle: true,
   hitSlop: {diff: require('../Utilities/differ/insetsDiffer').default},
   collapsable: true,
@@ -261,8 +275,24 @@ const validAttributesForNonEventProps = {
   borderLeftColor: colorAttribute,
   borderStartWidth: true,
   borderStartColor: colorAttribute,
+<<<<<<< Upstream
+  borderBlockStartColor: colorAttribute,
+  borderInlineStartWidth: true,
+  borderInlineStartColor: colorAttribute,
+||||||| base
+  borderBlockStartColor: colorAttribute,
+=======
+>>>>>>> Override
   borderEndWidth: true,
   borderEndColor: colorAttribute,
+<<<<<<< Upstream
+  borderBlockEndColor: colorAttribute,
+  borderInlineEndWidth: true,
+  borderInlineEndColor: colorAttribute,
+||||||| base
+  borderBlockEndColor: colorAttribute,
+=======
+>>>>>>> Override
 
   borderTopLeftRadius: true,
   borderTopRightRadius: true,
