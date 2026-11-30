@@ -310,13 +310,9 @@ class NetworkImageExample extends React.Component<
         <Image
           {...this.props}
           style={[styles.base, styles.visibleOverflow]}
-<<<<<<< Upstream
-          // $FlowFixMe[missing-local-annot]
-||||||| base
-=======
           testID={this.props.testID ?? 'image-network'}
           accessible
->>>>>>> Override
+          // $FlowFixMe[missing-local-annot]
           onLoadStart={e => this.setState({loading: true})}
           onError={e =>
             this.setState({error: e.nativeEvent.error, loading: false})

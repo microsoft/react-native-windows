@@ -6,10 +6,10 @@
  * @flow strict
  */
 
-export type Quirks = {|
+export type Quirks = {
   enableFocusAwareRealization: boolean,
   enableCellRenderMask: boolean,
-|};
+};
 
 export const DefaultQuirks: Quirks = {
   enableFocusAwareRealization: true,

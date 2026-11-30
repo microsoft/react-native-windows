@@ -348,14 +348,11 @@ module.exports = {
   get findNodeHandle() {
     return require('./Libraries/ReactNative/RendererProxy').findNodeHandle;
   },
-<<<<<<< Upstream
   // $FlowFixMe[unsafe-getters-setters]
-||||||| base
-=======
   get FocusManager() {
     return require('./Libraries/Utilities/FocusManager').default;
   },
->>>>>>> Override
+  // $FlowFixMe[unsafe-getters-setters]
   get I18nManager() {
     return require('./Libraries/ReactNative/I18nManager').default;
   },
@@ -537,18 +534,22 @@ module.exports = {
   // #endregion
 
   // Additional win32 exports (Typescript components exported as flow any)
+  // $FlowFixMe[unsafe-getters-setters]
   get ColorGradientWin32() {
     return require('./Libraries/StyleSheet/PlatformColorValueTypesWin32')
       .ColorGradientWin32;
   },
+  // $FlowFixMe[unsafe-getters-setters]
   get ViewWin32() {
     /* $FlowFixMe[untyped-import] ViewWin32 defined in TS not flow */
     return require('./Libraries/Components/View/ViewWin32');
   },
+  // $FlowFixMe[unsafe-getters-setters]
   get TextWin32() {
     // Legacy export
     return require('./Libraries/Text/Text').default;
   },
+  // $FlowFixMe[unsafe-getters-setters]
   get TouchableWin32() {
     /* $FlowFixMe[untyped-import] TouchableWin32 defined in TS not flow */
     return require('./Libraries/Components/Touchable/TouchableWin32')

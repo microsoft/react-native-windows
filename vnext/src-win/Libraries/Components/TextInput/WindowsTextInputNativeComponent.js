@@ -781,13 +781,5 @@ let WindowsTextInputNativeComponent = NativeComponentRegistry.get<WindowsTextInp
   () => __INTERNAL_VIEW_CONFIG,
 );
 
-<<<<<<< Upstream
 // $FlowFixMe[unclear-type]
-export default AndroidTextInputNativeComponent as any as HostComponent<AndroidTextInputNativeProps>;
-||||||| base
-// flowlint-next-line unclear-type:off
-export default AndroidTextInputNativeComponent as any as HostComponent<AndroidTextInputNativeProps>;
-=======
-// flowlint-next-line unclear-type:off
 export default WindowsTextInputNativeComponent as any as HostComponent<WindowsTextInputNativeProps>;
->>>>>>> Override

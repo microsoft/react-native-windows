@@ -442,12 +442,6 @@
     },
     {
       "type": "derived",
-      "file": "src-win/Libraries/Components/ScrollView/ScrollViewNativeComponent.windows.js",
-      "baseFile": "packages/react-native/Libraries/Components/ScrollView/ScrollViewNativeComponent.js",
-      "baseHash": "2012f7db110a78c8556443428c3bbee2e6d09d95"
-    },
-    {
-      "type": "derived",
       "file": "src-win/Libraries/Components/Switch/Switch.windows.js",
       "baseFile": "packages/react-native/Libraries/Components/Switch/Switch.js",
       "baseHash": "da6324d3ce12c6d064cb0a4bcb596c22b6dcbb96"

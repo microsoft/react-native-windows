@@ -13,22 +13,22 @@
 import type {ColorValue, NativeColorValue} from './StyleSheet';
 import type {ProcessedColorValue} from './processColor';
 
-type GradientColorStop = {|
+type GradientColorStop = {
   color: ColorValue | ProcessedColorValue,
   offset: number,
-|};
+};
 
-export type GradientColorValueWin32 = {|
+export type GradientColorValueWin32 = {
   gradientDirection: 'ToBottom' | 'ToTop' | 'ToRight' | 'ToLeft',
   colorStops: Array<GradientColorStop>,
-|};
+};
 
 /** The actual type of the opaque NativeColorValue on Windows platform */
 type LocalNativeColorValue =
   | Readonly<GradientColorValueWin32>
-  | Readonly<{|
+  | Readonly<{
       resource_paths?: Array<string>,
-    |}>;
+    }>;
 
 export const PlatformColor = (...names: Array<string>): ColorValue => {
   // $FlowExpectedError[incompatible-return] LocalNativeColorValue is the Windows LocalNativeColorValue type

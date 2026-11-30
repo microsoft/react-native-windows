@@ -8,12 +8,6 @@
 ; Ignore fb_internal modules
 packages/react-native/src/fb_internal/**
 
-<<<<<<< Upstream
-; Ignore files excluded from the open-source repository
-**/*.fb.*
-
-||||||| base
-=======
 ; Ignore files excluded from the open-source repository
 **/*.fb.*
 
@@ -79,7 +73,6 @@ target/**
 
 packages/react-native/sdks/**
 
->>>>>>> Override
 ; Ignore the codegen e2e tests
 packages/react-native-codegen/e2e/__test_fixtures__/modules/NativeEnumTurboModule.js
 
@@ -149,37 +142,6 @@ module.file_ext=.windows.js
 
 munge_underscores=true
 
-<<<<<<< Upstream
-module.name_mapper='^react-native$' -> '<PROJECT_ROOT>/packages/react-native/index.js'
-module.name_mapper='^react-native/asset-registry$' -> '<PROJECT_ROOT>/packages/react-native/src/asset-registry.js'
-module.name_mapper='^react-native/package.json$' -> '<PROJECT_ROOT>/packages/react-native/package.json'
-module.name_mapper='^react-native/react-private-interface$' -> '<PROJECT_ROOT>/packages/react-native/src/react-private-interface.js'
-module.name_mapper='^react-native/setup-env$' -> '<PROJECT_ROOT>/packages/react-native/src/setup-env.js'
-module.name_mapper='^react-native/unstable-internals-do-not-use$' -> '<PROJECT_ROOT>/packages/react-native/src/unstable-internals-do-not-use.js'
-module.name_mapper='^react-native/scripts/\(.*\)$' -> '<PROJECT_ROOT>/packages/react-native/scripts/\1'
-module.name_mapper='^react-native/src/fb_internal/\(.*\)$' -> '<PROJECT_ROOT>/packages/react-native/src/fb_internal/\1'
-# Deep imports under React Native's implementation directories are redirected
-# to a module that does not exist. Package roots, secondary entry points, and
-# `src/fb_internal/*` stay importable.
-module.name_mapper='^react-native/\(Libraries\|src/private\|src/types\)/.*$' -> 'react-native-deep-import-is-not-part-of-the-public-api'
-module.name_mapper='^@react-native/dev-middleware$' -> '<PROJECT_ROOT>/packages/dev-middleware'
-module.name_mapper='^@?[./a-zA-Z0-9$_-]+\.\(bmp\|gif\|jpg\|jpeg\|png\|psd\|svg\|webp\|m4v\|mov\|mp4\|mpeg\|mpg\|webm\|aac\|aiff\|caf\|m4a\|mp3\|wav\|html\|pdf\|xml\|ktx\|heic\|ttf\|heif\)$' -> '<PROJECT_ROOT>/packages/react-native/Libraries/Image/RelativeImageStub'
-||||||| base
-module.name_mapper='^react-native$' -> '<PROJECT_ROOT>/packages/react-native/index.js'
-module.name_mapper='^react-native/asset-registry$' -> '<PROJECT_ROOT>/packages/react-native/src/asset-registry.js'
-module.name_mapper='^react-native/package.json$' -> '<PROJECT_ROOT>/packages/react-native/package.json'
-module.name_mapper='^react-native/react-private-interface$' -> '<PROJECT_ROOT>/packages/react-native/src/react-private-interface.js'
-module.name_mapper='^react-native/setup-env$' -> '<PROJECT_ROOT>/packages/react-native/src/setup-env.js'
-module.name_mapper='^react-native/unstable-internals-do-not-use$' -> '<PROJECT_ROOT>/packages/react-native/src/unstable-internals-do-not-use.js'
-module.name_mapper='^react-native/scripts/\(.*\)$' -> '<PROJECT_ROOT>/packages/react-native/scripts/\1'
-module.name_mapper='^react-native/src/fb_internal/\(.*\)$' -> '<PROJECT_ROOT>/packages/react-native/src/fb_internal/\1'
-# Deep imports under React Native's implementation directories are redirected
-# to a module that does not exist. Package roots, secondary entry points, and
-# `src/fb_internal/*` stay importable.
-module.name_mapper='^react-native/\(Libraries\|src/private\|src/types\)/.*$' -> 'react-native-deep-import-is-not-part-of-the-public-api'
-module.name_mapper='^@react-native/dev-middleware$' -> '<PROJECT_ROOT>/packages/dev-middleware'
-module.name_mapper='^@?[./a-zA-Z0-9$_-]+\.\(bmp\|gif\|jpg\|jpeg\|png\|psd\|svg\|webp\|m4v\|mov\|mp4\|mpeg\|mpg\|webm\|aac\|aiff\|caf\|m4a\|mp3\|wav\|html\|pdf\|xml\|ktx\|heic\|heif\)$' -> '<PROJECT_ROOT>/packages/react-native/Libraries/Image/RelativeImageStub'
-=======
 module.name_mapper='^react-native$' -> '<PROJECT_ROOT>/index.windows.js'
 module.name_mapper='^react-native-windows$' -> '<PROJECT_ROOT>/index.windows.js'
 module.name_mapper='^react-native/react-private-interface$' -> '<PROJECT_ROOT>/src/react-private-interface.js'
@@ -188,7 +150,6 @@ module.name_mapper='^react-native/\(.*\)$' -> '<PROJECT_ROOT>/\1'
 module.name_mapper='^react-native-windows/\(.*\)$' -> '<PROJECT_ROOT>/\1'
 module.name_mapper='^@react-native/dev-middleware$' -> '<PROJECT_ROOT>/\1'
 module.name_mapper='^@?[./a-zA-Z0-9$_-]+\.\(bmp\|gif\|jpg\|jpeg\|png\|psd\|svg\|webp\|m4v\|mov\|mp4\|mpeg\|mpg\|webm\|aac\|aiff\|caf\|m4a\|mp3\|wav\|html\|pdf\|xml\|ktx\|heic\|ttf\|heif\)$' -> '<PROJECT_ROOT>/Libraries/Image/RelativeImageStub'
->>>>>>> Override
 
 module.system.haste.module_ref_prefix=m#
 

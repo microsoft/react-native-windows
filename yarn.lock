@@ -2522,7 +2522,7 @@ __metadata:
 
 "@expo-google-fonts/noto-color-emoji@npm:0.4.7":
   version: 0.4.7
-  resolution: "@expo-google-fonts/noto-color-emoji@npm:0.4.7::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40expo-google-fonts%2Fnoto-color-emoji%2F-%2Fnoto-color-emoji-0.4.7.tgz"
+  resolution: "@expo-google-fonts/noto-color-emoji@npm:0.4.7"
   checksum: 10c0/1b9802ef401af8f9f9bda19016c331f7305cacfb49f87109403df4e2506b99d237b903a268a61ebe67d7eddb868d249d5f4ca6dfa4bf79b5edd17c8a04c9eb9b
   languageName: node
   linkType: hard
@@ -4468,7 +4468,7 @@ __metadata:
 
 "@react-native/asset-utils@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/asset-utils@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fasset-utils%2F-%2Fasset-utils-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/asset-utils@npm:0.90.0-nightly-20261123-3f00329b5"
   checksum: 10c0/c3064a43e4b3230b9f835eee1e7a0c4f79c752dea0ab39db5ba1787ca54b97fb59d916e3f39358dfb524e9958dc64cda5819b5d7bf34c32b4fed52acccdeb7c9
   languageName: node
   linkType: hard
@@ -4482,7 +4482,7 @@ __metadata:
 
 "@react-native/babel-plugin-codegen@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/babel-plugin-codegen@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fbabel-plugin-codegen%2F-%2Fbabel-plugin-codegen-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/babel-plugin-codegen@npm:0.90.0-nightly-20261123-3f00329b5"
   dependencies:
     "@babel/traverse": "npm:^7.29.10"
     "@react-native/codegen": "npm:0.90.0-nightly-20261123-3f00329b5"
@@ -4492,7 +4492,7 @@ __metadata:
 
 "@react-native/babel-preset@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/babel-preset@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fbabel-preset%2F-%2Fbabel-preset-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/babel-preset@npm:0.90.0-nightly-20261123-3f00329b5"
   dependencies:
     "@babel/core": "npm:^7.25.2"
     "@babel/plugin-proposal-export-default-from": "npm:^7.24.7"
@@ -4529,7 +4529,7 @@ __metadata:
 
 "@react-native/codegen@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/codegen@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fcodegen%2F-%2Fcodegen-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/codegen@npm:0.90.0-nightly-20261123-3f00329b5"
   dependencies:
     "@babel/core": "npm:^7.25.2"
     "@babel/parser": "npm:^7.29.9"
@@ -4546,7 +4546,7 @@ __metadata:
 
 "@react-native/community-cli-plugin@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/community-cli-plugin@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fcommunity-cli-plugin%2F-%2Fcommunity-cli-plugin-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/community-cli-plugin@npm:0.90.0-nightly-20261123-3f00329b5"
   dependencies:
     "@react-native/asset-utils": "npm:0.90.0-nightly-20261123-3f00329b5"
     "@react-native/dev-middleware": "npm:0.90.0-nightly-20261123-3f00329b5"
@@ -4583,14 +4583,14 @@ __metadata:
 
 "@react-native/debugger-frontend@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/debugger-frontend@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fdebugger-frontend%2F-%2Fdebugger-frontend-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/debugger-frontend@npm:0.90.0-nightly-20261123-3f00329b5"
   checksum: 10c0/efc0b9889f32233a797fde8791be574516b53caa1468c34233e8e877724ba31544a7e2682e3b6659ffb7592a3aca8e8b98c1f64a84e44cacebb132485aeb7a05
   languageName: node
   linkType: hard
 
 "@react-native/debugger-shell@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/debugger-shell@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fdebugger-shell%2F-%2Fdebugger-shell-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/debugger-shell@npm:0.90.0-nightly-20261123-3f00329b5"
   dependencies:
     cross-spawn: "npm:^7.0.6"
     debug: "npm:^4.4.0"
@@ -4601,7 +4601,7 @@ __metadata:
 
 "@react-native/dev-middleware@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/dev-middleware@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fdev-middleware%2F-%2Fdev-middleware-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/dev-middleware@npm:0.90.0-nightly-20261123-3f00329b5"
   dependencies:
     "@isaacs/ttlcache": "npm:^1.4.1"
     "@react-native/debugger-frontend": "npm:0.90.0-nightly-20261123-3f00329b5"
@@ -4619,7 +4619,7 @@ __metadata:
 
 "@react-native/eslint-config@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/eslint-config@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Feslint-config%2F-%2Feslint-config-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/eslint-config@npm:0.90.0-nightly-20261123-3f00329b5"
   dependencies:
     "@babel/core": "npm:^7.25.2"
     "@babel/eslint-parser": "npm:^7.25.1"
@@ -4642,21 +4642,21 @@ __metadata:
 
 "@react-native/eslint-plugin@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/eslint-plugin@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Feslint-plugin%2F-%2Feslint-plugin-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/eslint-plugin@npm:0.90.0-nightly-20261123-3f00329b5"
   checksum: 10c0/ba88870a79b0d43484e573fad7a35be3929677d593fc07e2c0bd57e66b51055c9021573bc7b3550ba6fafc08cbfacc134aea162cffe9f99e6111e3434df0b86a
   languageName: node
   linkType: hard
 
 "@react-native/gradle-plugin@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/gradle-plugin@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fgradle-plugin%2F-%2Fgradle-plugin-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/gradle-plugin@npm:0.90.0-nightly-20261123-3f00329b5"
   checksum: 10c0/1cf3c1e1edde5bed78664131ca0242d648ec2e71fe8330463410df4e9584d91ef47325a233fde3875256d37873df75b569d2220c0ea2ff0ce2d8ff239375de82
   languageName: node
   linkType: hard
 
 "@react-native/jest-preset@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/jest-preset@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fjest-preset%2F-%2Fjest-preset-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/jest-preset@npm:0.90.0-nightly-20261123-3f00329b5"
   dependencies:
     "@babel/runtime": "npm:^7.25.0"
     "@jest/create-cache-key-function": "npm:^29.7.0"
@@ -4674,14 +4674,14 @@ __metadata:
 
 "@react-native/js-polyfills@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/js-polyfills@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fjs-polyfills%2F-%2Fjs-polyfills-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/js-polyfills@npm:0.90.0-nightly-20261123-3f00329b5"
   checksum: 10c0/85c1e9c8f531f69af94ca976402ada5cdf16d7c87f72af9b1a8ec72894c16c33677a0adb682170f3243a91326e2be628dbaa4a87a281f7e816b2ad7f6c97ed44
   languageName: node
   linkType: hard
 
 "@react-native/metro-babel-transformer@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/metro-babel-transformer@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fmetro-babel-transformer%2F-%2Fmetro-babel-transformer-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/metro-babel-transformer@npm:0.90.0-nightly-20261123-3f00329b5"
   dependencies:
     "@babel/core": "npm:^7.25.2"
     "@react-native/babel-preset": "npm:0.90.0-nightly-20261123-3f00329b5"
@@ -4695,7 +4695,7 @@ __metadata:
 
 "@react-native/metro-config@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/metro-config@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fmetro-config%2F-%2Fmetro-config-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/metro-config@npm:0.90.0-nightly-20261123-3f00329b5"
   dependencies:
     "@react-native/js-polyfills": "npm:0.90.0-nightly-20261123-3f00329b5"
     "@react-native/metro-babel-transformer": "npm:0.90.0-nightly-20261123-3f00329b5"
@@ -4790,7 +4790,7 @@ __metadata:
 
 "@react-native/new-app-screen@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/new-app-screen@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fnew-app-screen%2F-%2Fnew-app-screen-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/new-app-screen@npm:0.90.0-nightly-20261123-3f00329b5"
   peerDependencies:
     "@types/react": ^19.3.0
     react: "*"
@@ -4804,14 +4804,14 @@ __metadata:
 
 "@react-native/normalize-colors@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/normalize-colors@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fnormalize-colors%2F-%2Fnormalize-colors-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/normalize-colors@npm:0.90.0-nightly-20261123-3f00329b5"
   checksum: 10c0/b21a790efbdf809d312da66c293b3f6413d95df9ed0c5e9f4d9d751d215eb272c69fc0424d2ac37b628f6e4e458d44e8791fc54f69bb1b9afe40a85dbcb47586
   languageName: node
   linkType: hard
 
 "@react-native/popup-menu-android@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/popup-menu-android@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fpopup-menu-android%2F-%2Fpopup-menu-android-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/popup-menu-android@npm:0.90.0-nightly-20261123-3f00329b5"
   dependencies:
     nullthrows: "npm:^1.1.1"
   peerDependencies:
@@ -4850,7 +4850,7 @@ __metadata:
 
 "@react-native/virtualized-lists@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "@react-native/virtualized-lists@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40react-native%2Fvirtualized-lists%2F-%2Fvirtualized-lists-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "@react-native/virtualized-lists@npm:0.90.0-nightly-20261123-3f00329b5"
   dependencies:
     invariant: "npm:^2.2.4"
     nullthrows: "npm:^1.1.1"
@@ -6630,18 +6630,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react@npm:*, @types/react@npm:^19.0.0, @types/react@npm:^19.2.3":
+"@types/react@npm:*, @types/react@npm:^19.0.0, @types/react@npm:^19.2.3, @types/react@npm:^19.3.0":
   version: 19.3.0
   resolution: "@types/react@npm:19.3.0"
-  dependencies:
-    csstype: "npm:^3.2.2"
-  checksum: 10c0/fbcabf303f935ca9f36ed2dcf81751cf84744098c5a683c8a62a0fa7edd31714b48d5c46b12fd0014f7f2dfe4d9ec6de428a850748eec719a70294e51029551b
-  languageName: node
-  linkType: hard
-
-"@types/react@npm:^19.3.0":
-  version: 19.3.0
-  resolution: "@types/react@npm:19.3.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2F%40types%2Freact%2F-%2Freact-19.3.0.tgz"
   dependencies:
     csstype: "npm:^3.2.2"
   checksum: 10c0/fbcabf303f935ca9f36ed2dcf81751cf84744098c5a683c8a62a0fa7edd31714b48d5c46b12fd0014f7f2dfe4d9ec6de428a850748eec719a70294e51029551b
@@ -9455,7 +9446,7 @@ __metadata:
 
 "dejavu-fonts-ttf@npm:2.37.3":
   version: 2.37.3
-  resolution: "dejavu-fonts-ttf@npm:2.37.3::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fdejavu-fonts-ttf%2F-%2Fdejavu-fonts-ttf-2.37.3.tgz"
+  resolution: "dejavu-fonts-ttf@npm:2.37.3"
   checksum: 10c0/516e1b64c1b083f17f02d2a5e72d640b4cde714ccf70e01303d034a29dded7f875a3bdef6db7455d0d00f0612062fada5d8e43ef8a36d63d799e1a54ae8964e8
   languageName: node
   linkType: hard
@@ -11055,7 +11046,7 @@ __metadata:
 
 "flow-api-translator@npm:0.340.0":
   version: 0.340.0
-  resolution: "flow-api-translator@npm:0.340.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fflow-api-translator%2F-%2Fflow-api-translator-0.340.0.tgz"
+  resolution: "flow-api-translator@npm:0.340.0"
   dependencies:
     "@babel/code-frame": "npm:^7.16.0"
     "@typescript-eslint/parser": "npm:8.38.0"
@@ -11074,7 +11065,7 @@ __metadata:
 
 "flow-bin@npm:^0.342.0":
   version: 0.342.0
-  resolution: "flow-bin@npm:0.342.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fflow-bin%2F-%2Fflow-bin-0.342.0.tgz"
+  resolution: "flow-bin@npm:0.342.0"
   bin:
     flow: cli.js
   checksum: 10c0/b238143acbd60115fe43c7915e7ded99c70f841230bbe1dcd6cdbf84f14ad7e4a4227aaa55f001292e5dde49bac27d578ce8cdfe5e64360b3751e8f6f470aad5
@@ -11101,7 +11092,7 @@ __metadata:
 
 "flow-eslint@npm:0.340.0":
   version: 0.340.0
-  resolution: "flow-eslint@npm:0.340.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fflow-eslint%2F-%2Fflow-eslint-0.340.0.tgz"
+  resolution: "flow-eslint@npm:0.340.0"
   dependencies:
     esrecurse: "npm:^4.3.0"
     flow-estree: "npm:0.340.0"
@@ -11119,7 +11110,7 @@ __metadata:
 
 "flow-estree@npm:0.340.0":
   version: 0.340.0
-  resolution: "flow-estree@npm:0.340.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fflow-estree%2F-%2Fflow-estree-0.340.0.tgz"
+  resolution: "flow-estree@npm:0.340.0"
   checksum: 10c0/3f62b7e47d1b1c0a94e84916869bdeaf1f669e4fd3718df16a738ee1a80a6bbd5eb162f4a6649a1d9bb660ccf969d75138b27ae087622d18bf7eca857aad5587
   languageName: node
   linkType: hard
@@ -11142,7 +11133,7 @@ __metadata:
 
 "flow-parser@npm:0.340.0":
   version: 0.340.0
-  resolution: "flow-parser@npm:0.340.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fflow-parser%2F-%2Fflow-parser-0.340.0.tgz"
+  resolution: "flow-parser@npm:0.340.0"
   dependencies:
     flow-estree: "npm:0.340.0"
   checksum: 10c0/b3bd76c1999dfb7e85a8fa9e961a6bf04247cd74d8eaf52e93801fdbf0be5a192892ed9d9e21ff9e9c41b113fb70ed47a9868905dc2711e3496d2dd81b7902d5
@@ -11168,7 +11159,7 @@ __metadata:
 
 "flow-transform@npm:0.340.0":
   version: 0.340.0
-  resolution: "flow-transform@npm:0.340.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fflow-transform%2F-%2Fflow-transform-0.340.0.tgz"
+  resolution: "flow-transform@npm:0.340.0"
   dependencies:
     "@babel/code-frame": "npm:^7.16.0"
     esquery: "npm:^1.4.0"
@@ -11895,7 +11886,7 @@ __metadata:
 
 "hermes-compiler@npm:260318099.0.8":
   version: 260318099.0.8
-  resolution: "hermes-compiler@npm:260318099.0.8::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fhermes-compiler%2F-%2Fhermes-compiler-260318099.0.8.tgz"
+  resolution: "hermes-compiler@npm:260318099.0.8"
   checksum: 10c0/c6d6f31633ead27ab299b02d8e2c8101a979ea1fa9105727467494a7a9e15eed9347a22faf1f45c29d31d01ba54d7b1d6daafe6f42d03f88296707293b798fb9
   languageName: node
   linkType: hard
@@ -16397,7 +16388,7 @@ __metadata:
 
 "prettier@npm:3.10.0":
   version: 3.10.0
-  resolution: "prettier@npm:3.10.0::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Fprettier%2F-%2Fprettier-3.10.0.tgz"
+  resolution: "prettier@npm:3.10.0"
   bin:
     prettier: ./bin/prettier.cjs
   checksum: 10c0/f06fa310104fc6a27ce605bfb93d1afa336c7f88115029f8b6edafe59422cb905588bc4f8fe4f00d2d72a0d9020346fea8ffdc3bf342d4659e78ded1582aac61
@@ -16832,7 +16823,7 @@ __metadata:
 
 "react-native@npm:0.90.0-nightly-20261123-3f00329b5":
   version: 0.90.0-nightly-20261123-3f00329b5
-  resolution: "react-native@npm:0.90.0-nightly-20261123-3f00329b5::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Freact-native%2F-%2Freact-native-0.90.0-nightly-20261123-3f00329b5.tgz"
+  resolution: "react-native@npm:0.90.0-nightly-20261123-3f00329b5"
   dependencies:
     "@react-native/asset-utils": "npm:0.90.0-nightly-20261123-3f00329b5"
     "@react-native/codegen": "npm:0.90.0-nightly-20261123-3f00329b5"
@@ -18433,7 +18424,7 @@ __metadata:
 
 "tinybench@npm:^6.2.3":
   version: 6.2.4
-  resolution: "tinybench@npm:6.2.4::__archiveUrl=https%3A%2F%2Fms-feed-25.pkgs.visualstudio.com%2F1es-public%2F_packaging%2Fnpm-public%2Fnpm%2Fregistry%2Ftinybench%2F-%2Ftinybench-6.2.4.tgz"
+  resolution: "tinybench@npm:6.2.4"
   checksum: 10c0/a5ca5727be05157819bc196e4a53f01b97fac84bff70e2966dc71946b1b90119f3e666a8ac37e3acb2bc9997fd2a031051f9a3309e7655aedd5acd0efcfc7046
   languageName: node
   linkType: hard

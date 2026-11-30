@@ -269,6 +269,13 @@
     },
     {
       "type": "copy",
+      "file": "js/examples/FlatList/FlatList-onMomentumScroll.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-onMomentumScroll.js",
+      "baseHash": "c7324489e67118e3958706a00f385651f6475712",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
       "file": "js/examples/FlatList/FlatList-onStartReached.js",
       "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-onStartReached.js",
       "baseHash": "f0b4984ada61effa4ca64a114a335a4cf2da4003",
