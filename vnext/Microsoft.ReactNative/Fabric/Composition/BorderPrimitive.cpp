@@ -356,13 +356,13 @@ bool SetBorderLayerPropertiesCommon(
     pRT->GetFactory(spFactory.put());
     assert(spFactory);
     if (spFactory == nullptr)
-      return true;
+      return false;
 
     winrt::com_ptr<ID2D1SolidColorBrush> spBorderBrush;
     pRT->CreateSolidColorBrush(theme->D2DColor(*borderColor), spBorderBrush.put());
     assert(spBorderBrush);
     if (spBorderBrush == nullptr)
-      return true;
+      return false;
 
     winrt::com_ptr<ID2D1StrokeStyle> spStrokeStyle;
 
