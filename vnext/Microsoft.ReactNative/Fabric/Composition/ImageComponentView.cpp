@@ -200,6 +200,15 @@ void ImageComponentView::setStateAndResubscribeImageResponseObserver(
   }
 }
 
+void ImageComponentView::FinalizeUpdates(winrt::Microsoft::ReactNative::ComponentViewUpdateMask updateMask) noexcept {
+  // The surface is missing when a prop change dropped it, or when creating or drawing it failed
+  // (graphics device lost). Nothing else creates it again until the image or theme changes.
+  if (!m_drawingSurface && m_imageResponseImage && m_imageResponseImage->m_wicbmp) {
+    ensureDrawingSurface();
+  }
+  Super::FinalizeUpdates(updateMask);
+}
+
 void ImageComponentView::prepareForRecycle() noexcept {
   setStateAndResubscribeImageResponseObserver(nullptr);
 }
@@ -279,7 +288,7 @@ void ImageComponentView::ensureDrawingSurface() noexcept {
         winrt::Windows::Graphics::DirectX::DirectXPixelFormat::B8G8R8A8UIntNormalized,
         winrt::Windows::Graphics::DirectX::DirectXAlphaMode::Premultiplied);
     if (!m_drawingSurface) {
-      // The graphics device is lost. The surface is created again the next time this runs.
+      // The graphics device is lost. FinalizeUpdates tries again on the view's next update.
       return;
     }
 
