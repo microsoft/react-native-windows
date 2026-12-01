@@ -145,22 +145,8 @@ The root Yarn resolution routes Puppeteer's `extract-zip` dependency to the priv
 It replaces the unmaintained extractor affected by
 [CVE-2026-19693](https://github.com/advisories/GHSA-7pqw-9j4j-h8q3) and
 [CVE-2026-56876](https://github.com/advisories/GHSA-jmr9-qjv8-65gv).
-The CommonJS API preserves file/directory extraction, ordinary overwrites, modes,
-`onEntry`, and contained symlink entries. Before mutating an entry's destination,
-it rejects absolute/traversing paths, outside canonical parents, and escaping
-symlink targets, including dangling targets. Regular files cannot overwrite symlink leaves.
-Symlink targets may contain leading `..` segments, but not after other path
-components, where operating systems can disagree on resolution.
-Callers must prevent concurrent filesystem changes; containment checks are not
-protection against filesystem races.
-
-`yarn test` runs `.ado/tests/extract-zip.test.cjs`, including benign extraction
-through Puppeteer's resolved module. Real symlink tests require Windows Developer
-Mode or symlink privileges; mocked leaf/error checks run regardless.
-
-This repository-local resolution does not propagate to consumers of the published
-`@react-native-windows/automation` package. Updating that dependency chain requires
-a separately validated consumer migration.
+See the [package README](../packages/@rnw-scripts/extract-zip/README.md) for API
+compatibility, containment guarantees, limitations, and tests.
 
 ## SDL and Component Governance
 
