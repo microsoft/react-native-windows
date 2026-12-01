@@ -153,8 +153,8 @@ extends:
           # 2. Node.js (always needed — setVersionEnvVars.js requires it)
           - task: UseNode@1
             inputs:
-              version: '24.x'
-            displayName: Use Node.js 24.x
+              version: '24.22.x'
+            displayName: Use Node.js 24.22.x
 
           # 3. Detect before any developer-build version bump
           - pwsh: node .ado/scripts/detectReleaseBuild.js '${{ parameters.isReleaseBuild }}'
