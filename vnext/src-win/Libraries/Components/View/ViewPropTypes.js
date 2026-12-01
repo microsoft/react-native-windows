@@ -469,16 +469,16 @@ export const HandledEventPhase = {
   Bubbling: EventPhase.Bubbling,
 };
 
-export type HandledKeyboardEvent = Readonly<{|
+export type HandledKeyboardEvent = Readonly<{
   altKey?: ?boolean,
   ctrlKey?: ?boolean,
   metaKey?: ?boolean,
   shiftKey?: ?boolean,
   code: string,
   handledEventPhase?: number,
-|}>;
+}>;
 
-type ViewPropsWindows = Readonly<{|
+type ViewPropsWindows = Readonly<{
   /**
    * Key up event
    *
@@ -519,7 +519,7 @@ type ViewPropsWindows = Readonly<{|
   onBlur?: ?(event: FocusEvent) => unknown,
   onMouseLeave?: ?(event: MouseEvent) => unknown,
   onMouseEnter?: ?(event: MouseEvent) => unknown,
-|}>;
+}>;
 // Windows]
 
 type ViewBaseProps = Readonly<{
