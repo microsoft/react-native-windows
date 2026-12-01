@@ -138,26 +138,29 @@ uplink use the ADO feed, which the scheduled warm-up maintained on `main` popula
 Publishing and authenticated feed maintenance keep their existing endpoints;
 NuGet defaults shipped in generated apps/libraries are unchanged.
 
-## Temporary extract-zip mitigation
+## Repository-owned ZIP extraction
 
-The root Yarn resolutions apply `.yarn/patches/extract-zip-npm-2.0.1-92a28e392b.patch`
-to the repository's `extract-zip` consumers for
-[CVE-2026-19693](https://github.com/advisories/GHSA-7pqw-9j4j-h8q3).
-It rejects a regular archive entry whose destination is already a symbolic link,
-including dangling links, before opening the write stream. Ordinary file overwrites
-and legitimate symbolic-link archive entries are preserved; writes through even
-an in-directory symbolic-link leaf are intentionally rejected.
+The root Yarn resolution routes Puppeteer's `extract-zip` dependency to the private
+[`@rnw-scripts/extract-zip`](../packages/@rnw-scripts/extract-zip) workspace.
+It replaces the unmaintained extractor affected by
+[CVE-2026-19693](https://github.com/advisories/GHSA-7pqw-9j4j-h8q3) and
+[CVE-2026-56876](https://github.com/advisories/GHSA-jmr9-qjv8-65gv).
+The CommonJS API preserves file/directory extraction, ordinary overwrites, modes,
+`onEntry`, and contained symlink entries. Before mutating an entry's destination,
+it rejects absolute/traversing paths, outside canonical parents, and escaping
+symlink targets, including dangling targets. Regular files cannot overwrite symlink leaves.
+Symlink targets may contain leading `..` segments, but not after other path
+components, where operating systems can disagree on resolution.
+Callers must prevent concurrent filesystem changes; containment checks are not
+protection against filesystem races.
 
-`yarn test` runs `.ado/tests/extract-zip.test.cjs` before the package suites.
-Real symlink tests require Windows Developer Mode or symlink privileges; the
-mocked leaf/error checks run regardless. macOS can run the real symlink cases
-without that Windows requirement.
+`yarn test` runs `.ado/tests/extract-zip.test.cjs`, including benign extraction
+through Puppeteer's resolved module. Real symlink tests require Windows Developer
+Mode or symlink privileges; mocked leaf/error checks run regardless.
 
-There is no patched upstream release as of October 28, 2026. This is a
-repository-local mitigation, not a version upgrade or an alert suppression.
-It does not propagate to consumers installing published RNW packages through npm.
-CG may continue reporting version 2.0.1; track scanner disposition separately.
-Replace the patch with an upstream release once available and validated.
+This repository-local resolution does not propagate to consumers of the published
+`@react-native-windows/automation` package. Updating that dependency chain requires
+a separately validated consumer migration.
 
 ## SDL and Component Governance
 
