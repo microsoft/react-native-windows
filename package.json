@@ -82,7 +82,8 @@
     "browserslist@^4.25.1": "^4.28.7",
     "simple-git": "^4.0.2",
     "shell-quote": "^1.11.0",
-    "undici@^8.4.1": "8.10.2",
+    "undici@^8.4.1": "8.12.2",
+    "@types/puppeteer@*": "5.4.7",
     "form-data": "^4.0.6",
     "@nevware21/ts-utils": "^0.14.0",
     "linkify-it": "^5.0.2",
@@ -127,7 +128,7 @@
   },
   "resolutions.justification": {
     "z-schema": "CVE-2021-3765 in validator. z-schema is used by rush which is a dependency of lage so should not be executed in this repo",
-    "security": "Component Governance security bumps: pin transitive dependencies to their patched versions. uuid is bumped to 14.x because that is the only release line with the fix. extract-zip has no fixed release yet; its repository-local Yarn patch rejects writes through symbolic-link leaves."
+    "security": "Component Governance security bumps: pin transitive dependencies to their patched versions. uuid is bumped to 14.x because that is the only release line with the fix. extract-zip has no fixed release yet; its repository-local Yarn patch rejects writes through symbolic-link leaves. @types/puppeteer 5.4.7 matches webdriverio 6 and puppeteer-core 5; the 7.x stub pulls in puppeteer and vulnerable zod."
   },
   "packageManager": "yarn@4.13.0"
 }
