@@ -75,9 +75,9 @@ extends:
                 fetchDepth: 1
 
               - task: UseNode@1
-                displayName: Use Node.js 24.x
+                displayName: Use Node.js 24.22.x
                 inputs:
-                  version: '24.x'
+                  version: '24.22.x'
 
               # Acquire the ADO-scoped token without changing the proxy used for bootstrap installs.
               - template: .ado/templates/auth-npm-feed.yml@self
