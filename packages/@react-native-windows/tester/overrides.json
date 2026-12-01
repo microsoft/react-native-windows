@@ -5,7 +5,7 @@
   "excludePatterns": [
     "src/js/examples-win/**"
   ],
-  "baseVersion": "0.90.0-nightly-20261110-9a3047391",
+  "baseVersion": "0.90.0-nightly-20261123-3f00329b5",
   "overrides": [
     {
       "type": "derived",
@@ -29,21 +29,21 @@
       "type": "patch",
       "file": "src/js/examples/ActivityIndicator/ActivityIndicatorExample.windows.js",
       "baseFile": "packages/rn-tester/js/examples/ActivityIndicator/ActivityIndicatorExample.js",
-      "baseHash": "39bac8e7a097af0372a2540213da7200aae7a67a",
+      "baseHash": "ff3820432584b46c04afdcc475cf7fd558b629fc",
       "issue": 12869
     },
     {
       "type": "patch",
       "file": "src/js/examples/FlatList/BaseFlatListExample.windows.js",
       "baseFile": "packages/rn-tester/js/examples/FlatList/BaseFlatListExample.js",
-      "baseHash": "6da51f1cc68929e5bc21649f4c0e1aca534259c2",
+      "baseHash": "2d9fe2f81b74f90631be750fdc822bb0b793809b",
       "issue": 12869
     },
     {
       "type": "patch",
       "file": "src/js/examples/FlatList/FlatList-basic.windows.js",
       "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-basic.js",
-      "baseHash": "bb9abf2e34c4190e80793971434afb1701c8c3fd",
+      "baseHash": "5865262488acefdb3948b95ac3f279943a07e68b",
       "issue": 12869
     },
     {
@@ -78,7 +78,7 @@
       "type": "patch",
       "file": "src/js/examples/Image/ImageExample.windows.js",
       "baseFile": "packages/rn-tester/js/examples/Image/ImageExample.js",
-      "baseHash": "a6057f909a9a92da48e103a16e3e19a720a5b258",
+      "baseHash": "7a2ad3c80198a99ce5acefc3c64ae46ce1ca5393",
       "issue": 12869
     },
     {
@@ -104,7 +104,7 @@
       "type": "derived",
       "file": "src/js/examples/Text/TextExample.windows.js",
       "baseFile": "packages/rn-tester/js/examples/Text/TextExample.android.js",
-      "baseHash": "abd94461ec002dc0f8159eac8df7678d4be7474a"
+      "baseHash": "0e846298c9ffb13f22acd22e13ee9c2222f6c2fd"
     },
     {
       "type": "patch",
@@ -130,7 +130,7 @@
       "type": "patch",
       "file": "src/js/examples/TurboModule/SampleTurboModuleExample.windows.js",
       "baseFile": "packages/rn-tester/js/examples/TurboModule/SampleTurboModuleExample.js",
-      "baseHash": "1c06c403c850d36060dc83196ff6ef9fb426ad2d"
+      "baseHash": "83769fce8520249a0089650abb0e18fbd4e7d0bd"
     },
     {
       "type": "patch",
@@ -149,7 +149,7 @@
       "type": "derived",
       "file": "src/js/utils/RNTesterList.windows.js",
       "baseFile": "packages/rn-tester/js/utils/RNTesterList.android.js",
-      "baseHash": "195ec451f2ca26536b522480e85700b42f566810"
+      "baseHash": "3158ede9c4424beb08583806394f6c0cd96f3d13"
     }
   ]
 }
