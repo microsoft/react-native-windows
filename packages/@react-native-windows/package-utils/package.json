@@ -19,7 +19,7 @@
     "@react-native-windows/find-repo-root": "^0.0.0-canary.103",
     "get-monorepo-packages": "^1.2.0",
     "lodash": "^4.17.15",
-    "minimatch": "^10.0.3"
+    "minimatch": "^11.0.9"
   },
   "devDependencies": {
     "@rnw-scripts/eslint-config": "1.2.38",
