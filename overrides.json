@@ -3,7 +3,7 @@
     "scripts/shared/**",
     "scripts/js-api/**"
   ],
-  "baseVersion": "0.90.0-nightly-20261110-9a3047391",
+  "baseVersion": "0.90.0-nightly-20261123-3f00329b5",
   "overrides": [
     {
       "type": "copy",
@@ -15,7 +15,7 @@
         "build-types/transforms/typescript/replaceDefaultExportName.js",
         "config.js"
       ],
-      "baseHash": "1232e59650ea6be3a35b58d635c6be6403359f7f"
+      "baseHash": "cd81a5c135872634969a20f2ff6271c9916d5e36"
     },
     {
       "type": "patch",

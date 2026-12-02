@@ -781,5 +781,5 @@ let WindowsTextInputNativeComponent = NativeComponentRegistry.get<WindowsTextInp
   () => __INTERNAL_VIEW_CONFIG,
 );
 
-// flowlint-next-line unclear-type:off
+// $FlowFixMe[unclear-type]
 export default WindowsTextInputNativeComponent as any as HostComponent<WindowsTextInputNativeProps>;

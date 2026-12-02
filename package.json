@@ -56,7 +56,7 @@
     "prettier": "^3.6.2",
     "prettier-plugin-hermes-parser": "0.21.1",
     "react": "19.3.0",
-    "react-native": "0.90.0-nightly-20261110-9a3047391",
+    "react-native": "0.90.0-nightly-20261123-3f00329b5",
     "react-native-platform-override": "workspace:*",
     "typescript": "^6.0.3"
   },
@@ -81,7 +81,7 @@
     "uuid": "^11.0.0",
     "launch-editor": "^2.14.0",
     "qs": "^6.15.0",
-    "ip-address": "10.3.1",
+    "ip-address": "^10.7.4",
     "@tootallnate/once": "^2.0.0",
     "brace-expansion@^1.1.7": "^1.1.14",
     "brace-expansion@^2.0.1": "^2.1.0",
@@ -100,7 +100,7 @@
     "fast-xml-parser@^4.4.1": "^5.0.0",
     "tar@^7.5.4": "^7.5.14",
     "string_decoder": "portal:./packages/@rnw-scripts/shims/string_decoder",
-    "extract-zip@npm:^2.0.0": "patch:extract-zip@npm%3A2.0.1#~/.yarn/patches/extract-zip-npm-2.0.1-92a28e392b.patch"
+    "extract-zip@npm:^2.0.0": "workspace:packages/@rnw-scripts/extract-zip"
   },
   "packageManager": "yarn@4.13.0"
 }

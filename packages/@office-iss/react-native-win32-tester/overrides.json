@@ -5,7 +5,7 @@
   "excludePatterns": [
     "src/js/examples-win32/**"
   ],
-  "baseVersion": "0.90.0-nightly-20261110-9a3047391",
+  "baseVersion": "0.90.0-nightly-20261123-3f00329b5",
   "overrides": [
     {
       "type": "patch",
@@ -42,7 +42,7 @@
       "type": "derived",
       "file": "src/js/utils/RNTesterList.win32.js",
       "baseFile": "packages/rn-tester/js/utils/RNTesterList.android.js",
-      "baseHash": "195ec451f2ca26536b522480e85700b42f566810"
+      "baseHash": "3158ede9c4424beb08583806394f6c0cd96f3d13"
     }
   ]
 }
