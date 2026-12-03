@@ -118,6 +118,7 @@ class ReactInstanceWin final : public Mso::ActiveObject<IReactInstanceInternal> 
   void OnDebuggerAttach() noexcept;
 
   friend struct LoadedCallbackGuard;
+  friend struct InitTaskGuard;
   void OnReactInstanceLoaded(const Mso::ErrorCode &errorCode) noexcept;
 
   void DrainJSCallQueue() noexcept;
