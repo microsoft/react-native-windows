@@ -1,0 +1,7 @@
+{
+  "type": "patch",
+  "comment": "Load react-native-win32.dll without the VC++ redistributable or icu.dll on older Windows",
+  "packageName": "react-native-windows",
+  "email": "vmorozov@microsoft.com",
+  "dependentChangeType": "patch"
+}
