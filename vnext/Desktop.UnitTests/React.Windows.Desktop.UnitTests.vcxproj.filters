@@ -7,6 +7,9 @@
     <ClCompile Include="LayoutAnimationTests.cpp">
       <Filter>Unit Tests</Filter>
     </ClCompile>
+    <ClCompile Include="IcuUtilsTest.cpp">
+      <Filter>Unit Tests</Filter>
+    </ClCompile>
     <ClCompile Include="MemoryMappedBufferTests.cpp">
       <Filter>Unit Tests</Filter>
     </ClCompile>

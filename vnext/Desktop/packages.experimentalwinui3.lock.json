@@ -157,13 +157,13 @@
           "Microsoft.WindowsAppSDK.InteractiveExperiences": "2.0.3-experimental"
         }
       },
-      "common": {
+      "common.win32": {
         "type": "Project",
         "dependencies": {
           "boost": "[1.84.0, )"
         }
       },
-      "reactcommon": {
+      "reactcommon.win32": {
         "type": "Project",
         "dependencies": {
           "boost": "[1.84.0, )"
