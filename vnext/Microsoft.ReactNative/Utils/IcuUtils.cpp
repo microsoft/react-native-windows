@@ -10,26 +10,6 @@
 
 namespace Microsoft::ReactNative::IcuUtils {
 
-namespace {
-
-void GetFallbackBoundaries(
-    const wchar_t *text,
-    int32_t length,
-    std::vector<std::pair<int32_t, int32_t>> &boundaries) noexcept {
-  try {
-    winrt::Windows::Data::Text::WordsSegmenter segmenter{L"und"};
-    for (const auto &token : segmenter.GetTokens(winrt::hstring{text, static_cast<uint32_t>(length)})) {
-      const auto range = token.SourceTextSegment();
-      boundaries.emplace_back(
-          static_cast<int32_t>(range.StartPosition), static_cast<int32_t>(range.StartPosition + range.Length));
-    }
-  } catch (...) {
-    boundaries.clear();
-  }
-}
-
-} // namespace
-
 bool IsIcuAvailable() noexcept {
   // icu.dll ships with Windows 10 1903+; react-native-win32.dll delay-loads it to also load on older systems.
   // Retain the System32 module so delay-loaded calls and iterator cleanup use the same module.
@@ -56,7 +36,16 @@ WordBreakIterator::WordBreakIterator(const wchar_t *text, int32_t length, TextBa
       m_breakIterator.reset(static_cast<void *>(iter));
     }
   } else {
-    GetFallbackBoundaries(text, length, m_fallbackBoundaries);
+    try {
+      winrt::Windows::Data::Text::WordsSegmenter segmenter{L"und"};
+      for (const auto &token : segmenter.GetTokens(winrt::hstring{text, static_cast<uint32_t>(length)})) {
+        const auto range = token.SourceTextSegment();
+        m_fallbackBoundaries.emplace_back(
+            static_cast<int32_t>(range.StartPosition), static_cast<int32_t>(range.StartPosition + range.Length));
+      }
+    } catch (...) {
+      m_fallbackBoundaries.clear();
+    }
   }
 }
 
