@@ -1,8 +1,16 @@
 # Change Log - @react-native-windows/cli
 
-<!-- This log was last generated on Thu, 05 Nov 2026 01:38:55 GMT and should not be manually modified. -->
+<!-- This log was last generated on Thu, 03 Dec 2026 22:30:00 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.85.2
+
+Thu, 03 Dec 2026 22:30:00 GMT
+
+### Patches
+
+- Defer PowerShell discovery until a command or health check needs it so CLI configuration can load without Windows build tools. (14055146+shirakaba@users.noreply.github.com)
 
 ## 0.85.1
 

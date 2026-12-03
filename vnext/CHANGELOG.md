@@ -1,8 +1,25 @@
 # Change Log - react-native-windows
 
-<!-- This log was last generated on Tue, 17 Nov 2026 03:16:36 GMT and should not be manually modified. -->
+<!-- This log was last generated on Thu, 03 Dec 2026 22:29:59 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.85.4
+
+Thu, 03 Dec 2026 22:29:59 GMT
+
+### Patches
+
+- Prevent lazy TurboModules from being created without a runtime during shutdown (khosany@microsoft.com)
+- Fix crash when rendering zero sized text (30809111+acoates-ms@users.noreply.github.com)
+- Fix use-after-free crash when an Image is destroyed while its download is still in flight (gordomacmaster@gmail.com)
+- Clamp Tooltip Position To Monitor (66076509+vineethkuttan@users.noreply.github.com)
+- Fix a crash calling CallInvoker during shutdown (30809111+acoates-ms@users.noreply.github.com)
+- Protect against null eventemitters (30809111+acoates-ms@users.noreply.github.com)
+- Fix crash modifying outline property (30809111+acoates-ms@users.noreply.github.com)
+- Apply origin policy checks when a same-origin request is redirected to another origin (anuagra@microsoft.com)
+- Fail the load when a queue drops ReactInstanceWin's initialization task (tiagoma@microsoft.com)
+- Bump @react-native-windows/cli to v0.85.2
 
 ## 0.85.3
 
