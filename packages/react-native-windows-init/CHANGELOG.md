@@ -1,8 +1,16 @@
 # Change Log - react-native-windows-init
 
-<!-- This log was last generated on Thu, 05 Nov 2026 01:38:55 GMT and should not be manually modified. -->
+<!-- This log was last generated on Thu, 03 Dec 2026 22:30:00 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.85.2
+
+Thu, 03 Dec 2026 22:30:00 GMT
+
+### Patches
+
+- Bump @react-native-windows/cli to v0.85.2
 
 ## 0.85.1
 
