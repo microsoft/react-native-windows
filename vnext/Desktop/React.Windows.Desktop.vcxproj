@@ -82,6 +82,7 @@
     <Import Project="..\PropertySheets\WinUI.props" />
     <!-- Added since we build this project with/without UseExperimentalWinUI3. -->
     <Import Project="$(ReactNativeWindowsDir)PropertySheets\NuGet.LockFile.props" />
+    <Import Project="$(ReactNativeWindowsDir)PropertySheets\HybridCRT.props" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
@@ -181,11 +182,11 @@
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Common\Common.vcxproj">
-      <Project>{fca38f3c-7c73-4c47-be4e-32f77fa8538d}</Project>
+    <ProjectReference Include="..\Common\Common.win32.vcxproj">
+      <Project>{07B21646-07A1-4C53-9D5C-FE7C8C9FA5C6}</Project>
     </ProjectReference>
-    <ProjectReference Include="..\ReactCommon\ReactCommon.vcxproj">
-      <Project>{A9D95A91-4DB7-4F72-BEB6-FE8A5C89BFBD}</Project>
+    <ProjectReference Include="..\ReactCommon\ReactCommon.win32.vcxproj">
+      <Project>{5CB3C038-4A3C-4F09-A36B-66DB8EC650F5}</Project>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
