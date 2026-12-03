@@ -47,6 +47,7 @@ struct ImageComponentView : ImageComponentViewT<ImageComponentView, ViewComponen
   void updateState(facebook::react::State::Shared const &state, facebook::react::State::Shared const &oldState) noexcept
       override;
   void prepareForRecycle() noexcept override;
+  void FinalizeUpdates(winrt::Microsoft::ReactNative::ComponentViewUpdateMask updateMask) noexcept override;
   void OnRenderingDeviceLost() noexcept override;
   void onThemeChanged() noexcept override;
 
@@ -84,7 +85,8 @@ struct ImageComponentView : ImageComponentViewT<ImageComponentView, ViewComponen
   };
 
   void ensureDrawingSurface() noexcept;
-  void DrawImage() noexcept;
+  // Returns false when the drawing surface couldn't be drawn to (graphics device lost).
+  bool DrawImage() noexcept;
 
   void ImageLoadStart() noexcept;
   void ImageLoaded() noexcept;
