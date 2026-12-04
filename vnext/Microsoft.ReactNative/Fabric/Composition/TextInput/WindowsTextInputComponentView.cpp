@@ -1507,7 +1507,10 @@ void WindowsTextInputComponentView::UpdateText(const facebook::react::Attributed
 
   m_recalculateContentVerticalOffset = true;
   winrt::check_hresult(m_textServices->TxSendMessage(EM_SETEVENTMASK, 0, eventMask, &res));
-  if ((eventMask & ENM_CHANGE) && !m_comingFromState) {
+  if (m_comingFromState) {
+    // Notify native subscribers without writing the text back to state or notifying JS.
+    m_textChangedEvent(*this, winrt::IInspectable{});
+  } else if (eventMask & ENM_CHANGE) {
     OnTextUpdated();
   }
   if (eventMask & ENM_SELCHANGE) {
