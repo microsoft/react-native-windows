@@ -52,6 +52,7 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
     <!-- Added since we build this project with/without UseExperimentalWinUI3. -->
     <Import Project="$(ReactNativeWindowsDir)PropertySheets\NuGet.LockFile.props" />
+    <Import Project="$(ReactNativeWindowsDir)PropertySheets\HybridCRT.props" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
@@ -87,13 +88,18 @@
       <AdditionalDependencies>
         comsuppw.lib;
         Shlwapi.lib;
+        icu.lib;
         %(AdditionalDependencies)
       </AdditionalDependencies>
+      <DelayLoadDLLs>icu.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
     </Link>
   </ItemDefinitionGroup>
   <Import Project="$(ReactNativeWindowsDir)\PropertySheets\ReactCommunity.cpp.props" />
   <ItemGroup>
     <ClCompile Include="BaseFileReaderResourceUnitTest.cpp" />
+    <ClCompile Include="IcuUtilsTest.cpp">
+      <AdditionalIncludeDirectories>$(ReactNativeWindowsDir)Microsoft.ReactNative;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
     <ClCompile Include="LayoutAnimationTests.cpp" />
     <ClCompile Include="MemoryMappedBufferTests.cpp" />
     <ClCompile Include="OriginPolicyHttpFilterTest.cpp" />
