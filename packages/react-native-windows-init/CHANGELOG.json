@@ -2,6 +2,39 @@
   "name": "react-native-windows-init",
   "entries": [
     {
+      "date": "Fri, 04 Dec 2026 03:44:26 GMT",
+      "version": "0.0.0-canary.1035",
+      "tag": "react-native-windows-init_v0.0.0-canary.1035",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows-init",
+            "commit": "a2a56f055a55f7da6912470dcca90be34b2ee784",
+            "comment": "Integrate React Native November 23, 2026 nightly (0.90.0-nightly-20261123-3f00329b5)."
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows-init",
+            "commit": "a2a56f055a55f7da6912470dcca90be34b2ee784",
+            "comment": "Update to TypeScript 6"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows-init",
+            "comment": "Bump @react-native-windows/telemetry to v0.0.0-canary.137",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows-init",
+            "comment": "Bump @react-native-windows/cli to v0.0.0-canary.298",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
       "date": "Thu, 19 Nov 2026 22:06:43 GMT",
       "version": "0.0.0-canary.1034",
       "tag": "react-native-windows-init_v0.0.0-canary.1034",

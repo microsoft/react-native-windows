@@ -2,6 +2,27 @@
   "name": "@react-native-windows/telemetry",
   "entries": [
     {
+      "date": "Fri, 04 Dec 2026 03:44:26 GMT",
+      "version": "0.0.0-canary.137",
+      "tag": "@react-native-windows/telemetry_v0.0.0-canary.137",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "@react-native-windows/telemetry",
+            "commit": "a2a56f055a55f7da6912470dcca90be34b2ee784",
+            "comment": "Update to TypeScript 6"
+          },
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "@react-native-windows/telemetry",
+            "commit": "a2a56f055a55f7da6912470dcca90be34b2ee784",
+            "comment": "Update minimatch to ^11.0.9"
+          }
+        ]
+      }
+    },
+    {
       "date": "Wed, 04 Nov 2026 19:50:01 GMT",
       "version": "0.0.0-canary.136",
       "tag": "@react-native-windows/telemetry_v0.0.0-canary.136",

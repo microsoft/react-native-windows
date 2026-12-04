@@ -1,8 +1,18 @@
 # Change Log - @office-iss/react-native-win32
 
-<!-- This log was last generated on Thu, 19 Nov 2026 22:06:43 GMT and should not be manually modified. -->
+<!-- This log was last generated on Fri, 04 Dec 2026 03:44:26 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.0.0-canary.317
+
+Fri, 04 Dec 2026 03:44:26 GMT
+
+### Changes
+
+- Update to TypeScript 6, and remove ButtonWin32, and PersonaCoin (30809111+acoates-ms@users.noreply.github.com)
+- Integrate React Native November 23, 2026 nightly (0.90.0-nightly-20261123-3f00329b5). (anuagra@microsoft.com)
+- Bump react-native-platform-override to v0.0.0-canary.1026
 
 ## 0.0.0-canary.316
 

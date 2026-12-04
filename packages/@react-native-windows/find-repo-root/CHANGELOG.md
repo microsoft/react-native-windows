@@ -1,8 +1,17 @@
 # Change Log - @react-native-windows/find-repo-root
 
-<!-- This log was last generated on Wed, 04 Nov 2026 19:50:01 GMT and should not be manually modified. -->
+<!-- This log was last generated on Fri, 04 Dec 2026 03:44:26 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.0.0-canary.104
+
+Fri, 04 Dec 2026 03:44:26 GMT
+
+### Changes
+
+- Update to TypeScript 6 (30809111+acoates-ms@users.noreply.github.com)
+- Update minimatch to ^11.0.9 (vmorozov@microsoft.com)
 
 ## 0.0.0-canary.103
 
