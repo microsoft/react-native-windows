@@ -2,6 +2,27 @@
   "name": "@react-native-windows/codegen",
   "entries": [
     {
+      "date": "Fri, 04 Dec 2026 03:44:26 GMT",
+      "version": "0.0.0-canary.136",
+      "tag": "@react-native-windows/codegen_v0.0.0-canary.136",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "@react-native-windows/codegen",
+            "commit": "a2a56f055a55f7da6912470dcca90be34b2ee784",
+            "comment": "Update minimatch to ^11.0.9"
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "@react-native-windows/codegen",
+            "commit": "a2a56f055a55f7da6912470dcca90be34b2ee784",
+            "comment": "Update to TypeScript 6"
+          }
+        ]
+      }
+    },
+    {
       "date": "Wed, 04 Nov 2026 19:50:02 GMT",
       "version": "0.0.0-canary.135",
       "tag": "@react-native-windows/codegen_v0.0.0-canary.135",

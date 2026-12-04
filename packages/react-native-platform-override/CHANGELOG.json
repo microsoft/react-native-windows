@@ -2,6 +2,45 @@
   "name": "react-native-platform-override",
   "entries": [
     {
+      "date": "Fri, 04 Dec 2026 03:44:26 GMT",
+      "version": "0.0.0-canary.1026",
+      "tag": "react-native-platform-override_v0.0.0-canary.1026",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "223556219+Copilot@users.noreply.github.com",
+            "package": "react-native-platform-override",
+            "commit": "a2a56f055a55f7da6912470dcca90be34b2ee784",
+            "comment": "Force checkout of fetched React Native versions over stale files in the override cache"
+          },
+          {
+            "author": "223556219+Copilot@users.noreply.github.com",
+            "package": "react-native-platform-override",
+            "commit": "a2a56f055a55f7da6912470dcca90be34b2ee784",
+            "comment": "Include root and workspace override manifests when validating or upgrading from a workspace root"
+          },
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "react-native-platform-override",
+            "commit": "a2a56f055a55f7da6912470dcca90be34b2ee784",
+            "comment": "Update minimatch to ^11.0.9"
+          },
+          {
+            "author": "223556219+Copilot@users.noreply.github.com",
+            "package": "react-native-platform-override",
+            "commit": "a2a56f055a55f7da6912470dcca90be34b2ee784",
+            "comment": "Support directory-relative exclusion globs for directory copy overrides across creation, validation, hashing, and upgrades"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-platform-override",
+            "comment": "Bump @react-native-windows/package-utils to v0.0.0-canary.101",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
       "date": "Wed, 04 Nov 2026 19:50:01 GMT",
       "version": "0.0.0-canary.1025",
       "tag": "react-native-platform-override_v0.0.0-canary.1025",

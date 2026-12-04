@@ -2,6 +2,21 @@
   "name": "@react-native-windows/find-dotnet-tools",
   "entries": [
     {
+      "date": "Fri, 04 Dec 2026 03:44:26 GMT",
+      "version": "0.0.0-canary.5",
+      "tag": "@react-native-windows/find-dotnet-tools_v0.0.0-canary.5",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "@react-native-windows/find-dotnet-tools",
+            "commit": "a2a56f055a55f7da6912470dcca90be34b2ee784",
+            "comment": "Update to TypeScript 6"
+          }
+        ]
+      }
+    },
+    {
       "date": "Wed, 04 Nov 2026 19:50:01 GMT",
       "version": "0.0.0-canary.4",
       "tag": "@react-native-windows/find-dotnet-tools_v0.0.0-canary.4",
