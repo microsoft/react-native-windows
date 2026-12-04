@@ -65,8 +65,8 @@
 
   <ItemDefinitionGroup>
     <ClCompile>
-      <!-- /permissive- by default to enforce standards conformance, unless ENABLEPermissive has been set -->
-      <AdditionalOptions Condition="'$(ENABLEPermissive)' == ''">/permissive- %(AdditionalOptions)</AdditionalOptions>
+      <!-- /permissive- by default unless ENABLEPermissive is set. Use ConformanceMode rather than AdditionalOptions: the raw flag failed LTCG links with C1007 on some VS 2022 toolsets. -->
+      <ConformanceMode Condition="'$(ENABLEPermissive)' == ''">true</ConformanceMode>
       <DisableSpecificWarnings>$(OfficePreDisabledWarnings);$(ExtraWarningsToDisable);$(DisableSpecificWarnings)</DisableSpecificWarnings>
       
       <!-- SDL REQUIREMENT: Treat warnings as errors -->
