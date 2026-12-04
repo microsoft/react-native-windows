@@ -21,7 +21,7 @@
     "@typescript-eslint/parser": "^8.36.0",
     "async": "^3.2.3",
     "clang-format": "^1.7.0",
-    "minimatch": "^10.0.3",
+    "minimatch": "^11.0.9",
     "source-map-support": "^0.5.19"
   },
   "devDependencies": {
