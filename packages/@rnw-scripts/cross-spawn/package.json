@@ -1,0 +1,18 @@
+{
+  "name": "@rnw-scripts/cross-spawn",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Vendored cross-spawn for repository tooling",
+  "license": "MIT",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/microsoft/react-native-windows",
+    "directory": "packages/@rnw-scripts/cross-spawn"
+  },
+  "dependencies": {
+    "path-key": "^3.1.0",
+    "shebang-command": "^2.0.0",
+    "which": "^2.0.1"
+  }
+}
