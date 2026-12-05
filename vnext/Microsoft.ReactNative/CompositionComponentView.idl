@@ -171,6 +171,9 @@ namespace Microsoft.ReactNative.Composition
   [webhosthidden]
   [default_interface]
   runtimeclass WindowsTextInputComponentView : ViewComponentView {
+    event Windows.Foundation.TypedEventHandler<WindowsTextInputComponentView, IInspectable> TextChanged;
+    event Windows.Foundation.TypedEventHandler<WindowsTextInputComponentView, IInspectable> SelectionChanged;
+    Windows.Foundation.Rect CaretRect { get; };
   };
   
 } // namespace Microsoft.ReactNative
