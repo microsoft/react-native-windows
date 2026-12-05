@@ -2310,12 +2310,10 @@ void WindowsTextInputComponentView::ShowContextMenu(const winrt::Windows::Founda
 
   if (cmd == 1) { // Cut
     m_textServices->TxSendMessage(WM_CUT, 0, 0, &res);
-    OnTextUpdated();
   } else if (cmd == 2) { // Copy
     m_textServices->TxSendMessage(WM_COPY, 0, 0, &res);
   } else if (cmd == 3) { // Paste
     m_textServices->TxSendMessage(WM_PASTE, 0, 0, &res);
-    OnTextUpdated();
   } else if (cmd == 4) { // Select All
     m_textServices->TxSendMessage(EM_SETSEL, 0, -1, &res);
   }
