@@ -174,7 +174,7 @@ struct CompTextHost : public winrt::implements<CompTextHost, ITextHost> {
     if (!m_outer)
       return false;
     m_outer->m_caretSize = {static_cast<float>(xWidth), static_cast<float>(yHeight)};
-    m_outer->m_caretVisual.Size(m_outer->m_caretSize);
+    m_outer->m_caretVisual.Size({m_outer->m_caretSize.Width, m_outer->m_caretSize.Height});
     return true;
   }
 
