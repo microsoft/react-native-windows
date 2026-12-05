@@ -99,15 +99,13 @@ export interface AccessibilityProps
    * When `accessible` is true, the system will try to invoke this function when the user performs an accessibility custom action.
    */
   onAccessibilityAction?:
-    | ((event: AccessibilityActionEvent) => void)
-    | undefined;
+    ((event: AccessibilityActionEvent) => void) | undefined;
 
   /**
    * [Android] Controlling if a view fires accessibility events and if it is reported to accessibility services.
    */
   importantForAccessibility?:
-    | ('auto' | 'yes' | 'no' | 'no-hide-descendants')
-    | undefined;
+    ('auto' | 'yes' | 'no' | 'no-hide-descendants') | undefined;
 
   /**
    * A value indicating whether the accessibility elements contained within
@@ -142,6 +140,11 @@ export type AccessibilityActionName =
    */
   | 'decrement'
   /**
+   * Generated when an accessibility service sets an adjustable component to a specific value.
+   * @platform android
+   */
+  | 'setProgress'
+  /**
    * Generated when a TalkBack user places accessibility focus on the component and double taps and holds one finger on the screen.
    * @platform android
    */
@@ -160,6 +163,7 @@ export type AccessibilityActionName =
 export type AccessibilityActionEvent = NativeSyntheticEvent<
   Readonly<{
     actionName: string;
+    value?: number | undefined;
   }>
 >;
 
@@ -226,6 +230,7 @@ export interface AccessibilityValue {
 export type AccessibilityRole =
   | 'none'
   | 'button'
+  | 'dropdownlist'
   | 'togglebutton'
   | 'link'
   | 'search'
@@ -257,7 +262,16 @@ export type AccessibilityRole =
   | 'tree' // Windows
   | 'treeitem' // Windows
   | 'listitem' // Windows
-  | 'toolbar';
+  | 'toolbar'
+  | 'grid'
+  | 'pager'
+  | 'scrollview'
+  | 'horizontalscrollview'
+  | 'viewgroup'
+  | 'webview'
+  | 'drawerlayout'
+  | 'slidingdrawer'
+  | 'iconmenu';
 
 // [Windows]
 export type AnnotationType =
@@ -381,6 +395,13 @@ export interface AccessibilityPropsAndroid {
     | 'no'
     | 'no-hide-descendants'
     | undefined;
+
+  /**
+   * Enables the view to be screen reader focusable, not keyboard focusable.
+   *
+   * @platform android
+   */
+  screenReaderFocusable?: boolean | undefined;
 }
 
 export interface AccessibilityPropsIOS {

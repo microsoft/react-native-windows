@@ -30,10 +30,12 @@ export interface PressableAndroidRippleConfig {
   borderless?: null | boolean | undefined;
   radius?: null | number | undefined;
   foreground?: null | boolean | undefined;
+  alpha?: null | number | undefined;
 }
 
 export interface PressableProps
-  extends AccessibilityProps,
+  extends
+    AccessibilityProps,
     Omit<ViewProps, 'children' | 'style' | 'hitSlop'> {
   /**
    * Called when the hover is activated to provide visual feedback.
@@ -56,6 +58,11 @@ export interface PressableProps
   onPressIn?: null | ((event: GestureResponderEvent) => void) | undefined;
 
   /**
+   * Called when the press location moves.
+   */
+  onPressMove?: null | ((event: GestureResponderEvent) => void) | undefined;
+
+  /**
    * Called when a touch is released before `onPress`.
    */
   onPressOut?: null | ((event: GestureResponderEvent) => void) | undefined;
@@ -70,18 +77,14 @@ export interface PressableProps
    * @platform macos windows
    */
   onBlur?:
-    | null
-    | ((event: NativeSyntheticEvent<TargetedEvent>) => void)
-    | undefined;
+    null | ((event: NativeSyntheticEvent<TargetedEvent>) => void) | undefined;
 
   /**
    * Called after the element is focused.
    * @platform macos windows
    */
   onFocus?:
-    | null
-    | ((event: NativeSyntheticEvent<TargetedEvent>) => void)
-    | undefined;
+    null | ((event: NativeSyntheticEvent<TargetedEvent>) => void) | undefined;
 
   /**
    * Either children or a render prop that receives a boolean reflecting whether

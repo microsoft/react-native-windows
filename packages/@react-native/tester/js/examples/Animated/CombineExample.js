@@ -9,22 +9,21 @@
  */
 
 import type {RNTesterModuleExample} from '../../types/RNTesterTypes';
-import type {Numeric} from 'react-native/Libraries/Animated/AnimatedImplementation';
 
 import RNTesterButton from '../../components/RNTesterButton';
 import * as React from 'react';
 import {useState} from 'react';
 import {Animated, StyleSheet, Text, TextInput, View} from 'react-native';
 
-export default ({
+export default {
   title: 'Combine Example',
   name: 'Combine View',
   description:
     'Change the opacity of the view by combining different Animated.Values.',
   render: () => <CombineExample />,
-}: RNTesterModuleExample);
+} as RNTesterModuleExample;
 
-const CombineExample = () => {
+component CombineExample() {
   const [aValue, setAValue] = useState('0.4');
   const [bValue, setBValue] = useState('0.5');
   const a = new Animated.Value(parseFloat(aValue));
@@ -35,7 +34,7 @@ const CombineExample = () => {
   const divide =
     parseFloat(aValue) !== 0 ? Animated.divide(b, a) : new Animated.Value(1);
   const mod = Animated.modulo(a, parseFloat(bValue));
-  const [animation, setAnimation] = useState<Numeric>(add);
+  const [animation, setAnimation] = useState<Animated.Numeric>(add);
 
   return (
     <View>
@@ -69,7 +68,7 @@ const CombineExample = () => {
       <RNTesterButton onPress={() => setAnimation(mod)}>Modulo</RNTesterButton>
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   content: {

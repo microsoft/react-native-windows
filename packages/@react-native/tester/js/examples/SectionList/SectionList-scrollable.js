@@ -27,7 +27,7 @@ import {
 } from '../../components/ListExampleShared';
 import RNTesterPage from '../../components/RNTesterPage';
 import RNTesterText from '../../components/RNTesterText';
-import React from 'react';
+import * as React from 'react';
 import {useRef, useState} from 'react';
 import {
   Alert,
@@ -172,7 +172,7 @@ const SectionSeparatorComponent = info => (
   <CustomSeparatorComponent {...info} text="SECTION SEPARATOR" />
 );
 
-export function SectionList_scrollable(Props: {...}): React.MixedElement {
+export component SectionList_scrollable() {
   const scrollPos = new Animated.Value(0);
   const scrollSinkY = Animated.event(
     [{nativeEvent: {contentOffset: {y: scrollPos}}}],
@@ -205,7 +205,7 @@ export function SectionList_scrollable(Props: {...}): React.MixedElement {
   }
 
   const setItemPress = (item: Item) => {
-    if (isNaN(item.key)) {
+    if (isNaN(Number(item.key))) {
       return;
     }
     const index = Number(item.key);
@@ -214,7 +214,6 @@ export function SectionList_scrollable(Props: {...}): React.MixedElement {
 
   const ref = useRef<?SectionList<SectionBase<any>>>(null);
   const scrollToLocation = (sectionIndex: number, itemIndex: number) => {
-    // $FlowFixMe[method-unbinding] added when improving typing for this parameters
     if (ref != null && ref.current?.scrollToLocation != null) {
       ref.current.scrollToLocation({sectionIndex, itemIndex});
     }
@@ -235,7 +234,7 @@ export function SectionList_scrollable(Props: {...}): React.MixedElement {
     if (logViewable) {
       console.log(
         'onViewableItemsChanged: ',
-        info.changed.map((v: Object) => ({
+        info.changed.map((v: any) => ({
           ...v,
           item: '...',
           section: v.section.key,
@@ -318,7 +317,6 @@ export function SectionList_scrollable(Props: {...}): React.MixedElement {
           )
         }
         onEndReachedThreshold={0}
-        // $FlowFixMe[incompatible-type] - incompatible redenerItem type
         sections={filteredSectionData}
         style={styles.list}
         viewabilityConfig={VIEWABILITY_CONFIG}

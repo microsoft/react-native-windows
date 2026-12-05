@@ -4,19 +4,20 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  *
- * @flow
+ * @flow strict-local
  * @format
  */
 
 import type {RootTag} from '../../../../Libraries/TurboModule/RCTExport';
 import type {TurboModule} from '../../../../Libraries/TurboModule/RCTExport';
+import type {UnsafeObject} from '../../../../Libraries/Types/CodegenTypes';
 
 import * as TurboModuleRegistry from '../../../../Libraries/TurboModule/TurboModuleRegistry';
 
 export interface Spec extends TurboModule {
-  +getConstants: () => {};
+  readonly getConstants: () => {};
   // [Win32 uses callback instead of promise
-  +getSize: (
+  readonly getSize: (
     uri: string,
     callback: (width: number, height: number, err?: string) => void,
   ) => void;
@@ -24,22 +25,22 @@ export interface Spec extends TurboModule {
 
   // [Win32 These aren't actually implemented, and will just blow up if called
   // currently.
-  +getSizeWithHeaders: (
+  readonly getSizeWithHeaders: (
     uri: string,
-    headers: Object,
+    headers: UnsafeObject,
   ) => Promise<{
     width: number,
     height: number,
     ...
   }>;
-  +prefetchImage: (uri: string) => Promise<boolean>;
-  +prefetchImageWithMetadata?: (
+  readonly prefetchImage: (uri: string) => Promise<boolean>;
+  readonly prefetchImageWithMetadata?: (
     uri: string,
     queryRootName: string,
     rootTag: RootTag,
   ) => Promise<boolean>;
-  +queryCache: (uris: Array<string>) => Promise<Object>;
+  readonly queryCache: (uris: Array<string>) => Promise<UnsafeObject>;
   // Win32]
 }
 
-export default (TurboModuleRegistry.getEnforcing<Spec>('ImageLoader'): Spec);
+export default TurboModuleRegistry.getEnforcing<Spec>('ImageLoader') as Spec;

@@ -34,6 +34,7 @@
 
 *.js  text eol=lf
 *.jsx  text eol=lf
+*.flow text eol=lf
 *.ts  text eol=lf
 *.tsx  text eol=lf
 *.ps1 text eol=lf
@@ -41,3 +42,4 @@
 .editorconfig text eol=lf
 .gitattributes text eol=lf
 package.json text eol=lf
+/.yarn/patches/*.patch text eol=lf

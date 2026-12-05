@@ -8,6 +8,7 @@
  * @format
  */
 
+import type {HostInstance} from '../../../src/private/types/HostInstance';
 import type {ColorValue} from '../../StyleSheet/StyleSheet';
 import type {NativeSyntheticEvent} from '../../Types/CoreEventTypes';
 import type {AccessibilityState} from '../View/ViewAccessibility';
@@ -24,6 +25,8 @@ import SwitchNativeComponent, {
 } from './SwitchNativeComponent';
 import * as React from 'react';
 import {useLayoutEffect, useRef, useState} from 'react';
+
+export type SwitchInstance = HostInstance;
 
 export type SwitchPropsIOS = {
   /**
@@ -57,58 +60,58 @@ export type SwitchChangeEvent = NativeSyntheticEvent<SwitchChangeEventData>;
 
 type SwitchPropsBase = {
   /**
-    If true the user won't be able to toggle the switch.
-
-    @default false
+   * If true, the user won't be able to toggle the switch.
+   *
+   * @default `false`
    */
   disabled?: ?boolean,
 
   /**
-      The value of the switch. If true the switch will be turned on.
-
-      @default false
-     */
+   * The value of the switch. If true the switch will be turned on.
+   *
+   * @default `false`
+   */
   value?: ?boolean,
 
   /**
-      Color of the foreground switch grip. If this is set on iOS, the switch grip will lose its drop shadow.
-     */
+   * Color of the foreground switch grip. If set on iOS, the switch grip
+   * loses its drop shadow.
+   */
   thumbColor?: ?ColorValue,
 
   /**
-      Custom colors for the switch track.
-
-      _iOS_: When the switch value is false, the track shrinks into the border. If you want to change the
-      color of the background exposed by the shrunken track, use
-       [`ios_backgroundColor`](https://reactnative.dev/docs/switch#ios_backgroundColor).
-     */
+   * Custom colors for the switch track. On iOS, when the switch value is
+   * false, the track shrinks into the border.
+   */
   trackColor?: ?Readonly<{
     false?: ?ColorValue,
     true?: ?ColorValue,
   }>,
 
   /**
-      On iOS, custom color for the background. This background color can be
-      seen either when the switch value is false or when the switch is
-      disabled (and the switch is translucent).
-     */
+   * Custom color for the background. Can be seen when the switch value is
+   * false or when the switch is disabled (and the switch is translucent).
+   *
+   * @platform ios
+   */
   ios_backgroundColor?: ?ColorValue,
 
   /**
-      Invoked when the user tries to change the value of the switch. Receives
-      the change event as an argument. If you want to only receive the new
-      value, use `onValueChange` instead.
-     */
+   * Invoked when the user tries to change the value of the switch. Receives
+   * the change event as an argument. Use `onValueChange` to receive just
+   * the new value instead.
+   */
   onChange?: ?(event: SwitchChangeEvent) => Promise<void> | void,
 
   /**
-      Invoked when the user tries to change the value of the switch. Receives
-      the new value as an argument. If you want to instead receive an event,
-      use `onChange`.
-     */
+   * Invoked when the user tries to change the value of the switch. Receives
+   * the new value as an argument. Use `onChange` to receive the event
+   * instead.
+   */
   onValueChange?: ?(value: boolean) => Promise<void> | void,
 };
 
+/** @build-types emit-as-interface Expo compatibility */
 export type SwitchProps = Readonly<{
   ...ViewProps,
   ...SwitchPropsIOS,
@@ -118,62 +121,63 @@ export type SwitchProps = Readonly<{
 const returnsFalse = () => false;
 const returnsTrue = () => true;
 
-type SwitchRef = React.ElementRef<
-  typeof SwitchNativeComponent | typeof AndroidSwitchNativeComponent,
->;
-
 /**
-  Renders a boolean input.
-
-  This is a controlled component that requires an `onValueChange`
-  callback that updates the `value` prop in order for the component to
-  reflect user actions. If the `value` prop is not updated, the
-  component will continue to render the supplied `value` prop instead of
-  the expected result of any user actions.
-
-  ```SnackPlayer name=Switch
-  import React, { useState } from "react";
-  import { View, Switch, StyleSheet } from "react-native";
-
-  const App = () => {
-    const [isEnabled, setIsEnabled] = useState(false);
-    const toggleSwitch = () => setIsEnabled(previousState => !previousState);
-
-    return (
-      <View style={styles.container}>
-        <Switch
-          trackColor={{ false: "#767577", true: "#81b0ff" }}
-          thumbColor={isEnabled ? "#f5dd4b" : "#f4f3f4"}
-          ios_backgroundColor="#3e3e3e"
-          onValueChange={toggleSwitch}
-          value={isEnabled}
-        />
-      </View>
-    );
-  }
-
-  const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      alignItems: "center",
-      justifyContent: "center"
-    }
-  });
-
-  export default App;
-  ```
+ * Renders a boolean input.
+ *
+ * This is a controlled component that requires an `onValueChange` callback
+ * that updates the `value` prop in order for the component to reflect user
+ * actions. If the `value` prop is not updated, the component will continue to
+ * render the supplied `value` prop instead of the expected result of any user
+ * actions.
+ *
+ * Example:
+ *
+ * ```tsx
+ * import React, {useState} from 'react';
+ * import {View, Switch, StyleSheet} from 'react-native';
+ *
+ * const App = () => {
+ *   const [isEnabled, setIsEnabled] = useState(false);
+ *   const toggleSwitch = () => setIsEnabled(previousState => !previousState);
+ *
+ *   return (
+ *     <View style={styles.container}>
+ *       <Switch
+ *         trackColor={{false: '#767577', true: '#81b0ff'}}
+ *         thumbColor={isEnabled ? '#f5dd4b' : '#f4f3f4'}
+ *         ios_backgroundColor="#3e3e3e"
+ *         onValueChange={toggleSwitch}
+ *         value={isEnabled}
+ *       />
+ *     </View>
+ *   );
+ * };
+ *
+ * const styles = StyleSheet.create({
+ *   container: {
+ *     flex: 1,
+ *     alignItems: 'center',
+ *     justifyContent: 'center',
+ *   },
+ * });
+ *
+ * export default App;
+ * ```
+ *
+ * @see https://reactnative.dev/docs/switch
  */
 const Switch: component(
-  ref?: React.RefSetter<SwitchRef>,
+  ref?: React.RefSetter<SwitchInstance>,
   ...props: SwitchProps
 ) = function Switch({
   ref: forwardedRef,
   ...props
 }: {
-  ref?: React.RefSetter<SwitchRef>,
+  ref?: React.RefSetter<SwitchInstance>,
   ...SwitchProps,
 }): React.Node {
   const {
+    accessibilityState,
     disabled,
     focusable, // [Windows]
     accessible, // [Windows]
@@ -195,16 +199,14 @@ const Switch: component(
   const _accessibilityPosInSet = ariaPosinset ?? props.accessibilityPosInSet; // Windows
   const _accessibilitySetSize = ariaSetsize ?? props.accessibilitySetSize; // Windows
 
-  const nativeSwitchRef = useRef<React.ElementRef<
-    typeof SwitchNativeComponent | typeof AndroidSwitchNativeComponent,
-  > | null>(null);
+  const nativeSwitchRef = useRef<SwitchInstance | null>(null);
 
   const ref = useMergeRefs(nativeSwitchRef, forwardedRef);
 
   // We wrap the native state in an object to force the layout-effect
   // below to re-run whenever we get an update from native, even if it's
   // not different from the previous native state.
-  const [native, setNative] = useState({value: (null: ?boolean)});
+  const [native, setNative] = useState({value: null as ?boolean});
 
   const handleChange = (event: SwitchChangeEvent) => {
     // $FlowFixMe[unused-promise]
@@ -223,7 +225,6 @@ const Switch: component(
       native.value != null && native.value !== jsValue;
     if (
       shouldUpdateNativeSwitch &&
-      // $FlowFixMe[method-unbinding]
       nativeSwitchRef.current?.setNativeProps != null
     ) {
       if (Platform.OS === 'android') {
@@ -234,74 +235,66 @@ const Switch: component(
     }
   }, [value, native]);
 
+  const _disabled = disabled != null ? disabled : accessibilityState?.disabled;
+
+  const _accessibilityState: ?AccessibilityState =
+    _disabled !== accessibilityState?.disabled
+      ? {...accessibilityState, disabled: _disabled}
+      : accessibilityState;
+
   if (Platform.OS === 'android') {
     const {onTintColor, tintColor, ...androidProps} = restProps;
-    const {accessibilityState} = androidProps;
-    const _disabled =
-      disabled != null ? disabled : accessibilityState?.disabled;
-
-    const _accessibilityState: ?AccessibilityState =
-      _disabled !== accessibilityState?.disabled
-        ? {...accessibilityState, disabled: _disabled}
-        : accessibilityState;
-
-    const platformProps = {
-      accessibilityState: _accessibilityState,
-      enabled: _disabled !== true,
-      on: value === true,
-      style,
-      thumbTintColor: thumbColor,
-      trackColorForFalse: trackColorForFalse,
-      trackColorForTrue: trackColorForTrue,
-      trackTintColor: value === true ? trackColorForTrue : trackColorForFalse,
-    };
 
     return (
       <AndroidSwitchNativeComponent
         {...androidProps}
-        {...platformProps}
         accessibilityRole={props.accessibilityRole ?? 'switch'}
+        accessibilityState={_accessibilityState}
+        enabled={_disabled !== true}
+        on={value === true}
         onChange={handleChange}
         onResponderTerminationRequest={returnsFalse}
         onStartShouldSetResponder={returnsTrue}
         ref={ref}
+        style={style}
+        thumbTintColor={thumbColor}
+        trackColorForFalse={trackColorForFalse}
+        trackColorForTrue={trackColorForTrue}
+        trackTintColor={value === true ? trackColorForTrue : trackColorForFalse}
       />
     );
   } else {
-    const platformProps = {
-      disabled,
-      onTintColor: trackColorForTrue,
-      style: StyleSheet.compose(
-        {height: 31, width: 51}, //#Windows 15652
-        StyleSheet.compose(
-          style,
-          ios_backgroundColor == null
-            ? null
-            : {
-                backgroundColor: ios_backgroundColor,
-                borderRadius: 16,
-              },
-        ),
-      ),
-      thumbTintColor: thumbColor,
-      tintColor: trackColorForFalse,
-      value: value === true,
-    };
-
     return (
       <SwitchNativeComponent
         {...restProps}
-        {...platformProps}
         focusable={focusable === undefined ? true : focusable} // [Windows]
         accessible={accessible === undefined ? true : accessible} // [Windows]
         accessibilityRole={props.accessibilityRole ?? 'switch'}
+        accessibilityState={_accessibilityState}
+        disabled={disabled}
         accessibilityLevel={_accessibilityLevel} // [Windows]
         accessibilityPosInSet={_accessibilityPosInSet} // [Windows]
         accessibilitySetSize={_accessibilitySetSize} // [Windows]
         onChange={handleChange}
         onResponderTerminationRequest={returnsFalse}
         onStartShouldSetResponder={returnsTrue}
+        onTintColor={trackColorForTrue}
         ref={ref}
+        style={StyleSheet.compose(
+          {height: 31, width: 51}, //#Windows 15652
+          StyleSheet.compose(
+            style,
+            ios_backgroundColor == null
+              ? null
+              : {
+                  backgroundColor: ios_backgroundColor,
+                  borderRadius: 16,
+                },
+          ),
+        )}
+        thumbTintColor={thumbColor}
+        tintColor={trackColorForFalse}
+        value={value === true}
       />
     );
   }

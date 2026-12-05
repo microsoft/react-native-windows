@@ -1,6 +1,6 @@
 {
   "name": "react-native-windows",
-  "version": "0.0.0-canary.1056",
+  "version": "0.0.0-canary.1066",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -9,7 +9,42 @@
   },
   "description": "React Native for Windows",
   "main": "./index.windows.js",
-  "types": "types",
+  "exports": {
+    ".": {
+      "types": "./types_generated/index.d.ts",
+      "default": "./index.windows.js"
+    },
+    "./Libraries/*": {
+      "types": null,
+      "default": "./Libraries/*.js"
+    },
+    "./Libraries/*.js": {
+      "types": null,
+      "default": "./Libraries/*.js"
+    },
+    "./scripts/*": "./scripts/*.js",
+    "./scripts/*.sh": "./scripts/*.sh",
+    "./scripts/*.rb": "./scripts/*.rb",
+    "./asset-registry": {
+      "types": null,
+      "default": "./src/asset-registry.js"
+    },
+    "./react-private-interface": {
+      "types": null,
+      "default": "./src/react-private-interface.js"
+    },
+    "./setup-env": "./src/setup-env.js",
+    "./unstable-internals-do-not-use": {
+      "react-native-unstable-internals": "./src/unstable-internals-do-not-use.d.ts",
+      "types": null,
+      "default": "./src/unstable-internals-do-not-use.js"
+    },
+    "./jest/*": "./jest/*.js",
+    "./jest/*.js": "./jest/*.js",
+    "./src/fb_internal/*": "./src/fb_internal/*",
+    "./generate": "./generate.js",
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "build": "rnw-scripts build",
     "clean": "rnw-scripts clean",
@@ -23,44 +58,46 @@
   "dependencies": {
     "@babel/runtime": "^7.0.0",
     "@jest/create-cache-key-function": "^29.7.0",
-    "@react-native-community/cli": "20.0.0",
-    "@react-native-community/cli-platform-android": "20.0.0",
-    "@react-native-community/cli-platform-ios": "20.0.0",
-    "@react-native-windows/cli": "0.0.0-canary.291",
+    "@react-native-community/cli": "21.0.0-alpha.1",
+    "@react-native-community/cli-platform-android": "21.0.0-alpha.1",
+    "@react-native-community/cli-platform-ios": "21.0.0-alpha.1",
+    "@react-native-windows/cli": "0.0.0-canary.297",
+    "@react-native/asset-utils": "0.90.0-nightly-20261123-3f00329b5",
     "@react-native/assets": "1.0.0",
-    "@react-native/assets-registry": "0.85.0-nightly-20260114-f15985f4f",
-    "@react-native/codegen": "0.85.0-nightly-20260114-f15985f4f",
-    "@react-native/community-cli-plugin": "0.85.0-nightly-20260114-f15985f4f",
-    "@react-native/gradle-plugin": "0.85.0-nightly-20260114-f15985f4f",
-    "@react-native/js-polyfills": "0.85.0-nightly-20260114-f15985f4f",
-    "@react-native/new-app-screen": "0.85.0-nightly-20260114-f15985f4f",
-    "@react-native/normalize-colors": "0.85.0-nightly-20260114-f15985f4f",
-    "@react-native/virtualized-lists": "0.85.0-nightly-20260114-f15985f4f",
+    "@react-native/codegen": "0.90.0-nightly-20261123-3f00329b5",
+    "@react-native/community-cli-plugin": "0.90.0-nightly-20261123-3f00329b5",
+    "@react-native/gradle-plugin": "0.90.0-nightly-20261123-3f00329b5",
+    "@react-native/jest-preset": "0.90.0-nightly-20261123-3f00329b5",
+    "@react-native/js-polyfills": "0.90.0-nightly-20261123-3f00329b5",
+    "@react-native/new-app-screen": "0.90.0-nightly-20261123-3f00329b5",
+    "@react-native/normalize-colors": "0.90.0-nightly-20261123-3f00329b5",
+    "@react-native/virtualized-lists": "0.90.0-nightly-20261123-3f00329b5",
     "abort-controller": "^3.0.0",
     "anser": "^1.4.9",
     "ansi-regex": "^5.0.0",
     "babel-jest": "^29.7.0",
-    "babel-plugin-syntax-hermes-parser": "0.32.0",
+    "babel-plugin-syntax-hermes-parser": "0.37.0",
     "base64-js": "^1.5.1",
     "chalk": "^4.0.0",
     "commander": "^12.0.0",
     "event-target-shim": "^5.0.1",
     "flow-enums-runtime": "^0.0.6",
+    "flow-parser": "0.340.0",
     "glob": "^7.1.1",
-    "hermes-compiler": "0.14.0-commitly-202512102158-39fca9fda",
+    "hermes-compiler": "260318099.0.8",
     "invariant": "^2.2.4",
     "jest-environment-node": "^29.7.0",
-    "memoize-one": "^5.0.0",
-    "metro-runtime": "^0.83.3",
-    "metro-source-map": "^0.83.3",
+    "memoize-one": "^6.0.0",
+    "metro-runtime": "^0.88.0",
+    "metro-source-map": "^0.88.0",
     "mkdirp": "^0.5.1",
     "nullthrows": "^1.1.1",
     "pretty-format": "^29.7.0",
     "promise": "^8.3.0",
-    "react-devtools-core": "^6.1.5",
+    "react-devtools-core": "^8.0.0",
     "react-refresh": "^0.14.0",
     "regenerator-runtime": "^0.13.2",
-    "scheduler": "0.27.0",
+    "scheduler": "0.28.0",
     "semver": "^7.1.3",
     "source-map-support": "^0.5.19",
     "stacktrace-parser": "^0.1.10",
@@ -72,9 +109,9 @@
   "devDependencies": {
     "@babel/core": "^7.25.2",
     "@babel/preset-env": "^7.25.3",
-    "@react-native-windows/codegen": "0.0.0-canary.133",
-    "@react-native-windows/find-dotnet-tools": "0.0.0-canary.2",
-    "@react-native/metro-config": "0.85.0-nightly-20260114-f15985f4f",
+    "@react-native-windows/codegen": "0.0.0-canary.135",
+    "@react-native-windows/find-dotnet-tools": "0.0.0-canary.4",
+    "@react-native/metro-config": "0.90.0-nightly-20261123-3f00329b5",
     "@rnw-scripts/babel-react-native-config": "0.0.0",
     "@rnw-scripts/eslint-config": "1.2.38",
     "@rnw-scripts/jest-out-of-tree-snapshot-resolver": "^1.1.42",
@@ -84,20 +121,21 @@
     "@types/node": "^22.14.0",
     "@types/react": "^19.2.3",
     "eslint": "^8.19.0",
-    "flow-bin": "^0.296.1",
+    "flow-bin": "^0.342.0",
     "jscodeshift": "^0.14.0",
     "just-scripts": "^1.3.3",
     "prettier": "^3.6.2",
-    "react": "19.2.3",
-    "react-native": "0.85.0-nightly-20260114-f15985f4f",
-    "react-native-platform-override": "0.0.0-canary.1022",
+    "react": "19.3.0",
+    "react-native": "0.90.0-nightly-20261123-3f00329b5",
+    "react-native-platform-override": "0.0.0-canary.1025",
     "react-refresh": "^0.14.0",
-    "typescript": "5.0.4"
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "@types/react": "^19.2.3",
-    "react": "^19.2.3",
-    "react-native": "0.85.0-nightly-20260114-f15985f4f"
+    "@react-native/jest-preset": "0.90.0-nightly-20261123-3f00329b5",
+    "@types/react": "^19.3.0",
+    "react": "^19.3.0",
+    "react-native": "0.90.0-nightly-20261123-3f00329b5"
   },
   "beachball": {
     "defaultNpmTag": "canary",
@@ -115,7 +153,7 @@
     "/codegen",
     "/Common",
     "/DeforkingPatches",
-    "fmt",
+    "/external",
     "/Folly",
     "/generate.js",
     "/include",
@@ -136,7 +174,7 @@
     "/stubs",
     "/template",
     "/templates",
-    "/types",
+    "/types_generated",
     "/.flowconfig",
     "/Directory.Build.props",
     "/Directory.Build.targets",
@@ -148,11 +186,14 @@
     "/metro-react-native-platform.js",
     "/metro.config.js",
     "/react-native.config.js",
+    "/react-private-interface.js",
     "/rn-get-polyfills.js",
+    "/setup-env.js",
+    "/unstable-internals-do-not-use.js",
     "!packages*.lock.json"
   ],
   "promoteRelease": true,
   "engines": {
-    "node": ">= 22"
+    "node": ">=22"
   }
 }

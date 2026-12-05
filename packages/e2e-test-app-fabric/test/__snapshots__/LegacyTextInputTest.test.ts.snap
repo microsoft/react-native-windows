@@ -22,6 +22,13 @@ exports[`LegacyTextInputTest Click on TextInput to focus 1`] = `
     "Offset": "0, 0, 0",
     "Size": "998, 38",
     "Visual Type": "SpriteVisual",
+    "__Children": [
+      {
+        "Offset": "0, 0, 0",
+        "Size": "0, 0",
+        "Visual Type": "SpriteVisual",
+      },
+    ],
   },
 }
 `;
@@ -52,6 +59,13 @@ onFocus
     "Offset": "0, 0, 0",
     "Size": "998, 75",
     "Visual Type": "SpriteVisual",
+    "__Children": [
+      {
+        "Offset": "0, 0, 0",
+        "Size": "0, 0",
+        "Visual Type": "SpriteVisual",
+      },
+    ],
   },
 }
 `;
@@ -102,6 +116,7 @@ onKeyPress key: b
 onChange text: a
 onSelectionChange range: 1,1
 onKeyPress key: a
+onChange text: 
 onFocus
 onEndEditing text: 
 onBlur
@@ -147,6 +162,7 @@ onKeyPress key: b
 onChange text: a
 onSelectionChange range: 1,1
 onKeyPress key: a
+onChange text: 
 onFocus
 onEndEditing text: 
 onBlur
@@ -164,6 +180,13 @@ onFocus
     "Offset": "0, 0, 0",
     "Size": "998, 801",
     "Visual Type": "SpriteVisual",
+    "__Children": [
+      {
+        "Offset": "0, 0, 0",
+        "Size": "0, 0",
+        "Visual Type": "SpriteVisual",
+      },
+    ],
   },
 }
 `;
@@ -183,6 +206,7 @@ onKeyPress key: b
 onChange text: a
 onSelectionChange range: 1,1
 onKeyPress key: a
+onChange text: 
 onFocus
 onEndEditing text: 
 onBlur
@@ -197,6 +221,7 @@ onKeyPress key: b
 onChange text: a
 onSelectionChange range: 1,1
 onKeyPress key: a
+onChange text: 
 onFocus
 onEndEditing text: 
 onBlur
@@ -212,8 +237,15 @@ onFocus
   "Visual Tree": {
     "Comment": "textinput-log",
     "Offset": "0, 0, 0",
-    "Size": "998, 261",
+    "Size": "998, 280",
     "Visual Type": "SpriteVisual",
+    "__Children": [
+      {
+        "Offset": "0, 0, 0",
+        "Size": "0, 0",
+        "Visual Type": "SpriteVisual",
+      },
+    ],
   },
 }
 `;
@@ -224,7 +256,9 @@ exports[`LegacyTextInputTest Type abc on multiline TextInput then press Enter ke
     "AutomationId": "textinput-log",
     "ControlType": 50020,
     "LocalizedControlType": "text",
-    "Name": "onSubmitEditing text: abc
+    "Name": "onEndEditing text: abc
+onBlur
+onSubmitEditing text: abc
 onChange text: abc
 onSelectionChange range: 3,3
 onKeyPress key: c
@@ -256,12 +290,15 @@ onKeyPress key: b
 onChange text: a
 onSelectionChange range: 1,1
 onKeyPress key: a
+onChange text: 
 onFocus
 onEndEditing text: 
 onBlur
 onFocus
 <Log Start>",
-    "TextRangePattern.GetText": "onSubmitEditing text: abc
+    "TextRangePattern.GetText": "onEndEditing text: abc
+onBlur
+onSubmitEditing text: abc
 onChange text: abc
 onSelectionChange range: 3,3
 onKeyPress key: c
@@ -293,6 +330,7 @@ onKeyPress key: b
 onChange text: a
 onSelectionChange range: 1,1
 onKeyPress key: a
+onChange text: 
 onFocus
 onEndEditing text: 
 onBlur
@@ -308,8 +346,15 @@ onFocus
   "Visual Tree": {
     "Comment": "textinput-log",
     "Offset": "0, 0, 0",
-    "Size": "998, 689",
+    "Size": "998, 745",
     "Visual Type": "SpriteVisual",
+    "__Children": [
+      {
+        "Offset": "0, 0, 0",
+        "Size": "0, 0",
+        "Visual Type": "SpriteVisual",
+      },
+    ],
   },
 }
 `;

@@ -114,13 +114,49 @@ function tryResolveDevPackage(moduleName) /*: string | null*/ {
   return null;
 }
 
+const packageJsonCache = {};
+
+// Some packages (e.g. react-native) expose "self-referencing" subpath
+// imports (e.g. "react-native/react-private-interface") that are only valid
+// via the package's package.json "exports" map, and don't correspond to a
+// literal file at that subpath. Translate such subpaths to their real
+// relative file path so they can be redirected into the dev package (e.g.
+// src-win) the same way as any other "react-native/..." import.
+function resolveExportsSubpath(packageName, subpath) /*: string*/ {
+  if (!(packageName in packageJsonCache)) {
+    try {
+      packageJsonCache[packageName] = require(`${packageName}/package.json`);
+    } catch {
+      packageJsonCache[packageName] = null;
+    }
+  }
+
+  const pkg = packageJsonCache[packageName];
+  const exportsTarget = pkg && pkg.exports && pkg.exports[`./${subpath}`];
+
+  let resolved = exportsTarget;
+  while (resolved && typeof resolved === 'object') {
+    resolved =
+      resolved['react-native'] ??
+      resolved.default ??
+      resolved.require ??
+      resolved.import ??
+      null;
+  }
+
+  return typeof resolved === 'string'
+    ? resolved.replace(/^[.][/]/, '')
+    : subpath;
+}
+
 function tryResolveDevAbsoluteImport(moduleName) /*: string | null*/ {
   for (const [packageName, packagePath] of Object.entries(devPackages)) {
     if (moduleName.startsWith(`${packageName}/`)) {
+      const subpath = moduleName.slice(`${packageName}/`.length);
       return devResolve(
         packageName,
         packagePath,
-        `./${moduleName.slice(`${packageName}/`.length)}`,
+        `./${resolveExportsSubpath(packageName, subpath)}`,
       );
     }
   }
@@ -169,8 +205,18 @@ const originalGetModulesRunBeforeMainModule =
 baseConfig.serializer = {
   ...baseConfig.serializer,
   getModulesRunBeforeMainModule: (...args) => {
-    return originalGetModulesRunBeforeMainModule(...args).map(p =>
-      normalizePathDrive(fs.realpathSync(p)),
+    // The dev resolver maps setup-env to src/setup-env.js, not the package-root
+    // shim. Run the module present in the bundle graph before the sample entry.
+    const setupEnv = tryResolveDevAbsoluteImport('react-native/setup-env');
+    if (!setupEnv) {
+      throw new Error('Unable to resolve the Playground React Native environment.');
+    }
+    return Array.from(
+      new Set(
+        [...originalGetModulesRunBeforeMainModule(...args), setupEnv].map(p =>
+          normalizePathDrive(fs.realpathSync(p)),
+        ),
+      ),
     );
   },
 };

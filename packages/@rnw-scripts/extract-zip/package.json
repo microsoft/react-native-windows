@@ -1,0 +1,33 @@
+{
+  "name": "@rnw-scripts/extract-zip",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Repository-owned ZIP extraction for Puppeteer tooling",
+  "license": "BSD-2-Clause",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/microsoft/react-native-windows",
+    "directory": "packages/@rnw-scripts/extract-zip"
+  },
+  "scripts": {
+    "lint": "rnw-scripts lint",
+    "lint:fix": "rnw-scripts lint:fix"
+  },
+  "dependencies": {
+    "@types/yauzl": "^2.9.1",
+    "get-stream": "^5.1.0",
+    "yauzl": "^2.10.0"
+  },
+  "devDependencies": {
+    "@rnw-scripts/eslint-config": "1.2.38",
+    "@rnw-scripts/just-task": "2.3.58",
+    "eslint": "^8.19.0",
+    "prettier": "^3.6.2",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">= 22"
+  }
+}

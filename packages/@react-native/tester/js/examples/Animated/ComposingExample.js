@@ -9,8 +9,6 @@
  */
 
 import type {RNTesterModuleExample} from '../../types/RNTesterTypes';
-import type {CompositeAnimation} from 'react-native/Libraries/Animated/AnimatedMock';
-import type AnimatedValue from 'react-native/Libraries/Animated/nodes/AnimatedValue';
 
 import RNTConfigurationBlock from '../../components/RNTConfigurationBlock';
 import RNTesterButton from '../../components/RNTesterButton';
@@ -27,7 +25,6 @@ import {
   useWindowDimensions,
 } from 'react-native';
 
-type Props = Readonly<{}>;
 const boxSize = 12;
 const padding = 8;
 const leftToRightTimingConfig = (useNativeDriver: boolean) => ({
@@ -44,7 +41,7 @@ const items = [
     title: 'Parallel',
     description: 'Starts a number of animations at the same time',
     compositeAnimation: (
-      values: Array<AnimatedValue>,
+      values: Array<Animated.Value>,
       useNativeDriver: boolean,
     ) =>
       Animated.sequence([
@@ -65,7 +62,7 @@ const items = [
     description:
       'Starts the animations in order, waiting for each to complete before starting the next',
     compositeAnimation: (
-      values: Array<AnimatedValue>,
+      values: Array<Animated.Value>,
       useNativeDriver: boolean,
     ) =>
       Animated.sequence([
@@ -86,7 +83,7 @@ const items = [
     description:
       'Starts animations in order and in parallel, but with successive delays',
     compositeAnimation: (
-      values: Array<AnimatedValue>,
+      values: Array<Animated.Value>,
       useNativeDriver: boolean,
     ) =>
       Animated.sequence([
@@ -108,7 +105,7 @@ const items = [
     title: 'Delay',
     description: 'Starts an animation after a given delay',
     compositeAnimation: (
-      values: Array<AnimatedValue>,
+      values: Array<Animated.Value>,
       useNativeDriver: boolean,
     ) =>
       Animated.sequence([
@@ -128,20 +125,15 @@ const items = [
   },
 ];
 
-function ComposingExampleItem({
-  title,
-  description,
-  compositeAnimation,
-  useNativeDriver,
-}: {
+component ComposingExampleItem(
   title: string,
   description: string,
   compositeAnimation: (
     values: Animated.Value[],
     useNativeDriver: boolean,
-  ) => CompositeAnimation,
+  ) => Animated.CompositeAnimation,
   useNativeDriver: boolean,
-}): React.Node {
+) {
   const {width: windowWidth} = useWindowDimensions();
 
   // Figure out how far along the x axis we should translate the box by taking into
@@ -150,6 +142,7 @@ function ComposingExampleItem({
   const boxIndexes = useMemo(() => [0, 1, 2, 3, 4], []);
   const xTranslations = useRef(boxIndexes.map(() => new Animated.Value(0)));
   const animation = useRef(
+    // $FlowFixMe[react-rule-unsafe-ref]
     compositeAnimation(xTranslations.current, useNativeDriver),
   );
   const theme = useContext(RNTesterThemeContext);
@@ -206,7 +199,7 @@ function ComposingExampleItem({
   );
 }
 
-function ComposingExample(props: Props): React.Node {
+component ComposingExample() {
   const [useNativeDriver, setUseNativeDriver] = useState(false);
 
   return (
@@ -260,9 +253,9 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ({
+export default {
   title: 'Composing',
   name: 'composing',
   description: 'Combine multiple animations using composition functions',
   render: () => <ComposingExample />,
-}: RNTesterModuleExample);
+} as RNTesterModuleExample;

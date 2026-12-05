@@ -29,6 +29,7 @@ type TextInputChangeEventData = Readonly<{
   eventCount: number,
   target: number,
   text: string,
+  selection?: Selection,
 }>;
 
 export type TextInputChangeEvent =
@@ -170,36 +171,20 @@ export type KeyboardTypeIOS =
 export type KeyboardTypeAndroid = 'visible-password';
 
 export type KeyboardTypeOptions =
-  | KeyboardType
-  | KeyboardTypeIOS
-  | KeyboardTypeAndroid;
+  KeyboardType | KeyboardTypeIOS | KeyboardTypeAndroid;
 
 export type InputModeOptions =
-  | 'none'
-  | 'text'
-  | 'decimal'
-  | 'numeric'
-  | 'tel'
-  | 'search'
-  | 'email'
-  | 'url';
+  'none' | 'text' | 'decimal' | 'numeric' | 'tel' | 'search' | 'email' | 'url';
 
 export type ReturnKeyType = 'done' | 'go' | 'next' | 'search' | 'send';
 
 export type ReturnKeyTypeIOS =
-  | 'default'
-  | 'emergency-call'
-  | 'google'
-  | 'join'
-  | 'route'
-  | 'yahoo';
+  'default' | 'emergency-call' | 'google' | 'join' | 'route' | 'yahoo';
 
 export type ReturnKeyTypeAndroid = 'none' | 'previous';
 
 export type ReturnKeyTypeOptions =
-  | ReturnKeyType
-  | ReturnKeyTypeIOS
-  | ReturnKeyTypeAndroid;
+  ReturnKeyType | ReturnKeyTypeIOS | ReturnKeyTypeAndroid;
 
 export type SubmitBehavior = 'submit' | 'blurAndSubmit' | 'newline';
 
@@ -260,9 +245,7 @@ export type EnterKeyHintTypeIOS = 'enter';
 export type EnterKeyHintType = 'done' | 'go' | 'next' | 'search' | 'send';
 
 export type EnterKeyHintTypeOptions =
-  | EnterKeyHintType
-  | EnterKeyHintTypeAndroid
-  | EnterKeyHintTypeIOS;
+  EnterKeyHintType | EnterKeyHintTypeAndroid | EnterKeyHintTypeIOS;
 
 type PasswordRules = string;
 
@@ -305,8 +288,7 @@ export type TextInputIOSProps = Readonly<{
    * @platform ios
    */
   dataDetectorTypes?:
-    | ?DataDetectorTypesType
-    | $ReadOnlyArray<DataDetectorTypesType>,
+    ?DataDetectorTypesType | ReadonlyArray<DataDetectorTypesType>,
 
   /**
    * If `true`, the keyboard disables the return key when there is no text and
@@ -384,12 +366,7 @@ export type TextInputIOSProps = Readonly<{
    * @platform ios
    */
   lineBreakModeIOS?: ?(
-    | 'wordWrapping'
-    | 'char'
-    | 'clip'
-    | 'head'
-    | 'middle'
-    | 'tail'
+    'wordWrapping' | 'char' | 'clip' | 'head' | 'middle' | 'tail'
   ),
 
   /**
@@ -446,11 +423,7 @@ export type TextInputAndroidProps = Readonly<{
    * - `yesExcludeDescendants` - this view is important for autofill but its children aren't
    */
   importantForAutofill?: ?(
-    | 'auto'
-    | 'no'
-    | 'noExcludeDescendants'
-    | 'yes'
-    | 'yesExcludeDescendants'
+    'auto' | 'no' | 'noExcludeDescendants' | 'yes' | 'yesExcludeDescendants'
   ),
 
   /**
@@ -506,6 +479,13 @@ export type TextInputAndroidProps = Readonly<{
   textBreakStrategy?: ?('simple' | 'highQuality' | 'balanced'),
 
   /**
+   * Align the input text to the top, center, or bottom of the field.
+   * Defaults to `'auto'`.
+   * @platform android
+   */
+  textAlignVertical?: ?('auto' | 'top' | 'bottom' | 'center'),
+
+  /**
    * The color of the `TextInput` underline.
    * @platform android
    */
@@ -514,15 +494,15 @@ export type TextInputAndroidProps = Readonly<{
 
 // [Windows
 
-type SubmitKeyEvent = Readonly<{|
+type SubmitKeyEvent = Readonly<{
   altKey?: ?boolean,
   ctrlKey?: ?boolean,
   metaKey?: ?boolean,
   shiftKey?: ?boolean,
   code: string,
-|}>;
+}>;
 
-export type TextInputWindowsProps = Readonly<{|
+export type TextInputWindowsProps = Readonly<{
   /**
    * If `true`, clears the text field synchronously before `onSubmitEditing` is emitted.
    * @platform windows
@@ -533,8 +513,8 @@ export type TextInputWindowsProps = Readonly<{|
    * Configures keys that can be used to submit editing for the TextInput.
    * @platform windows
    */
-  submitKeyEvents?: ?$ReadOnlyArray<SubmitKeyEvent>,
-|}>;
+  submitKeyEvents?: ?ReadonlyArray<SubmitKeyEvent>,
+}>;
 
 // Windows]
 
@@ -557,7 +537,7 @@ type TextInputBaseProps = Readonly<{
    *
    * @see https://developer.android.com/reference/android/content/ClipData for more information on MIME types
    */
-  experimental_acceptDragAndDropTypes?: ?$ReadOnlyArray<string>,
+  experimental_acceptDragAndDropTypes?: ?ReadonlyArray<string>,
   /**
    * String to be read by screenreaders to indicate an error state. The acceptable parameters
    * of accessibilityErrorMessage is a string. Setting accessibilityInvalid to true activates
@@ -626,7 +606,14 @@ type TextInputBaseProps = Readonly<{
    *
    * The following values work on Android only:
    *
+   * - `2fa-app-otp`
+   * - `email-otp`
+   * - `flight-confirmation-code`
+   * - `flight-number`
    * - `gender`
+   * - `gift-card-number`
+   * - `gift-card-pin`
+   * - `loyalty-account-number`
    * - `name-family`
    * - `name-given`
    * - `name-middle`
@@ -637,17 +624,23 @@ type TextInputBaseProps = Readonly<{
    * - `password-new`
    * - `postal-address`
    * - `postal-address-country`
+   * - `postal-address-dependent-locality`
    * - `postal-address-extended`
    * - `postal-address-extended-postal-code`
    * - `postal-address-locality`
    * - `postal-address-region`
+   * - `postal-address-unit`
+   * - `promo-code`
    * - `sms-otp`
    * - `tel-country-code`
    * - `tel-national`
    * - `tel-device`
+   * - `upi-vpa`
+   * - `wifi-password`
    * - `username-new`
    */
   autoComplete?: ?(
+    | '2fa-app-otp'
     | 'additional-name'
     | 'address-line1'
     | 'address-line2'
@@ -669,11 +662,17 @@ type TextInputBaseProps = Readonly<{
     | 'country'
     | 'current-password'
     | 'email'
+    | 'email-otp'
+    | 'flight-confirmation-code'
+    | 'flight-number'
     | 'family-name'
     | 'gender'
+    | 'gift-card-number'
+    | 'gift-card-pin'
     | 'given-name'
     | 'honorific-prefix'
     | 'honorific-suffix'
+    | 'loyalty-account-number'
     | 'name'
     | 'name-family'
     | 'name-given'
@@ -690,18 +689,23 @@ type TextInputBaseProps = Readonly<{
     | 'password-new'
     | 'postal-address'
     | 'postal-address-country'
+    | 'postal-address-dependent-locality'
     | 'postal-address-extended'
     | 'postal-address-extended-postal-code'
     | 'postal-address-locality'
     | 'postal-address-region'
+    | 'postal-address-unit'
     | 'postal-code'
+    | 'promo-code'
     | 'street-address'
     | 'sms-otp'
     | 'tel'
     | 'tel-country-code'
     | 'tel-national'
     | 'tel-device'
+    | 'upi-vpa'
     | 'url'
+    | 'wifi-password'
     | 'username'
     | 'username-new'
     | 'off'
@@ -995,20 +999,6 @@ type TextInputBaseProps = Readonly<{
   selectTextOnFocus?: ?boolean,
 
   /**
-   * If `true`, the text field will blur when submitted.
-   * The default value is true for single-line fields and false for
-   * multiline fields. Note that for multiline fields, setting `blurOnSubmit`
-   * to `true` means that pressing return will blur the field and trigger the
-   * `onSubmitEditing` event instead of inserting a newline into the field.
-   *
-   * @deprecated
-   * Note that `submitBehavior` now takes the place of `blurOnSubmit` and will
-   * override any behavior defined by `blurOnSubmit`.
-   * @see submitBehavior
-   */
-  blurOnSubmit?: ?boolean,
-
-  /**
    * When the return key is pressed,
    *
    * For single line inputs:
@@ -1059,11 +1049,12 @@ type TextInputBaseProps = Readonly<{
   value?: ?Stringish,
 
   /**
-   * Align the input text to the left, center, or right sides of the input field.
+   * Align the input text to the left, center, right, start, or end side of the input field.
    */
-  textAlign?: ?('left' | 'center' | 'right'),
+  textAlign?: ?('left' | 'center' | 'right' | 'start' | 'end'),
 }>;
 
+/** @build-types emit-as-interface Uniwind compatibility */
 export type TextInputProps = Readonly<{
   ...Omit<ViewProps, 'style'>,
   ...TextInputIOSProps,
@@ -1077,9 +1068,18 @@ export type TextInputProps = Readonly<{
  * It isn't technically a class but this is the most elegant way to type it.
  */
 declare class _TextInputInstance extends ReactNativeElement {
+  /**
+   * Removes all text from the input.
+   */
   clear(): void;
+  /**
+   * Returns if the input is currently focused.
+   */
   isFocused(): boolean;
   getNativeRef(): ?ReactNativeElement;
+  /**
+   * Sets the start and end positions of text selection.
+   */
   setSelection(start: number, end: number): void;
 }
 

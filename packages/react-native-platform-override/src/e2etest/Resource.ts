@@ -6,10 +6,11 @@
  */
 
 import crypto from 'crypto';
-import fs from '@react-native-windows/fs';
+import fs from 'node:fs/promises';
 import globby from 'globby';
 import os from 'os';
 import path from 'path';
+import {simpleGit} from 'simple-git';
 
 import FileSystemRepository from '../FileSystemRepository';
 import GitReactFileRepository from '../GitReactFileRepository';
@@ -30,7 +31,7 @@ export async function acquireScratchDirectory(): Promise<
     crypto.randomBytes(16).toString('hex'),
   );
   await fs.mkdir(dir, {recursive: true});
-  return [dir, async () => fs.rmdir(dir, {recursive: true})];
+  return [dir, async () => fs.rm(dir, {recursive: true})];
 }
 
 /**
@@ -52,6 +53,8 @@ export async function acquireGitRepo(): Promise<
 > {
   const [dir, dispose] = await acquireScratchDirectory();
   const gitReactRepo = await GitReactFileRepository.createAndInit(dir);
+  // Keep conflict-marker assertions independent of the user's Git configuration.
+  await simpleGit(dir).addConfig('merge.conflictStyle', 'merge');
   return [gitReactRepo, dispose];
 }
 

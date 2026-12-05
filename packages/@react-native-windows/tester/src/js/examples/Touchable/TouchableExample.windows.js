@@ -11,7 +11,7 @@
 import type {RNTesterModuleExample} from '../../types/RNTesterTypes';
 
 import RNTesterText from '../../components/RNTesterText';
-import React from 'react';
+import * as React from 'react';
 import {useEffect, useRef, useState} from 'react';
 import {
   Animated,
@@ -312,7 +312,7 @@ class TouchableHitSlop extends React.Component<{...}, $FlowFixMe> {
 }
 
 function TouchableNativeMethodChecker<
-  T: component(ref?: React.RefSetter<any>, ...any),
+  T extends component(ref?: React.RefSetter<any>, ...any),
 >(props: {Component: T, name: string}): React.Node {
   const [status, setStatus] = useState<?boolean>(null);
   const ref = useRef<any>(null);
@@ -510,7 +510,7 @@ function CustomRippleRadius() {
 }
 
 const remoteImage = {
-  uri: 'https://www.facebook.com/favicon.ico',
+  uri: 'https://raw.githubusercontent.com/microsoft/react-native-windows/main/packages/@react-native/tester/js/assets/flux@3x.png',
 };
 
 const TouchableHighlightUnderlayMethods = () => {
@@ -715,7 +715,7 @@ const styles = StyleSheet.create({
   },
 });
 
-exports.displayName = (undefined: ?string);
+exports.displayName = undefined as ?string;
 exports.description = 'Touchable and onPress examples.';
 exports.title = 'Touchable* and onPress';
 exports.category = 'UI';
@@ -723,17 +723,19 @@ exports.documentationURL = 'https://reactnative.dev/docs/touchablehighlight';
 exports.examples = [
   {
     title: '<TouchableHighlight>',
+    name: 'highlight',
     description: ('TouchableHighlight works by adding an extra view with a ' +
       'black background under the single child view.  This works best when the ' +
       'child view is fully opaque, although it can be made to work as a simple ' +
       'background color change as well with the activeOpacity and ' +
-      'underlayColor props.': string),
+      'underlayColor props.') as string,
     render(): React.Node {
       return <TouchableHighlightBox />;
     },
   },
   {
     title: '<TouchableWithoutFeedback>',
+    name: 'without-feedback',
     render(): React.Node {
       return <TouchableWithoutFeedbackBox />;
     },
@@ -741,7 +743,7 @@ exports.examples = [
   {
     title: 'TouchableNativeFeedback with Animated child',
     description: ('TouchableNativeFeedback can have an AnimatedComponent as a' +
-      'direct child.': string),
+      'direct child.') as string,
     platform: 'android',
     render(): React.Node {
       const mScale = new Animated.Value(1);
@@ -793,8 +795,9 @@ exports.examples = [
   },
   {
     title: 'Touchable feedback events',
+    name: 'feedback-events',
     description: ('<Touchable*> components accept onPress, onPressIn, ' +
-      'onPressOut, and onLongPress as props.': string),
+      'onPressOut, and onLongPress as props.') as string,
     render(): React.MixedElement {
       return <TouchableFeedbackEvents />;
     },
@@ -803,7 +806,7 @@ exports.examples = [
     title: 'Touchable delay for events',
     description: ('<Touchable*> components also accept delayPressIn, ' +
       'delayPressOut, and delayLongPress as props. These props impact the ' +
-      'timing of feedback events.': string),
+      'timing of feedback events.') as string,
     render(): React.MixedElement {
       return <TouchableDelayEvents />;
     },
@@ -819,9 +822,10 @@ exports.examples = [
   },
   {
     title: 'Touchable Hit Slop',
+    name: 'hit-slop',
     description:
       ('<Touchable*> components accept hitSlop prop which extends the touch area ' +
-        'without changing the view bounds.': string),
+        'without changing the view bounds.') as string,
     render(): React.MixedElement {
       return <TouchableHitSlop />;
     },
@@ -829,7 +833,7 @@ exports.examples = [
   {
     title: 'Touchable Native Methods',
     description:
-      ('Some <Touchable*> components expose native methods like `measure`.': string),
+      'Some <Touchable*> components expose native methods like `measure`.' as string,
     render(): React.MixedElement {
       return <TouchableNativeMethods />;
     },
@@ -837,7 +841,7 @@ exports.examples = [
   {
     title: 'Custom Ripple Radius (Android-only)',
     description:
-      ('Ripple radius on TouchableNativeFeedback can be controlled': string),
+      'Ripple radius on TouchableNativeFeedback can be controlled' as string,
     render(): React.MixedElement {
       return <CustomRippleRadius />;
     },
@@ -846,7 +850,7 @@ exports.examples = [
     title: 'Disabled Touchable*',
     description:
       ('<Touchable*> components accept disabled prop which prevents ' +
-        'any interaction with component': string),
+        'any interaction with component') as string,
     render(): React.MixedElement {
       return <TouchableDisabled />;
     },

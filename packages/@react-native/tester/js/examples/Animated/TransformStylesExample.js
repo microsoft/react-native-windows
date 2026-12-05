@@ -34,13 +34,7 @@ const transformProperties = {
   translateY: {outputRange: [0, 100], selected: false},
 };
 
-function AnimatedView({
-  properties,
-  useNativeDriver,
-}: {
-  properties: Array<string>,
-  useNativeDriver: boolean,
-}) {
+component AnimatedView(properties: Array<string>, useNativeDriver: boolean) {
   const animatedValue = new Animated.Value(0);
   const transformStyles = properties.map(property => ({
     [property]: animatedValue.interpolate({
@@ -70,15 +64,17 @@ function AnimatedView({
         }}>
         Apply Selected Transforms
       </RNTesterButton>
-      <Animated.View
-        // $FlowFixMe[incompatible-type] - properties are not exact
-        style={[styles.animatedView, {transform: transformStyles}]}
-      />
+      <View style={styles.transformIsolation}>
+        <Animated.View
+          // $FlowFixMe[incompatible-type] - properties are not exact
+          style={[styles.animatedView, {transform: transformStyles}]}
+        />
+      </View>
     </>
   );
 }
 
-function AnimatedTransformStyleExample(): React.Node {
+component AnimatedTransformStyleExample() {
   const [properties, setProperties] = useState(transformProperties);
   const [useNativeDriver, setUseNativeDriver] = useState(false);
   const onToggle = (property: string) =>
@@ -159,6 +155,11 @@ const styles = StyleSheet.create({
     width: 100,
     backgroundColor: 'blue',
   },
+  transformIsolation: {
+    // Isolate the 3D-transformed view so iOS does not composite it with sibling
+    // controls, which causes rendering artifacts with rotateX and rotateY.
+    isolation: 'isolate',
+  },
   bottomSeparation: {
     paddingBottom: 6,
     marginBottom: 6,
@@ -169,9 +170,9 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ({
+export default {
   title: 'Transform Styles',
   name: 'transformStyles',
   description: 'Variations of transform styles.',
   render: () => <AnimatedTransformStyleExample />,
-}: RNTesterModuleExample);
+} as RNTesterModuleExample;

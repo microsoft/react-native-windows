@@ -10,6 +10,7 @@
 
 import type {SectionData} from '../types/RNTesterTypes';
 
+import {maxContentWidthStyle} from './RNTesterLayout';
 import {RNTesterThemeContext} from './RNTesterTheme';
 
 const RNTesterListFilters = require('./RNTesterListFilters');
@@ -24,13 +25,13 @@ const {
 } = require('react-native');
 
 type Props<T> = {
-  filter: Function,
-  render: Function,
+  filter: any,
+  render: any,
   disableSearch?: boolean,
   testID?: string,
   hideFilterPills?: boolean,
   page: 'examples_page' | 'components_page' | 'bookmarks_page',
-  sections: $ReadOnlyArray<SectionData<T>>,
+  sections: ReadonlyArray<SectionData<T>>,
   ...
 };
 
@@ -81,7 +82,7 @@ class RNTesterExampleFilter<T> extends React.Component<Props<T>, State> {
   }
 
   _renderFilteredSections(
-    filteredSections: $ReadOnlyArray<{
+    filteredSections: ReadonlyArray<{
       data: Array<T>,
       key: string,
       title: string,
@@ -118,7 +119,7 @@ class RNTesterExampleFilter<T> extends React.Component<Props<T>, State> {
                       : theme.BackgroundColor,
                 },
               ]}>
-              <View style={styles.textInputStyle}>
+              <View style={[styles.textInputStyle, maxContentWidthStyle]}>
                 <Image
                   source={require('../assets/search-icon.png')}
                   style={styles.searchIcon}

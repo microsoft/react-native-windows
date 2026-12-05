@@ -11,7 +11,7 @@ parameters:
 
   - name: versions
     type: object
-    default: [22]
+    default: [24]
 
 jobs:
   - ${{ each nodeVersion in parameters.versions }}:
@@ -20,16 +20,26 @@ jobs:
       timeoutInMinutes: 20
       variables: [template: ../variables/windows.yml]
       pool: ${{ parameters.AgentPool.Medium }}
+      templateContext:
+        sdl:
+          codeql:
+            compiled:
+              enabled: false
 
       steps:
         - template: ../templates/checkout-shallow.yml
 
         - template: ../templates/prepare-js-env.yml
+          parameters:
+            buildEnvironment: ${{ parameters.buildEnvironment }}
 
-        - task: NodeTool@0
-          displayName: Using Node ${{ nodeVersion }}.x
+        - task: UseNode@1
+          displayName: Using Node ${{ nodeVersion }}
           inputs:
-            versionSpec: '${{ nodeVersion }}.x'
+            ${{ if eq(nodeVersion, 24) }}:
+              version: '24.22.x'
+            ${{ else }}:
+              version: '${{ nodeVersion }}.x'
 
         - script: yarn test
           displayName: yarn test

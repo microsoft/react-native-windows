@@ -13,7 +13,7 @@
 import type {RNTesterModuleExample} from '../../types/RNTesterTypes';
 
 import RNTesterText from '../../components/RNTesterText';
-import React from 'react';
+import * as React from 'react';
 import {Platform, Switch, View} from 'react-native';
 
 type OnOffIndicatorProps = Readonly<{on: boolean, testID: string}>;
@@ -267,6 +267,15 @@ class ContainerBackgroundColorStyleExample extends React.Component<
   }
 }
 
+function TransparentExample() {
+  return (
+    <View>
+      <Switch value thumbColor="transparent" />
+      <Switch value thumbColor="#FF000000" />
+    </View>
+  );
+}
+
 exports.title = 'Switch';
 exports.documentationURL = 'https://reactnative.dev/docs/switch';
 exports.category = 'UI';
@@ -318,6 +327,13 @@ exports.examples = [
     title: "The container's background color can be set",
     render(): React.MixedElement {
       return <ContainerBackgroundColorStyleExample />;
+    },
+  },
+  {
+    title: 'The switch thumb renders transparent',
+    name: 'transparent-thumb-color',
+    render(): React.MixedElement {
+      return <TransparentExample />;
     },
   },
 ] as Array<RNTesterModuleExample>;

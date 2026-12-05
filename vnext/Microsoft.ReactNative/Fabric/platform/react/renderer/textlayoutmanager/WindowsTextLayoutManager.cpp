@@ -262,7 +262,7 @@ void WindowsTextLayoutManager::GetTextLayout(
       attachments.push_back(attachment);
       position += 1;
     } else {
-      unsigned int length = static_cast<UINT32>(fragment.string.length());
+      unsigned int length = static_cast<UINT32>(Microsoft::Common::Unicode::Utf8ToUtf16Length(fragment.string));
       DWRITE_TEXT_RANGE range = {position, length};
       TextAttributes attributes = fragment.textAttributes;
       DWRITE_FONT_STYLE fragmentStyle = DWRITE_FONT_STYLE_NORMAL;
@@ -315,11 +315,10 @@ void WindowsTextLayoutManager::GetTextLayout(
   TextMeasurement::Attachments attachments;
   if (paragraphAttributes.adjustsFontSizeToFit) {
     auto minimumFontScale = 0.01f;
-    // Uncomment below part when minimumFontScale is available in ParagraphAttributes
-    // if (paragraphAttributes.minimumFontScale && paragraphAttributes.minimumFontScale >= 0.01f &&
-    //    paragraphAttributes.minimumFontScale <= 1.0f) {
-    //  minimumFontScale = paragraphAttributes.minimumFontScale;
-    //}
+    const auto requestedScale = paragraphAttributes.minimumFontScale;
+    if (requestedScale == requestedScale && requestedScale >= 0.01f && requestedScale <= 1.0f) {
+      minimumFontScale = requestedScale;
+    }
     GetTextLayoutByAdjustingFontSizeToFit(
         attributedStringBox, paragraphAttributes, layoutConstraints, spTextLayout, attachments, minimumFontScale);
   } else {

@@ -8,9 +8,11 @@
  * @format
  */
 
+import type {HostInstance} from '../../../src/private/types/HostInstance';
+import type {SafeAreaInsetsChangeEvent} from '../../Types/CoreEventTypes';
 import type {ViewProps} from './ViewPropTypes';
 
-import TextAncestor from '../../Text/TextAncestor';
+import TextAncestorContext from '../../Text/TextAncestorContext';
 import ViewNativeComponent from './ViewNativeComponent';
 import * as React from 'react';
 import invariant from 'invariant'; // [Windows]
@@ -18,15 +20,27 @@ import invariant from 'invariant'; // [Windows]
 import type {KeyUpEvent, KeyDownEvent} from '../../Types/CoreEventTypes';
 // Windows]
 
+const warnOnRepeatedSafeAreaInsetsChanges: (
+  onSafeAreaInsetsChange: (event: SafeAreaInsetsChangeEvent) => unknown,
+) => (event: SafeAreaInsetsChangeEvent) => unknown = __DEV__
+  ? require('../../../src/private/components/view/warnOnRepeatedSafeAreaInsetsChanges')
+      .default
+  : onSafeAreaInsetsChange => onSafeAreaInsetsChange;
+
+export type ViewInstance = HostInstance;
+
 /**
- * The most fundamental component for building a UI, View is a container that
+ * The most fundamental component for building a UI. `View` is a container that
  * supports layout with flexbox, style, some touch handling, and accessibility
- * controls.
+ * controls. `View` maps directly to the native view equivalent on whatever
+ * platform React Native is running on, whether that is a `UIView`, `<div>`,
+ * `android.view`, etc. `View` is designed to be nested inside other views and
+ * can have 0 to many children of any type.
  *
  * @see https://reactnative.dev/docs/view
  */
 const View: component(
-  ref?: React.RefSetter<React.ElementRef<typeof ViewNativeComponent>>,
+  ref?: React.RefSetter<ViewInstance>,
   ...props: ViewProps
 ) = React.forwardRef(
   (
@@ -55,6 +69,7 @@ const View: component(
       'aria-labelledby': ariaLabelledBy,
       'aria-level': ariaLevel, // Win32
       'aria-live': ariaLive,
+      'aria-modal': ariaModal,
       'aria-multiselectable': ariaMultiselectable, // Win32
       'aria-posinset': ariaPosinset, // Win32
       'aria-required': ariaRequired, // Win32
@@ -71,10 +86,19 @@ const View: component(
       tabIndex,
       ...otherProps
     }: ViewProps,
-    forwardedRef: React.RefSetter<React.ElementRef<typeof ViewNativeComponent>>,
+    forwardedRef: React.RefSetter<ViewInstance>,
   ) => {
     const _accessibilityLabelledBy =
       ariaLabelledBy?.split(/\s*,\s*/g) ?? accessibilityLabelledBy;
+
+    if (__DEV__) {
+      const onSafeAreaInsetsChange =
+        otherProps.experimental_onSafeAreaInsetsChange;
+      if (onSafeAreaInsetsChange != null) {
+        otherProps.experimental_onSafeAreaInsetsChange =
+          warnOnRepeatedSafeAreaInsetsChanges(onSafeAreaInsetsChange);
+      }
+    }
 
     const _accessibilityState =
       accessibilityState != null ||
@@ -220,7 +244,7 @@ const View: component(
       // In core this is a TextAncestor.Provider value={false} See
       // https://github.com/facebook/react-native/commit/66601e755fcad10698e61d20878d52194ad0e90c
       // But since Views are not currently supported in Text, we do not need the extra provider
-      <TextAncestor.Consumer>
+      <TextAncestorContext.Consumer>
         {hasTextAncestor => {
           invariant(
             !hasTextAncestor,
@@ -254,6 +278,9 @@ const View: component(
               }
               accessibilityLabelledBy={_accessibilityLabelledBy}
               accessibilityValue={_accessibilityValue}
+              accessibilityViewIsModal={
+                ariaModal ?? otherProps.accessibilityViewIsModal
+              }
               importantForAccessibility={
                 ariaHidden === true
                   ? 'no-hide-descendants'
@@ -280,7 +307,7 @@ const View: component(
             />
           );
         }}
-      </TextAncestor.Consumer>
+      </TextAncestorContext.Consumer>
       // Windows]
     );
   },

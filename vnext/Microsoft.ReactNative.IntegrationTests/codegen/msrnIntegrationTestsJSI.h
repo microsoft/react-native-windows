@@ -9,8 +9,16 @@
 
 #pragma once
 
-#include <ReactCommon/TurboModule.h>
-#include <react/bridging/Bridging.h>
+#include <React/Bridging.h>
+#include <React/NativeModuleCore.h>
+
+// JSI provides the argument pointer and corresponding count to generated invokers.
+#ifdef __clang__
+#if __has_warning("-Wunsafe-buffer-usage")
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wunsafe-buffer-usage"
+#endif
+#endif
 
 namespace facebook::react {
 
@@ -22,28 +30,28 @@ public:
 
 protected:
   NativeMySimpleTurboModuleCxxCxxSpec(std::shared_ptr<CallInvoker> jsInvoker) : TurboModule(std::string{NativeMySimpleTurboModuleCxxCxxSpec::kModuleName}, jsInvoker) {
-    methodMap_["getConstants"] = MethodMetadata {.argCount = 0, .invoker = __getConstants};
-    methodMap_["logAction"] = MethodMetadata {.argCount = 2, .invoker = __logAction};
-    methodMap_["voidFunc"] = MethodMetadata {.argCount = 0, .invoker = __voidFunc};
-    methodMap_["getBool"] = MethodMetadata {.argCount = 1, .invoker = __getBool};
-    methodMap_["getNumber"] = MethodMetadata {.argCount = 1, .invoker = __getNumber};
-    methodMap_["getString"] = MethodMetadata {.argCount = 1, .invoker = __getString};
-    methodMap_["getArray"] = MethodMetadata {.argCount = 1, .invoker = __getArray};
-    methodMap_["getObject"] = MethodMetadata {.argCount = 1, .invoker = __getObject};
-    methodMap_["getValue"] = MethodMetadata {.argCount = 3, .invoker = __getValue};
-    methodMap_["getValueWithCallback"] = MethodMetadata {.argCount = 1, .invoker = __getValueWithCallback};
-    methodMap_["getValueWithPromise"] = MethodMetadata {.argCount = 1, .invoker = __getValueWithPromise};
+    methodMap_["getConstants"] = MethodMetadata {.argCount = 0, .invoker = invoke_getConstants};
+    methodMap_["logAction"] = MethodMetadata {.argCount = 2, .invoker = invoke_logAction};
+    methodMap_["voidFunc"] = MethodMetadata {.argCount = 0, .invoker = invoke_voidFunc};
+    methodMap_["getBool"] = MethodMetadata {.argCount = 1, .invoker = invoke_getBool};
+    methodMap_["getNumber"] = MethodMetadata {.argCount = 1, .invoker = invoke_getNumber};
+    methodMap_["getString"] = MethodMetadata {.argCount = 1, .invoker = invoke_getString};
+    methodMap_["getArray"] = MethodMetadata {.argCount = 1, .invoker = invoke_getArray};
+    methodMap_["getObject"] = MethodMetadata {.argCount = 1, .invoker = invoke_getObject};
+    methodMap_["getValue"] = MethodMetadata {.argCount = 3, .invoker = invoke_getValue};
+    methodMap_["getValueWithCallback"] = MethodMetadata {.argCount = 1, .invoker = invoke_getValueWithCallback};
+    methodMap_["getValueWithPromise"] = MethodMetadata {.argCount = 1, .invoker = invoke_getValueWithPromise};
   }
   
 private:
-  static jsi::Value __getConstants(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* /*args*/, size_t /*count*/) {
+  static jsi::Value invoke_getConstants(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* /*args*/, size_t /*count*/) {
     static_assert(
       bridging::getParameterCount(&T::getConstants) == 1,
       "Expected getConstants(...) to have 1 parameters");
     return bridging::callFromJs<jsi::Object>(rt, &T::getConstants,  static_cast<NativeMySimpleTurboModuleCxxCxxSpec*>(&turboModule)->jsInvoker_, static_cast<T*>(&turboModule));
   }
 
-  static jsi::Value __logAction(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
+  static jsi::Value invoke_logAction(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
     static_assert(
       bridging::getParameterCount(&T::logAction) == 3,
       "Expected logAction(...) to have 3 parameters");
@@ -52,14 +60,14 @@ private:
       count <= 1 ? throw jsi::JSError(rt, "Expected argument in position 1 to be passed") : jsi::Value(rt, args[1]));return jsi::Value::undefined();
   }
 
-  static jsi::Value __voidFunc(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* /*args*/, size_t /*count*/) {
+  static jsi::Value invoke_voidFunc(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* /*args*/, size_t /*count*/) {
     static_assert(
       bridging::getParameterCount(&T::voidFunc) == 1,
       "Expected voidFunc(...) to have 1 parameters");
     bridging::callFromJs<void>(rt, &T::voidFunc,  static_cast<NativeMySimpleTurboModuleCxxCxxSpec*>(&turboModule)->jsInvoker_, static_cast<T*>(&turboModule));return jsi::Value::undefined();
   }
 
-  static jsi::Value __getBool(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
+  static jsi::Value invoke_getBool(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
     static_assert(
       bridging::getParameterCount(&T::getBool) == 2,
       "Expected getBool(...) to have 2 parameters");
@@ -67,7 +75,7 @@ private:
       count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asBool());
   }
 
-  static jsi::Value __getNumber(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
+  static jsi::Value invoke_getNumber(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
     static_assert(
       bridging::getParameterCount(&T::getNumber) == 2,
       "Expected getNumber(...) to have 2 parameters");
@@ -75,7 +83,7 @@ private:
       count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asNumber());
   }
 
-  static jsi::Value __getString(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
+  static jsi::Value invoke_getString(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
     static_assert(
       bridging::getParameterCount(&T::getString) == 2,
       "Expected getString(...) to have 2 parameters");
@@ -83,7 +91,7 @@ private:
       count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asString(rt));
   }
 
-  static jsi::Value __getArray(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
+  static jsi::Value invoke_getArray(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
     static_assert(
       bridging::getParameterCount(&T::getArray) == 2,
       "Expected getArray(...) to have 2 parameters");
@@ -91,7 +99,7 @@ private:
       count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asObject(rt).asArray(rt));
   }
 
-  static jsi::Value __getObject(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
+  static jsi::Value invoke_getObject(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
     static_assert(
       bridging::getParameterCount(&T::getObject) == 2,
       "Expected getObject(...) to have 2 parameters");
@@ -99,7 +107,7 @@ private:
       count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asObject(rt));
   }
 
-  static jsi::Value __getValue(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
+  static jsi::Value invoke_getValue(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
     static_assert(
       bridging::getParameterCount(&T::getValue) == 4,
       "Expected getValue(...) to have 4 parameters");
@@ -109,7 +117,7 @@ private:
       count <= 2 ? throw jsi::JSError(rt, "Expected argument in position 2 to be passed") : args[2].asObject(rt));
   }
 
-  static jsi::Value __getValueWithCallback(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
+  static jsi::Value invoke_getValueWithCallback(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
     static_assert(
       bridging::getParameterCount(&T::getValueWithCallback) == 2,
       "Expected getValueWithCallback(...) to have 2 parameters");
@@ -117,7 +125,7 @@ private:
       count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asObject(rt).asFunction(rt));return jsi::Value::undefined();
   }
 
-  static jsi::Value __getValueWithPromise(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
+  static jsi::Value invoke_getValueWithPromise(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
     static_assert(
       bridging::getParameterCount(&T::getValueWithPromise) == 2,
       "Expected getValueWithPromise(...) to have 2 parameters");
@@ -134,11 +142,11 @@ public:
 
 protected:
   NativeMyTrivialTurboModuleCxxSpec(std::shared_ptr<CallInvoker> jsInvoker) : TurboModule(std::string{NativeMyTrivialTurboModuleCxxSpec::kModuleName}, jsInvoker) {
-    methodMap_["startFromJS"] = MethodMetadata {.argCount = 0, .invoker = __startFromJS};
+    methodMap_["startFromJS"] = MethodMetadata {.argCount = 0, .invoker = invoke_startFromJS};
   }
   
 private:
-  static jsi::Value __startFromJS(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* /*args*/, size_t /*count*/) {
+  static jsi::Value invoke_startFromJS(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* /*args*/, size_t /*count*/) {
     static_assert(
       bridging::getParameterCount(&T::startFromJS) == 1,
       "Expected startFromJS(...) to have 1 parameters");
@@ -147,3 +155,9 @@ private:
 };
 
 } // namespace facebook::react
+
+#ifdef __clang__
+#if __has_warning("-Wunsafe-buffer-usage")
+#pragma clang diagnostic pop
+#endif
+#endif

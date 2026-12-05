@@ -10,6 +10,7 @@
 
 import type {RNTesterModule} from '../../types/RNTesterTypes';
 
+import RNTesterText from '../../components/RNTesterText';
 import * as PressableExampleFbInternal from './PressableExampleFbInternal';
 import * as React from 'react';
 import {
@@ -17,6 +18,7 @@ import {
   Animated,
   Image,
   Platform,
+  PlatformColor,
   Pressable,
   StyleSheet,
   Text,
@@ -190,8 +192,12 @@ function ForceTouchExample() {
           style={styles.wrapper}
           testID="pressable_3dtouch_button"
           onStartShouldSetResponder={() => true}
-          // $FlowFixMe[sketchy-null-number]
-          onResponderMove={event => setForce(event.nativeEvent?.force || 1)}
+          onResponderMove={event => {
+            const touchForce = event.nativeEvent?.force;
+            setForce(
+              touchForce != null && Boolean(touchForce) ? touchForce : 1,
+            );
+          }}
           onResponderRelease={event => setForce(0)}>
           <Text style={styles.button}>Press Me</Text>
         </View>
@@ -254,7 +260,17 @@ function PressableNativeMethods() {
   );
 }
 
+const DISABLED_OPTIONS: Array<{label: string, value: ?boolean}> = [
+  {label: 'true', value: true},
+  {label: 'false', value: false},
+  {label: 'undefined', value: undefined},
+  {label: 'null', value: null},
+];
+
 function PressableDisabled() {
+  const [disabled, setDisabled] = useState<?boolean>(true);
+  const [timesPressed, setTimesPressed] = useState(0);
+
   return (
     <>
       <Pressable disabled={true} style={[styles.row, styles.block]}>
@@ -270,7 +286,56 @@ function PressableDisabled() {
         ]}>
         <Text style={styles.button}>Enabled Pressable</Text>
       </Pressable>
+
+      <View style={[styles.row, styles.block]}>
+        {DISABLED_OPTIONS.map(option => (
+          <Pressable
+            key={option.label}
+            onPress={() => setDisabled(option.value)}
+            style={[
+              styles.disabledOption,
+              disabled === option.value && styles.disabledOptionSelected,
+            ]}>
+            <RNTesterText
+              style={
+                disabled === option.value && styles.disabledOptionSelectedText
+              }>
+              {option.label}
+            </RNTesterText>
+          </Pressable>
+        ))}
+      </View>
+      <Pressable
+        disabled={disabled}
+        onPress={() => setTimesPressed(current => current + 1)}
+        style={({pressed}) => [
+          {opacity: pressed ? 0.5 : 1},
+          styles.row,
+          styles.block,
+          styles.disabledToggleTarget,
+        ]}>
+        <Text style={disabled === true ? styles.disabledButton : styles.button}>
+          {`disabled={${String(disabled)}}`} pressed {timesPressed} times
+        </Text>
+      </Pressable>
     </>
+  );
+}
+
+function RoundedPressableExample() {
+  return (
+    <View>
+      <Pressable
+        android_ripple={{color: 'red', borderless: false}}
+        style={styles.roundedPressable}>
+        <Text style={{alignSelf: 'center'}}>Background Ripple</Text>
+      </Pressable>
+      <Pressable
+        android_ripple={{color: 'red', borderless: false, foreground: true}}
+        style={styles.roundedPressable}>
+        <Text style={{alignSelf: 'center'}}>Foreground Ripple</Text>
+      </Pressable>
+    </View>
   );
 }
 
@@ -294,6 +359,25 @@ const styles = StyleSheet.create({
   disabledButton: {
     color: '#007AFF',
     opacity: 0.5,
+  },
+  disabledOption: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    marginHorizontal: 4,
+    borderRadius: 4,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#007AFF',
+  },
+  disabledOptionSelected: {
+    backgroundColor: '#cce4ff',
+  },
+  disabledOptionSelectedText: {
+    color: 'black',
+  },
+  disabledToggleTarget: {
+    padding: 20,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#007AFF',
   },
   hitSlopButton: {
     color: 'white',
@@ -343,11 +427,18 @@ const styles = StyleSheet.create({
     height: 100,
     width: 100,
   },
+  roundedPressable: {
+    backgroundColor: '#eee',
+    borderRadius: 100,
+    padding: 16,
+    marginTop: 10,
+  },
 });
 
 const examples = [
   {
     title: 'Change content based on Press',
+    name: 'content-press',
     render(): React.Node {
       return <ContentPress />;
     },
@@ -373,7 +464,7 @@ const examples = [
   {
     title: 'Change child based on Press',
     description:
-      ('You should be able to press the button, move your finger while pressing, and release it with the proper status updates.': string),
+      'You should be able to press the button, move your finger while pressing, and release it with the proper status updates.' as string,
     render(): React.Node {
       return (
         <View style={styles.row}>
@@ -399,8 +490,9 @@ const examples = [
   },
   {
     title: 'Pressable feedback events',
+    name: 'feedback-events',
     description: ('<Pressable> components accept onPress, onPressIn, ' +
-      'onPressOut, and onLongPress as props.': string),
+      'onPressOut, and onLongPress as props.') as string,
     render: function (): React.Node {
       return <PressableFeedbackEvents />;
     },
@@ -408,7 +500,7 @@ const examples = [
   {
     title: 'Pressable with Ripple and Animated child',
     description:
-      ('Pressable can have an AnimatedComponent as a direct child.': string),
+      'Pressable can have an AnimatedComponent as a direct child.' as string,
     platform: 'android',
     render: function (): React.Node {
       const mScale = new Animated.Value(1);
@@ -435,7 +527,7 @@ const examples = [
   {
     title: 'Pressable with custom Ripple',
     description:
-      ("Pressable can specify ripple's radius, color and borderless params": string),
+      "Pressable can specify ripple's radius, color and borderless params" as string,
     platform: 'android',
     render: function (): React.Node {
       const nativeFeedbackButton = {
@@ -499,19 +591,71 @@ const examples = [
               }}>
               <Image
                 source={{
-                  uri: 'https://www.facebook.com/ads/pics/successstories.png',
+                  uri: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAen63NgAAAAASUVORK5CYII=',
                 }}
                 style={styles.image}
               />
             </Pressable>
-            <Text>use foreground</Text>
+            <RNTesterText>use foreground</RNTesterText>
           </View>
         </View>
       );
     },
   },
   {
+    title: 'Pressable with PlatformColor ripple and alpha',
+    description:
+      'android_ripple accepts PlatformColor and a separate alpha (0–1) parameter' as string,
+    platform: 'android',
+    render: function (): React.Node {
+      const buttonStyle = {textAlign: 'center' as const, margin: 10};
+      return (
+        <View>
+          <Pressable
+            android_ripple={{
+              color: PlatformColor('?attr/colorAccent'),
+              borderless: false,
+            }}
+            style={{padding: 10, margin: 4, backgroundColor: '#eee'}}>
+            <Text style={buttonStyle}>
+              PlatformColor('?attr/colorAccent'), no alpha
+            </Text>
+          </Pressable>
+          <Pressable
+            android_ripple={{
+              color: PlatformColor('?attr/colorAccent'),
+              alpha: 0.3,
+              borderless: false,
+            }}
+            style={{padding: 10, margin: 4, backgroundColor: '#eee'}}>
+            <Text style={buttonStyle}>
+              PlatformColor('?attr/colorAccent'), alpha=0.3
+            </Text>
+          </Pressable>
+          <Pressable
+            android_ripple={{
+              color: '#FF0000',
+              borderless: false,
+            }}
+            style={{padding: 10, margin: 4, backgroundColor: '#eee'}}>
+            <Text style={buttonStyle}>Red (#FF0000), no alpha</Text>
+          </Pressable>
+          <Pressable
+            android_ripple={{
+              color: '#FF0000',
+              alpha: 0.5,
+              borderless: false,
+            }}
+            style={{padding: 10, margin: 4, backgroundColor: '#eee'}}>
+            <Text style={buttonStyle}>Red (#FF0000), alpha=0.5</Text>
+          </Pressable>
+        </View>
+      );
+    },
+  },
+  {
     title: '<Text onPress={fn}> with highlight',
+    name: 'text-press',
     render: function (): React.Node {
       return <TextOnPressBox />;
     },
@@ -520,7 +664,7 @@ const examples = [
     title: 'Pressable delay for events',
     description: ('<Pressable> also accept delayPressIn, ' +
       'delayPressOut, and delayLongPress as props. These props impact the ' +
-      'timing of feedback events.': string),
+      'timing of feedback events.') as string,
     render: function (): React.Node {
       return <PressableDelayEvents />;
     },
@@ -536,9 +680,10 @@ const examples = [
   },
   {
     title: 'Pressable Hit Slop',
+    name: 'hit-slop',
     description:
       ('<Pressable> components accept hitSlop prop which extends the touch area ' +
-        'without changing the view bounds.': string),
+        'without changing the view bounds.') as string,
     render: function (): React.Node {
       return <PressableHitSlop />;
     },
@@ -546,7 +691,7 @@ const examples = [
   {
     title: 'Pressable Native Methods',
     description:
-      ('<Pressable> components expose native methods like `measure`.': string),
+      '<Pressable> components expose native methods like `measure`.' as string,
     render: function (): React.Node {
       return <PressableNativeMethods />;
     },
@@ -555,7 +700,7 @@ const examples = [
     title: 'Disabled Pressable',
     description:
       ('<Pressable> components accept disabled prop which prevents ' +
-        'any interaction with component': string),
+        'any interaction with component') as string,
     render: function (): React.Node {
       return <PressableDisabled />;
     },
@@ -563,14 +708,14 @@ const examples = [
   {
     title: 'Pressable with aria-label="label"',
     description: ('Note: This prop changes the text that a screen ' +
-      'reader announces (there are no visual differences).': string),
+      'reader announces (there are no visual differences).') as string,
     render: function (): React.Node {
       return <PressableAriaLabel />;
     },
   },
   {
     title: 'Pressable with box-shadow',
-    description: ('Pressables with box-shadow': string),
+    description: 'Pressables with box-shadow' as string,
     render: function PressableWithBoxShadow(): React.Node {
       const [parentColor, setParentColor] = useState('red');
       const [childColor, setChildColor] = useState('blue');
@@ -605,10 +750,19 @@ const examples = [
       );
     },
   },
+  {
+    title: 'Rounded Pressable with Ripple',
+    description:
+      'Ripple should clip to the border radius of the Pressable' as string,
+    platform: 'android',
+    render: function (): React.Node {
+      return <RoundedPressableExample />;
+    },
+  },
   ...PressableExampleFbInternal.examples,
 ];
 
-module.exports = ({
+module.exports = {
   title: 'Pressable',
   documentationURL: 'https://reactnative.dev/docs/pressable',
   category: 'UI',
@@ -617,4 +771,4 @@ module.exports = ({
   /* $FlowFixMe[incompatible-type] Natural Inference rollout. See
    * https://fburl.com/workplace/6291gfvu */
   examples,
-}: RNTesterModule);
+} as RNTesterModule;

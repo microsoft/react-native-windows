@@ -7,47 +7,47 @@
     "**/__snapshots__/**",
     "src-win/rntypes/**"
   ],
-  "baseVersion": "0.85.0-nightly-20260114-f15985f4f",
+  "baseVersion": "0.90.0-nightly-20261123-3f00329b5",
   "overrides": [
     {
       "type": "derived",
       "file": ".flowconfig",
       "baseFile": ".flowconfig",
-      "baseHash": "3e63114f0431abfd021daff6285787377f3f464f"
+      "baseHash": "e756f5dd5cecc523a9e0fb6865996416ec75b270"
     },
     {
       "type": "derived",
       "file": "src-win/index.win32.js",
       "baseFile": "packages/react-native/index.js",
-      "baseHash": "43b61164095fb1f33793316908d5f974e7c46651"
+      "baseHash": "c959a2282584b70da6c4fc866d5138a5d1fcda85"
     },
     {
       "type": "derived",
       "file": "src-win/index.win32.js.flow",
       "baseFile": "packages/react-native/index.js.flow",
-      "baseHash": "da9cb1941e2b3d395d157e64a56b71a26396f2bf"
-    },
-    {
-      "type": "platform",
-      "file": "src-win/Libraries/__tests__/ButtonWin32-test.js"
+      "baseHash": "b59dffe4f2ccee3f0992908697d2a448c9a93cfc"
     },
     {
       "type": "patch",
       "file": "src-win/Libraries/Alert/Alert.win32.js",
       "baseFile": "packages/react-native/Libraries/Alert/Alert.js",
-      "baseHash": "69ddf736ab642b251fbb8125d08bef56c340b8c9"
+      "baseHash": "4596da34a3cb1e5e0cce94521a3e0aa2acffcbe6"
+    },
+    {
+      "type": "platform",
+      "file": "src-win/Libraries/Components/AccessibilityInfo/__tests__/AccessibilityInfoWin32-test.js"
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/Components/AccessibilityInfo/AccessibilityInfo.d.ts",
-      "baseFile": "packages/react-native/Libraries/Components/AccessibilityInfo/AccessibilityInfo.d.ts",
-      "baseHash": "34bb1374c3d892607c894ad676de1e5d104ffaae"
+      "baseFile": "packages/react-native/types_DEPRECATED/Libraries/Components/AccessibilityInfo/AccessibilityInfo.d.ts",
+      "baseHash": "d17d6d35b4fa6795ea25ac89d86690f59fdbf6ed"
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/Components/AccessibilityInfo/AccessibilityInfo.win32.js",
       "baseFile": "packages/react-native/Libraries/Components/AccessibilityInfo/AccessibilityInfo.js",
-      "baseHash": "c0c7037e52d48caae88cffaac7f60d4dd1c32b3e"
+      "baseHash": "9057c7fd03d33569290d4e4b3a9c01c7e4f62e7c"
     },
     {
       "type": "copy",
@@ -66,21 +66,13 @@
       "type": "derived",
       "file": "src-win/Libraries/Components/Button.win32.js",
       "baseFile": "packages/react-native/Libraries/Components/Button.js",
-      "baseHash": "86868c251bb5f5f62af9562cd6513ca1d5ee172d"
-    },
-    {
-      "type": "platform",
-      "file": "src-win/Libraries/Components/Button/ButtonWin32.Props.ts"
-    },
-    {
-      "type": "platform",
-      "file": "src-win/Libraries/Components/Button/ButtonWin32.tsx"
+      "baseHash": "ef72f14fcf6c55280ef558f19b3922397d4e136b"
     },
     {
       "type": "copy",
       "file": "src-win/Libraries/Components/DrawerAndroid/DrawerLayoutAndroid.js",
       "baseFile": "packages/react-native/Libraries/Components/DrawerAndroid/DrawerLayoutAndroid.js",
-      "baseHash": "f161b547f80baf5bf21919478499fe868a031d96",
+      "baseHash": "7b96e19aef580f2a2750b8d069faf306ed297697",
       "issue": 14290
     },
     {
@@ -91,20 +83,20 @@
       "type": "patch",
       "file": "src-win/Libraries/Components/Pressable/Pressable.win32.js",
       "baseFile": "packages/react-native/Libraries/Components/Pressable/Pressable.js",
-      "baseHash": "5ff66c1735078860d360204d9e4471c05cf0fb1e",
+      "baseHash": "d0738815a10d3c7b5aa5dae8cc2a8ac230dcb603",
       "issue": 6240
     },
     {
       "type": "copy",
       "file": "src-win/Libraries/Components/ProgressBarAndroid/ProgressBarAndroid.js",
       "baseFile": "packages/react-native/Libraries/Components/ProgressBarAndroid/ProgressBarAndroid.js",
-      "baseHash": "85efdbe556a087175fb9328f8d6e8d1f2cf29447"
+      "baseHash": "543fe0764dda1fc39d60e19053daede800de5042"
     },
     {
       "type": "copy",
       "file": "src-win/Libraries/Components/SafeAreaView/SafeAreaView.win32.js",
       "baseFile": "packages/react-native/Libraries/Components/SafeAreaView/SafeAreaView.js",
-      "baseHash": "ebfbaeb4fbaaf7a262149d47f1af526828f7b086"
+      "baseHash": "32c3e856a28a538580acd357539dbc12ef131405"
     },
     {
       "type": "platform",
@@ -114,19 +106,19 @@
       "type": "derived",
       "file": "src-win/Libraries/Components/TextInput/TextInput.flow.win32.js",
       "baseFile": "packages/react-native/Libraries/Components/TextInput/TextInput.flow.js",
-      "baseHash": "6ea370fcabb5bb0db9682ed28ed832d971937caa"
+      "baseHash": "84abfdcd351d4ae44d38852a76d43297faa500a3"
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/Components/TextInput/TextInput.win32.js",
       "baseFile": "packages/react-native/Libraries/Components/TextInput/TextInput.js",
-      "baseHash": "dd89cd7044a790007febaeb8ef6c40e4c9cbdf41"
+      "baseHash": "614b4412bab04ec4f0eb41011415db61d8fa651f"
     },
     {
       "type": "patch",
       "file": "src-win/Libraries/Components/TextInput/TextInputState.win32.js",
       "baseFile": "packages/react-native/Libraries/Components/TextInput/TextInputState.js",
-      "baseHash": "e310687c98b6de40bfe9d939639de566a91fca85"
+      "baseHash": "cae5c004b2feb317cc72d5f503192d7b90bbe5ff"
     },
     {
       "type": "platform",
@@ -147,19 +139,19 @@
       "type": "patch",
       "file": "src-win/Libraries/Components/Touchable/Touchable.win32.js",
       "baseFile": "packages/react-native/Libraries/Components/Touchable/Touchable.js",
-      "baseHash": "c71e7df7fbdeb6b2c1e9766e95725a56643fa28d"
+      "baseHash": "a2c219e61733d605dfa27b97a40c1f1f8ae6439b"
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/Components/Touchable/TouchableNativeFeedback.d.ts",
-      "baseFile": "packages/react-native/Libraries/Components/Touchable/TouchableNativeFeedback.d.ts",
-      "baseHash": "b38a2d4fb0c6a08c3ada7748fffded9949c97c2a"
+      "baseFile": "packages/react-native/types_DEPRECATED/Libraries/Components/Touchable/TouchableNativeFeedback.d.ts",
+      "baseHash": "24da09240b81363ab64367b47de1b2f69c24b4b8"
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/Components/Touchable/TouchableNativeFeedback.win32.js",
       "baseFile": "packages/react-native/Libraries/Components/Touchable/TouchableNativeFeedback.js",
-      "baseHash": "7adb86e9810269266c8d1f9d252dc541a7030b75"
+      "baseHash": "1355c6539b2b3cbf3e6a0a0d477002fb9343ef3e"
     },
     {
       "type": "platform",
@@ -175,46 +167,40 @@
     },
     {
       "type": "patch",
-      "file": "src-win/Libraries/Components/View/ReactNativeViewAttributes.win32.js",
-      "baseFile": "packages/react-native/Libraries/Components/View/ReactNativeViewAttributes.js",
-      "baseHash": "096d430d02315c4017c5971daaee5790db6787f6"
-    },
-    {
-      "type": "patch",
       "file": "src-win/Libraries/Components/View/View.win32.js",
       "baseFile": "packages/react-native/Libraries/Components/View/View.js",
-      "baseHash": "60eab5df574b43200494005fc3f00d11576d515b"
+      "baseHash": "d85f5c85f62f40ac8423132150ad5072fb3433e3"
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/Components/View/ViewAccessibility.d.ts",
-      "baseFile": "packages/react-native/Libraries/Components/View/ViewAccessibility.d.ts",
-      "baseHash": "1e4e3a89397960e8f08b86be62496473829c0ac3"
+      "baseFile": "packages/react-native/types_DEPRECATED/Libraries/Components/View/ViewAccessibility.d.ts",
+      "baseHash": "44d6c7f66fc20ba992bf1b9c593ddff9ff611a3b"
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/Components/View/ViewAccessibility.win32.js",
       "baseFile": "packages/react-native/Libraries/Components/View/ViewAccessibility.js",
-      "baseHash": "a4e4e6f4bf2df4685da8fa72a0dc63aee8c4b5db"
+      "baseHash": "7dc23648a6626ef839eb6869a26a037c9b0d2363"
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/Components/View/ViewPropTypes.d.ts",
-      "baseFile": "packages/react-native/Libraries/Components/View/ViewPropTypes.d.ts",
-      "baseHash": "581209e59de96fd9ef7f30040bc20bc53c643367"
+      "baseFile": "packages/react-native/types_DEPRECATED/Libraries/Components/View/ViewPropTypes.d.ts",
+      "baseHash": "c12b1c168659d91fef0a29ef8d9a453a8e1880f1"
     },
     {
       "type": "patch",
       "file": "src-win/Libraries/Components/View/ViewPropTypes.win32.js",
       "baseFile": "packages/react-native/Libraries/Components/View/ViewPropTypes.js",
-      "baseHash": "138a0f01dfe3524a61cf585461867fd522e49964",
+      "baseHash": "ca888b50ac400134502646a4c3b1c26dad431bbd",
       "issue": 6240
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/Components/View/ViewWin32.d.ts",
-      "baseFile": "packages/react-native/Libraries/Components/View/View.d.ts",
-      "baseHash": "27bf94d4a6d5ae4034c2da165fb5bc06fd98d1a3"
+      "baseFile": "packages/react-native/types_DEPRECATED/Libraries/Components/View/View.d.ts",
+      "baseHash": "c3f01b5e638baed29c3f893141d074d02f5b34b5"
     },
     {
       "type": "platform",
@@ -224,14 +210,14 @@
       "type": "patch",
       "file": "src-win/Libraries/Core/Devtools/loadBundleFromServer.win32.js",
       "baseFile": "packages/react-native/Libraries/Core/Devtools/loadBundleFromServer.js",
-      "baseHash": "920db91a9af73d35420692d31beb1e4a8e068ff1",
+      "baseHash": "400203a2e31f0d3a5f7006dd387b9cf1ca516e34",
       "issue": 12704
     },
     {
       "type": "patch",
       "file": "src-win/Libraries/Core/ReactNativeVersionCheck.win32.js",
       "baseFile": "packages/react-native/Libraries/Core/ReactNativeVersionCheck.js",
-      "baseHash": "b755142f421cc35c549c1d45768779d0910054b7",
+      "baseHash": "ac97a25a0585d02c5aaacf9a046aece04c4f05d8",
       "issue": 5170
     },
     {
@@ -242,7 +228,7 @@
       "type": "derived",
       "file": "src-win/Libraries/Image/Image.win32.js",
       "baseFile": "packages/react-native/Libraries/Image/Image.ios.js",
-      "baseHash": "e52a6144ed3241e1e31e87292536908f8088d9c0",
+      "baseHash": "bc308b8b167802f010ba1ab89851ff6ba013a545",
       "issue": 4320
     },
     {
@@ -296,65 +282,53 @@
       "type": "derived",
       "file": "src-win/Libraries/LogBox/UI/LogBoxInspectorCodeFrame.win32.js",
       "baseFile": "packages/react-native/Libraries/LogBox/UI/LogBoxInspectorCodeFrame.js",
-      "baseHash": "c53eedb18ebef127f2306a42708b032ce03307c5"
+      "baseHash": "dab0d8e47501e701d45058331ee3073806884e39"
     },
     {
       "type": "patch",
       "file": "src-win/Libraries/LogBox/UI/LogBoxInspectorHeader.win32.js",
       "baseFile": "packages/react-native/Libraries/LogBox/UI/LogBoxInspectorHeader.js",
-      "baseHash": "3d342d4c28ce5deafecf22682522fdb275ae41bf",
+      "baseHash": "09b9ba217a33340124e6c283aaa7031f72f2c365",
       "issue": 7952
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/LogBox/UI/LogBoxInspectorReactFrames.win32.js",
       "baseFile": "packages/react-native/Libraries/LogBox/UI/LogBoxInspectorReactFrames.js",
-      "baseHash": "47de16261eb2a5397b4bab247153fbcd8d7a3076"
+      "baseHash": "dc84544bca71d9e0d620d933e049d26b6ce334f3"
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/LogBox/UI/LogBoxInspectorSourceMapStatus.win32.js",
       "baseFile": "packages/react-native/Libraries/LogBox/UI/LogBoxInspectorSourceMapStatus.js",
-      "baseHash": "cebcc81fbc845286a04ffa5c1585155b058fd0b0"
+      "baseHash": "ea40a3f9f32f3453d1e50ba18afb466b37a10d75"
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/LogBox/UI/LogBoxInspectorStackFrame.win32.js",
       "baseFile": "packages/react-native/Libraries/LogBox/UI/LogBoxInspectorStackFrame.js",
-      "baseHash": "b498a05f1276dca29f4e44d0eb5fd80bcc8a4222",
+      "baseHash": "806135ed295419c497a6062b59f99879df251299",
       "issue": 5885
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/LogBox/UI/LogBoxStyle.win32.js",
       "baseFile": "packages/react-native/Libraries/LogBox/UI/LogBoxStyle.js",
-      "baseHash": "63954df6e04ba9bc97148e04668729f4a8ca9847",
+      "baseHash": "6db15787b73cd9fbdfd43d47035e31a1a0a723db",
       "issue": 5886
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/NativeComponent/BaseViewConfig.win32.js",
       "baseFile": "packages/react-native/Libraries/NativeComponent/BaseViewConfig.ios.js",
-      "baseHash": "a54d194cd731380ec0f2ff86b8b1f5ff072ec0ba"
+      "baseHash": "02f66c1015dbcab60e6518ab74c79c6fcef5d4db"
     },
     {
       "type": "copy",
       "file": "src-win/Libraries/Network/RCTNetworking.win32.js",
       "baseFile": "packages/react-native/Libraries/Network/RCTNetworking.ios.js",
-      "baseHash": "6cc93d00e1b6f541d08102cdc5363184f7ed6025",
+      "baseHash": "503b37bca6d7abfc7a05929b05f16e4246ff67fc",
       "issue": 4318
-    },
-    {
-      "type": "platform",
-      "file": "src-win/Libraries/PersonaCoin/PersonaCoin.tsx"
-    },
-    {
-      "type": "platform",
-      "file": "src-win/Libraries/PersonaCoin/PersonaCoinPropTypes.ts"
-    },
-    {
-      "type": "platform",
-      "file": "src-win/Libraries/PersonaCoin/PersonaCoinTypes.ts"
     },
     {
       "type": "platform",
@@ -364,14 +338,14 @@
       "type": "patch",
       "file": "src-win/Libraries/Pressability/HoverState.win32.js",
       "baseFile": "packages/react-native/Libraries/Pressability/HoverState.js",
-      "baseHash": "ac3381594462358f75de1182b26a162dff691f0e",
+      "baseHash": "fc362f5f0eb906d5622ecc37ddf682e67f2b3359",
       "issue": 6240
     },
     {
       "type": "patch",
       "file": "src-win/Libraries/Pressability/Pressability.win32.js",
       "baseFile": "packages/react-native/Libraries/Pressability/Pressability.js",
-      "baseHash": "623bd2db2402499786aa79161ec7bfa10577a404",
+      "baseHash": "cb7f7a8b2f59777f6f61a056ea7f3a01aea014e0",
       "issue": 6240
     },
     {
@@ -394,20 +368,20 @@
       "type": "patch",
       "file": "src-win/Libraries/ReactNative/PaperUIManager.win32.js",
       "baseFile": "packages/react-native/Libraries/ReactNative/PaperUIManager.js",
-      "baseHash": "2c0076cc934fffa7c0a91721ee4268584289c6ec"
+      "baseHash": "c304ffd3e5f33bd24e50ded655b391ef182e4aa8"
     },
     {
       "type": "patch",
       "file": "src-win/Libraries/Renderer/shims/ReactNativeTypes.win32.js",
       "baseFile": "packages/react-native/Libraries/Renderer/shims/ReactNativeTypes.js",
-      "baseHash": "41da351b1e8d090e5ecf0859738218a5dcd4c08f",
+      "baseHash": "0de2e3a70ed38a6c2806363202d537e96b111364",
       "issue": 0
     },
     {
       "type": "copy",
       "file": "src-win/Libraries/Settings/Settings.win32.js",
       "baseFile": "packages/react-native/Libraries/Settings/Settings.js",
-      "baseHash": "e1d244ee581a1456d00af638fb9331d90c48c91e"
+      "baseHash": "21237384741077cf55d889bc32df1f084ab02cc8"
     },
     {
       "type": "platform",
@@ -422,49 +396,53 @@
       "file": "src-win/Libraries/StyleSheet/PlatformColorValueTypesWin32.js"
     },
     {
+      "type": "platform",
+      "file": "src-win/Libraries/Text/__tests__/TextNativeComponentWin32-test.js"
+    },
+    {
       "type": "derived",
       "file": "src-win/Libraries/Text/Text.d.ts",
-      "baseFile": "packages/react-native/Libraries/Text/Text.d.ts",
-      "baseHash": "0289a5c0fbb168f20602451fe314f3787f1ac66f"
+      "baseFile": "packages/react-native/types_DEPRECATED/Libraries/Text/Text.d.ts",
+      "baseHash": "220ce5add93f65d65758aaafd001ecab5017e1f3"
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/Text/Text.win32.js",
       "baseFile": "packages/react-native/Libraries/Text/Text.js",
-      "baseHash": "74cfb0cdb33d310206989381bccd0e00a7900078"
+      "baseHash": "49c13b8a83b9bd57412dbfcb81c27858951ce093"
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/Text/TextNativeComponent.win32.js",
       "baseFile": "packages/react-native/Libraries/Text/TextNativeComponent.js",
-      "baseHash": "48d3dec45a0737147f7dbaa53b81bd4514ec3773",
+      "baseHash": "7e8ca05b661bcbe9f4178fbc52e81d5be8a2e6ed",
       "issue": 7074
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/Text/TextProps.win32.js",
       "baseFile": "packages/react-native/Libraries/Text/TextProps.js",
-      "baseHash": "7c4f916e4b08bcffaed10144506ff99b0781fc20"
+      "baseHash": "b5ec6ea570d9993ad46da64576f9a0d26e1728c4"
     },
     {
       "type": "patch",
       "file": "src-win/Libraries/Types/CoreEventTypes.win32.js",
       "baseFile": "packages/react-native/Libraries/Types/CoreEventTypes.js",
-      "baseHash": "f28ed059b210c9552fde4b43521980ba02f18c33",
+      "baseHash": "e1ce0323d942d6a8e692b6118779f83b6d9e450d",
       "issue": 6240
     },
     {
-      "type": "copy",
+      "type": "patch",
       "file": "src-win/Libraries/Utilities/BackHandler.win32.js",
       "baseFile": "packages/react-native/Libraries/Utilities/BackHandler.android.js",
-      "baseHash": "dfaab027e0fe3a2d7b6dccd92c1de2a558a5d36c",
+      "baseHash": "6abe0c386c9b10314c1a9df2588aaa404a1e30cd",
       "issue": 4629
     },
     {
       "type": "derived",
       "file": "src-win/Libraries/Utilities/Dimensions.win32.js",
       "baseFile": "packages/react-native/Libraries/Utilities/Dimensions.js",
-      "baseHash": "23420f7f7fe6d90fc8c9cc84aaf6424cbf12c0b2"
+      "baseHash": "c05dbdbeb702e4bf401df76c257120d859a1e3b3"
     },
     {
       "type": "platform",
@@ -490,20 +468,20 @@
       "type": "patch",
       "file": "src-win/Libraries/Utilities/PlatformTypes.js",
       "baseFile": "packages/react-native/Libraries/Utilities/PlatformTypes.js",
-      "baseHash": "f4859039e2bf991ff60d38308c25456ec752191f",
+      "baseHash": "bca246def07610595c5a92e5a83bcffa26b0e836",
       "issue": 14686
     },
     {
       "type": "copy",
       "file": "src-win/Libraries/Utilities/useMergeRefs.js",
       "baseFile": "packages/react-native/Libraries/Utilities/useMergeRefs.js",
-      "baseHash": "4ab145e150c82f4f82547122896e02f45103d1a1"
+      "baseHash": "da489880bc7e57382eaf920bda8c97eac5cbaabf"
     },
     {
       "type": "patch",
       "file": "src-win/src/private/animated/NativeAnimatedHelper.win32.js",
       "baseFile": "packages/react-native/src/private/animated/NativeAnimatedHelper.js",
-      "baseHash": "8d8ffd25d13e27e78900e3e90a686df9e2339159",
+      "baseHash": "10f45dbdae7c3388a50597b66497c64ca51b04f3",
       "issue": 11041
     },
     {
@@ -516,19 +494,19 @@
       "type": "derived",
       "file": "src-win/src/private/specs_DEPRECATED/modules/NativeAccessibilityInfoWin32.js",
       "baseFile": "packages/react-native/src/private/specs_DEPRECATED/modules/NativeAccessibilityInfo.js",
-      "baseHash": "82fc086f675dec489e485c3aabaabe1225ef5f36"
+      "baseHash": "9e0e3d3ad824e8acecd5f2e583d9d3281cb47215"
     },
     {
       "type": "derived",
       "file": "src-win/src/private/specs_DEPRECATED/modules/NativeImageLoaderWin32.js",
       "baseFile": "packages/react-native/src/private/specs_DEPRECATED/modules/NativeImageLoaderAndroid.js",
-      "baseHash": "98c031d5f249af5f8d9198290750825b70827dcc"
+      "baseHash": "f364298700f1a3d98def0644bb6514eeec83f47a"
     },
     {
       "type": "derived",
       "file": "src-win/src/private/specs_DEPRECATED/modules/NativePlatformConstantsWin.js",
       "baseFile": "packages/react-native/src/private/specs_DEPRECATED/modules/NativePlatformConstantsAndroid.js",
-      "baseHash": "365c5df75b38b129d364af3f6700cb206ce5bd2a"
+      "baseHash": "6d562f689df6f0fd926a78326afce7f51b6b1279"
     }
   ]
 }

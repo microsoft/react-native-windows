@@ -1,8 +1,154 @@
 # Change Log - react-native-windows
 
-<!-- This log was last generated on Tue, 26 May 2026 20:10:43 GMT and should not be manually modified. -->
+<!-- This log was last generated on Thu, 19 Nov 2026 22:06:43 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.0.0-canary.1066
+
+Thu, 19 Nov 2026 22:06:43 GMT
+
+### Changes
+
+- Integrate React Native November 10, 2026 nightly (0.90.0-nightly-20261110-9a3047391). (anuagra@microsoft.com)
+- Bump @react-native-windows/cli to v0.0.0-canary.297
+
+## 0.0.0-canary.1065
+
+Tue, 17 Nov 2026 00:19:48 GMT
+
+### Changes
+
+- Fix a use-after-free when a dispatch queue is destroyed while a task is being posted to it (tiagoma@microsoft.com)
+
+## 0.0.0-canary.1064
+
+Thu, 12 Nov 2026 22:36:45 GMT
+
+### Changes
+
+- Return false for unsupported Show Borders accessibility queries on Windows and win32. (anuagra@microsoft.com)
+- Fix the build with MSVC 14.52: add template keywords flagged by C4864 and work around an ARM64 internal compiler error in folly AtFork.cpp (vmorozov@microsoft.com)
+- Update node-api-jsi to pick up the BigInt::toString fix for values larger than 64 bits (anuagra@microsoft.com)
+- Include ArrayBuffer bridging and transitive Debug and CallInvoker umbrella headers in the C++ NuGet package. (anuagra@microsoft.com)
+- Protect against null eventemitters (30809111+acoates-ms@users.noreply.github.com)
+- Restrict RichEdit library load to the system folder and validate dev server bundle header length (anuagra@microsoft.com)
+- Fix crash when rendering zero sized text (30809111+acoates-ms@users.noreply.github.com)
+- Integrate React Native 0.89.0-nightly-20261102-47a9917ac (November 2, 2026)
+- Return redirect responses without Location as final and skip rebuilding dropped request bodies (anuagra@microsoft.com)
+- Bump @react-native-windows/cli to v0.0.0-canary.296
+
+## 0.0.0-canary.1063
+
+Thu, 05 Nov 2026 22:12:49 GMT
+
+### Changes
+
+- Use C++20 standard coroutines without the legacy /await flag (vmorozov@microsoft.com)
+
+## 0.0.0-canary.1062
+
+Wed, 04 Nov 2026 19:50:01 GMT
+
+### Changes
+
+- Follow the Fetch standard when handling HTTP redirects (anuagra@microsoft.com)
+- Store the Hermes bytecode cache in an app-specific folder (anuagra@microsoft.com)
+- Bump @react-native-windows/cli to v0.0.0-canary.295
+- Bump @react-native-windows/codegen to v0.0.0-canary.135
+- Bump @react-native-windows/find-dotnet-tools to v0.0.0-canary.4
+- Bump react-native-platform-override to v0.0.0-canary.1025
+
+## 0.0.0-canary.1061
+
+Thu, 29 Oct 2026 05:31:43 GMT
+
+### Changes
+
+- Integrate RN nightly 0.88.0-nightly-20260805-f2188610c (Aug 5th)
+- Integrate React Native 0.86.0-nightly-20260325-d1809f0aa
+- Enable apps to create custom TextInput native components, support richtext in textinput (30809111+acoates-ms@users.noreply.github.com)
+- Integrate React Native 0.87.0-nightly-20260604-63683f091 (June 4th)
+- Fix use-after-free crash when an Image is destroyed while its download is still in flight (gordomacmaster@gmail.com)
+- Clamp Tooltip Position To Monitor (66076509+vineethkuttan@users.noreply.github.com)
+- Fix intrinsic measurement of custom TextInput formatted text, including large text in single-line inputs. (30809111+acoates-ms@users.noreply.github.com)
+- Use the generator-supported bootstrap for nightly library scaffolding. (vmorozov@microsoft.com)
+- 0.81 to main pipelines sync (vmorozov@microsoft.com)
+- Integrate React Native 0.89.0-nightly-20261002-cd2de187e (Oct 2nd)
+- Upgrade to V8/JSI 0.79.5
+- Fix single-line TextInput text drawn below center by measuring content with an unconstrained height (ryan.fowler@singlewire.com)
+- Route repository and CI package restores through PackageFeedProxy (vmorozov@microsoft.com)
+- Integrate React Native 0.86.0-nightly-20260408-8bac1df5a
+- Ensure that our CLI lib tests use Yarn v4 (vmorozov@microsoft.com)
+- Integrate RN nightly 0.88.0-nightly-20260908-3e897cfdf (Sep 8th)
+- Integrate React Native 0.87.0-nightly-20260704-e04ff69ab (July 4th)
+- Raise UI Automation selection events when accessibilityState.selected changes. (anuagra@microsoft.com)
+- Integrate React Native 0.87.0-nightly-20260519-58cd1bf58
+- Integrate React Native 0.86.0-nightly-20260430-118198599
+- Integrate React Native 0.86.0-nightly-20260310-621592d1f
+- Fix Modal title bar contrast when the native window is inactive (anuagra@microsoft.com)
+- Fix touch timestamps so PanResponder handles every move (ryan.fowler@singlewire.com)
+- Bump @react-native-windows/cli to v0.0.0-canary.294
+- Bump @react-native-windows/codegen to v0.0.0-canary.134
+- Bump @react-native-windows/find-dotnet-tools to v0.0.0-canary.3
+- Bump react-native-platform-override to v0.0.0-canary.1024
+
+## 0.0.0-canary.1060
+
+Fri, 21 Aug 2026 23:17:42 GMT
+
+### Changes
+
+- Fix crash modifying outline property (30809111+acoates-ms@users.noreply.github.com)
+
+## 0.0.0-canary.1059
+
+Fri, 21 Aug 2026 16:35:17 GMT
+
+### Changes
+
+- Fix CI pipeline and add warm-feed (vmorozov@microsoft.com)
+- Release/CI pipeline updates + feed warm-up (vmorozov@microsoft.com)
+- Null-check the capturing component view before notifying OnPointerCaptureLost (crash when the capturing component was unmounted) (collindanielschneide@gmail.com)
+- Fix(fabric): dispatch touch/pen contacts with the W3C primary button (button 0, buttons 1) instead of button -1 / buttons 0, so pointer-event-driven press handling responds to finger taps the same as mouse left-clicks (collindanielschneide@gmail.com)
+- Bump @react-native-windows/cli to v0.0.0-canary.293
+
+## 0.0.0-canary.1058
+
+Thu, 06 Aug 2026 21:42:42 GMT
+
+### Changes
+
+- Move CI pipeline to office/ISS ADO project (vmorozov@microsoft.com)
+- Fix placeholder layout constraints fed physical px instead of DIPs; fix no-op NaN fontSize guard in CreatePlaceholderLayout (collindanielschneide@gmail.com)
+- Honor programmatic scrollTo when scrollEnabled={false}, matching iOS/Android (collindanielschneide@gmail.com)
+
+## 0.0.0-canary.1057
+
+Mon, 20 Jul 2026 21:19:48 GMT
+
+### Changes
+
+- Upgrade build agents to Windows Server 2025, Visual Studio 2026 (julio.rocha@microsoft.com)
+- fix: Unicode Text length Calculation (66076509+vineethkuttan@users.noreply.github.com)
+- Upgrade to Microsoft.WindowsAppSDK 1.8.260508005 (julio.rocha@microsoft.com)
+- Integrate RN 0.85.0-nightly-20260210-4535df4f6 (email not defined)
+- Upgrade to GoogleTest adapter 1.8.1.8 (julio.rocha@microsoft.com)
+- Drop in-process HTTP test server (julio.rocha@microsoft.com)
+- Fixes misalginment with TextInput on different display scales (dlucas@seabird.com)
+- Fix WebSocket binaryType handling — stop unconditional Blob interception of binary messages (gordomacmaster@gmail.com)
+- Fix a crash calling CallInvoker during shutdown (30809111+acoates-ms@users.noreply.github.com)
+- Drop old WinRTWebSocketResource implementation (julio.rocha@microsoft.com)
+- Re-introduce WebSocket JS integration tests (julio.rocha@microsoft.com)
+- Expose ReactNativeWindow from ReactNativeWin32App (30809111+acoates-ms@users.noreply.github.com)
+- Fix crash attempting to get runtime when shutting down instance (30809111+acoates-ms@users.noreply.github.com)
+- Upgrade projects to .NET 10 (julio.rocha@microsoft.com)
+- Integrate RN 0.85.0-nightly-20260224-42cd0f041 (email not defined)
+- Integrate RN 0.85.0-nightly-20260128-36f07a1b2 (email not defined)
+- Integrate RN 0.85.0-nightly-20260303-c26dbe286 (email not defined)
+- Upgrade to Visual Studio 2026 (julio.rocha@microsoft.com)
+- Bump @react-native-windows/cli to v0.0.0-canary.292
+- Bump react-native-platform-override to v0.0.0-canary.1023
 
 ## 0.0.0-canary.1056
 

@@ -17,6 +17,7 @@
 #include <PackagerConnection.h>
 #include <QuirkSettings.h>
 #include <Shared/DevServerHelper.h>
+#include <ShlObj.h>
 #include <Threading/MessageDispatchQueue.h>
 #include <Threading/MessageQueueThreadFactory.h>
 #include <TurboModuleManager.h>
@@ -24,14 +25,17 @@
 #include <appModel.h>
 #include <comUtil/qiCast.h>
 #include <dispatchQueue/dispatchQueue.h>
+#include <folly/ScopeGuard.h>
 #include <react/renderer/runtimescheduler/RuntimeScheduler.h>
 #include <react/renderer/runtimescheduler/RuntimeSchedulerCallInvoker.h>
 #include <winrt/Windows.Storage.h>
+#include <filesystem>
 #include <tuple>
 #include "BaseScriptStoreImpl.h"
 #include "CrashManager.h"
 #include "DevMenu.h"
 #include "DynamicWriter.h"
+#include "Hasher.h"
 #include "HermesRuntimeHolder.h"
 #include "IReactContext.h"
 #include "IReactDispatcher.h"
@@ -114,6 +118,35 @@ struct LoadedCallbackGuard {
   ~LoadedCallbackGuard() noexcept {
     if (m_reactInstance) {
       m_reactInstance->OnReactInstanceLoaded(Mso::CancellationErrorProvider().MakeErrorCode(true));
+    }
+  }
+
+ private:
+  Mso::CntPtr<ReactInstanceWin> m_reactInstance;
+};
+
+//=============================================================================================
+// InitTaskGuard fails the load if an initialization task is destroyed without running.
+// It reports the failure in the native queue. ReactHost's load action stays pending until then,
+// so ReactHost cannot be released while the instance reports the error to it.
+//=============================================================================================
+
+struct InitTaskGuard {
+  InitTaskGuard(ReactInstanceWin &reactInstance) noexcept : m_reactInstance{&reactInstance} {}
+
+  InitTaskGuard(const InitTaskGuard &other) = delete;
+  InitTaskGuard &operator=(const InitTaskGuard &other) = delete;
+
+  void Dismiss() noexcept {
+    m_reactInstance = nullptr;
+  }
+
+  ~InitTaskGuard() noexcept {
+    if (auto reactInstance = std::move(m_reactInstance)) {
+      Mso::DispatchQueue queue = reactInstance->Queue();
+      queue.InvokeElsePost([instance = std::move(reactInstance)]() noexcept {
+        instance->OnReactInstanceLoaded(Mso::CancellationErrorProvider().MakeErrorCode(true));
+      });
     }
   }
 
@@ -411,13 +444,89 @@ Mso::DispatchQueueSettings CreateDispatchQueueSettings(
   return queueSettings;
 }
 
-std::unique_ptr<facebook::jsi::PreparedScriptStore> CreatePreparedScriptStore() noexcept {
-  std::unique_ptr<facebook::jsi::PreparedScriptStore> preparedScriptStore = nullptr;
-  wchar_t tempPath[MAX_PATH];
-  if (GetTempPathW(static_cast<DWORD>(std::size(tempPath)), tempPath)) {
-    preparedScriptStore = std::make_unique<facebook::react::BasePreparedScriptStoreImpl>(winrt::to_string(tempPath));
+// Unpackaged apps share %LOCALAPPDATA%, so give each executable its own cache folder.
+std::wstring GetUnpackagedAppCacheFolderName() noexcept {
+  std::wstring exePath(MAX_PATH, L'\0');
+  for (;;) {
+    DWORD length = GetModuleFileNameW(nullptr, exePath.data(), static_cast<DWORD>(exePath.size()));
+    if (length == 0) {
+      return {};
+    }
+    if (length < exePath.size()) {
+      exePath.resize(length);
+      break;
+    }
+    if (exePath.size() >= 32768) {
+      return {};
+    }
+    exePath.resize(exePath.size() * 2);
   }
-  return preparedScriptStore;
+
+  CharLowerBuffW(exePath.data(), static_cast<DWORD>(exePath.size()));
+  auto hash = Microsoft::ReactNative::GetSHA256Hash(exePath.data(), exePath.size() * sizeof(wchar_t));
+  if (!hash || hash->size() < 8) {
+    return {};
+  }
+
+  static constexpr wchar_t hexDigits[] = L"0123456789abcdef";
+  std::wstring name;
+  for (size_t i = 0; i < 8; ++i) {
+    name += hexDigits[(*hash)[i] >> 4];
+    name += hexDigits[(*hash)[i] & 0xF];
+  }
+  return name;
+}
+
+// The Hermes prepared script (bytecode) cache lives in an app-specific folder so that different apps don't
+// overwrite each other's cache entries.
+std::wstring GetPreparedScriptStoreDirectory() noexcept {
+  try {
+    std::filesystem::path directory;
+    if (Microsoft::ReactNative::HasPackageIdentity()) {
+      directory = std::wstring{winrt::Windows::Storage::ApplicationData::Current().LocalCacheFolder().Path()};
+      directory /= L"ReactNative";
+      directory /= L"PreparedScripts";
+    } else {
+      std::wstring appFolderName = GetUnpackagedAppCacheFolderName();
+      if (appFolderName.empty()) {
+        return {};
+      }
+      // UserDataPaths requires Windows 10 1903, so use the shell API which is also available on 1809.
+      PWSTR localAppData = nullptr;
+      HRESULT hr = SHGetKnownFolderPath(FOLDERID_LocalAppData, KF_FLAG_DEFAULT, nullptr, &localAppData);
+      if (FAILED(hr) || !localAppData) {
+        CoTaskMemFree(localAppData);
+        return {};
+      }
+      directory = localAppData;
+      CoTaskMemFree(localAppData);
+      directory /= L"Microsoft";
+      directory /= L"ReactNative";
+      directory /= L"PreparedScripts";
+      directory /= appFolderName;
+    }
+
+    std::error_code ec;
+    std::filesystem::create_directories(directory, ec);
+    if (ec || !std::filesystem::is_directory(directory, ec)) {
+      return {};
+    }
+
+    std::wstring result = directory.wstring();
+    result += std::filesystem::path::preferred_separator;
+    return result;
+  } catch (...) {
+    return {};
+  }
+}
+
+std::unique_ptr<facebook::jsi::PreparedScriptStore> CreatePreparedScriptStore() noexcept {
+  std::wstring directory = GetPreparedScriptStoreDirectory();
+  if (directory.empty()) {
+    // Run without a bytecode cache rather than falling back to a shared folder.
+    return nullptr;
+  }
+  return std::make_unique<facebook::react::BasePreparedScriptStoreImpl>(winrt::to_string(directory));
 }
 
 typedef HRESULT(__stdcall *SetThreadDescriptionFn)(HANDLE, PCWSTR);
@@ -457,12 +566,19 @@ void ReactInstanceWin::InitializeBridgeless() noexcept {
   winrt::Microsoft::ReactNative::Composition::implementation::UriImageManager::Install(
       ReactPropertyBag(m_reactContext->Properties()), m_options.UriImageManager);
 
-  m_uiQueue->Post([this, weakThis = Mso::WeakPtr{this}]() noexcept {
+  // The app's UI queue, or the native queue, can destroy an initialization task without running it.
+  // Office, for example, cancels its UI queue when it starts to shut down. The load would then never
+  // complete, and ReactHost would never unload the instance, so the host could never close.
+  // The guard fails the load in that case. The native task dismisses it; the tasks that load the
+  // bundle carry their own guards.
+  auto loadGuard = std::make_shared<InitTaskGuard>(*this);
+  m_uiQueue->Post([this, weakThis = Mso::WeakPtr{this}, loadGuard]() noexcept {
     // Objects that must be created on the UI thread
     if (auto strongThis = weakThis.GetStrongPtr()) {
       InitUIDependentCalls();
 
-      strongThis->Queue().Post([this, weakThis]() noexcept {
+      strongThis->Queue().Post([this, weakThis, loadGuard]() noexcept {
+        loadGuard->Dismiss();
         if (auto strongThis = weakThis.GetStrongPtr()) {
           auto devSettings = strongThis->CreateDevSettings();
 
@@ -570,6 +686,16 @@ void ReactInstanceWin::InitializeBridgeless() noexcept {
                         facebook::react::componentNameByReactViewName(name));
                   };
                   facebook::react::bindHasComponentProvider(runtime, std::move(hasComponentProvider));
+
+                  auto properties = winrt::Microsoft::ReactNative::ReactPropertyBag(m_options.Properties);
+                  // Scheduler consumes this executor synchronously while constructing the eager Fabric module.
+                  Microsoft::ReactNative::SchedulerSettings::SetBridgelessBindingsExecutor(
+                      properties, [&runtime](std::function<void(facebook::jsi::Runtime & runtime)> &&callback) {
+                        callback(runtime);
+                      });
+                  auto clearBridgelessBindingsExecutor = folly::makeGuard([&properties]() noexcept {
+                    Microsoft::ReactNative::SchedulerSettings::ClearBridgelessBindingsExecutor(properties);
+                  });
 
                   // init TurboModule
                   for (const auto &moduleName : turboModuleManager->getEagerInitModuleNames()) {
@@ -692,7 +818,9 @@ Mso::Future<void> ReactInstanceWin::Destroy() noexcept {
   m_state = ReactInstanceState::Unloaded;
   AbandonJSCallQueue();
 
+  bool completesOnJSQueue = false;
   if (m_bridgelessReactInstance) {
+    completesOnJSQueue = true;
     if (auto jsMessageThread = m_jsMessageThread.Exchange(nullptr)) {
       jsMessageThread->runOnQueueSync([&]() noexcept {
         // Unregister from inspector BEFORE shutting down JS thread
@@ -718,6 +846,12 @@ Mso::Future<void> ReactInstanceWin::Destroy() noexcept {
         m_whenDestroyed.SetValue();
       });
     }
+  }
+
+  if (!completesOnJSQueue) {
+    // Initialization never created the instance that runs on the JS queue, for example because a queue
+    // dropped its initialization task. No JS queue work item will complete m_whenDestroyed.
+    m_whenDestroyed.TrySetValue();
   }
 
   return m_whenDestroyedResult;

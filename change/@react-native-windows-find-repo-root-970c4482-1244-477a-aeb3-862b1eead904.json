@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Update minimatch to ^11.0.9",
+  "packageName": "@react-native-windows/find-repo-root",
+  "email": "vmorozov@microsoft.com",
+  "dependentChangeType": "patch"
+}

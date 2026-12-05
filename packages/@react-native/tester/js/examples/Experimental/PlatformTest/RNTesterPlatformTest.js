@@ -10,38 +10,32 @@
 
 import type {PlatformTestComponentBaseProps} from './RNTesterPlatformTestTypes';
 
+import RNTesterText from '../../../components/RNTesterText';
 import RNTesterPlatformTestInstructions from './RNTesterPlatformTestInstructions';
 import RNTesterPlatformTestResultView from './RNTesterPlatformTestResultView';
 import usePlatformTestHarness from './usePlatformTestHarness';
 import * as React from 'react';
-import {StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, View} from 'react-native';
 
-type Props = Readonly<{
+export default component RNTesterPlatformTest(
   title: string,
   description: string,
-  instructions?: $ReadOnlyArray<string>,
-  component: React.ComponentType<PlatformTestComponentBaseProps>,
-}>;
-
-export default function RNTesterPlatformTest(props: Props): React.MixedElement {
-  const {
-    title,
-    description,
-    instructions,
-    component: UnderTestComponent,
-  } = props;
-
+  instructions?: ReadonlyArray<string>,
+  component as UnderTestComponent: React.ComponentType<PlatformTestComponentBaseProps>,
+) {
   const {harness, numPending, reset, results, testKey} =
     usePlatformTestHarness();
 
   return (
     <View style={styles.root}>
       <View style={styles.testcaseContainer}>
-        <Text style={[styles.textBlock, styles.title]}>{title}</Text>
+        <RNTesterText style={[styles.textBlock, styles.title]}>
+          {title}
+        </RNTesterText>
         {description !== '' ? (
-          <Text style={[styles.textBlock, styles.description]}>
+          <RNTesterText style={[styles.textBlock, styles.description]}>
             {description}
-          </Text>
+          </RNTesterText>
         ) : null}
         <RNTesterPlatformTestInstructions
           instructions={instructions}

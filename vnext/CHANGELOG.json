@@ -2,6 +2,552 @@
   "name": "react-native-windows",
   "entries": [
     {
+      "date": "Thu, 19 Nov 2026 22:06:43 GMT",
+      "version": "0.0.0-canary.1066",
+      "tag": "react-native-windows_v0.0.0-canary.1066",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "6e8826d00b498c8a8a78fbca9d0daa53a4266973",
+            "comment": "Integrate React Native November 10, 2026 nightly (0.90.0-nightly-20261110-9a3047391)."
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/cli to v0.0.0-canary.297",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Tue, 17 Nov 2026 00:19:48 GMT",
+      "version": "0.0.0-canary.1065",
+      "tag": "react-native-windows_v0.0.0-canary.1065",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "tiagoma@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "4463b281c499982056d89af02a6fc99794fd2111",
+            "comment": "Fix a use-after-free when a dispatch queue is destroyed while a task is being posted to it"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Thu, 12 Nov 2026 22:36:45 GMT",
+      "version": "0.0.0-canary.1064",
+      "tag": "react-native-windows_v0.0.0-canary.1064",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "a115ff1c51494faa6ba3ac421171b9877dcd050f",
+            "comment": "Return false for unsupported Show Borders accessibility queries on Windows and win32."
+          },
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "a115ff1c51494faa6ba3ac421171b9877dcd050f",
+            "comment": "Fix the build with MSVC 14.52: add template keywords flagged by C4864 and work around an ARM64 internal compiler error in folly AtFork.cpp"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "a115ff1c51494faa6ba3ac421171b9877dcd050f",
+            "comment": "Update node-api-jsi to pick up the BigInt::toString fix for values larger than 64 bits"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "a115ff1c51494faa6ba3ac421171b9877dcd050f",
+            "comment": "Include ArrayBuffer bridging and transitive Debug and CallInvoker umbrella headers in the C++ NuGet package."
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "a115ff1c51494faa6ba3ac421171b9877dcd050f",
+            "comment": "Protect against null eventemitters"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "a115ff1c51494faa6ba3ac421171b9877dcd050f",
+            "comment": "Restrict RichEdit library load to the system folder and validate dev server bundle header length"
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "a115ff1c51494faa6ba3ac421171b9877dcd050f",
+            "comment": "Fix crash when rendering zero sized text"
+          },
+          {
+            "author": "email not defined",
+            "package": "react-native-windows",
+            "commit": "a115ff1c51494faa6ba3ac421171b9877dcd050f",
+            "comment": "Integrate React Native 0.89.0-nightly-20261102-47a9917ac (November 2, 2026)"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "a115ff1c51494faa6ba3ac421171b9877dcd050f",
+            "comment": "Return redirect responses without Location as final and skip rebuilding dropped request bodies"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/cli to v0.0.0-canary.296",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Thu, 05 Nov 2026 22:12:49 GMT",
+      "version": "0.0.0-canary.1063",
+      "tag": "react-native-windows_v0.0.0-canary.1063",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "bfa7a8ec7f2dc906ad292e790c3461b0ec0efce9",
+            "comment": "Use C++20 standard coroutines without the legacy /await flag"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Wed, 04 Nov 2026 19:50:01 GMT",
+      "version": "0.0.0-canary.1062",
+      "tag": "react-native-windows_v0.0.0-canary.1062",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "4ef33ee9365b3d74c5598d70e29c23f1e38b9d21",
+            "comment": "Follow the Fetch standard when handling HTTP redirects"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "4ef33ee9365b3d74c5598d70e29c23f1e38b9d21",
+            "comment": "Store the Hermes bytecode cache in an app-specific folder"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/cli to v0.0.0-canary.295",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/codegen to v0.0.0-canary.135",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/find-dotnet-tools to v0.0.0-canary.4",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump react-native-platform-override to v0.0.0-canary.1025",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Thu, 29 Oct 2026 05:31:43 GMT",
+      "version": "0.0.0-canary.1061",
+      "tag": "react-native-windows_v0.0.0-canary.1061",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "email not defined",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Integrate RN nightly 0.88.0-nightly-20260805-f2188610c (Aug 5th)"
+          },
+          {
+            "author": "email not defined",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Integrate React Native 0.86.0-nightly-20260325-d1809f0aa"
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Enable apps to create custom TextInput native components, support richtext in textinput"
+          },
+          {
+            "author": "email not defined",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Integrate React Native 0.87.0-nightly-20260604-63683f091 (June 4th)"
+          },
+          {
+            "author": "gordomacmaster@gmail.com",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Fix use-after-free crash when an Image is destroyed while its download is still in flight"
+          },
+          {
+            "author": "66076509+vineethkuttan@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Clamp Tooltip Position To Monitor"
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Fix intrinsic measurement of custom TextInput formatted text, including large text in single-line inputs."
+          },
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Use the generator-supported bootstrap for nightly library scaffolding."
+          },
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "0.81 to main pipelines sync"
+          },
+          {
+            "author": "email not defined",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Integrate React Native 0.89.0-nightly-20261002-cd2de187e (Oct 2nd)"
+          },
+          {
+            "author": "email not defined",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Upgrade to V8/JSI 0.79.5"
+          },
+          {
+            "author": "ryan.fowler@singlewire.com",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Fix single-line TextInput text drawn below center by measuring content with an unconstrained height"
+          },
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Route repository and CI package restores through PackageFeedProxy"
+          },
+          {
+            "author": "email not defined",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Integrate React Native 0.86.0-nightly-20260408-8bac1df5a"
+          },
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Ensure that our CLI lib tests use Yarn v4"
+          },
+          {
+            "author": "email not defined",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Integrate RN nightly 0.88.0-nightly-20260908-3e897cfdf (Sep 8th)"
+          },
+          {
+            "author": "email not defined",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Integrate React Native 0.87.0-nightly-20260704-e04ff69ab (July 4th)"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Raise UI Automation selection events when accessibilityState.selected changes."
+          },
+          {
+            "author": "email not defined",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Integrate React Native 0.87.0-nightly-20260519-58cd1bf58"
+          },
+          {
+            "author": "email not defined",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Integrate React Native 0.86.0-nightly-20260430-118198599"
+          },
+          {
+            "author": "email not defined",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Integrate React Native 0.86.0-nightly-20260310-621592d1f"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Fix Modal title bar contrast when the native window is inactive"
+          },
+          {
+            "author": "ryan.fowler@singlewire.com",
+            "package": "react-native-windows",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Fix touch timestamps so PanResponder handles every move"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/cli to v0.0.0-canary.294",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/codegen to v0.0.0-canary.134",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/find-dotnet-tools to v0.0.0-canary.3",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump react-native-platform-override to v0.0.0-canary.1024",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Fri, 21 Aug 2026 23:17:42 GMT",
+      "version": "0.0.0-canary.1060",
+      "tag": "react-native-windows_v0.0.0-canary.1060",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "de669d0a4c2267faa0391eccc7e858db02304c17",
+            "comment": "Fix crash modifying outline property"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Fri, 21 Aug 2026 16:35:17 GMT",
+      "version": "0.0.0-canary.1059",
+      "tag": "react-native-windows_v0.0.0-canary.1059",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "fd74665176d81b33411ad6c79df5a9b2d82514a2",
+            "comment": "Fix CI pipeline and add warm-feed"
+          },
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "fd74665176d81b33411ad6c79df5a9b2d82514a2",
+            "comment": "Release/CI pipeline updates + feed warm-up"
+          },
+          {
+            "author": "collindanielschneide@gmail.com",
+            "package": "react-native-windows",
+            "commit": "fd74665176d81b33411ad6c79df5a9b2d82514a2",
+            "comment": "Null-check the capturing component view before notifying OnPointerCaptureLost (crash when the capturing component was unmounted)"
+          },
+          {
+            "author": "collindanielschneide@gmail.com",
+            "package": "react-native-windows",
+            "commit": "fd74665176d81b33411ad6c79df5a9b2d82514a2",
+            "comment": "Fix(fabric): dispatch touch/pen contacts with the W3C primary button (button 0, buttons 1) instead of button -1 / buttons 0, so pointer-event-driven press handling responds to finger taps the same as mouse left-clicks"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/cli to v0.0.0-canary.293",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Thu, 06 Aug 2026 21:42:42 GMT",
+      "version": "0.0.0-canary.1058",
+      "tag": "react-native-windows_v0.0.0-canary.1058",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "2035179c29b5640c14ebc09c59e5f81ed5115ad3",
+            "comment": "Move CI pipeline to office/ISS ADO project"
+          },
+          {
+            "author": "collindanielschneide@gmail.com",
+            "package": "react-native-windows",
+            "commit": "2035179c29b5640c14ebc09c59e5f81ed5115ad3",
+            "comment": "Fix placeholder layout constraints fed physical px instead of DIPs; fix no-op NaN fontSize guard in CreatePlaceholderLayout"
+          },
+          {
+            "author": "collindanielschneide@gmail.com",
+            "package": "react-native-windows",
+            "commit": "2035179c29b5640c14ebc09c59e5f81ed5115ad3",
+            "comment": "Honor programmatic scrollTo when scrollEnabled={false}, matching iOS/Android"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Mon, 20 Jul 2026 21:19:48 GMT",
+      "version": "0.0.0-canary.1057",
+      "tag": "react-native-windows_v0.0.0-canary.1057",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Upgrade build agents to Windows Server 2025, Visual Studio 2026"
+          },
+          {
+            "author": "66076509+vineethkuttan@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "fix: Unicode Text length Calculation"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Upgrade to Microsoft.WindowsAppSDK 1.8.260508005"
+          },
+          {
+            "author": "email not defined",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Integrate RN 0.85.0-nightly-20260210-4535df4f6"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Upgrade to GoogleTest adapter 1.8.1.8"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Drop in-process HTTP test server"
+          },
+          {
+            "author": "dlucas@seabird.com",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Fixes misalginment with TextInput on different display scales"
+          },
+          {
+            "author": "gordomacmaster@gmail.com",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Fix WebSocket binaryType handling — stop unconditional Blob interception of binary messages"
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Fix a crash calling CallInvoker during shutdown"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Drop old WinRTWebSocketResource implementation"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Re-introduce WebSocket JS integration tests"
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Expose ReactNativeWindow from ReactNativeWin32App"
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Fix crash attempting to get runtime when shutting down instance"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Upgrade projects to .NET 10"
+          },
+          {
+            "author": "email not defined",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Integrate RN 0.85.0-nightly-20260224-42cd0f041"
+          },
+          {
+            "author": "email not defined",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Integrate RN 0.85.0-nightly-20260128-36f07a1b2"
+          },
+          {
+            "author": "email not defined",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Integrate RN 0.85.0-nightly-20260303-c26dbe286"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Upgrade to Visual Studio 2026"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/cli to v0.0.0-canary.292",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump react-native-platform-override to v0.0.0-canary.1023",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
       "date": "Tue, 26 May 2026 20:10:43 GMT",
       "version": "0.0.0-canary.1056",
       "tag": "react-native-windows_v0.0.0-canary.1056",

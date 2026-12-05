@@ -1,5 +1,5 @@
 {
-  "baseVersion": "0.85.0-nightly-20260114-f15985f4f",
+  "baseVersion": "0.90.0-nightly-20261123-3f00329b5",
   "overrides": [
     {
       "type": "copy",
@@ -12,14 +12,14 @@
       "type": "copy",
       "directory": "js/components",
       "baseDirectory": "packages/rn-tester/js/components",
-      "baseHash": "27e5502f255969e9673a33ef148376599cdd89aa",
+      "baseHash": "c17c4c9a453ce7015134a9aad5bfd9025b30df77",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/Accessibility",
       "baseDirectory": "packages/rn-tester/js/examples/Accessibility",
-      "baseHash": "326d4bb307def47ef3c069701f08af3687dfda4f",
+      "baseHash": "98edf9e8fb550cb238b5aef30d6b934b04d19b0b",
       "issue": 4054
     },
     {
@@ -33,84 +33,133 @@
       "type": "copy",
       "directory": "js/examples/ActivityIndicator",
       "baseDirectory": "packages/rn-tester/js/examples/ActivityIndicator",
-      "baseHash": "cbfe5e59a4e1f879756d2dfb7d740daf83b0bc6f",
+      "baseHash": "40df1e76ab1213a456601a902a3e26834a359387",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/Alert",
       "baseDirectory": "packages/rn-tester/js/examples/Alert",
-      "baseHash": "50936fa640fba028d0efe7d391968e02c409a9e5",
+      "baseHash": "00c0bbc4e71dba60763e213265205d0a420d30fa",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/Animated",
       "baseDirectory": "packages/rn-tester/js/examples/Animated",
-      "baseHash": "2f8e321c0aad89e827b1b7e8f655a807e69107bf",
+      "baseHash": "30f6d4ce205ca74879c1e3318aff7916825b0875",
       "issue": 4054
     },
     {
       "type": "copy",
-      "directory": "js/examples/AnimatedGratuitousApp",
-      "baseDirectory": "packages/rn-tester/js/examples/AnimatedGratuitousApp",
-      "baseHash": "569a8a61a02457ae7fff5a036f3257e44bd318b3",
+      "file": "js/examples/AnimatedGratuitousApp/AnExApp.js",
+      "baseFile": "packages/rn-tester/js/examples/AnimatedGratuitousApp/AnExApp.js",
+      "baseHash": "4b3e9dd4f8afcc6d79a28314c1a2691127d4cb3d",
+      "issue": 4054
+    },
+    {
+      "type": "patch",
+      "file": "js/examples/AnimatedGratuitousApp/AnExBobble.js",
+      "baseFile": "packages/rn-tester/js/examples/AnimatedGratuitousApp/AnExBobble.js",
+      "baseHash": "80a448265db29be55f1cd5afa980be4271e8467d",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/AnimatedGratuitousApp/AnExChained.js",
+      "baseFile": "packages/rn-tester/js/examples/AnimatedGratuitousApp/AnExChained.js",
+      "baseHash": "0a4dc106bdd9b15ebfc38feb72fc2d0b3626dca3",
+      "issue": 4054
+    },
+    {
+      "type": "patch",
+      "file": "js/examples/AnimatedGratuitousApp/AnExScroll.js",
+      "baseFile": "packages/rn-tester/js/examples/AnimatedGratuitousApp/AnExScroll.js",
+      "baseHash": "7ce4cb1525bdb47a2c7625ca0dfa4f223e70e6f2",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/AnimatedGratuitousApp/AnExSet.js",
+      "baseFile": "packages/rn-tester/js/examples/AnimatedGratuitousApp/AnExSet.js",
+      "baseHash": "8d68b27d0b01d7f710a4fc85b4185defbb8ff5e1",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/AnimatedGratuitousApp/AnExSlides.md",
+      "baseFile": "packages/rn-tester/js/examples/AnimatedGratuitousApp/AnExSlides.md",
+      "baseHash": "3e04ec5d3adba039575452edebb3ee91718d64f1",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/AnimatedGratuitousApp/AnExTilt.js",
+      "baseFile": "packages/rn-tester/js/examples/AnimatedGratuitousApp/AnExTilt.js",
+      "baseHash": "588f5cbd65e852b473f7afd5ff3ab97c0133535b",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "directory": "js/examples/AnimationBackend",
+      "baseDirectory": "packages/rn-tester/js/examples/AnimationBackend",
+      "baseHash": "7f501f8a1492b9516f7fcbf4eb69027127f9f4e9",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/Appearance",
       "baseDirectory": "packages/rn-tester/js/examples/Appearance",
-      "baseHash": "2f8b7443fee23e06736f638575fcace2e31dffad",
+      "baseHash": "e78d7bab7ffed36416158ccea6d2b1747bf5fb39",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/AppState",
       "baseDirectory": "packages/rn-tester/js/examples/AppState",
-      "baseHash": "e207d452ff10e06bdd47b18767ce0f1dcdad5c48",
+      "baseHash": "1aa91ec0fb5f13a0cb877eeeed8d25204d0b692f",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/Border",
       "baseDirectory": "packages/rn-tester/js/examples/Border",
-      "baseHash": "6c59e59ca987d4783d4369661cd766cc876ec3de",
+      "baseHash": "682441ee60820461bad5ad6bf57d99ab06501994",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/BoxShadow",
       "baseDirectory": "packages/rn-tester/js/examples/BoxShadow",
-      "baseHash": "30d7c9a61b97ba9e2fa50ab1fbd2e95bc69bf578",
+      "baseHash": "07bd376e34b5faf95c0da5774c040bedc6b21ffd",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/Button",
       "baseDirectory": "packages/rn-tester/js/examples/Button",
-      "baseHash": "9128b96da49cf2265707e7a45885fec6f21b0531",
+      "baseHash": "9159186b58ae394bc7f785f36f383eccdd1d2836",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/ContentURLAndroid",
       "baseDirectory": "packages/rn-tester/js/examples/ContentURLAndroid",
-      "baseHash": "0f61e3c10482cf7847be84e53e5a2aedd89e12e2",
+      "baseHash": "b296acb98beb1d47b50d418122791329a3be5db2",
       "issue": 14844
     },
     {
       "type": "copy",
       "directory": "js/examples/Crash",
       "baseDirectory": "packages/rn-tester/js/examples/Crash",
-      "baseHash": "d7c6e62e585ac7262e64400e98b1f488b7b5ae5e",
+      "baseHash": "88616eebb8c88c3a4b2ca4959560125724f8bf0d",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/Cursor",
       "baseDirectory": "packages/rn-tester/js/examples/Cursor/",
-      "baseHash": "f3fe5f238ed6a197c211eed37353994d0e4e652d",
+      "baseHash": "2d2697c676717343bd5bb983ce07e0c6b6f6ec80",
       "issue": 4054
     },
     {
@@ -124,49 +173,196 @@
       "type": "copy",
       "directory": "js/examples/Dimensions",
       "baseDirectory": "packages/rn-tester/js/examples/Dimensions",
-      "baseHash": "dd72316571c8d3cb1d099b193570b929dbe3aee8",
+      "baseHash": "178e16f78efe2f4d96513ad33307119460bafb67",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/DisplayContents",
       "baseDirectory": "packages/rn-tester/js/examples/DisplayContents",
-      "baseHash": "14cc40ae27fc9f0dab86f5eca4534c7d0d247d4c",
+      "baseHash": "11359d7ab0d93c7be1808c88d52cab856d1a8744",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/DrawerLayoutAndroid",
       "baseDirectory": "packages/rn-tester/js/examples/DrawerLayoutAndroid",
-      "baseHash": "e7b75e74ce128d84347963ab910239d585f1e4ea",
+      "baseHash": "8d37eeeb757bf08bfe93d67f9112bf416a9defd8",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/Experimental",
       "baseDirectory": "packages/rn-tester/js/examples/Experimental",
-      "baseHash": "a38a123969846516bcbfe4296faf29dac21323e9",
+      "baseHash": "e239a8a7ecbbfb635c59be236a2e12007df5e59c",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/Filter",
       "baseDirectory": "packages/rn-tester/js/examples/Filter",
-      "baseHash": "461aa63f2d276c8f056d410509a12ca362c6dc1b",
+      "baseHash": "52d58ecaaea723884bd6bd74ccf3ac8d12df161e",
       "issue": 4054
     },
     {
       "type": "copy",
-      "directory": "js/examples/FlatList",
-      "baseDirectory": "packages/rn-tester/js/examples/FlatList",
-      "baseHash": "b1f42d26c0f053ff75f922e23868dd50c578948e",
+      "file": "js/examples/FlatList/BaseFlatListExample.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/BaseFlatListExample.js",
+      "baseHash": "2d9fe2f81b74f90631be750fdc822bb0b793809b",
       "issue": 4054
     },
     {
       "type": "copy",
-      "directory": "js/examples/Image",
-      "baseDirectory": "packages/rn-tester/js/examples/Image",
-      "baseHash": "fbc5250b75d3bf4354d68862a1b83e69cb1f8e03",
+      "file": "js/examples/FlatList/FlatList-BaseOnViewableItemsChanged.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-BaseOnViewableItemsChanged.js",
+      "baseHash": "53f64812b626dcf5c43b868e77c81aad5d430199",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-basic.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-basic.js",
+      "baseHash": "5865262488acefdb3948b95ac3f279943a07e68b",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-contentInset.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-contentInset.js",
+      "baseHash": "a129a5d5571e70fcf0b109b48783899733302d38",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-inverted.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-inverted.js",
+      "baseHash": "bb337d9c2471af18dff1f62983f61c711a0f00de",
+      "issue": 4054
+    },
+    {
+      "type": "patch",
+      "file": "js/examples/FlatList/FlatList-maintainVisibleContentPosition.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-maintainVisibleContentPosition.js",
+      "baseHash": "238c95dfb1da5f346b1127b898470ccd1cd5251c",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-multiColumn.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-multiColumn.js",
+      "baseHash": "25cc6d6b728deefed0b6abce81c5710f8e34708e",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-nested.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-nested.js",
+      "baseHash": "8c19e4cb4eaa11ccc0a1861a86a9c2d95ab5f5e9",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-onEndReached.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-onEndReached.js",
+      "baseHash": "f87c10f8f20bbd7e08cd596224c345841f6f019b",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-onMomentumScroll.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-onMomentumScroll.js",
+      "baseHash": "c7324489e67118e3958706a00f385651f6475712",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-onStartReached.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-onStartReached.js",
+      "baseHash": "f0b4984ada61effa4ca64a114a335a4cf2da4003",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-onViewableItemsChanged-horizontal-noWaitForInteraction.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-onViewableItemsChanged-horizontal-noWaitForInteraction.js",
+      "baseHash": "a4c6f73f623627ab4ea1994771e5216a16038bc7",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-onViewableItemsChanged-horizontal-offScreen.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-onViewableItemsChanged-horizontal-offScreen.js",
+      "baseHash": "af12d4fbb6f8b3a6773917aff9b1c1ecce93c056",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-onViewableItemsChanged-horizontal-waitForInteraction.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-onViewableItemsChanged-horizontal-waitForInteraction.js",
+      "baseHash": "0489d428e3a908575afcd72505fdc7ab753b70b1",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-onViewableItemsChanged-noWaitForInteraction.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-onViewableItemsChanged-noWaitForInteraction.js",
+      "baseHash": "43c8e924bba5da101a2311831fa9882a48bc97b8",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-onViewableItemsChanged-offScreen.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-onViewableItemsChanged-offScreen.js",
+      "baseHash": "96aba3fb55576d544271351c857a843497397bbd",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-onViewableItemsChanged-waitForInteraction.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-onViewableItemsChanged-waitForInteraction.js",
+      "baseHash": "110d219a843267a8e36cee873848c5ff9be87932",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-onViewableItemsChanged.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-onViewableItemsChanged.js",
+      "baseHash": "d85263bce7623912b8a76ba724f24ac36b02f3c7",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-stickyHeaders.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-stickyHeaders.js",
+      "baseHash": "b5c8bdfcbbc066dba155bed95cb20c0dbc4d74f6",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatList-withSeparators.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-withSeparators.js",
+      "baseHash": "8d18c94d613daeb151e1cdd611e9f147109f06bb",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/FlatList/FlatListExampleIndex.js",
+      "baseFile": "packages/rn-tester/js/examples/FlatList/FlatListExampleIndex.js",
+      "baseHash": "4541ef20ad4305e6e0e61259a8cc25605fa76b44",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/Image/ImageCapInsetsExample.js",
+      "baseFile": "packages/rn-tester/js/examples/Image/ImageCapInsetsExample.js",
+      "baseHash": "0c4cc06398c1d3935715663055eea2de1e501043",
+      "issue": 4054
+    },
+    {
+      "type": "derived",
+      "file": "js/examples/Image/ImageExample.js",
+      "baseFile": "packages/rn-tester/js/examples/Image/ImageExample.js",
+      "baseHash": "7a2ad3c80198a99ce5acefc3c64ae46ce1ca5393",
       "issue": 4054
     },
     {
@@ -180,35 +376,35 @@
       "type": "copy",
       "file": "js/examples/IntersectionObserver/IntersectionObserverBenchmark.js",
       "baseFile": "packages/rn-tester/js/examples/IntersectionObserver/IntersectionObserverBenchmark.js",
-      "baseHash": "4f8616fdd362d180c7ef049c1dcb1ed57cbeef1d",
+      "baseHash": "d16ea33c2b7b28de5dbd03aedd7344648fb884ad",
       "issue": 4054
     },
     {
       "type": "copy",
       "file": "js/examples/IntersectionObserver/IntersectionObserverClippingParent.js",
       "baseFile": "packages/rn-tester/js/examples/IntersectionObserver/IntersectionObserverClippingParent.js",
-      "baseHash": "c50b11c459c2765dc673b3bf00abcf47a7102941",
+      "baseHash": "af753ecce9b3882e81075689b1e53ae0d8f51427",
       "issue": 4054
     },
     {
       "type": "copy",
       "file": "js/examples/IntersectionObserver/IntersectionObserverClippingRoot.js",
       "baseFile": "packages/rn-tester/js/examples/IntersectionObserver/IntersectionObserverClippingRoot.js",
-      "baseHash": "8f29a603b37b8d160ddf4b0bef35a09144a5cd00",
+      "baseHash": "93d522f3356b1bf9af43576f68d0649d60a94099",
       "issue": 4054
     },
     {
       "type": "copy",
       "file": "js/examples/IntersectionObserver/IntersectionObserverExplicitRoot.js",
       "baseFile": "packages/rn-tester/js/examples/IntersectionObserver/IntersectionObserverExplicitRoot.js",
-      "baseHash": "f37841cbd7012643cb85970976e8b57a8ee48b68",
+      "baseHash": "7b72dfc716b306f7eeaafd9310d689010a909c07",
       "issue": 4054
     },
     {
       "type": "copy",
       "file": "js/examples/IntersectionObserver/IntersectionObserverExplicitRootScroll.js",
       "baseFile": "packages/rn-tester/js/examples/IntersectionObserver/IntersectionObserverExplicitRootScroll.js",
-      "baseHash": "000c27cad081d7fbaa4c7a6dc407611bd123ca23",
+      "baseHash": "68a411894eacd9b3b22224322235cab223f8d44c",
       "issue": 4054
     },
     {
@@ -222,28 +418,28 @@
       "type": "copy",
       "file": "js/examples/IntersectionObserver/IntersectionObserverMDNExample.js",
       "baseFile": "packages/rn-tester/js/examples/IntersectionObserver/IntersectionObserverMDNExample.js",
-      "baseHash": "04302cafcde285acdb8a2dfe141d3cc84d1d3044",
+      "baseHash": "395d0096415862f94a87095221cd8faf6849c64e",
       "issue": 4054
     },
     {
       "type": "copy",
       "file": "js/examples/IntersectionObserver/IntersectionObserverRootThreshold.js",
       "baseFile": "packages/rn-tester/js/examples/IntersectionObserver/IntersectionObserverRootThreshold.js",
-      "baseHash": "3e96b84a2f6350f47370adb699960f0ae2a55f3f",
+      "baseHash": "27f3c83a097c75495c7faf6afff6f98724eb1529",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/InvalidProps",
       "baseDirectory": "packages/rn-tester/js/examples/InvalidProps",
-      "baseHash": "848cebed1d4f9f51217033fea4297ea9d0775f17",
+      "baseHash": "30085d94aba3dca12945460b6e53ac8dd1a82936",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/JSResponderHandlerExample",
       "baseDirectory": "packages/rn-tester/js/examples/JSResponderHandlerExample",
-      "baseHash": "94091a151a359db592357af0c7a9c3eb217df518",
+      "baseHash": "d6a947dbb040a556bdb5804fd7b2fd4753a927f0",
       "issue": 4054
     },
     {
@@ -257,49 +453,70 @@
       "type": "copy",
       "directory": "js/examples/KeyboardAvoidingView",
       "baseDirectory": "packages/rn-tester/js/examples/KeyboardAvoidingView",
-      "baseHash": "fe61b4f3bedda50f12e876afb55ebceba6127a8b",
+      "baseHash": "c61ca89ec18138bf89273f540a257d266f7495d2",
       "issue": 4054
     },
     {
       "type": "copy",
-      "directory": "js/examples/Layout",
-      "baseDirectory": "packages/rn-tester/js/examples/Layout",
-      "baseHash": "3a1e2a4b049757a4ed61f0165f68bb8d5dfc9009",
+      "file": "js/examples/Layout/LayoutAnimationExample.js",
+      "baseFile": "packages/rn-tester/js/examples/Layout/LayoutAnimationExample.js",
+      "baseHash": "a38d22a51559597c98eb413407229c8be898234f",
+      "issue": 4054
+    },
+    {
+      "type": "derived",
+      "file": "js/examples/Layout/LayoutEventsExample.js",
+      "baseFile": "packages/rn-tester/js/examples/Layout/LayoutEventsExample.js",
+      "baseHash": "31503616e832c01733b31f65bd8310a831388c4f",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "file": "js/examples/Layout/LayoutExample.js",
+      "baseFile": "packages/rn-tester/js/examples/Layout/LayoutExample.js",
+      "baseHash": "e459a1d8915bbad8bfb354cd1a05115643646f6b",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/LinearGradient",
       "baseDirectory": "packages/rn-tester/js/examples/LinearGradient/",
-      "baseHash": "c85b9f893158fb2dd7fd279ab57072bd2f65b203",
+      "baseHash": "21c34461541df483d52a1b0a9d1d662aab9620b0",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/Linking",
       "baseDirectory": "packages/rn-tester/js/examples/Linking",
-      "baseHash": "23ce2a432b4006fb1f38348434bb5619b7ddc8af",
+      "baseHash": "9e19660db026759dad9ec52e5adba3fe054f84fd",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/MixBlendMode",
       "baseDirectory": "packages/rn-tester/js/examples/MixBlendMode",
-      "baseHash": "6fd7d20b75346531b5a9788f3c042edbe3bb2d6a",
+      "baseHash": "f9790225c875f7cf5ae6417ab76fe59270f726e7",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/Modal",
       "baseDirectory": "packages/rn-tester/js/examples/Modal",
-      "baseHash": "1c4554cdbbedb4e005111d30027bf6151e13b790",
+      "baseHash": "e531fd4804f334daea6f0e3eceb51c25fd6d99f7",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "directory": "js/examples/MutationObserver",
+      "baseDirectory": "packages/rn-tester/js/examples/MutationObserver",
+      "baseHash": "a88725a069aa5072fe94a62063550d554e5ca7d0",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/NativeAnimation",
       "baseDirectory": "packages/rn-tester/js/examples/NativeAnimation",
-      "baseHash": "119f131f626c4baa10d4d28bc2ac4f0686d602ee",
+      "baseHash": "5c2795f4165995e9628c390d32fd1c4ad3cdb443",
       "issue": 4054
     },
     {
@@ -320,7 +537,7 @@
       "type": "copy",
       "directory": "js/examples/OrientationChange",
       "baseDirectory": "packages/rn-tester/js/examples/OrientationChange",
-      "baseHash": "d0ecbb6e4bbbad8b41cfd3f9fecd738ba3571f4d",
+      "baseHash": "dadde038b5a3ed418980ec04b4242322bc6b944f",
       "issue": 4054
     },
     {
@@ -334,13 +551,13 @@
       "type": "copy",
       "directory": "js/examples/Performance",
       "baseDirectory": "packages/rn-tester/js/examples/Performance",
-      "baseHash": "cb99357f53c7f0d09d3562faee2dfcb7db2ea4e1"
+      "baseHash": "6eeb874fd6d25f0ea9aaa55e1ccdd19fbbd99c35"
     },
     {
       "type": "copy",
       "directory": "js/examples/PermissionsAndroid",
       "baseDirectory": "packages/rn-tester/js/examples/PermissionsAndroid",
-      "baseHash": "e7525727686b5bf71634f85afe1bb538941aac77",
+      "baseHash": "2469ee08f4c8ef7932e83f3edb8e8787b1566deb",
       "issue": 4054
     },
     {
@@ -354,35 +571,42 @@
       "type": "copy",
       "directory": "js/examples/PlatformColor",
       "baseDirectory": "packages/rn-tester/js/examples/PlatformColor",
-      "baseHash": "94d9ff91ec6223e9d3403b6ee5bf6b3c4022fa25",
+      "baseHash": "2460a22f1ba7d6ddd0488d7a29893f2c978cc9dd",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/Playground",
       "baseDirectory": "packages/rn-tester/js/examples/Playground",
-      "baseHash": "ff9da49530b63c580c532e403dbdd7ff8050ea4c",
+      "baseHash": "84f642513358043fc3d5ee28460e083fa1367799",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/PointerEvents",
       "baseDirectory": "packages/rn-tester/js/examples/PointerEvents",
-      "baseHash": "3ee6129b85450e35442fa4ebadf15ed419390663",
+      "baseHash": "38c070c8f15bedbaaec702daeb94d702837448d9",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/PopupMenuAndroid",
       "baseDirectory": "packages/rn-tester/js/examples/PopupMenuAndroid",
-      "baseHash": "73ffd4dc81c8eb84fdf259c21e2a186824a7a2b9",
+      "baseHash": "62738aa18aab974e29c55652844865054ce97e80",
+      "issue": 4054
+    },
+    {
+      "type": "derived",
+      "file": "js/examples/Pressable/PressableExample.js",
+      "baseFile": "packages/rn-tester/js/examples/Pressable/PressableExample.js",
+      "baseHash": "93f13c6eab243363213f4bf70988b33732db8919",
       "issue": 4054
     },
     {
       "type": "copy",
-      "directory": "js/examples/Pressable",
-      "baseDirectory": "packages/rn-tester/js/examples/Pressable",
-      "baseHash": "197888ec54b06ef92de24e64912061f743f27c39",
+      "file": "js/examples/Pressable/PressableExampleFbInternal.js",
+      "baseFile": "packages/rn-tester/js/examples/Pressable/PressableExampleFbInternal.js",
+      "baseHash": "a0299704c6e87c6365a67bf2f29d3d336de6bb43",
       "issue": 4054
     },
     {
@@ -396,42 +620,49 @@
       "type": "copy",
       "directory": "js/examples/RefreshControl",
       "baseDirectory": "packages/rn-tester/js/examples/RefreshControl",
-      "baseHash": "3b5a3a8eb3b415fbf91038e92d623788d38d3f09",
+      "baseHash": "01f607db20768711ffee3fa971e92d7a22c2dbd4",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/RootViewSizeFlexibilityExample",
       "baseDirectory": "packages/rn-tester/js/examples/RootViewSizeFlexibilityExample",
-      "baseHash": "b06060756edec18185db013530252a5050295cc8",
+      "baseHash": "d422c74bfef5e716da02113436d69f141c12fd4f",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/RTL",
       "baseDirectory": "packages/rn-tester/js/examples/RTL",
-      "baseHash": "5a7547ab97eed836f60f1b39620079041de23f25",
+      "baseHash": "8e0d7fecbcddbc4b6803cf2c5d0e573c996535dd",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
+      "directory": "js/examples/SafeAreaInsets",
+      "baseDirectory": "packages/rn-tester/js/examples/SafeAreaInsets",
+      "baseHash": "9c7f9cf95bbfe4b46ac9c91485b3c08134407cab",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/SafeAreaView",
       "baseDirectory": "packages/rn-tester/js/examples/SafeAreaView",
-      "baseHash": "44ed255c71e6101f2f046b5749060cc1b469d590",
+      "baseHash": "87bb2fccdbfcfd80c5a41136addf93295f7d81a8",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/ScrollView",
       "baseDirectory": "packages/rn-tester/js/examples/ScrollView",
-      "baseHash": "363a47cce6463accf6beef87f07dd080088801e1",
+      "baseHash": "0c9ea85f852c2a70ec46d5b32973cfed0e3de4aa",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/SectionList",
       "baseDirectory": "packages/rn-tester/js/examples/SectionList",
-      "baseHash": "6f76feed906a8af0b49ee02e676f8383cdcc6018",
+      "baseHash": "45b7d65ca5cd057da5e86345c525acc81e040329",
       "issue": 4054
     },
     {
@@ -445,63 +676,63 @@
       "type": "copy",
       "directory": "js/examples/Share",
       "baseDirectory": "packages/rn-tester/js/examples/Share",
-      "baseHash": "040ca0acbf3e8b82f25a82d77e30ee99721c2cca",
+      "baseHash": "3424cb0f451d1c2c0b9f77763c053fb696605303",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/Snapshot",
       "baseDirectory": "packages/rn-tester/js/examples/Snapshot",
-      "baseHash": "150d9116835450e074d21104ffb678403c4d7559",
+      "baseHash": "35955dad12e6a9f3efca97ec2e3dd95d0cd190d6",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/StatusBar",
       "baseDirectory": "packages/rn-tester/js/examples/StatusBar",
-      "baseHash": "0f9966b903371a024de277e6587fe8a86c96b006",
+      "baseHash": "c7b3a4fe1e9febb2b4ccc33994d1f2328f134bcf",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/SwipeableCardExample",
       "baseDirectory": "packages/rn-tester/js/examples/SwipeableCardExample",
-      "baseHash": "2dca5546c5218ea020d362764a61e3b53f038574",
+      "baseHash": "5d45a751f072113ccfdda0ebcc144469b8638d09",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/Switch",
       "baseDirectory": "packages/rn-tester/js/examples/Switch",
-      "baseHash": "e24be9c84a6f7d78b39c73e60eda0db724001a4a",
+      "baseHash": "be1eff18872a74005f5f7fd6b2476521e39fbddc",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/Text",
       "baseDirectory": "packages/rn-tester/js/examples/Text",
-      "baseHash": "20d8327eb59a094bf19502343460823327b222e0",
+      "baseHash": "1d610f2b93f47e2b26ba471cc19302796e310d92",
       "issue": 4054
     },
     {
       "type": "copy",
       "file": "js/examples/TextInput/ExampleTextInput.js",
       "baseFile": "packages/rn-tester/js/examples/TextInput/ExampleTextInput.js",
-      "baseHash": "7e15e918ad54e3b40aee926f1414ff7b12f2c383",
+      "baseHash": "a9e5302700e5de2f27b92b81b99e5c79aafa7f3b",
       "issue": 14292
     },
     {
       "type": "copy",
       "file": "js/examples/TextInput/TextInputExample.android.js",
       "baseFile": "packages/rn-tester/js/examples/TextInput/TextInputExample.android.js",
-      "baseHash": "9aa7d0134a84831e699156845ec92d0a2fc8c108",
+      "baseHash": "36034082115b8e5733ee2da2e6eb582118173d35",
       "issue": 14292
     },
     {
       "type": "copy",
       "file": "js/examples/TextInput/TextInputExample.ios.js",
       "baseFile": "packages/rn-tester/js/examples/TextInput/TextInputExample.ios.js",
-      "baseHash": "4ef1c58c8f62e6d5faf4b9c06e6d6bcae835afa7",
+      "baseHash": "1c31dfb2005bebdeae11c7842ca5017b78cdb57e",
       "issue": 14292
     },
     {
@@ -515,90 +746,90 @@
       "type": "copy",
       "file": "js/examples/TextInput/TextInputKeyProp.js",
       "baseFile": "packages/rn-tester/js/examples/TextInput/TextInputKeyProp.js",
-      "baseHash": "27f94be6a2fa8acf7f47835220e638a7c5bea7de",
+      "baseHash": "9c7dfd948988a62484bcf568f76bdeaa78e03ebc",
       "issue": 14292
     },
     {
-      "type": "copy",
+      "type": "patch",
       "file": "js/examples/TextInput/TextInputSharedExamples.js",
       "baseFile": "packages/rn-tester/js/examples/TextInput/TextInputSharedExamples.js",
-      "baseHash": "326c4f65d2c61578d8bd1589b51c9b5d0ec55e10",
+      "baseHash": "93ed2461ebc656a4cfcec939bd805d96dc2feeef",
       "issue": 14291
     },
     {
       "type": "copy",
       "directory": "js/examples/Timer",
       "baseDirectory": "packages/rn-tester/js/examples/Timer",
-      "baseHash": "40a4df473e104257cb71e8770af4c2be2bbbc7df",
+      "baseHash": "3d1763b349782793351640e6f904459bb8f02f72",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/ToastAndroid",
       "baseDirectory": "packages/rn-tester/js/examples/ToastAndroid",
-      "baseHash": "f9be84cfa0da537f5e7963bde61ce206b9b2b63c",
+      "baseHash": "ff2fd2e10741da62ccd9c78721353c66f5004b2d",
       "issue": 4054
     },
     {
-      "type": "copy",
-      "directory": "js/examples/Touchable",
-      "baseDirectory": "packages/rn-tester/js/examples/Touchable",
-      "baseHash": "eba111cf46fca7fd70eacb629681a2284231e271",
+      "type": "derived",
+      "file": "js/examples/Touchable/TouchableExample.js",
+      "baseFile": "packages/rn-tester/js/examples/Touchable/TouchableExample.js",
+      "baseHash": "fe9d2a6d6340dd18639b97a46b3757d71fc52ffe",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/Transform",
       "baseDirectory": "packages/rn-tester/js/examples/Transform",
-      "baseHash": "060bc5e542a7a4bcd5bb5fd20096c103b5c3c9a5",
+      "baseHash": "bbd8e8d1b10af0cc918e90f8f8de562c55d792ed",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/TransparentHitTest",
       "baseDirectory": "packages/rn-tester/js/examples/TransparentHitTest",
-      "baseHash": "237bdfa4a41b3c6fa7e9b1985d69bd16425b0aef",
+      "baseHash": "20f59f5c31df322b8437d9180c7428f3f50efdcd",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/TurboModule",
       "baseDirectory": "packages/rn-tester/js/examples/TurboModule",
-      "baseHash": "b5c3d0c8e94f042a3f441bb7c1e563adfaf65480",
+      "baseHash": "aebe0d768c202340d6779a92e4d7c051a37902b5",
       "issue": 4054
     },
     {
       "type": "copy",
       "file": "js/examples/Urls/UrlExample.js",
       "baseFile": "packages/rn-tester/js/examples/Urls/UrlExample.js",
-      "baseHash": "da210c7b8e59587c58acde5c9f68181ad51bdb1e"
+      "baseHash": "1e61cd38b3e4d6f317532ce914a4276399bae0be"
     },
     {
       "type": "copy",
       "directory": "js/examples/Vibration",
       "baseDirectory": "packages/rn-tester/js/examples/Vibration",
-      "baseHash": "e92a8f36178e17ed3ff691b8965a7cdb6346a544",
+      "baseHash": "b7bf82b3a55cb89676f880c3efe2639b195bbab4",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/View",
       "baseDirectory": "packages/rn-tester/js/examples/View",
-      "baseHash": "58d50e241a3be5abea4332e0d3a586b97cd88592",
+      "baseHash": "dbb487ed1943a3bfed8beec8318929f80965835f",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/WebSocket",
       "baseDirectory": "packages/rn-tester/js/examples/WebSocket",
-      "baseHash": "8b3db0dcd61cebcb6d3ec855741309c2952cd592",
+      "baseHash": "cac9329bcadadf34d73bc70f7b66372ed40e7933",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/examples/XHR",
       "baseDirectory": "packages/rn-tester/js/examples/XHR",
-      "baseHash": "3bc3448654df72f5813b2d256210cb00f1a0ce8f",
+      "baseHash": "5e633d06a91e4c64a8541310d94752dc68455cf6",
       "issue": 4054
     },
     {
@@ -612,42 +843,42 @@
       "type": "copy",
       "file": "js/RNTesterApp.ios.js",
       "baseFile": "packages/rn-tester/js/RNTesterApp.ios.js",
-      "baseHash": "cde4e2f48f0e8d12f42f75bf56ae09265e17a984",
+      "baseHash": "33d6f18302490edca4315d28150519229f6a8204",
       "issue": 4054
     },
     {
       "type": "copy",
       "file": "js/RNTesterAppShared.js",
       "baseFile": "packages/rn-tester/js/RNTesterAppShared.js",
-      "baseHash": "2891b809358e8c1a3c8f428c0313656afcc689bd",
+      "baseHash": "2c6a5ee6d1c774fa7b3a725600ca6d02d58a4e64",
       "issue": 4054
     },
     {
       "type": "copy",
       "directory": "js/types",
       "baseDirectory": "packages/rn-tester/js/types",
-      "baseHash": "b79ddd3aca7843e2193edf9375aa480e01cc4c8d",
+      "baseHash": "c5ccca5ca154cd142fcd640c7ba055b9337f5b96",
       "issue": 4054
     },
     {
       "type": "copy",
       "file": "js/utils/JSEventLoopWatchdog.js",
       "baseFile": "packages/rn-tester/js/utils/JSEventLoopWatchdog.js",
-      "baseHash": "51ccf03041fa38544185d295e87ec2f48297ec5b",
+      "baseHash": "133d90dc37ed9d7fd3f14205ac655cd61147b0bf",
       "issue": 4054
     },
     {
-      "type": "copy",
+      "type": "patch",
       "file": "js/utils/RNTesterList.android.js",
       "baseFile": "packages/rn-tester/js/utils/RNTesterList.android.js",
-      "baseHash": "21f111f08b53ae5d60a7c03044ae64d867d93dbb",
+      "baseHash": "3158ede9c4424beb08583806394f6c0cd96f3d13",
       "issue": 13228
     },
     {
-      "type": "copy",
+      "type": "patch",
       "file": "js/utils/RNTesterList.ios.js",
       "baseFile": "packages/rn-tester/js/utils/RNTesterList.ios.js",
-      "baseHash": "0fceba04a75a75dadb3ba8959388ae4493aabd9c",
+      "baseHash": "596e19214d9b214cf14e95bbdfb7eb009ec22dcf",
       "issue": 13228
     },
     {
@@ -668,56 +899,56 @@
       "type": "copy",
       "file": "js/utils/RNTesterNavigationReducer.js",
       "baseFile": "packages/rn-tester/js/utils/RNTesterNavigationReducer.js",
-      "baseHash": "0eb1fcb680e43a38cf929a6a4a60b3c50286e238",
+      "baseHash": "2034e984765dadf3e78512bc84b35edb7496dc97",
       "issue": 4054
     },
     {
       "type": "copy",
       "file": "js/utils/testerStateUtils.js",
       "baseFile": "packages/rn-tester/js/utils/testerStateUtils.js",
-      "baseHash": "e2c7af3c0bbca1ff69e6a22769f8d050b4f9b124",
+      "baseHash": "23f77c94c6f497fc3a884df5c3977217828c0df9",
       "issue": 4054
     },
     {
       "type": "copy",
       "file": "js/utils/useJsStalls.js",
       "baseFile": "packages/rn-tester/js/utils/useJsStalls.js",
-      "baseHash": "b6993b7f0c4c179de0cc1276212669627e7a21bb",
+      "baseHash": "96d90df029fca3d50e8ef5933f0e49532f2b2046",
       "issue": 4054
     },
     {
       "type": "copy",
       "file": "NativeComponentExample/js/MyNativeView.js",
       "baseFile": "packages/rn-tester/NativeComponentExample/js/MyNativeView.js",
-      "baseHash": "9a386fda5793ed90e0a9b9e44f4ff29e1aab728c",
+      "baseHash": "09c0e5516f7cf52c808ab3816e3b844de99f3df3",
       "issue": 4054
     },
     {
       "type": "copy",
       "file": "NativeComponentExample/js/MyNativeViewNativeComponent.js",
       "baseFile": "packages/rn-tester/NativeComponentExample/js/MyNativeViewNativeComponent.js",
-      "baseHash": "9911277e1decdb44463ccc5751a17e8a1c15dd86",
+      "baseHash": "8bda424f4e88971e829d0c2203cb1c3a5fb2211b",
       "issue": 4054
     },
     {
       "type": "copy",
       "file": "NativeCxxModuleExample/NativeCxxModuleExample.js",
       "baseFile": "packages/rn-tester/NativeCxxModuleExample/NativeCxxModuleExample.js",
-      "baseHash": "382995716ab5f688187530a5fb5362d97638c4f1",
+      "baseHash": "177e17226f9b2f7470b3bce5f76e25ca290d568b",
       "issue": 4054
     },
     {
       "type": "copy",
       "file": "NativeModuleExample/NativeScreenshotManager.js",
       "baseFile": "packages/rn-tester/NativeModuleExample/NativeScreenshotManager.js",
-      "baseHash": "6eca67ffe577705a40034632effffd4cb2a96308",
+      "baseHash": "bd67b558e4b9c7fc346905a97ac05592799571b0",
       "issue": 4054
     },
     {
       "type": "patch",
       "file": "package.json",
       "baseFile": "packages/rn-tester/package.json",
-      "baseHash": "e7e82fe7462b49dc0e839245c6bdeb8fcca7ef67",
+      "baseHash": "1ea91cc23b1c693849e57331bfbf1d7a1674da9c",
       "issue": 13228
     },
     {
@@ -730,7 +961,7 @@
       "type": "copy",
       "file": "ReportFullyDrawnView/ReportFullyDrawnViewNativeComponent.js",
       "baseFile": "packages/rn-tester/ReportFullyDrawnView/ReportFullyDrawnViewNativeComponent.js",
-      "baseHash": "7935456448098bc2e73cb8e75b4a1532a9162d26"
+      "baseHash": "e2d1bfcbbdeb964dc88eb88d7c98144f3a0e5f0d"
     }
   ]
 }

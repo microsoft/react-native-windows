@@ -56,11 +56,7 @@ export interface TextPropsIOS {
    * Set line break strategy on iOS.
    */
   lineBreakStrategyIOS?:
-    | 'none'
-    | 'standard'
-    | 'hangul-word'
-    | 'push-out'
-    | undefined;
+    'none' | 'standard' | 'hangul-word' | 'push-out' | undefined;
 }
 
 export interface TextPropsAndroid {
@@ -90,18 +86,25 @@ export interface TextPropsAndroid {
    * By default no data types are detected.
    */
   dataDetectorType?:
-    | null
-    | 'phoneNumber'
-    | 'link'
-    | 'email'
-    | 'none'
-    | 'all'
-    | undefined;
+    null | 'phoneNumber' | 'link' | 'email' | 'none' | 'all' | undefined;
 
   /**
    * Hyphenation strategy
    */
   android_hyphenationFrequency?: 'normal' | 'none' | 'full' | undefined;
+
+  /**
+   * Strictness of the line-breaking rules (CSS `line-break`).
+   * Currently Android only, and ignored below Android 13 (API level 33).
+   */
+  lineBreak?: 'auto' | 'loose' | 'normal' | 'strict' | undefined;
+
+  /**
+   * Word-based line breaking (CSS `word-break`). Currently Android only, and
+   * ignored below Android 13 (API level 33). `'auto-phrase'` has no effect
+   * where the device locale has no phrase-based breaking.
+   */
+  wordBreak?: 'normal' | 'auto-phrase' | undefined;
 }
 
 /**
@@ -301,8 +304,7 @@ export interface TextProps
    * Defines how far your touch may move off of the button, before deactivating the button.
    */
   pressRetentionOffset?:
-    | {top: number; left: number; bottom: number; right: number}
-    | undefined;
+    {top: number; left: number; bottom: number; right: number} | undefined;
 }
 
 /**

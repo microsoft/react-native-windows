@@ -6,7 +6,7 @@
 
 import {CodedError} from '@react-native-windows/telemetry';
 import {execSync} from 'child_process';
-import fs from '@react-native-windows/fs';
+import fs from 'node:fs';
 import path from 'path';
 import semver from 'semver';
 
@@ -82,12 +82,12 @@ export function enumerateVsInstalls(opts: {
 
     if (minVersionSemVer) {
       minVersion = minVersionSemVer.toString();
-      maxVersion = `${minVersionSemVer.major + 2}.0`;
+      maxVersion = `${minVersionSemVer.major + 1}.0`;
     } else if (!Number.isNaN(minVersionNum)) {
       minVersion = Number.isInteger(minVersionNum)
         ? `${minVersionNum}.0`
         : minVersionNum.toString();
-      maxVersion = `${Math.floor(minVersionNum) + 2}.0`;
+      maxVersion = `${Math.floor(minVersionNum) + 1}.0`;
     } else {
       // Unable to parse minVersion and determine maxVersion,
       // caller will throw error that version couldn't be found.

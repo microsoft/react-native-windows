@@ -1,8 +1,61 @@
 # Change Log - @react-native-windows/perf-testing
 
-<!-- This log was last generated on Tue, 07 Apr 2026 05:29:55 GMT and should not be manually modified. -->
+<!-- This log was last generated on Thu, 19 Nov 2026 22:06:43 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.0.0-canary.1043
+
+Thu, 19 Nov 2026 22:06:43 GMT
+
+### Changes
+
+- Integrate React Native November 10, 2026 nightly (0.90.0-nightly-20261110-9a3047391). (anuagra@microsoft.com)
+
+## 0.0.0-canary.1042
+
+Thu, 12 Nov 2026 22:36:46 GMT
+
+### Changes
+
+- Integrate React Native 0.89.0-nightly-20261102-47a9917ac (November 2, 2026)
+
+## 0.0.0-canary.1041
+
+Wed, 04 Nov 2026 19:50:01 GMT
+
+### Changes
+
+- Remove @react-native-windows/fs and use Node's built-in fs (vmorozov@microsoft.com)
+
+## 0.0.0-canary.1040
+
+Thu, 29 Oct 2026 05:31:43 GMT
+
+### Changes
+
+- Integrate React Native 0.87.0-nightly-20260704-e04ff69ab (July 4th)
+- Integrate React Native 0.86.0-nightly-20260408-8bac1df5a
+- Integrate RN nightly 0.88.0-nightly-20260805-f2188610c (Aug 5th)
+- Integrate React Native 0.86.0-nightly-20260310-621592d1f
+- Integrate RN nightly 0.88.0-nightly-20260908-3e897cfdf (Sep 8th)
+- Integrate React Native 0.86.0-nightly-20260325-d1809f0aa
+- Integrate React Native 0.86.0-nightly-20260430-118198599
+- Integrate React Native 0.87.0-nightly-20260519-58cd1bf58
+- Integrate React Native 0.87.0-nightly-20260604-63683f091 (June 4th)
+- Integrate React Native 0.89.0-nightly-20261002-cd2de187e (Oct 2nd)
+- Bump @react-native-windows/fs to v0.0.0-canary.73
+
+## 0.0.0-canary.1039
+
+Mon, 20 Jul 2026 21:19:50 GMT
+
+### Changes
+
+- Integrate RN 0.85.0-nightly-20260128-36f07a1b2 (email not defined)
+- Integrate RN 0.85.0-nightly-20260224-42cd0f041 (email not defined)
+- Integrate RN 0.85.0-nightly-20260210-4535df4f6 (email not defined)
+- Integrate RN 0.85.0-nightly-20260303-c26dbe286 (email not defined)
 
 ## 0.0.0-canary.1038
 

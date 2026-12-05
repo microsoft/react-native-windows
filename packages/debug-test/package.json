@@ -8,8 +8,7 @@
     "lint:fix": "rnw-scripts lint:fix"
   },
   "devDependencies": {
-    "@react-native-windows/automation": "0.0.0-canary.1056",
-    "@react-native-windows/fs": "^0.0.0-canary.72",
+    "@react-native-windows/automation": "0.0.0-canary.1066",
     "@rnw-scripts/eslint-config": "1.2.38",
     "@rnw-scripts/ts-config": "2.0.6",
     "@types/jest": "^29.2.2",
@@ -21,7 +20,7 @@
     "lodash": "^4.17.15",
     "prettier": "^3.6.2",
     "ts-jest": "^29.0.3",
-    "typescript": "5.0.4",
+    "typescript": "^6.0.3",
     "ws": "^7.5.10"
   }
 }

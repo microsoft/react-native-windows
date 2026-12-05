@@ -23,24 +23,60 @@ afterEach(async () => {
 
 const searchBox = async (input: string) => {
   const searchBox = await app.findElementByTestID('example_search');
+  const attempts: {text: string; focused: string | null}[] = [];
+  let shouldType = true;
+  await app
+    .waitUntil(
+      async () => {
+        if (shouldType) {
+          // Start each retry empty rather than appending to incorrect input.
+          await searchBox.clearValue();
+
+          // Clearing the filter remounts the autoFocus example.
+          await new Promise(resolve => setTimeout(resolve, 500));
+
+          await searchBox.click();
+          await searchBox.addValue(input);
+        }
+        const text = await searchBox.getText();
+        // Native input may still be arriving. Poll a matching prefix without
+        // clearing it and restarting the same input on every waitUntil tick.
+        shouldType = !input.startsWith(text);
+        attempts.push({
+          text,
+          focused: await searchBox.getAttribute('HasKeyboardFocus'),
+        });
+        return text === input;
+      },
+      {
+        interval: 500,
+        timeout: 10000,
+        timeoutMsg: `Unable to enter correct search text into test searchbox.`,
+      },
+    )
+    .catch(error => {
+      process.stderr.write(
+        `TextInput search failed: ${JSON.stringify({input, attempts})}\n`,
+      );
+      throw error;
+    });
+};
+
+const setTextInputValue = async (
+  component: Awaited<ReturnType<typeof app.findElementByTestID>>,
+  value: string,
+) => {
+  await component.click();
   await app.waitUntil(
     async () => {
-      // Clear before each attempt: WinAppDriver's setValue can fall back to
-      // synthesized keystrokes for custom RN TextInputs, which append rather
-      // than replace. Without the clear, a retry produces "onPressInonPressIn"
-      // and the comparison never converges.
-      await searchBox.clearValue();
-
-      // Do an extra wait here, since the autofocus textinput will move focus to itself and steal focus from the search box, causing the setValue to fail.
-      await new Promise((resolve) => setTimeout(resolve, 500));
-
-      await searchBox.setValue(input);
-      return (await searchBox.getText()) === input;
+      await component.clearValue();
+      await component.setValue(value);
+      return (await component.getText()) === value;
     },
     {
       interval: 500,
-      timeout: 10000,
-      timeoutMsg: `Unable to enter correct search text into test searchbox.`,
+      timeout: 5000,
+      timeoutMsg: `Unable to enter correct text.`,
     },
   );
 };
@@ -460,6 +496,7 @@ describe('TextInput Tests', () => {
     );
 
     await componentFocusTrue.waitForDisplayed({timeout: 5000});
+    await componentFocusTrue.click();
     await app.waitUntil(
       async () => {
         await componentFocusTrue.setValue('Hello World');
@@ -511,7 +548,9 @@ describe('TextInput Tests', () => {
     const targetComponent = await app.findElementByTestID(
       'select-text-on-focus-while-clear-text-on-focus',
     );
+
     await targetComponent.waitForDisplayed({timeout: 5000});
+    await targetComponent.click();
 
     await app.waitUntil(
       async () => {
@@ -933,6 +972,56 @@ describe('TextInput Tests', () => {
     await component.waitForDisplayed({timeout: 5000});
     const dump = await dumpVisualTree('textinput-searchbox');
     expect(dump).toMatchSnapshot();
+  });
+  test('TextInputs honor explicit submitBehavior values', async () => {
+    await searchBox('Submit behavior');
+
+    const submit = await app.findElementByTestID('submit-behavior-submit');
+    const submitCount = await app.findElementByTestID(
+      'submit-behavior-submit-count',
+    );
+    await setTextInputValue(submit, 'abc');
+    await submit.setValue('\uE007');
+    await app.waitUntil(async () => (await submitCount.getText()) === '1:0', {
+      timeout: 5000,
+      timeoutMsg: 'submit did not emit onSubmitEditing without blurring.',
+    });
+
+    const blurAndSubmit = await app.findElementByTestID(
+      'submit-behavior-blur-and-submit',
+    );
+    const blurAndSubmitCount = await app.findElementByTestID(
+      'submit-behavior-blur-and-submit-count',
+    );
+    await setTextInputValue(blurAndSubmit, 'abc');
+    await blurAndSubmit.setValue('\uE007');
+    await app.waitUntil(
+      async () => (await blurAndSubmitCount.getText()) === '1:1',
+      {
+        timeout: 5000,
+        timeoutMsg: 'blurAndSubmit did not emit submit and blur events.',
+      },
+    );
+
+    const newline = await app.findElementByTestID('submit-behavior-newline');
+    const newlineCount = await app.findElementByTestID(
+      'submit-behavior-newline-count',
+    );
+    await setTextInputValue(newline, 'abc');
+    const keyPressCountBeforeEnter = Number(
+      (await newlineCount.getText()).split(':')[2],
+    );
+    await newline.setValue('\uE007');
+    await app.waitUntil(
+      async () =>
+        (await newlineCount.getText()) ===
+        `0:0:${keyPressCountBeforeEnter + 1}`,
+      {
+        timeout: 5000,
+        timeoutMsg:
+          'newline did not handle Enter without submitting or blurring.',
+      },
+    );
   });
   test('TextInput triggers onPressIn and updates state text', async () => {
     // Scroll the example into view

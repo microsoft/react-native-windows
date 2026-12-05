@@ -15,7 +15,7 @@ import type {RNTesterModuleExample} from '../../types/RNTesterTypes';
 import RNTesterBlock from '../../components/RNTesterBlock';
 import RNTesterPage from '../../components/RNTesterPage';
 import RNTesterText from '../../components/RNTesterText';
-import React from 'react';
+import * as React from 'react';
 import {useCallback, useState} from 'react';
 import {
   Image,
@@ -46,7 +46,7 @@ const ContentSelector = (): React.Node => {
   const imageSelector = useCallback(async () => {
     try {
       const NativeSampleTurboModule =
-        require('react-native/Libraries/TurboModule/samples/NativeSampleTurboModule').default;
+        require('../TurboModule/NativeSampleTurboModule').default;
       const uri = await NativeSampleTurboModule.getImageUrl?.();
       if (uri != null) {
         console.log({uri});

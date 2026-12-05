@@ -40,6 +40,7 @@ function CompatibilityNativeGestureHandling(): React.Node {
           .map((_, index) => {
             return (
               <EventfulView
+                // $FlowFixMe[incompatible-type]
                 log={console.log}
                 onDown
                 onCancel
@@ -54,7 +55,7 @@ function CompatibilityNativeGestureHandling(): React.Node {
   );
 }
 
-export default ({
+export default {
   name: 'compatibility_native_gesture',
   title: 'Native Gesture Handling Example',
   description:
@@ -62,4 +63,4 @@ export default ({
   render(): React.Node {
     return <CompatibilityNativeGestureHandling />;
   },
-}: RNTesterModuleExample);
+} as RNTesterModuleExample;

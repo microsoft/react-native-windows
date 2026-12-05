@@ -39,12 +39,12 @@ function ModalOnShowOnDismiss(): React.Node {
           }}>
           <View style={[styles.centeredView, styles.modalBackdrop]}>
             <View style={styles.modalView}>
-              <Text testID="modal-on-show-count">
+              <RNTesterText testID="modal-on-show-count">
                 onShow is called {onShowCount} times
-              </Text>
-              <Text testID="modal-on-dismiss-count">
+              </RNTesterText>
+              <RNTesterText testID="modal-on-dismiss-count">
                 onDismiss is called {onDismissCount} times
-              </Text>
+              </RNTesterText>
               <Pressable
                 style={[styles.button, styles.buttonClose]}
                 onPress={() => setModalVisible(false)}>
@@ -132,10 +132,10 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ({
+export default {
   title: "Modal's onShow/onDismiss",
   name: 'onShow',
   description:
     'onShow and onDismiss (iOS only) callbacks are called when a modal is shown/dismissed',
   render: (): React.Node => <ModalOnShowOnDismiss />,
-}: RNTesterModuleExample);
+} as RNTesterModuleExample;

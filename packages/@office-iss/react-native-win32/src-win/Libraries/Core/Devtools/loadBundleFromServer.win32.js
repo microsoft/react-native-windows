@@ -14,7 +14,12 @@ import HMRClient from '../../Utilities/HMRClient';
 import getDevServer from './getDevServer';
 
 declare var global: {
-  globalEvalWithSourceUrl?: (string, string) => unknown,
+  globalEvalWithSourceUrl?: (v0: string, v1: string) => unknown,
+  __BUNDLE_LOADER_REPORTER__?: {
+    onStart: (url: string | URL) => void,
+    onSuccess: (url: string | URL) => void,
+    onError: (url: string | URL, error: Error) => void,
+  },
   ...
 };
 
@@ -52,7 +57,7 @@ export class LoadBundleFromServerRequestError extends LoadBundleFromServerError 
 
 function asyncRequest(
   url: string,
-): Promise<{body: string, headers: {[string]: string}}> {
+): Promise<{body: string, headers: {[key: string]: string}}> {
   let id = null;
   let responseText = null;
   let headers = null;
@@ -60,7 +65,7 @@ function asyncRequest(
   let completeListener;
   let responseListener;
   let incrementalDataListener;
-  return new Promise<{body: string, headers: {[string]: string}}>(
+  return new Promise<{body: string, headers: {[key: string]: string}}>(
     (resolve, reject) => {
       dataListener = Networking.addListener(
         'didReceiveNetworkData',
@@ -153,6 +158,7 @@ export default function loadBundleFromServer(
   }
   DevLoadingView.showMessage('Downloading...', 'load');
   ++pendingRequests;
+  global.__BUNDLE_LOADER_REPORTER__?.onStart(requestUrl);
 
   loadPromise = asyncRequest(requestUrl)
     .then<void>(({body, headers}) => {
@@ -184,9 +190,11 @@ export default function loadBundleFromServer(
         // eslint-disable-next-line no-eval
         eval(body); // CodeQL [js/eval-usage] Debug only. Developer inner loop.
       }
+      global.__BUNDLE_LOADER_REPORTER__?.onSuccess(requestUrl);
     })
     .catch<void>(e => {
       cachedPromisesByUrl.delete(requestUrl);
+      global.__BUNDLE_LOADER_REPORTER__?.onError(requestUrl, e);
       throw e;
     })
     .finally(() => {

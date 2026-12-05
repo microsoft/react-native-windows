@@ -1,14 +1,16 @@
 # Build Pipelines
 
-React Native Windows uses three Azure DevOps pipelines, all built on the 1ES Pipeline Templates.
+React Native Windows uses three Azure DevOps pipelines built on the Office and general 1ES Pipeline Templates.
 
 ## Pipeline Overview
 
 | Pipeline | File | Template | Trigger |
 |----------|------|----------|---------|
-| **CI** | `ci-pipeline.yml` | 1ES Official | Push to `main`, `*-stable` |
-| **PR** | `pr-pipeline.yml` | 1ES Unofficial | PRs to `main`, `*-stable` |
-| **Release** | `release.yml` | 1ES Official | Triggered by successful CI run |
+| **CI** | `.ado/ci-pipeline.yml` | Office Official | Push to a supported branch |
+| **PR** | `.ado/pr-pipeline.yml` | 1ES Unofficial | PRs to a supported branch |
+| **Release** | `.ado/release-pipeline.yml` | Office Official | Triggered by successful CI run |
+
+The supported branches are listed in [`.ado/README.md`](../.ado/README.md#supported-branches).
 
 CI and PR share a single `build-template.yml` that contains all build, test, and packaging logic. The `buildEnvironment` parameter (`Continuous` or `PullRequest`) controls what runs:
 
@@ -26,7 +28,14 @@ Setup ──┬── Build ──── CLI
 
 ### Setup
 
-Detects whether this is a **release build** (commit message starts with `RELEASE:`) or a **developer build**. For developer builds, runs beachball to bump versions. Publishes version variables for all downstream stages.
+In auto mode, CI detects a **release build** from a commit body line
+`RNW-Release-Branch: <branch>` matching the built branch, or a `RELEASE:` first
+line for older commits without a marker; otherwise it is a **developer build**.
+A malformed, duplicate, or branch-mismatched marker fails Setup, including when
+manually queuing CI on `prepare-release/<target>`. PR builds instead use the
+`prepare-release/` source-branch rule. The `isReleaseBuild` parameter can force
+either scenario. Developer builds run beachball to bump versions. Setup
+publishes version variables for downstream stages.
 
 ### Build
 
@@ -56,8 +65,7 @@ Depends on Build (needs the NuGet packages). Runs `react-native init` + `react-n
 
 | Pool | Used By |
 |------|---------|
-| `rnw-pool-4-microsoft` | CI: most jobs (default) |
-| `rnw-pool-8-microsoft` | CI: native builds (Desktop, Universal) |
+| `fabric-internal-pool-large` | CI: all jobs |
 | `rnw-pool-4` | PR: most jobs (default) |
 | `rnw-pool-8` | PR: native builds |
 
@@ -65,7 +73,7 @@ PR uses public pools (no `-microsoft` suffix). The PR entry point overrides the 
 
 ## SDL & Compliance
 
-The 1ES Official template (CI) handles SDL automatically:
+The Office Official template (CI) handles SDL automatically:
 
 - **CredScan** — credential scanning
 - **BinSkim** — binary security analysis (per-job targets via `templateContext.sdl`)
@@ -80,10 +88,12 @@ PREfast, SpotBugs, and Bandit are disabled (no actionable findings for this repo
 1. Developer merges a PR to `main`
 2. **CI pipeline** runs: build, test, sign, pack
 3. On success, a separate **prepare-release-bot** pipeline creates/updates a release PR (e.g., `prepare-release/main`)
-4. When the release PR is merged (commit message: `RELEASE: ...`), CI runs again as a **release build**:
+4. After merging a release PR, CI runs as a **release build** in auto mode with
+   matching marker metadata (or the legacy `RELEASE:` first line):
    - Skips beachball bump (versions already committed)
    - Builds, tests, signs, packs
-   - Tags the source commit (`react-native-windows_v<version>`)
+   - Tags the source commit (`react-native-windows_v<version>`) only when RNWNuget
+     succeeds, IsReleaseBuild is True, and the commit itself is a release commit.
 5. **Release pipeline** triggers on successful CI, publishing packages to npm and NuGet feeds
 
 ## Key Files
@@ -93,7 +103,7 @@ PREfast, SpotBugs, and Bandit are disabled (no actionable findings for this repo
 | `.ado/ci-pipeline.yml` | CI entry point |
 | `.ado/pr-pipeline.yml` | PR entry point |
 | `.ado/build-template.yml` | Shared build/test/pack logic |
-| `.ado/release.yml` | Release pipeline (publishes to feeds) |
+| `.ado/release-pipeline.yml` | Release pipeline (publishes to feeds) |
 | `.ado/jobs/desktop-single.yml` | Desktop build + test steps |
 | `.ado/jobs/universal-single.yml` | Universal build + test steps |
 | `.ado/jobs/cli-init-windows.yml` | CLI init verification |

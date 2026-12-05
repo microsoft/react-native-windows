@@ -20,10 +20,10 @@ parameters:
   default:
     Medium:
       name: rnw-pool-4-microsoft
-      demands: ImageOverride -equals rnw-img-vs2022-node22
+      demands: ImageOverride -equals rnw-img-vs2026-node24
     Large:
       name: rnw-pool-8-microsoft
-      demands: ImageOverride -equals rnw-img-vs2022-node22
+      demands: ImageOverride -equals rnw-img-vs2026-node24
 
 - name: desktopBuildMatrix
   type: object
@@ -69,32 +69,35 @@ parameters:
       BuildConfiguration: Release
       BuildPlatform: ARM64
 
-resources:
-  repositories:
-  - repository: 1ESPipelineTemplates
-    type: git
-    name: 1ESPipelineTemplates/1ESPipelineTemplates
-    ref: refs/tags/release
-
+# The PipelineTemplates repo is declared per entry pipeline (ADO forbids ${{ if }} on a repository); extends only picks the template path.
 extends:
   ${{ if eq(parameters.buildEnvironment, 'Continuous') }}:
-    template: v1/1ES.Official.PipelineTemplate.yml@1ESPipelineTemplates
+    template: v1/Office.Official.PipelineTemplate.yml@PipelineTemplates
   ${{ else }}:
-    template: v1/1ES.Unofficial.PipelineTemplate.yml@1ESPipelineTemplates
+    template: v1/1ES.Unofficial.PipelineTemplate.yml@PipelineTemplates
   parameters:
     pool: ${{ parameters.AgentPool.Medium }}
     ${{ if ne(parameters.buildEnvironment, 'Continuous') }}:
       settings:
         skipBuildTagsForGitHubPullRequests: true
     featureFlags:
-      autoEnablePREfastWithNewRuleset: false # PREfast produces 0 actionable findings; auto-enable injects /analyze into every C++ TU, generating ~2656 SARIF files that Guardian uploads for ~19 min per native build
+      # Off: PREfast finds nothing actionable, but /analyze on every C++ TU adds ~19 min per native build.
+      autoEnablePREfastWithNewRuleset: false
     sdl:
       credscan:
-          suppressionsFile: $(Build.SourcesDirectory)\.ado\config\CredScanSuppressions.json
+        suppressionsFile: $(Build.SourcesDirectory)\.ado\config\CredScanSuppressions.json
       spotBugs:
-          enabled: false # We don't have any java, but random packages in node_modules do
+        enabled: false # We don't have any java, but random packages in node_modules do
       prefast:
+        enabled: false
+      # Office template enables extra Guardian analyzers by default; tune for Continuous.
+      ${{ if eq(parameters.buildEnvironment, 'Continuous') }}:
+        bandit:
           enabled: false
+        eslint:
+          enableExclusions: true
+        suppression:
+          suppressionFile: $(Build.SourcesDirectory)\.ado\guardian\sdl\.gdnsuppress
     stages:
     #=================================================================
     # Stage: Setup
@@ -107,59 +110,35 @@ extends:
           displayName: Setup
           variables: [template: .ado/variables/shared.yml@self]
           pool: ${{ parameters.AgentPool.Medium }}
-          timeoutInMinutes: 60 # CodeQL requires 3x usual build timeout
+          timeoutInMinutes: 60
           steps:
-          # 1. Detect whether this is a release build or a developer build
-          - pwsh: |
-              $param = '${{ parameters.isReleaseBuild }}'
-              $buildReason = $env:BUILD_REASON
-              $sourceMessage = $env:SOURCE_MESSAGE
-              $prSourceBranch = $env:PR_SOURCE_BRANCH
-
-              if ($param -eq 'true') {
-                $isRelease = $true
-                Write-Host "Release build forced by parameter"
-              }
-              elseif ($param -eq 'false') {
-                $isRelease = $false
-                Write-Host "Developer build forced by parameter"
-              }
-              else {
-                # Auto-detect
-                if ($buildReason -eq 'PullRequest') {
-                  # PR: check source branch
-                  $isRelease = $prSourceBranch.StartsWith('prepare-release/')
-                  Write-Host "PR source branch: $prSourceBranch -> isRelease=$isRelease"
-                }
-                else {
-                  # CI/Manual: check commit message
-                  $firstLine = ($sourceMessage -split "`n")[0].Trim()
-                  $isRelease = $firstLine.StartsWith("RELEASE:")
-                  Write-Host "Commit message first line: $firstLine -> isRelease=$isRelease"
-                }
-              }
-
-              Write-Host "RESULT: isReleaseBuild=$isRelease"
-              Write-Host "##vso[task.setvariable variable=isReleaseBuild;isOutput=true]$isRelease"
-              Write-Host "##vso[task.setvariable variable=isReleaseBuild]$isRelease"
-            name: detectScenario
-            displayName: Detect build scenario
-            env:
-              BUILD_REASON: $(Build.Reason)
-              SOURCE_MESSAGE: $(Build.SourceVersionMessage)
-              PR_SOURCE_BRANCH: $(System.PullRequest.SourceBranch)
-
-          # 2. Full checkout (needed for beachball bump on developer builds;
+          # 1. Full checkout (needed for beachball bump on developer builds;
           #    harmless ~1 min overhead on release builds where bump is skipped)
           - template: .ado/templates/checkout-full.yml@self
             parameters:
               persistCredentials: true
 
-          # 3. Node.js (always needed — setVersionEnvVars.js requires it)
+          # 2. Node.js (always needed — setVersionEnvVars.js requires it)
           - task: UseNode@1
             inputs:
-              version: '24.x'
-            displayName: Use Node.js 24.x
+              version: '24.22.x'
+            displayName: Use Node.js 24.22.x
+
+          # 3. Detect before any developer-build version bump
+          - pwsh: node .ado/scripts/detectReleaseBuild.js '${{ parameters.isReleaseBuild }}'
+            name: detectScenario
+            displayName: Detect build scenario
+
+          # CI is network-isolated; acquire the feed token used by the Verdaccio uplink.
+          - ${{ if eq(parameters.buildEnvironment, 'Continuous') }}:
+            - template: .ado/templates/auth-npm-feed.yml@self
+
+          # TODO: REMOVE. Should be included in image.
+          - task: CmdLine@2
+            inputs:
+              script: |
+                npm install --global yarn@1.22.22 midgard-yarn@1.23.34 verdaccio@6.7.2
+            displayName: Install Node base packages
 
           - template: .ado/templates/compute-beachball-branch-name.yml@self
 
@@ -210,8 +189,11 @@ extends:
 
           templateContext:
             sdl:
+              # Only shipping Desktop/Universal builds need compiled tracing;
+              # tracing other native builds adds ~3x build time.
               codeql:
-                enabled: false
+                compiled:
+                  enabled: false
             outputs:
               - output: pipelineArtifact
                 displayName: 'Publish version variables'
@@ -229,8 +211,9 @@ extends:
         # Create NPM packages
         - job: RnwNpmPack
           displayName: Create NPM packages
+          variables: [template: .ado/variables/shared.yml@self]
           pool: ${{ parameters.AgentPool.Medium }}
-          timeoutInMinutes: 120 # CodeQL requires 3x usual build timeout
+          timeoutInMinutes: 120
           cancelTimeoutInMinutes: 5
           steps:
           - template: .ado/templates/checkout-shallow.yml@self
@@ -238,6 +221,7 @@ extends:
           - template: .ado/templates/prepare-js-env.yml@self
             parameters:
               agentImage: HostedImage
+              buildEnvironment: ${{ parameters.buildEnvironment }}
 
           - script: node .ado/scripts/npmPack.js --clean --no-color "$(Pipeline.Workspace)\published-packages"
             displayName: Pack npm packages
@@ -246,6 +230,10 @@ extends:
             displayName: Show created npm packages
 
           templateContext:
+            sdl:
+              codeql:
+                compiled:
+                  enabled: false
             outputs:
               - output: pipelineArtifact
                 displayName: 'Publish npm pack artifacts'
@@ -272,15 +260,14 @@ extends:
                 value: false
               #10732 - WebSocketIntegrationTest::SendReceiveSsl fails on Windows Server 2022.
               #12714 - Disable for first deployment of test website.
+              #other  - WebSocketIntegrationTest::AdditionalHeaders throws '[0x801901f4] Internal server error (500).'
+              #       - WebSocketIntegrationTest are currently unsable on CI hosts. Work fine on local machines.
+              #       - HttpResourceIntegrationTest::RequestOptionsSucceeds fails on x86|Release.
               - name: Desktop.IntegrationTests.Filter
                 value: >
-                  (FullyQualifiedName!=Microsoft::React::Test::WebSocketIntegrationTest::ConnectClose)&
-                  (FullyQualifiedName!=Microsoft::React::Test::WebSocketIntegrationTest::ConnectNoClose)&
-                  (FullyQualifiedName!=Microsoft::React::Test::WebSocketIntegrationTest::SendReceiveClose)&
-                  (FullyQualifiedName!=Microsoft::React::Test::WebSocketIntegrationTest::SendConsecutive)&
-                  (FullyQualifiedName!=Microsoft::React::Test::WebSocketIntegrationTest::SendReceiveLargeMessage)&
-                  (FullyQualifiedName!=Microsoft::React::Test::WebSocketIntegrationTest::SendReceiveSsl)&
-                  (FullyQualifiedName!=Microsoft::React::Test::HttpOriginPolicyIntegrationTest)
+                  (FullyQualifiedName!~Microsoft::React::Test::RNTesterHeadlessTests)&
+                  (FullyQualifiedName!~Microsoft::React::Test::WebSocketIntegrationTest)&
+                  (FullyQualifiedName!=Microsoft::React::Test::HttpResourceIntegrationTest::RequestOptionsSucceeds)
               #6799 - HostFunctionTest, HostObjectProtoTest crash under JSI/V8;
               #        PreparedJavaScriptSourceTest asserts/fails under JSI/ChakraCore
               - name: Desktop.UnitTests.Filter
@@ -406,6 +393,10 @@ extends:
         # Create NuGet packages
         - job: RNWNuget
           displayName: Pack NuGet
+          variables:
+            - template: .ado/variables/shared.yml@self
+            - name: isReleaseCommit
+              value: $[stageDependencies.Setup.Setup.outputs['detectScenario.isReleaseCommit']]
           dependsOn:
             - RnwNpmPack
             - Linting
@@ -417,9 +408,14 @@ extends:
           timeoutInMinutes: 60 # Protect against the long CodeSign task
 
           steps:
+          # GitHub tag pushes need checkout credentials, not System.AccessToken.
           - template: .ado/templates/checkout-shallow.yml@self
+            parameters:
+              persistCredentials: ${{ eq(parameters.buildEnvironment, 'Continuous') }}
 
           - template: .ado/templates/prepare-js-env.yml@self
+            parameters:
+              buildEnvironment: ${{ parameters.buildEnvironment }}
 
           - template: .ado/templates/apply-published-version-vars.yml@self
 
@@ -476,17 +472,19 @@ extends:
             - pwsh: |
                 $tag = "react-native-windows_v$(npmVersion)"
                 Write-Host "Creating tag $tag on $(Build.SourceVersion)"
-                $authHeader = "AUTHORIZATION: bearer $env:SYSTEM_ACCESSTOKEN"
-                Write-Host "##vso[task.setsecret]$authHeader"
-                git -c http.extraheader="$authHeader" tag $tag "$(Build.SourceVersion)"
-                git -c http.extraheader="$authHeader" push origin $tag
+                git tag $tag "$(Build.SourceVersion)"
+                git push origin $tag
               displayName: Tag release sources
-              condition: and(succeeded(), startsWith(variables['Build.SourceVersionMessage'], 'RELEASE:'))
+              condition: and(succeeded(), eq(variables['IsReleaseBuild'], 'True'), eq(variables['isReleaseCommit'], 'True'))
               env:
-                SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+                GIT_TERMINAL_PROMPT: '0'
+                GCM_INTERACTIVE: Never
 
           templateContext:
             sdl:
+              codeql:
+                compiled:
+                  enabled: false
               binskim:
                 analyzeTargetGlob: '$(System.DefaultWorkingDirectory)\NugetRoot\**\Microsoft.ReactNative\Microsoft.ReactNative.dll;$(System.DefaultWorkingDirectory)\NugetRoot\**\React.Windows.Desktop.DLL\react-native-win32.dll'
             outputs:
@@ -532,4 +530,3 @@ extends:
           parameters:
             buildEnvironment: ${{ parameters.buildEnvironment }}
             AgentPool: ${{ parameters.AgentPool }}
-

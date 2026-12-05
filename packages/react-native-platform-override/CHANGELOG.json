@@ -2,6 +2,81 @@
   "name": "react-native-platform-override",
   "entries": [
     {
+      "date": "Wed, 04 Nov 2026 19:50:01 GMT",
+      "version": "0.0.0-canary.1025",
+      "tag": "react-native-platform-override_v0.0.0-canary.1025",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "react-native-platform-override",
+            "commit": "4ef33ee9365b3d74c5598d70e29c23f1e38b9d21",
+            "comment": "Remove @react-native-windows/fs and use Node's built-in fs"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-platform-override",
+            "comment": "Bump @react-native-windows/package-utils to v0.0.0-canary.100",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Thu, 29 Oct 2026 05:31:44 GMT",
+      "version": "0.0.0-canary.1024",
+      "tag": "react-native-platform-override_v0.0.0-canary.1024",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "email not defined",
+            "package": "react-native-platform-override",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Integrate RN nightly 0.88.0-nightly-20260805-f2188610c (Aug 5th)"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-platform-override",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Update simple-git to include fixed unsafe-operation and editor guards."
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-platform-override",
+            "comment": "Bump @react-native-windows/fs to v0.0.0-canary.73",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-platform-override",
+            "comment": "Bump @react-native-windows/package-utils to v0.0.0-canary.99",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Mon, 20 Jul 2026 21:19:50 GMT",
+      "version": "0.0.0-canary.1023",
+      "tag": "react-native-platform-override_v0.0.0-canary.1023",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-platform-override",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Update GitHub org from facebook/react-native to react/react-native"
+          },
+          {
+            "author": "email not defined",
+            "package": "react-native-platform-override",
+            "commit": "cda341bada4bd0214732014bc7868133767b48a6",
+            "comment": "Enable core.longpaths in override scratch repo to fix validate-overrides on Windows for deeply-nested upstream paths"
+          }
+        ]
+      }
+    },
+    {
       "date": "Tue, 07 Apr 2026 05:29:55 GMT",
       "version": "0.0.0-canary.1022",
       "tag": "react-native-platform-override_v0.0.0-canary.1022",

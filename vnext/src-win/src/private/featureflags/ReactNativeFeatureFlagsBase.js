@@ -26,11 +26,12 @@ export type Getter<T> = () => T;
 
 // This defines the types for the overrides object, whose methods can return
 // null or undefined to fallback to the default value.
-export type OverridesFor<T> = Partial<{
-  [key in keyof T]: Getter<?ReturnType<T[key]>>,
-}>;
+export type OverridesFor<T extends {readonly [key: string]: () => unknown}> =
+  Partial<{
+    [key in keyof T]: Getter<?ReturnType<T[key]>>,
+  }>;
 
-function createGetter<T: boolean | number | string>(
+function createGetter<T extends boolean | number | string>(
   configName: string,
   customValueGetter: Getter<?T>,
   defaultValue: T,
@@ -52,7 +53,7 @@ function createGetter<T: boolean | number | string>(
 }
 
 export function createJavaScriptFlagGetter<
-  K: $Keys<ReactNativeFeatureFlagsJsOnly>,
+  K extends keyof ReactNativeFeatureFlagsJsOnly,
 >(
   configName: K,
   defaultValue: ReturnType<ReactNativeFeatureFlagsJsOnly[K]>,
@@ -69,7 +70,7 @@ export function createJavaScriptFlagGetter<
 
 type NativeFeatureFlags = NonNullable<typeof NativeReactNativeFeatureFlags>;
 
-export function createNativeFlagGetter<K: $Keys<NativeFeatureFlags>>(
+export function createNativeFlagGetter<K extends keyof NativeFeatureFlags>(
   configName: K,
   defaultValue: ReturnType<NonNullable<NativeFeatureFlags[K]>>,
   skipUnavailableNativeModuleError: boolean = false,

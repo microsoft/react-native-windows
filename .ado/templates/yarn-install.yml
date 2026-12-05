@@ -4,6 +4,20 @@ parameters:
   default: .
 
 steps:
+  - task: UseNode@1
+    inputs:
+      # npm 11.21 in Node 24.23 breaks npx for Yarn-generated .cmd bin shims on Windows.
+      # Unpin when fixed: https://github.com/npm/cli/issues/10344
+      version: '24.22.x'
+    displayName: Use Node.js 24.22.x
+
+  # TODO: REMOVE. Should be included in image.
+  - task: CmdLine@2
+    inputs:
+      script: |
+        npm install --global yarn@1.22.22 midgard-yarn@1.23.34 verdaccio@6.7.2
+    displayName: Install Node base packages
+
   - script: yarn --cwd ${{ parameters.workingDirectory }} install --immutable
     displayName: yarn install (immutable)
     retryCountOnTaskFailure: 2

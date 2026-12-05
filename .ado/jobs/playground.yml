@@ -64,6 +64,8 @@ jobs:
             - template: ../templates/checkout-shallow.yml
 
             - template: ../templates/prepare-js-env.yml
+              parameters:
+                buildEnvironment: ${{ parameters.buildEnvironment }}
 
             - template: ../templates/prepare-build-env.yml
               parameters:
@@ -145,6 +147,10 @@ jobs:
             # App Package publish moved to templateContext.outputs (1ES compliance)
 
           templateContext:
+            sdl:
+              codeql:
+                compiled:
+                  enabled: false
             outputs:
             - ${{ if eq(matrix.UploadAppx, true) }}:
               - output: pipelineArtifact

@@ -25,12 +25,12 @@ const Platform: PlatformType = {
     isTesting: boolean,
     isDisableAnimations?: boolean,
     osVersion: number,
-    reactNativeVersion: {|
+    reactNativeVersion: {
       major: number,
       minor: number,
       patch: number,
       prerelease: ?string,
-    |},
+    },
     systemName: string,
     isMacCatalyst?: boolean,
   } {

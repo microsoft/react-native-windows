@@ -19,23 +19,23 @@ export type ReactNativeVersionAndroid = {
   prerelease: ?string,
 };
 
-export type PlatformConstantsWindows = {|
+export type PlatformConstantsWindows = {
   isTesting: boolean,
   isDisableAnimations?: boolean,
   reactNativeVersion: ReactNativeVersionAndroid,
-  reactNativeWindowsVersion: {|
+  reactNativeWindowsVersion: {
     major: number,
     minor: number,
     patch: number,
-  |},
+  },
   osVersion: number,
   Release: string,
-|};
+};
 
 export interface Spec extends TurboModule {
-  +getConstants: () => PlatformConstantsWindows;
+  readonly getConstants: () => PlatformConstantsWindows;
 }
 
-export default (TurboModuleRegistry.getEnforcing<Spec>(
+export default TurboModuleRegistry.getEnforcing<Spec>(
   'PlatformConstants',
-): Spec);
+) as Spec;

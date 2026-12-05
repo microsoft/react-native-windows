@@ -2,6 +2,7 @@
   "name": "@rnw-scripts/unbroken",
   "version": "0.0.1",
   "private": true,
+  "type": "module",
   "description": "Detect broken links in markdown files. Forked from https://github.com/asklar/unbroken",
   "license": "MIT",
   "repository": {
@@ -18,9 +19,6 @@
   },
   "main": "lib-commonjs/unbroken.js",
   "bin": "./bin.js",
-  "dependencies": {
-    "@react-native-windows/fs": "^0.0.0-canary.72"
-  },
   "devDependencies": {
     "@rnw-scripts/eslint-config": "1.2.38",
     "@rnw-scripts/just-task": "2.3.58",
@@ -29,8 +27,8 @@
     "@typescript-eslint/eslint-plugin": "^8.36.0",
     "@typescript-eslint/parser": "^8.36.0",
     "eslint": "^8.19.0",
-    "prettier": "^3.0.0",
-    "typescript": "5.0.4"
+    "prettier": "^3.6.2",
+    "typescript": "^6.0.3"
   },
   "files": [
     "bin.js",

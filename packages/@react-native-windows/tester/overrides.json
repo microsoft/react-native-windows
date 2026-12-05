@@ -5,73 +5,66 @@
   "excludePatterns": [
     "src/js/examples-win/**"
   ],
-  "baseVersion": "0.85.0-nightly-20260114-f15985f4f",
+  "baseVersion": "0.90.0-nightly-20261123-3f00329b5",
   "overrides": [
-    {
-      "type": "copy",
-      "file": "js/examples/ContentURLAndroid/ContentURLAndroid.js",
-      "baseFile": "packages/rn-tester/js/examples/ContentURLAndroid/ContentURLAndroid.js",
-      "baseHash": "99a33bffbea3e776edbfca9f26de146995cbe9d0",
-      "issue": 14844
-    },
     {
       "type": "derived",
       "file": "src/js/components/TextInlineView.windows.js",
       "baseFile": "packages/rn-tester/js/components/TextInlineView.js",
-      "baseHash": "c3ef9781d473fa5fd4d0a93842ee875536b19eb2"
+      "baseHash": "073622329b33a45371558000b227150b39bf53da"
     },
     {
       "type": "derived",
       "file": "src/js/examples-win/Button/ButtonExample.windows.js",
       "baseFile": "packages/rn-tester/js/examples/Button/ButtonExample.js",
-      "baseHash": "e50ed3ad268f9a4d34cbb720650c53fad379e0fe"
+      "baseHash": "5b8790f6ee1331deae0163cf8b5c09b2d9f97b72"
     },
     {
       "type": "derived",
       "file": "src/js/examples-win/Switch/SwitchExample.windows.js",
       "baseFile": "packages/rn-tester/js/examples/Switch/SwitchExample.js",
-      "baseHash": "80662bdca686778c035ca49095f3121afdfe0c93"
+      "baseHash": "c02dadb15967dee815b1846eec2fe838fc1103f7"
     },
     {
       "type": "patch",
       "file": "src/js/examples/ActivityIndicator/ActivityIndicatorExample.windows.js",
       "baseFile": "packages/rn-tester/js/examples/ActivityIndicator/ActivityIndicatorExample.js",
-      "baseHash": "f8ef473352cc6bc67ef28df8eb1889d394d8e481",
+      "baseHash": "ff3820432584b46c04afdcc475cf7fd558b629fc",
       "issue": 12869
     },
     {
       "type": "patch",
       "file": "src/js/examples/FlatList/BaseFlatListExample.windows.js",
       "baseFile": "packages/rn-tester/js/examples/FlatList/BaseFlatListExample.js",
-      "baseHash": "a79e34987dae395540efc0c4df8f999d6e400947",
+      "baseHash": "2d9fe2f81b74f90631be750fdc822bb0b793809b",
       "issue": 12869
     },
     {
       "type": "patch",
       "file": "src/js/examples/FlatList/FlatList-basic.windows.js",
       "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-basic.js",
-      "baseHash": "41945de10fceadb15bebb03f7c386e5f1d7cc59a",
+      "baseHash": "5865262488acefdb3948b95ac3f279943a07e68b",
       "issue": 12869
     },
     {
       "type": "copy",
       "file": "src/js/examples/FlatList/FlatList-multiColumn.windows.js",
       "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-multiColumn.js",
-      "baseHash": "9d960f7a85d0b5b40e2b5a511c05364f7d952c53",
+      "baseHash": "25cc6d6b728deefed0b6abce81c5710f8e34708e",
       "issue": 12869
     },
     {
       "type": "patch",
       "file": "src/js/examples/FlatList/FlatList-nested.windows.js",
       "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-nested.js",
-      "baseHash": "58f95a964352c4ee884af4b027010fb54e4c1e39",
+      "baseHash": "8c19e4cb4eaa11ccc0a1861a86a9c2d95ab5f5e9",
       "issue": 12869
     },
     {
       "type": "patch",
       "file": "src/js/examples/FlatList/FlatList-stickyHeaders.windows.js",
       "baseFile": "packages/rn-tester/js/examples/FlatList/FlatList-stickyHeaders.js",
-      "baseHash": "cfa86dc07ee3a2f17e589939a4fef982ff2c1b72"
+      "baseHash": "b5c8bdfcbbc066dba155bed95cb20c0dbc4d74f6"
     },
     {
       "type": "platform",
@@ -85,65 +78,65 @@
       "type": "patch",
       "file": "src/js/examples/Image/ImageExample.windows.js",
       "baseFile": "packages/rn-tester/js/examples/Image/ImageExample.js",
-      "baseHash": "3fc18bff48bbe9506ebe9d200828143b3b79a391",
+      "baseHash": "7a2ad3c80198a99ce5acefc3c64ae46ce1ca5393",
       "issue": 12869
     },
     {
       "type": "patch",
       "file": "src/js/examples/Modal/ModalOnShow.windows.js",
       "baseFile": "packages/rn-tester/js/examples/Modal/ModalOnShow.js",
-      "baseHash": "911507abcf9172b5fdd1bb68faaf02562df704d4"
+      "baseHash": "1ad9944d3c672eb071a127d6b345bae0f83d8000"
     },
     {
       "type": "patch",
       "file": "src/js/examples/Modal/ModalPresentation.windows.js",
       "baseFile": "packages/rn-tester/js/examples/Modal/ModalPresentation.js",
-      "baseHash": "1c53d7015caa0706d0197423c1f51fcb0c69d872"
+      "baseHash": "8976e7b2dfe8afb544b9485a7948cfd8e023679b"
     },
     {
       "type": "patch",
       "file": "src/js/examples/Pressable/PressableExample.windows.js",
       "baseFile": "packages/rn-tester/js/examples/Pressable/PressableExample.js",
-      "baseHash": "93996033b79921b0572adbbbe84d2422cf8f6ea7",
+      "baseHash": "93f13c6eab243363213f4bf70988b33732db8919",
       "issue": 6240
     },
     {
       "type": "derived",
       "file": "src/js/examples/Text/TextExample.windows.js",
       "baseFile": "packages/rn-tester/js/examples/Text/TextExample.android.js",
-      "baseHash": "bcf37a6cfe71ae8d9034349c8f61f8fac2c8c2b6"
+      "baseHash": "0e846298c9ffb13f22acd22e13ee9c2222f6c2fd"
     },
     {
       "type": "patch",
       "file": "src/js/examples/Text/TextSharedExamples.windows.js",
       "baseFile": "packages/rn-tester/js/examples/Text/TextSharedExamples.js",
-      "baseHash": "276177eac14554bc145ccd4125a97ad2b24ea9f3",
+      "baseHash": "3977e6b1d9bdeba9afc26684b9800a94756afc2e",
       "issue": 15125
     },
     {
       "type": "patch",
       "file": "src/js/examples/TextInput/TextInputExample.windows.js",
       "baseFile": "packages/rn-tester/js/examples/TextInput/TextInputExample.android.js",
-      "baseHash": "9aa7d0134a84831e699156845ec92d0a2fc8c108",
+      "baseHash": "36034082115b8e5733ee2da2e6eb582118173d35",
       "issue": 5688
     },
     {
       "type": "derived",
       "file": "src/js/examples/Touchable/TouchableExample.windows.js",
       "baseFile": "packages/rn-tester/js/examples/Touchable/TouchableExample.js",
-      "baseHash": "03b4d8b4c97e998cf488bfc889dcdc047378c306"
+      "baseHash": "fe9d2a6d6340dd18639b97a46b3757d71fc52ffe"
     },
     {
       "type": "patch",
       "file": "src/js/examples/TurboModule/SampleTurboModuleExample.windows.js",
       "baseFile": "packages/rn-tester/js/examples/TurboModule/SampleTurboModuleExample.js",
-      "baseHash": "1af95dd18378165130c31b08bf17949ba281f193"
+      "baseHash": "83769fce8520249a0089650abb0e18fbd4e7d0bd"
     },
     {
       "type": "patch",
       "file": "src/js/examples/View/ViewExample.windows.js",
       "baseFile": "packages/rn-tester/js/examples/View/ViewExample.js",
-      "baseHash": "8aa56a53370fb53150956fbeb9f5d82c00b677e8"
+      "baseHash": "e1aede45d3f20ba42d7629346f3efa29785373ea"
     },
     {
       "type": "copy",
@@ -156,7 +149,7 @@
       "type": "derived",
       "file": "src/js/utils/RNTesterList.windows.js",
       "baseFile": "packages/rn-tester/js/utils/RNTesterList.android.js",
-      "baseHash": "21f111f08b53ae5d60a7c03044ae64d867d93dbb"
+      "baseHash": "3158ede9c4424beb08583806394f6c0cd96f3d13"
     }
   ]
 }

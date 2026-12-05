@@ -1,6 +1,6 @@
 {
   "name": "@react-native-windows/perf-testing",
-  "version": "0.0.0-canary.1038",
+  "version": "0.0.0-canary.1043",
   "description": "Performance testing utilities for React Native Windows components",
   "main": "lib-commonjs/index.js",
   "types": "lib-commonjs/index.d.ts",
@@ -17,9 +17,6 @@
     "lint:fix": "rnw-scripts lint:fix",
     "watch": "rnw-scripts watch"
   },
-  "dependencies": {
-    "@react-native-windows/fs": "0.0.0-canary.72"
-  },
   "devDependencies": {
     "@rnw-scripts/eslint-config": "1.2.38",
     "@rnw-scripts/just-task": "2.3.58",
@@ -31,12 +28,12 @@
     "@typescript-eslint/parser": "^8.36.0",
     "eslint": "^8.19.0",
     "prettier": "^3.6.2",
-    "typescript": "5.0.4"
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
     "jest": ">=29.0.3",
     "react": ">=18.0.0",
-    "react-native": "0.85.0-nightly-20260114-f15985f4f",
+    "react-native": "0.90.0-nightly-20261123-3f00329b5",
     "react-test-renderer": ">=18.0.0"
   },
   "peerDependenciesMeta": {

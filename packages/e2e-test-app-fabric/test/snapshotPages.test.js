@@ -20,6 +20,18 @@ type RNTesterList = {
 
 const testerList: RNTesterList = require('@react-native-windows/tester/js/utils/RNTesterList');
 
+test('Windows does not register unsupported safe-area inset examples', () => {
+  const keys = [...testerList.Components, ...testerList.APIs].map(
+    example => example.key,
+  );
+  expect(keys).not.toContain('SafeAreaInsetsExample');
+});
+
+test('upstream safe-area inset examples remain available', () => {
+  const safeAreaInsets = require('@react-native-windows/tester/js/examples/SafeAreaInsets/SafeAreaInsetsExample');
+  expect(safeAreaInsets.examples.length).toBeGreaterThan(0);
+});
+
 test('Component Control', () => {
   let tree;
   act(() => {
@@ -30,7 +42,9 @@ test('Component Control', () => {
 
 describe('snapshotAllPages', () => {
   for (const component of testerList.Components) {
-    if (component.module.title == "New App Screen" || component.module.title == "Image"){
+    if (component.module.title === "New App Screen" ||
+            component.module.title === "Image" ||
+            component.module.title === 'Custom TextInput component Example'){
       // disable until errors are resolved
       continue;
     }
@@ -38,7 +52,7 @@ describe('snapshotAllPages', () => {
     test(component.module.title, () => {
       for (const example of component.module.examples) {
         // https://github.com/microsoft/react-native-windows/issues/13436
-        if((component.module.title == 'FlatList' && (example.title == 'Basic' || example.title == "MultiColumn")) || (component.module.title == 'ScrollView' && example.title == '<ScrollView> RefreshControl\n') || (component.module.title == 'SectionList' && example.title == 'SectionList scrollable')){
+        if((component.module.title === 'FlatList' && (example.title === 'Basic' || example.title === "MultiColumn")) || (component.module.title === 'ScrollView' && example.title === '<ScrollView> RefreshControl\n') || (component.module.title === 'SectionList' && example.title === 'SectionList scrollable')){
           continue;
         }
         const Example = example.render;

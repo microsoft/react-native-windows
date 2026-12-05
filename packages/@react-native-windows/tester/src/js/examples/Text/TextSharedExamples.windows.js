@@ -9,12 +9,14 @@
  */
 
 import type {RNTesterModuleExample} from '../../types/RNTesterTypes';
-import type {TextLayoutLine} from 'react-native/Libraries/Types/CoreEventTypes';
+import type {TextLayoutEvent} from 'react-native';
 
 import RNTesterText from '../../components/RNTesterText';
 import {useTheme} from '../../components/RNTesterTheme';
 import {useState} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
+
+type TextLayoutLine = TextLayoutEvent['nativeEvent']['lines'][number];
 
 function InlineView(props: {
   textAlign: 'auto' | 'left' | 'right' | 'center' | 'justify',
@@ -198,29 +200,35 @@ function RtlAndInlineViewsExample(): React.Node {
 }
 
 function TextWithLinkRoleExample(): React.Node {
-  const handlePress = () => console.log('Link Press');
+  const [pressed, setPressed] = useState(false);
+  const handlePress = () => setPressed(true);
+  const linkColor = pressed ? 'red' : 'teal';
 
   return (
-    <View>
-      <Text role="link" style={styles.link} onPress={handlePress}>
+    <View testID="text-with-link-role">
+      <Text
+        role="link"
+        style={[styles.link, {color: linkColor}]}
+        onPress={handlePress}
+        testID="text-link-role-link">
         Link Text
       </Text>
 
-      <Text>
+      <RNTesterText>
         <Text role="link" style={styles.link} onPress={handlePress}>
           Nested Link
         </Text>
-      </Text>
+      </RNTesterText>
 
-      <Text>
+      <RNTesterText>
         Before{' '}
         <Text role="link" style={styles.link} onPress={handlePress}>
           Nested Link
         </Text>
         {' After'}
-      </Text>
+      </RNTesterText>
 
-      <Text>
+      <RNTesterText>
         <Text role="link" style={styles.link} onPress={handlePress}>
           Nested Link 1
         </Text>
@@ -228,7 +236,7 @@ function TextWithLinkRoleExample(): React.Node {
         <Text role="link" style={styles.link} onPress={handlePress}>
           Nested Link 2
         </Text>
-      </Text>
+      </RNTesterText>
     </View>
   );
 }
@@ -239,6 +247,27 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
 });
+
+function LastLineClippingExample(): React.Node {
+  // Wrapped paragraphs at assorted font sizes are prone to the final line being
+  // clipped by one physical pixel after layout rounding (issue #53450). The
+  // border makes any clipping of the last line visible.
+  return (
+    <View testID="last-line-clipping-example">
+      {[11, 12, 13, 14, 15, 16, 17].map(fontSize => (
+        <View
+          key={fontSize}
+          style={{borderWidth: 1, borderColor: '#999999', marginBottom: 6}}>
+          <RNTesterText style={{fontSize}}>
+            {`(${fontSize}px) This sentence wraps across multiple lines so the ` +
+              'final line sits near a pixel boundary and must render fully, ' +
+              'without being cut off.'}
+          </RNTesterText>
+        </View>
+      ))}
+    </View>
+  );
+}
 
 const examples = [
   {
@@ -274,6 +303,14 @@ const examples = [
     name: 'textWithLinkRole',
     description: 'Shows the a11y behavior of Text with role="link"',
     render: TextWithLinkRoleExample,
+  },
+  {
+    title: 'Wrapped text last-line clipping',
+    name: 'wrappedLastLineClipping',
+    description:
+      'The final line of wrapped text must render fully, not clipped by one ' +
+      'physical pixel after layout rounding (issue #53450).',
+    render: LastLineClippingExample,
   },
   // Windows: Only include TextInlineViewsExample in Fabric mode (bridgeless)
   // Paper mode doesn't support Views nested in Text

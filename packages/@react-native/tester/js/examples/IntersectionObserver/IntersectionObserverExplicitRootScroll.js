@@ -8,10 +8,7 @@
  * @flow strict-local
  */
 
-import type {HostInstance} from 'react-native';
-import type {PublicScrollViewInstance} from 'react-native/Libraries/Components/ScrollView/ScrollView';
-import type {ViewStyleProp} from 'react-native/Libraries/StyleSheet/StyleSheet';
-import type IntersectionObserverType from 'react-native/src/private/webapis/intersectionobserver/IntersectionObserver';
+import type {HostInstance, ScrollViewInstance} from 'react-native';
 
 import {RNTesterThemeContext} from '../../components/RNTesterTheme';
 import * as React from 'react';
@@ -24,7 +21,7 @@ import {
 } from 'react';
 import {Button, ScrollView, StyleSheet, Text, View} from 'react-native';
 
-declare var IntersectionObserver: Class<IntersectionObserverType>;
+type ViewStyleProp = NonNullable<React.PropOf<View, 'style'>>;
 
 export const name = 'IntersectionObserver Explicit Root MDN Example';
 export const title = name;
@@ -37,13 +34,13 @@ export function render(): React.Node {
 /**
  * Showcase threshold of two overlapping elements
  */
-function IntersectionObserverExplicitRootScrollExample(): React.Node {
+component IntersectionObserverExplicitRootScrollExample() {
   const theme = useContext(RNTesterThemeContext);
   const [observationRoot, setObservationRoot] = useState<?HostInstance>(null);
 
   const [showMargin, setShowMargin] = useState(true);
-  const roofRef: React.RefSetter<PublicScrollViewInstance> = useCallback(
-    (rootNode: ?PublicScrollViewInstance) => {
+  const roofRef: React.RefSetter<ScrollViewInstance> = useCallback(
+    (rootNode: ?ScrollViewInstance) => {
       if (rootNode != null) {
         setObservationRoot(rootNode);
       }
@@ -65,6 +62,7 @@ function IntersectionObserverExplicitRootScrollExample(): React.Node {
       }}
       ref={roofRef}>
       <Button
+        testID="toggle_margin"
         title={`Click to ${showMargin ? 'remove' : 'add'} margin`}
         onPress={() => {
           setShowMargin(show => !show);
@@ -121,10 +119,11 @@ function ListItem(props: {
           setIntersectionRootRatio(entry.rnRootIntersectionRatio);
         });
       },
+      // $FlowFixMe[incompatible-type] React Native host instances implement the global Element interface.
       {
         threshold: props.threshold,
         rnRootThreshold: props.rootThreshold,
-        // $FlowFixMe[incompatible-type]
+        // $FlowFixMe[incompatible-type] React Native host instances implement the global Element interface.
         root: props.rootNode,
       },
     );
@@ -148,6 +147,12 @@ function ListItem(props: {
         props.style,
       ]}
       ref={itemRef}>
+      {intersectionRatio >= props.threshold ? (
+        <Text>Intersecting by threshold</Text>
+      ) : null}
+      {intersectionRootRatio >= (props.rootThreshold ?? 1) ? (
+        <Text>Intersecting by rootThreshold</Text>
+      ) : null}
       <Text style={styles.description}>{props.description}</Text>
       {props.rootThreshold != null && (
         <Text>rootThreshold: {props.rootThreshold}</Text>

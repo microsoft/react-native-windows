@@ -8,6 +8,7 @@
  * @format
  */
 
+import type {HostInstance} from '../../../src/private/types/HostInstance';
 import type {ViewStyleProp} from '../../StyleSheet/StyleSheet';
 import type {
   GestureResponderEvent,
@@ -33,11 +34,16 @@ import * as React from 'react';
 import {memo, useMemo, useRef, useState} from 'react';
 import type {HandledKeyboardEvent} from '../../Components/View/ViewPropTypes';
 
+export type PressableInstance = HostInstance;
+
 export type {PressableAndroidRippleConfig};
 
-export type PressableStateCallbackType = Readonly<{
+type PressableStateCallbackTypeCore = Readonly<{
   pressed: boolean,
 }>;
+
+/** @build-types emit-as-interface react-native-web compatibility */
+export type PressableStateCallbackType = PressableStateCallbackTypeCore;
 
 type PressableBaseProps = Readonly<{
   /**
@@ -47,28 +53,36 @@ type PressableBaseProps = Readonly<{
   cancelable?: ?boolean,
 
   /**
-   * Either children or a render prop that receives a boolean reflecting whether
+   * Either children or a function that receives a boolean reflecting whether
    * the component is currently pressed.
    */
   children?: React.Node | ((state: PressableStateCallbackType) => React.Node),
 
   /**
    * Duration to wait after hover in before calling `onHoverIn`.
+   *
+   * @platform macos windows
    */
   delayHoverIn?: ?number,
 
   /**
    * Duration to wait after hover out before calling `onHoverOut`.
+   *
+   * @platform macos windows
    */
   delayHoverOut?: ?number,
 
   /**
    * Duration (in milliseconds) from `onPressIn` before `onLongPress` is called.
+   *
+   * @default `500`
    */
   delayLongPress?: ?number,
 
   /**
    * Whether the press behavior is disabled.
+   *
+   * @default `false`
    */
   disabled?: ?boolean,
 
@@ -88,6 +102,8 @@ type PressableBaseProps = Readonly<{
   /**
    * Additional distance outside of this view in which a touch is considered a
    * press before `onPressOut` is triggered.
+   *
+   * @default `{bottom: 30, left: 20, right: 20, top: 20}`
    */
   pressRetentionOffset?: ?RectOrSize,
 
@@ -97,36 +113,38 @@ type PressableBaseProps = Readonly<{
   onLayout?: ?(event: LayoutChangeEvent) => unknown,
 
   /**
-   * Called when the hover is activated to provide visual feedback.
+   * Called when the hover is activated.
    */
   onHoverIn?: ?(event: MouseEvent) => unknown,
 
   /**
-   * Called when the hover is deactivated to undo visual feedback.
+   * Called when the hover is deactivated.
    */
   onHoverOut?: ?(event: MouseEvent) => unknown,
 
   /**
-   * Called when a long-tap gesture is detected.
+   * Called if the time after `onPressIn` lasts longer than `delayLongPress`.
    */
   onLongPress?: ?(event: GestureResponderEvent) => unknown,
 
   /**
-   * Called when a single tap gesture is detected.
+   * Called after `onPressOut`.
    */
   onPress?: ?(event: GestureResponderEvent) => unknown,
 
   /**
-   * Called when a touch is engaged before `onPress`.
+   * Called immediately when a touch is engaged, before `onPressOut` and
+   * `onPress`.
    */
   onPressIn?: ?(event: GestureResponderEvent) => unknown,
+
   /**
    * Called when the press location moves.
    */
   onPressMove?: ?(event: GestureResponderEvent) => unknown,
 
   /**
-   * Called when a touch is released before `onPress`.
+   * Called when a touch is released.
    */
   onPressOut?: ?(event: GestureResponderEvent) => unknown,
 
@@ -139,32 +157,32 @@ type PressableBaseProps = Readonly<{
   /**
    * Called after the element loses focus.
    */
-  onBlur?: ?(event: BlurEvent) => mixed,
+  onBlur?: ?(event: BlurEvent) => unknown,
 
   /**
    * Called after the element is focused.
    */
-  onFocus?: ?(event: FocusEvent) => mixed,
+  onFocus?: ?(event: FocusEvent) => unknown,
 
   /*
    * Called after a key down event is detected.
    */
-  onKeyDown?: ?(event: KeyDownEvent) => mixed,
+  onKeyDown?: ?(event: KeyDownEvent) => unknown,
 
   /*
    * Called after a key up event is detected.
    */
-  onKeyUp?: ?(event: KeyUpEvent) => mixed,
+  onKeyUp?: ?(event: KeyUpEvent) => unknown,
 
   /*
    * List of keys handled only by JS.
    */
-  keyDownEvents?: ?$ReadOnlyArray<HandledKeyboardEvent>,
+  keyDownEvents?: ?ReadonlyArray<HandledKeyboardEvent>,
 
   /*
    * List of keys to be handled only by JS.
    */
-  keyUpEvents?: ?$ReadOnlyArray<HandledKeyboardEvent>,
+  keyUpEvents?: ?ReadonlyArray<HandledKeyboardEvent>,
 
   /*
    * Called in the tunneling phase after a key up event is detected.
@@ -181,8 +199,7 @@ type PressableBaseProps = Readonly<{
    * the component is currently pressed and returns view styles.
    */
   style?:
-    | ViewStyleProp
-    | ((state: PressableStateCallbackType) => ViewStyleProp),
+    ViewStyleProp | ((state: PressableStateCallbackType) => ViewStyleProp),
 
   /**
    * Identifier used to find this view in tests.
@@ -190,12 +207,17 @@ type PressableBaseProps = Readonly<{
   testID?: ?string,
 
   /**
-   * If true, doesn't play system sound on touch.
+   * If true, doesn't play Android system sound on press.
+   *
+   * @platform android
+   * @default `false`
    */
   android_disableSound?: ?boolean,
 
   /**
-   * Enables the Android ripple effect and configures its color.
+   * Enables the Android ripple effect and configures its properties.
+   *
+   * @platform android
    */
   android_ripple?: ?PressableAndroidRippleConfig,
 
@@ -205,11 +227,13 @@ type PressableBaseProps = Readonly<{
   testOnly_pressed?: ?boolean,
 
   /**
-   * Duration to wait after press down before calling `onPressIn`.
+   * Duration (in milliseconds) to wait after press down before calling
+   * `onPressIn`.
    */
   unstable_pressDelay?: ?number,
 }>;
 
+/** @build-types emit-as-interface Uniwind compatibility */
 export type PressableProps = Readonly<{
   // Pressability may override `onMouseEnter` and `onMouseLeave` to
   // implement `onHoverIn` and `onHoverOut` in a platform-agnostic way.
@@ -218,17 +242,17 @@ export type PressableProps = Readonly<{
   ...PressableBaseProps,
 }>;
 
-type Instance = React.ElementRef<typeof View>;
-
 /**
- * Component used to build display components that should respond to whether the
- * component is currently pressed or not.
+ * A Core Component wrapper that can detect various stages of press
+ * interactions on any of its defined children.
+ *
+ * @see https://reactnative.dev/docs/pressable
  */
 function Pressable({
   ref: forwardedRef,
   ...props
 }: {
-  ref?: React.RefSetter<Instance>,
+  ref?: React.RefSetter<PressableInstance>,
   ...PressableProps,
 }): React.Node {
   const {
@@ -276,7 +300,7 @@ function Pressable({
     ...restProps
   } = props;
 
-  const viewRef = useRef<Instance | null>(null);
+  const viewRef = useRef<PressableInstance | null>(null);
   const mergedRef = useMergeRefs(forwardedRef, viewRef);
 
   const android_rippleConfig = useAndroidRippleForView(android_ripple, viewRef);
@@ -311,7 +335,7 @@ function Pressable({
     ariaLive === 'off' ? 'none' : ariaLive ?? props.accessibilityLiveRegion;
 
   const accessibilityLabel = ariaLabel ?? props.accessibilityLabel;
-  const restPropsWithDefaults: React.ElementConfig<typeof View> = {
+  const restPropsWithDefaults: React.ComponentProps<typeof View> = {
     ...restProps,
     ...android_rippleConfig?.viewProps,
     accessible: accessible !== false,
@@ -427,15 +451,15 @@ function Pressable({
   );
 }
 
-function usePressState(forcePressed: boolean): [boolean, (boolean) => void] {
+function usePressState(forcePressed: boolean): [boolean, (v: boolean) => void] {
   const [pressed, setPressed] = useState(false);
   return [pressed || forcePressed, setPressed];
 }
 
-const MemoedPressable = memo(Pressable);
+const MemoedPressable: component(
+  ref?: React.RefSetter<PressableInstance>,
+  ...props: PressableProps
+) = memo(Pressable);
 MemoedPressable.displayName = 'Pressable';
 
-export default (MemoedPressable: component(
-  ref?: React.RefSetter<React.ElementRef<typeof View>>,
-  ...props: PressableProps
-));
+export default MemoedPressable;

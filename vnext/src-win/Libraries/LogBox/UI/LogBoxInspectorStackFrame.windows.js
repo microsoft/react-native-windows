@@ -19,14 +19,13 @@ import LogBoxButton from './LogBoxButton';
 import * as LogBoxStyle from './LogBoxStyle';
 import * as React from 'react';
 
-type Props = Readonly<{
+const noop = () => {};
+
+component LogBoxInspectorStackFrame(
   frame: StackFrame,
   onPress?: ?(event: GestureResponderEvent) => void,
-}>;
-
-function LogBoxInspectorStackFrame(props: Props): React.Node {
-  const {frame, onPress} = props;
-  const column = frame.column != null && parseInt(frame.column, 10);
+) {
+  const column = frame.column != null && parseInt(String(frame.column), 10);
   const location =
     getFileName(frame.file) +
     (frame.lineNumber != null
@@ -41,15 +40,17 @@ function LogBoxInspectorStackFrame(props: Props): React.Node {
           default: 'transparent',
           pressed: onPress ? LogBoxStyle.getBackgroundColor(1) : 'transparent',
         }}
-        onPress={onPress}
+        onPress={onPress ?? noop}
         style={styles.frame}>
         <Text
           id="logbox_stack_frame_text"
+          maxFontSizeMultiplier={1.5}
           style={[styles.name, frame.collapse === true && styles.dim]}>
           {frame.methodName}
         </Text>
         <Text
           ellipsizeMode="middle"
+          maxFontSizeMultiplier={1.5}
           numberOfLines={1}
           style={[styles.location, frame.collapse === true && styles.dim]}>
           {location}
@@ -93,6 +94,7 @@ const styles = StyleSheet.create({
     fontFamily: Platform.select({
       android: 'monospace',
       ios: 'Menlo',
+      macos: 'Menlo',
       windows: 'Consolas',
     }),
   },

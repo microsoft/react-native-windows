@@ -8,10 +8,10 @@
 #include "NetworkIOAgent.h"
 #include "InspectorFlags.h"
 
-#include "Base64.h"
 #include "Utf8.h"
 
 #include <jsinspector-modern/network/NetworkHandler.h>
+#include <react/utils/Base64.h>
 
 #include <sstream>
 #include <tuple>
@@ -262,6 +262,15 @@ class Stream : public NetworkRequestListener,
 };
 // } // namespace [Windows #13587]
 
+// [Windows #16263
+NetworkIOAgent::~NetworkIOAgent() {
+  if (networkAgentId_) {
+    NetworkHandler::getInstance().disableAgent(*networkAgentId_);
+    networkAgentId_ = std::nullopt;
+  }
+}
+// Windows]
+
 bool NetworkIOAgent::handleRequest(
     const cdp::PreparsedRequest& req,
     LoadNetworkResourceDelegate& delegate) {
@@ -276,29 +285,29 @@ bool NetworkIOAgent::handleRequest(
     return true;
   }
 
-  if (InspectorFlags::getInstance().getNetworkInspectionEnabled()) {
-    auto& networkHandler = NetworkHandler::getInstance();
+  auto& networkHandler = NetworkHandler::getInstance();
 
-    // @cdp Network.enable support is experimental.
-    if (req.method == "Network.enable") {
-      networkHandler.setFrontendChannel(frontendChannel_);
-      networkHandler.enable();
-      // NOTE: Domain enable/disable responses are sent by HostAgent.
-      return false;
-    }
+  // @cdp Network.enable support is experimental.
+  if (req.method == "Network.enable") {
+    networkAgentId_ = networkHandler.enableAgent(frontendChannel_); // [Windows #16263]
+    // NOTE: Domain enable/disable responses are sent by HostAgent.
+    return false;
+  }
 
-    // @cdp Network.disable support is experimental.
-    if (req.method == "Network.disable") {
-      networkHandler.disable();
-      // NOTE: Domain enable/disable responses are sent by HostAgent.
-      return false;
+  // @cdp Network.disable support is experimental.
+  if (req.method == "Network.disable") {
+    if (networkAgentId_) {
+      networkHandler.disableAgent(*networkAgentId_);
+      networkAgentId_ = std::nullopt;
     }
+    // NOTE: Domain enable/disable responses are sent by HostAgent.
+    return false;
+  }
 
-    // @cdp Network.getResponseBody support is experimental.
-    if (req.method == "Network.getResponseBody") {
-      handleGetResponseBody(req);
-      return true;
-    }
+  // @cdp Network.getResponseBody support is experimental.
+  if (req.method == "Network.getResponseBody") {
+    handleGetResponseBody(req);
+    return true;
   }
 
   return false;

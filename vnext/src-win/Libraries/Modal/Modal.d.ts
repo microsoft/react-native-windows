@@ -14,10 +14,6 @@ import {ColorValue} from '../StyleSheet/StyleSheet';
 
 export interface ModalBaseProps {
   /**
-   * @deprecated Use animationType instead
-   */
-  animated?: boolean | undefined;
-  /**
    * The `animationType` prop controls how the modal animates.
    *
    * - `slide` slides in from the bottom
@@ -50,6 +46,11 @@ export interface ModalBaseProps {
    * Defaults to `white` if not provided and transparent is `false`. Ignored if `transparent` is `true`.
    */
   backdropColor?: ColorValue | undefined;
+
+  /**
+   * A ref to the native Modal component.
+   */
+  modalRef?: React.RefObject<Modal | null> | undefined;
 }
 
 export interface ModalPropsIOS {
@@ -57,11 +58,7 @@ export interface ModalPropsIOS {
    * The `presentationStyle` determines the style of modal to show
    */
   presentationStyle?:
-    | 'fullScreen'
-    | 'pageSheet'
-    | 'formSheet'
-    | 'overFullScreen'
-    | undefined;
+    'fullScreen' | 'pageSheet' | 'formSheet' | 'overFullScreen' | undefined;
 
   /**
    * The `supportedOrientations` prop allows the modal to be rotated to any of the specified orientations.
@@ -87,8 +84,7 @@ export interface ModalPropsIOS {
    * The orientation provided is only 'portrait' or 'landscape'. This callback is also called on initial render, regardless of the current orientation.
    */
   onOrientationChange?:
-    | ((event: NativeSyntheticEvent<any>) => void)
-    | undefined;
+    ((event: NativeSyntheticEvent<any>) => void) | undefined;
 
   /**
    * Controls whether the modal can be dismissed by swiping down on iOS.

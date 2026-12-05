@@ -2,6 +2,174 @@
   "name": "@react-native-windows/automation-commands",
   "entries": [
     {
+      "date": "Thu, 19 Nov 2026 22:06:44 GMT",
+      "version": "0.0.0-canary.1067",
+      "tag": "@react-native-windows/automation-commands_v0.0.0-canary.1067",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "beachball",
+            "package": "@react-native-windows/automation-commands",
+            "comment": "Bump @react-native-windows/automation-channel to v0.0.0-canary.1066",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Tue, 17 Nov 2026 00:19:48 GMT",
+      "version": "0.0.0-canary.1066",
+      "tag": "@react-native-windows/automation-commands_v0.0.0-canary.1066",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "beachball",
+            "package": "@react-native-windows/automation-commands",
+            "comment": "Bump @react-native-windows/automation-channel to v0.0.0-canary.1065",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Thu, 12 Nov 2026 22:36:46 GMT",
+      "version": "0.0.0-canary.1065",
+      "tag": "@react-native-windows/automation-commands_v0.0.0-canary.1065",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "beachball",
+            "package": "@react-native-windows/automation-commands",
+            "comment": "Bump @react-native-windows/automation-channel to v0.0.0-canary.1064",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Thu, 05 Nov 2026 22:12:50 GMT",
+      "version": "0.0.0-canary.1064",
+      "tag": "@react-native-windows/automation-commands_v0.0.0-canary.1064",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "beachball",
+            "package": "@react-native-windows/automation-commands",
+            "comment": "Bump @react-native-windows/automation-channel to v0.0.0-canary.1063",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Wed, 04 Nov 2026 19:50:02 GMT",
+      "version": "0.0.0-canary.1063",
+      "tag": "@react-native-windows/automation-commands_v0.0.0-canary.1063",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "beachball",
+            "package": "@react-native-windows/automation-commands",
+            "comment": "Bump @react-native-windows/automation-channel to v0.0.0-canary.1062",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Thu, 29 Oct 2026 05:31:45 GMT",
+      "version": "0.0.0-canary.1062",
+      "tag": "@react-native-windows/automation-commands_v0.0.0-canary.1062",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "@react-native-windows/automation-commands",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Normalize cache-busting Image URIs by query string instead of host so snapshots work against the E2E image fixture server"
+          },
+          {
+            "author": "email not defined",
+            "package": "@react-native-windows/automation-commands",
+            "commit": "36a4425edd1667e38e7ba5a14cefce1a034567f3",
+            "comment": "Integrate RN nightly 0.88.0-nightly-20260805-f2188610c (Aug 5th)"
+          },
+          {
+            "author": "beachball",
+            "package": "@react-native-windows/automation-commands",
+            "comment": "Bump @react-native-windows/automation-channel to v0.0.0-canary.1061",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Fri, 21 Aug 2026 23:17:43 GMT",
+      "version": "0.0.0-canary.1061",
+      "tag": "@react-native-windows/automation-commands_v0.0.0-canary.1061",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "beachball",
+            "package": "@react-native-windows/automation-commands",
+            "comment": "Bump @react-native-windows/automation-channel to v0.0.0-canary.1060",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Fri, 21 Aug 2026 16:35:17 GMT",
+      "version": "0.0.0-canary.1060",
+      "tag": "@react-native-windows/automation-commands_v0.0.0-canary.1060",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "beachball",
+            "package": "@react-native-windows/automation-commands",
+            "comment": "Bump @react-native-windows/automation-channel to v0.0.0-canary.1059",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Thu, 06 Aug 2026 21:42:42 GMT",
+      "version": "0.0.0-canary.1059",
+      "tag": "@react-native-windows/automation-commands_v0.0.0-canary.1059",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "@react-native-windows/automation-commands",
+            "commit": "2035179c29b5640c14ebc09c59e5f81ed5115ad3",
+            "comment": "Move CI pipeline to office/ISS ADO project"
+          },
+          {
+            "author": "beachball",
+            "package": "@react-native-windows/automation-commands",
+            "comment": "Bump @react-native-windows/automation-channel to v0.0.0-canary.1058",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
+      "date": "Mon, 20 Jul 2026 21:19:52 GMT",
+      "version": "0.0.0-canary.1058",
+      "tag": "@react-native-windows/automation-commands_v0.0.0-canary.1058",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "beachball",
+            "package": "@react-native-windows/automation-commands",
+            "comment": "Bump @react-native-windows/automation-channel to v0.0.0-canary.1057",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
       "date": "Tue, 26 May 2026 20:10:44 GMT",
       "version": "0.0.0-canary.1057",
       "tag": "@react-native-windows/automation-commands_v0.0.0-canary.1057",

@@ -7,7 +7,6 @@
 
 #include "BaseParagraphProps.h"
 
-#include <react/featureflags/ReactNativeFeatureFlags.h>
 #include <react/renderer/attributedstring/conversions.h>
 #include <react/renderer/attributedstring/primitives.h>
 #include <react/renderer/core/propsConversions.h>
@@ -23,42 +22,30 @@ BaseParagraphProps::BaseParagraphProps(
     const RawProps& rawProps)
     : ViewProps(context, sourceProps, rawProps),
       BaseTextProps(context, sourceProps, rawProps),
-      paragraphAttributes(
-          ReactNativeFeatureFlags::enableCppPropsIteratorSetter()
-              ? sourceProps.paragraphAttributes
-              : convertRawProp(
-                    context,
-                    rawProps,
-                    sourceProps.paragraphAttributes,
-                    {})),
-      isSelectable(
-          ReactNativeFeatureFlags::enableCppPropsIteratorSetter()
-              ? sourceProps.isSelectable
-              : convertRawProp(
-                    context,
-                    rawProps,
-                    "selectable",
-                    sourceProps.isSelectable,
-                    false)),
-      onTextLayout(
-          ReactNativeFeatureFlags::enableCppPropsIteratorSetter()
-              ? sourceProps.onTextLayout
-              : convertRawProp(
-                    context,
-                    rawProps,
-                    "onTextLayout",
-                    sourceProps.onTextLayout,
-                    {})),
+      paragraphAttributes(convertRawProp(
+          context,
+          rawProps,
+          sourceProps.paragraphAttributes,
+          {})),
+      isSelectable(convertRawProp(
+          context,
+          rawProps,
+          "selectable",
+          sourceProps.isSelectable,
+          false)),
+      onTextLayout(convertRawProp(
+          context,
+          rawProps,
+          "onTextLayout",
+          sourceProps.onTextLayout,
+          {})),
       // [Windows]
-      selectionColor(
-          ReactNativeFeatureFlags::enableCppPropsIteratorSetter()
-              ? sourceProps.selectionColor
-              : convertRawProp(
-                    context,
-                    rawProps,
-                    "selectionColor",
-                    sourceProps.selectionColor,
-                    {})) {
+      selectionColor(convertRawProp(
+          context,
+          rawProps,
+          "selectionColor",
+          sourceProps.selectionColor,
+          {})) {
   /*
    * These props are applied to `View`, therefore they must not be a part of
    * base text attributes.
@@ -84,7 +71,7 @@ void BaseParagraphProps::setProp(
   // of these fields together, and because there are some collisions between
   // propnames parsed here and outside of ParagraphAttributes.
   // This code is also duplicated in AndroidTextInput.
-  static auto paDefaults = ParagraphAttributes{};
+  static constinit auto paDefaults = ParagraphAttributes{};
   switch (hash) {
     REBUILD_FIELD_SWITCH_CASE(
         paDefaults,
@@ -100,6 +87,12 @@ void BaseParagraphProps::setProp(
         paragraphAttributes,
         textBreakStrategy,
         "textBreakStrategy");
+    REBUILD_FIELD_SWITCH_CASE(
+        paDefaults,
+        value,
+        paragraphAttributes,
+        textWidthMode,
+        "experimental_textWidthMode");
     REBUILD_FIELD_SWITCH_CASE(
         paDefaults,
         value,
@@ -122,12 +115,6 @@ void BaseParagraphProps::setProp(
         paDefaults,
         value,
         paragraphAttributes,
-        maximumFontSize,
-        "maximumFontSize");
-    REBUILD_FIELD_SWITCH_CASE(
-        paDefaults,
-        value,
-        paragraphAttributes,
         includeFontPadding,
         "includeFontPadding");
     REBUILD_FIELD_SWITCH_CASE(
@@ -136,6 +123,10 @@ void BaseParagraphProps::setProp(
         paragraphAttributes,
         android_hyphenationFrequency,
         "android_hyphenationFrequency");
+    REBUILD_FIELD_SWITCH_CASE(
+        paDefaults, value, paragraphAttributes, lineBreak, "lineBreak");
+    REBUILD_FIELD_SWITCH_CASE(
+        paDefaults, value, paragraphAttributes, wordBreak, "wordBreak");
     REBUILD_FIELD_SWITCH_CASE(
         paDefaults,
         value,

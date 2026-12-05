@@ -1,8 +1,77 @@
 # Change Log - react-native-windows-init
 
-<!-- This log was last generated on Tue, 26 May 2026 20:10:44 GMT and should not be manually modified. -->
+<!-- This log was last generated on Thu, 19 Nov 2026 22:06:43 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.0.0-canary.1034
+
+Thu, 19 Nov 2026 22:06:43 GMT
+
+### Changes
+
+- Integrate React Native November 10, 2026 nightly (0.90.0-nightly-20261110-9a3047391). (anuagra@microsoft.com)
+- Bump @react-native-windows/cli to v0.0.0-canary.297
+
+## 0.0.0-canary.1033
+
+Thu, 12 Nov 2026 22:36:45 GMT
+
+### Changes
+
+- Integrate React Native 0.89.0-nightly-20261102-47a9917ac (November 2, 2026)
+- Read the project name from app.json when package.json has none (vmorozov@microsoft.com)
+- Bump @react-native-windows/cli to v0.0.0-canary.296
+
+## 0.0.0-canary.1032
+
+Wed, 04 Nov 2026 19:50:01 GMT
+
+### Changes
+
+- Remove @react-native-windows/fs and use Node's built-in fs (vmorozov@microsoft.com)
+- Bump @react-native-windows/telemetry to v0.0.0-canary.136
+- Bump @react-native-windows/cli to v0.0.0-canary.295
+
+## 0.0.0-canary.1031
+
+Thu, 29 Oct 2026 05:31:42 GMT
+
+### Changes
+
+- Integrate React Native 0.87.0-nightly-20260704-e04ff69ab (July 4th)
+- Integrate React Native 0.87.0-nightly-20260604-63683f091 (June 4th)
+- Integrate React Native 0.86.0-nightly-20260325-d1809f0aa
+- Integrate RN nightly 0.88.0-nightly-20260908-3e897cfdf (Sep 8th)
+- Integrate RN nightly 0.88.0-nightly-20260805-f2188610c (Aug 5th)
+- Integrate React Native 0.87.0-nightly-20260519-58cd1bf58
+- Integrate React Native 0.89.0-nightly-20261002-cd2de187e (Oct 2nd)
+- Integrate React Native 0.86.0-nightly-20260430-118198599
+- Integrate React Native 0.86.0-nightly-20260310-621592d1f
+- Integrate React Native 0.86.0-nightly-20260408-8bac1df5a
+- Bump @react-native-windows/fs to v0.0.0-canary.73
+- Bump @react-native-windows/telemetry to v0.0.0-canary.135
+- Bump @react-native-windows/cli to v0.0.0-canary.294
+
+## 0.0.0-canary.1030
+
+Fri, 21 Aug 2026 16:35:17 GMT
+
+### Changes
+
+- Bump @react-native-windows/cli to v0.0.0-canary.293
+
+## 0.0.0-canary.1029
+
+Mon, 20 Jul 2026 21:19:48 GMT
+
+### Changes
+
+- Integrate RN 0.85.0-nightly-20260303-c26dbe286 (email not defined)
+- Integrate RN 0.85.0-nightly-20260224-42cd0f041 (email not defined)
+- Integrate RN 0.85.0-nightly-20260210-4535df4f6 (email not defined)
+- Integrate RN 0.85.0-nightly-20260128-36f07a1b2 (email not defined)
+- Bump @react-native-windows/cli to v0.0.0-canary.292
 
 ## 0.0.0-canary.1028
 

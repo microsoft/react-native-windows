@@ -212,63 +212,17 @@ class RewriteInvalidCharactersAndClearExample extends React.Component<
 
 type ExampleRef = {current: null | React.ElementRef<typeof ExampleTextInput>};
 
-class BlurOnSubmitExample extends React.Component<{...}> {
-  ref1: ExampleRef = createRef();
-  ref2: ExampleRef = createRef();
-  ref3: ExampleRef = createRef();
-  ref4: ExampleRef = createRef();
-  ref5: ExampleRef = createRef();
-
-  render(): React.Node {
-    return (
-      <View>
-        <ExampleTextInput
-          ref={this.ref1}
-          style={styles.singleLine}
-          placeholder="blurOnSubmit = false"
-          returnKeyType="next"
-          blurOnSubmit={false}
-          onSubmitEditing={() => this.ref2.current?.focus()}
-        />
-        <ExampleTextInput
-          ref={this.ref2}
-          style={styles.singleLine}
-          keyboardType="email-address"
-          placeholder="blurOnSubmit = false"
-          returnKeyType="next"
-          blurOnSubmit={false}
-          onSubmitEditing={() => this.ref3.current?.focus()}
-        />
-        <ExampleTextInput
-          ref={this.ref3}
-          style={styles.singleLine}
-          keyboardType="url"
-          placeholder="blurOnSubmit = false"
-          returnKeyType="next"
-          blurOnSubmit={false}
-          onSubmitEditing={() => this.ref4.current?.focus()}
-        />
-        <ExampleTextInput
-          ref={this.ref4}
-          style={styles.singleLine}
-          keyboardType="numeric"
-          placeholder="blurOnSubmit = false"
-          blurOnSubmit={false}
-          onSubmitEditing={() => this.ref5.current?.focus()}
-        />
-        <ExampleTextInput
-          ref={this.ref5}
-          style={styles.singleLine}
-          keyboardType="numbers-and-punctuation"
-          placeholder="blurOnSubmit = true"
-          returnKeyType="done"
-        />
-      </View>
-    );
-  }
-}
-
 class SubmitBehaviorExample extends React.Component<{...}> {
+  state = {
+    submitCount: 0,
+    submitBlurCount: 0,
+    blurAndSubmitCount: 0,
+    blurAndSubmitBlurCount: 0,
+    newlineCount: 0,
+    newlineBlurCount: 0,
+    newlineKeyPressCount: 0,
+  };
+
   ref1: ExampleRef = createRef();
   ref2: ExampleRef = createRef();
   ref3: ExampleRef = createRef();
@@ -276,10 +230,6 @@ class SubmitBehaviorExample extends React.Component<{...}> {
   ref5: ExampleRef = createRef();
   ref6: ExampleRef = createRef();
   ref7: ExampleRef = createRef();
-  ref8: ExampleRef = createRef();
-  ref9: ExampleRef = createRef();
-  ref10: ExampleRef = createRef();
-  ref11: ExampleRef = createRef();
 
   render(): React.Node {
     return (
@@ -303,54 +253,89 @@ class SubmitBehaviorExample extends React.Component<{...}> {
         />
         <ExampleTextInput
           ref={this.ref4}
-          blurOnSubmit
-          placeholder="single line blurOnSubmit true"
+          multiline
+          placeholder="multiline submit"
+          submitBehavior="submit"
           onSubmitEditing={() => this.ref5.current?.focus()}
         />
         <ExampleTextInput
           ref={this.ref5}
-          blurOnSubmit={false}
-          placeholder="single line blurOnSubmit false"
+          multiline
+          placeholder="multiline blurAndSubmit"
+          submitBehavior="blurAndSubmit"
           onSubmitEditing={() => this.ref6.current?.focus()}
         />
         <ExampleTextInput
           ref={this.ref6}
           multiline
-          placeholder="multiline submit"
-          submitBehavior="submit"
-          onSubmitEditing={() => this.ref7.current?.focus()}
-        />
-        <ExampleTextInput
-          ref={this.ref7}
-          multiline
-          placeholder="multiline blurAndSubmit"
-          submitBehavior="blurAndSubmit"
-          onSubmitEditing={() => this.ref8.current?.focus()}
-        />
-        <ExampleTextInput
-          ref={this.ref8}
-          multiline
-          blurOnSubmit
-          placeholder="multiline blurOnSubmit true"
-          onSubmitEditing={() => this.ref9.current?.focus()}
-        />
-        <ExampleTextInput
-          ref={this.ref9}
-          multiline
-          blurOnSubmit={false}
-          placeholder="multiline blurOnSubmit false"
-        />
-        <ExampleTextInput
-          ref={this.ref10}
-          multiline
           placeholder="multiline newline"
           submitBehavior="newline"
         />
         <ExampleTextInput
-          ref={this.ref11}
+          ref={this.ref7}
           multiline
           placeholder="multiline default"
         />
+        <ExampleTextInput
+          multiline
+          testID="submit-behavior-submit"
+          placeholder="submit behavior test: submit"
+          submitBehavior="submit"
+          onSubmitEditing={() =>
+            this.setState(state => ({submitCount: state.submitCount + 1}))
+          }
+          onBlur={() =>
+            this.setState(state => ({
+              submitBlurCount: state.submitBlurCount + 1,
+            }))
+          }
+        />
+        <Text testID="submit-behavior-submit-count">
+          {`${this.state.submitCount}:${this.state.submitBlurCount}`}
+        </Text>
+        <ExampleTextInput
+          multiline
+          testID="submit-behavior-blur-and-submit"
+          placeholder="submit behavior test: blurAndSubmit"
+          submitBehavior="blurAndSubmit"
+          onSubmitEditing={() =>
+            this.setState(state => ({
+              blurAndSubmitCount: state.blurAndSubmitCount + 1,
+            }))
+          }
+          onBlur={() =>
+            this.setState(state => ({
+              blurAndSubmitBlurCount: state.blurAndSubmitBlurCount + 1,
+            }))
+          }
+        />
+        <Text testID="submit-behavior-blur-and-submit-count">
+          {`${this.state.blurAndSubmitCount}:${this.state.blurAndSubmitBlurCount}`}
+        </Text>
+        <ExampleTextInput
+          multiline
+          testID="submit-behavior-newline"
+          placeholder="submit behavior test: newline"
+          submitBehavior="newline"
+          onSubmitEditing={() =>
+            this.setState(state => ({newlineCount: state.newlineCount + 1}))
+          }
+          onBlur={() =>
+            this.setState(state => ({
+              newlineBlurCount: state.newlineBlurCount + 1,
+            }))
+          }
+          onKeyPress={() =>
+            this.setState(state => ({
+              newlineKeyPressCount: state.newlineKeyPressCount + 1,
+            }))
+          }
+        />
+        <Text testID="submit-behavior-newline-count">
+          {`${this.state.newlineCount}:${this.state.newlineBlurCount}:${
+            this.state.newlineKeyPressCount
+          }`}
+        </Text>
       </View>
     );
   }
@@ -393,7 +378,14 @@ class TextEventsExample extends React.Component<{...}, $FlowFixMe> {
           onFocus={() => this.updateText('onFocus')}
           onBlur={() => this.updateText('onBlur')}
           onChange={event =>
-            this.updateText('onChange text: ' + event.nativeEvent.text)
+            this.updateText(
+              'onChange text: ' +
+                event.nativeEvent.text +
+                ', selection: ' +
+                (event.nativeEvent.selection != null
+                  ? JSON.stringify(event.nativeEvent.selection)
+                  : 'undefined'),
+            )
           }
           onContentSizeChange={event =>
             this.updateText(
@@ -554,9 +546,10 @@ class SelectionExample extends React.Component<
             testID={`${this.props.testID}-text-input`}
             multiline={this.props.multiline}
             onChangeText={value => this.setState({value})}
-            // $FlowFixMe[method-unbinding] added when improving typing for this parameters
             onSelectionChange={this.onSelectionChange.bind(this)}
-            ref={textInput => (this._textInput = textInput)}
+            ref={textInput => {
+              this._textInput = textInput;
+            }}
             selection={this.props.imperative ? undefined : this.state.selection}
             style={this.props.style}
             value={this.state.value}
@@ -569,29 +562,24 @@ class SelectionExample extends React.Component<
           </RNTesterText>
           <RNTesterText
             testID={`${this.props.testID}-cursor-start`}
-            // $FlowFixMe[method-unbinding] added when improving typing for this parameters
             onPress={this.placeAt.bind(this, 0)}>
             Place at Start (0, 0)
           </RNTesterText>
           <RNTesterText
             testID={`${this.props.testID}-cursor-end`}
-            // $FlowFixMe[method-unbinding] added when improving typing for this parameters
             onPress={this.placeAt.bind(this, length)}>
             Place at End ({length}, {length})
           </RNTesterText>
-          {/* $FlowFixMe[method-unbinding] added when improving typing for this
-           * parameters */}
+          {/* $FlowFixMe[invalid-tuple-arity] */}
           <RNTesterText onPress={this.placeAtRandom.bind(this)}>
             Place at Random
           </RNTesterText>
           <RNTesterText
             testID={`${this.props.testID}-select-all`}
-            // $FlowFixMe[method-unbinding] added when improving typing for this parameters
             onPress={this.select.bind(this, 0, length)}>
             Select All
           </RNTesterText>
-          {/* $FlowFixMe[method-unbinding] added when improving typing for this
-           * parameters */}
+          {/* $FlowFixMe[invalid-tuple-arity] */}
           <RNTesterText onPress={this.selectRandom.bind(this)}>
             Select Random
           </RNTesterText>
@@ -748,9 +736,9 @@ const TextStylesExample = memo(() => {
 });
 
 type TextStylesContainerProps = {
-  examples: $ReadOnlyArray<{
+  examples: ReadonlyArray<{
     name: string,
-    textStyles: $ReadOnlyArray<TextStyle>,
+    textStyles: ReadonlyArray<TextStyle>,
     multiline?: boolean,
   }>,
 };
@@ -793,7 +781,7 @@ function TextStylesContainer({examples}: TextStylesContainerProps) {
 
 type StyledTextInputProps = {
   name: string,
-  textStyles: $ReadOnlyArray<TextStyle>,
+  textStyles: ReadonlyArray<TextStyle>,
   styleOffset: number,
 };
 
@@ -880,7 +868,7 @@ function DynamicContentWidth() {
 function AutogrowingTextInputExample({
   style,
   ...props
-}: React.ElementConfig<typeof TextInput>) {
+}: React.ComponentProps<typeof TextInput>) {
   const [multiline, setMultiline] = useState(true);
   const [fullWidth, setFullWidth] = useState(true);
   const [text, setText] = useState('');
@@ -914,7 +902,7 @@ function AutogrowingTextInputExample({
   );
 }
 
-module.exports = ([
+module.exports = [
   {
     title: 'Auto-focus & select text on focus',
     render: function (): React.Node {
@@ -1038,12 +1026,6 @@ module.exports = ([
         );
       });
       return <View>{examples}</View>;
-    },
-  },
-  {
-    title: 'Blur on submit',
-    render: function (): React.MixedElement {
-      return <BlurOnSubmitExample />;
     },
   },
   {
@@ -1194,6 +1176,31 @@ module.exports = ([
     },
   },
   {
+    title: 'Placeholder ellipsizing',
+    name: 'placeholderEllipsizing',
+    render: function (): React.Node {
+      const placeholder =
+        'This placeholder is too long to fit on a single line';
+
+      return (
+        <View>
+          <ExampleTextInput
+            multiline={false}
+            placeholder={placeholder}
+            style={{height: 40, width: 200}}
+            testID="textinput-placeholder-singleline"
+          />
+          <ExampleTextInput
+            multiline={true}
+            placeholder={placeholder}
+            style={{height: 60, width: 200}}
+            testID="textinput-placeholder-multiline"
+          />
+        </View>
+      );
+    },
+  },
+  {
     title: 'Clipping',
     name: 'clipping',
     render: function (): React.Node {
@@ -1248,6 +1255,20 @@ module.exports = ([
     },
   },
   {
+    title: 'Auto-expanding (uncontrolled)',
+    render: function (): React.Node {
+      return (
+        <View>
+          <ExampleTextInput
+            placeholder="height should grow up to 10 lines"
+            multiline={true}
+            numberOfLines={10}
+          />
+        </View>
+      );
+    },
+  },
+  {
     title: 'Drag and drop',
     render: function (): React.Node {
       return (
@@ -1281,4 +1302,4 @@ module.exports = ([
       );
     },
   },
-]: Array<RNTesterModuleExample>);
+] as Array<RNTesterModuleExample>;

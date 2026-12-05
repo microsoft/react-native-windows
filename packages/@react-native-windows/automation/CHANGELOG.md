@@ -1,8 +1,94 @@
 # Change Log - @react-native-windows/automation
 
-<!-- This log was last generated on Tue, 26 May 2026 20:10:44 GMT and should not be manually modified. -->
+<!-- This log was last generated on Thu, 19 Nov 2026 22:06:44 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.0.0-canary.1066
+
+Thu, 19 Nov 2026 22:06:44 GMT
+
+### Changes
+
+- Bump @react-native-windows/automation-channel to v0.0.0-canary.1066
+
+## 0.0.0-canary.1065
+
+Tue, 17 Nov 2026 00:19:48 GMT
+
+### Changes
+
+- Bump @react-native-windows/automation-channel to v0.0.0-canary.1065
+
+## 0.0.0-canary.1064
+
+Thu, 12 Nov 2026 22:36:46 GMT
+
+### Changes
+
+- Bump @react-native-windows/automation-channel to v0.0.0-canary.1064
+
+## 0.0.0-canary.1063
+
+Thu, 05 Nov 2026 22:12:50 GMT
+
+### Changes
+
+- Bump @react-native-windows/automation-channel to v0.0.0-canary.1063
+
+## 0.0.0-canary.1062
+
+Wed, 04 Nov 2026 19:50:02 GMT
+
+### Changes
+
+- Remove @react-native-windows/fs and use Node's built-in fs (vmorozov@microsoft.com)
+- Bump @react-native-windows/automation-channel to v0.0.0-canary.1062
+- Bump @react-native-windows/find-dotnet-tools to v0.0.0-canary.4
+
+## 0.0.0-canary.1061
+
+Thu, 29 Oct 2026 05:31:46 GMT
+
+### Changes
+
+- Integrate RN nightly 0.88.0-nightly-20260805-f2188610c (Aug 5th)
+- Bump @react-native-windows/automation-channel to v0.0.0-canary.1061
+- Bump @react-native-windows/find-dotnet-tools to v0.0.0-canary.3
+- Bump @react-native-windows/fs to v0.0.0-canary.73
+
+## 0.0.0-canary.1060
+
+Fri, 21 Aug 2026 23:17:43 GMT
+
+### Changes
+
+- Bump @react-native-windows/automation-channel to v0.0.0-canary.1060
+
+## 0.0.0-canary.1059
+
+Fri, 21 Aug 2026 16:35:17 GMT
+
+### Changes
+
+- Bump @react-native-windows/automation-channel to v0.0.0-canary.1059
+
+## 0.0.0-canary.1058
+
+Thu, 06 Aug 2026 21:42:42 GMT
+
+### Changes
+
+- Bump @react-native-windows/automation-channel to v0.0.0-canary.1058
+
+## 0.0.0-canary.1057
+
+Mon, 20 Jul 2026 21:19:52 GMT
+
+### Changes
+
+- Upgrade build agents to Windows Server 2025, Visual Studio 2026 (julio.rocha@microsoft.com)
+- Bump @react-native-windows/automation-channel to v0.0.0-canary.1057
 
 ## 0.0.0-canary.1056
 

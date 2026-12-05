@@ -24,6 +24,7 @@
 #include <react/renderer/components/text/ParagraphComponentDescriptor.h>
 #include <react/renderer/core/DynamicPropsUtilities.h>
 #include <react/renderer/core/EventBeat.h>
+#include <react/renderer/mounting/ShadowTree.h>
 #include <react/renderer/runtimescheduler/RuntimeScheduler.h>
 #include <react/renderer/scheduler/Scheduler.h>
 #include <react/renderer/scheduler/SchedulerToolbox.h>
@@ -115,6 +116,7 @@ void FabricUIManager::installFabricUIManager() noexcept {
     return registry;
   };
   toolbox.runtimeExecutor = runtimeExecutor;
+  toolbox.bridgelessBindingsExecutor = SchedulerSettings::GetBridgelessBindingsExecutor(m_context.Properties());
   toolbox.eventBeatFactory = asynchronousBeatFactory;
 
   m_scheduler = std::make_shared<facebook::react::Scheduler>(
@@ -404,6 +406,16 @@ void FabricUIManager::schedulerShouldRenderTransactions(
   }
 }
 
+void FabricUIManager::schedulerShouldMergeReactRevision(facebook::react::SurfaceId surfaceId) {
+  m_context.UIDispatcher().Post([surfaceId, self = shared_from_this()]() {
+    std::lock_guard lock(self->m_schedulerMutex);
+    if (self->m_scheduler) {
+      self->m_scheduler->getUIManager()->getShadowTreeRegistry().visit(
+          surfaceId, [](const facebook::react::ShadowTree &shadowTree) { shadowTree.mergeReactRevision(); });
+    }
+  });
+}
+
 void FabricUIManager::schedulerDidRequestPreliminaryViewAllocation(const facebook::react::ShadowNode &shadowView) {
   // iOS does not do this optimization, but Android does.  It maybe that android's allocations are more expensive due to
   // the Java boundary.
@@ -486,6 +498,15 @@ void FabricUIManager::schedulerDidUpdateShadowTree(
   // This method is called when the scheduler updates shadow tree props
 }
 
+void FabricUIManager::schedulerDidCaptureViewSnapshot(facebook::react::Tag tag, facebook::react::SurfaceId surfaceId) {}
+
+void FabricUIManager::schedulerDidSetViewSnapshot(
+    facebook::react::Tag sourceTag,
+    facebook::react::Tag targetTag,
+    facebook::react::SurfaceId surfaceId) {}
+
+void FabricUIManager::schedulerDidClearPendingSnapshots() {}
+
 void FabricUIManager::Initialize(winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept {
   m_context = reactContext;
 
@@ -533,15 +554,7 @@ void FabricUIManager::Initialize(winrt::Microsoft::ReactNative::ReactContext con
   */
 
   // binding.register( // This is register in java, which calls into Binding::installFabricUIManager
-  installFabricUIManager(
-      /*
-        mReactApplicationContext.getCatalystInstance().getRuntimeExecutor(),
-        uiManager,
-        eventBeatManager,
-        jsMessageQueueThread,
-        mComponentFactory,
-        mConfig
-        */);
+  installFabricUIManager();
   /*
   Systrace.endSection(Systrace.TRACE_TAG_REACT_JAVA_BRIDGE);
   return uiManager;

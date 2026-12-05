@@ -11,15 +11,24 @@ import {HostInstance} from '../../../types/public/ReactNativeTypes';
 import {EmitterSubscription} from '../../vendor/emitter/EventEmitter';
 
 type AccessibilityChangeEventName =
-  | 'change' // deprecated, maps to screenReaderChanged
-  | 'boldTextChanged' // iOS-only Event
-  | 'grayscaleChanged' // iOS-only Event
-  | 'invertColorsChanged' // iOS-only Event
+  /** Android only */
+  | 'accessibilityServiceChanged'
+  /** iOS only */
+  | 'boldTextChanged'
+  /** @deprecated Maps to 'screenReaderChanged' */
+  | 'change'
+  /** iOS only */
+  | 'darkerSystemColorsChanged'
+  | 'grayscaleChanged'
+  /** Android only */
+  | 'highTextContrastChanged'
+  | 'invertColorsChanged'
   | 'reduceMotionChanged'
-  | 'highTextContrastChanged' // Android-only Event
-  | 'darkerSystemColorsChanged' // iOS-only Event
+  /** iOS only */
+  | 'reduceTransparencyChanged'
   | 'screenReaderChanged'
-  | 'reduceTransparencyChanged'; // iOS-only Event
+  /** iOS only */
+  | 'showBordersChanged';
 
 type AccessibilityChangeEvent = boolean;
 
@@ -38,7 +47,8 @@ type AccessibilityAnnouncementFinishedEventHandler = (
   event: AccessibilityAnnouncementFinishedEvent,
 ) => void;
 
-type AccessibilityEventTypes = 'click' | 'focus' | 'viewHoverEnter';
+type AccessibilityEventTypes =
+  'click' | 'focus' | 'viewHoverEnter' | 'windowStateChange';
 
 /**
  * @see https://reactnative.dev/docs/accessibilityinfo
@@ -77,6 +87,13 @@ export interface AccessibilityInfoStatic {
    * @platform android
    */
   isHighTextContrastEnabled: () => Promise<boolean>;
+
+  /**
+   * Query whether Show Borders (called Button Shapes before iOS 26.1) is currently enabled.
+   *
+   * @platform ios
+   */
+  isShowBordersEnabled: () => Promise<boolean>;
 
   /**
    * Query whether darker system colors is currently enabled.

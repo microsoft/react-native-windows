@@ -6,6 +6,15 @@ variables:
   NPM_CONFIG_YES: false
   NPM_CONFIG_CACHE: $(Agent.TempDirectory)/.npmCache
 
+  # Route npm and Yarn through the anonymous proxy so validation does not require feed authentication.
+  NPM_CONFIG_REGISTRY: https://packagefeedproxy.microsoft.io/npm/
+  YARN_NPM_REGISTRY_SERVER: https://packagefeedproxy.microsoft.io/npm/
+
+  # Stop React Native DevTools from fetching its standalone shell binary via DotSlash from a
+  # Facebook CDN on dev-server start, which is blocked under network isolation. The 'dev'
+  # flavor skips that download; the debugger is never opened in CI, so this has no effect on tests.
+  RNDT_DEV: 1
+
   # NuGet Config
   NUGET_ENABLE_EXPERIMENTAL_HTTP_RETRY: true
   NUGET_PACKAGES: $(Agent.TempDirectory)/.nuget/packages

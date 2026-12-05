@@ -4,7 +4,7 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  *
- * @flow
+ * @flow strict-local
  * @format
  */
 
@@ -46,6 +46,8 @@ const textViewConfig = {
     onTextLayout: true,
     dataDetectorType: true,
     android_hyphenationFrequency: true,
+    lineBreak: true,
+    wordBreak: true,
     lineBreakStrategyIOS: true,
     // [Windows
     accessibilityAccessKey: true,
@@ -88,7 +90,7 @@ const textViewConfig = {
     },
   },
   uiViewClassName: 'RCTText',
-};
+} as const;
 
 const virtualTextViewConfig = {
   validAttributes: {
@@ -97,7 +99,7 @@ const virtualTextViewConfig = {
     maxFontSizeMultiplier: true,
   },
   uiViewClassName: 'RCTVirtualText',
-};
+} as const;
 
 /**
  * `NativeText` is an internal React Native host component, and is exported to
@@ -110,18 +112,20 @@ const virtualTextViewConfig = {
 // Additional note: Our long term plan is to reduce the overhead of the <Text>
 // and <View> wrappers so that we no longer have any reason to export these APIs.
 export const NativeText: HostComponent<NativeTextProps> =
-  (createReactNativeComponentClass('RCTText', () =>
-    /* $FlowFixMe[incompatible-type] Natural Inference rollout. See
-     * https://fburl.com/workplace/6291gfvu */
-    createViewConfig(textViewConfig),
-  ): any);
+  createReactNativeComponentClass(
+    'RCTText',
+    () => createViewConfig(textViewConfig),
+    // $FlowFixMe[unclear-type]
+  ) as any;
 
 export const NativeVirtualText: HostComponent<NativeTextProps> =
-  !global.RN$Bridgeless &&
+  global.RN$Bridgeless !== true &&
   UIManager.getViewManagerConfig('RCTVirtualText') == null
     ? NativeText
-    : (createReactNativeComponentClass('RCTVirtualText', () =>
-        /* $FlowFixMe[incompatible-type] Natural Inference rollout. See
-         * https://fburl.com/workplace/6291gfvu */
-        createViewConfig(virtualTextViewConfig),
-      ): any);
+    : (createReactNativeComponentClass(
+        'RCTVirtualText',
+        () => createViewConfig(virtualTextViewConfig),
+        // $FlowFixMe[unclear-type]
+      ) as any);
+
+export const NativeSelectableText: HostComponent<NativeTextProps> = NativeText; // [Windows] RCTText already implements selectable text.

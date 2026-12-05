@@ -1,16 +1,16 @@
 {
   "name": "@react-native/tester",
-  "version": "0.85.0-nightly-20260114-f15985f4f",
+  "version": "0.90.0-nightly-20261123-3f00329b5",
   "private": true,
   "description": "React Native tester app.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/facebook/react-native.git",
+    "url": "git+https://github.com/react/react-native.git",
     "directory": "packages/rn-tester"
   },
   "engines": {
-    "node": ">= 20.19.4"
+    "node": "^22.13.0 || ^24.3.0 || >= 26.0.0"
   },
   "scripts": {
     "start": "npx @react-native-community/cli start",
@@ -19,20 +19,21 @@
     "clean-android": "rm -rf android/app/build",
     "prepare-ios": "node ./cli.js bootstrap ios",
     "clean-ios": "rm -rf build/generated/ios Pods Podfile.lock",
+    "ios:clear-prebuild-caches": "rm -rf $HOME/Library/Caches/ReactNative",
     "e2e-build-android": "../../gradlew :packages:rn-tester:android:app:installHermesRelease -PreactNativeArchitectures=arm64-v8a",
     "e2e-build-ios": "./scripts/maestro-build-ios.sh",
     "e2e-test-android": "maestro test .maestro/ -e APP_ID=com.facebook.react.uiapp",
     "e2e-test-ios": "./scripts/maestro-test-ios.sh"
   },
   "dependencies": {
-    "@react-native/new-app-screen": "0.85.0-nightly-20260114-f15985f4f",
-    "@react-native/popup-menu-android": "0.85.0-nightly-20260114-f15985f4f",
+    "@react-native/new-app-screen": "0.90.0-nightly-20261123-3f00329b5",
+    "@react-native/popup-menu-android": "0.90.0-nightly-20261123-3f00329b5",
     "flow-enums-runtime": "^0.0.6",
     "invariant": "^2.2.4",
     "nullthrows": "^1.1.1"
   },
   "peerDependencies": {
-    "react": "19.2.3",
+    "react": "19.3.0",
     "react-native": "*"
   },
   "codegenConfig": {
@@ -51,18 +52,52 @@
       "components": {
         "RNTMyNativeView": {
           "className": "RNTMyNativeViewComponentView"
+        },
+        "RNTesterTabsIOS": {
+          "className": "RNTesterTabsIOSComponentView"
         }
       }
     }
   },
   "devDependencies": {
-    "@react-native-community/cli": "20.0.0",
-    "@react-native-community/cli-platform-android": "20.0.0",
-    "@react-native-community/cli-platform-ios": "20.0.0",
+    "@react-native-community/cli": "21.0.0-alpha.1",
+    "@react-native/community-cli-plugin": "0.90.0-nightly-20261123-3f00329b5",
+    "@react-native/core-cli-utils": "*",
     "commander": "^12.0.0",
     "listr2": "^6.4.1",
-    "react": "19.2.3",
-    "react-native": "0.85.0-nightly-20260114-f15985f4f",
+    "react": "19.3.0",
+    "react-native": "0.90.0-nightly-20261123-3f00329b5",
     "rxjs": "npm:@react-native-community/rxjs@6.5.4-custom"
+  },
+  "swiftpmConfig": {
+    "modules": [
+      {
+        "name": "ReactCommonSamples",
+        "path": "../react-native/ReactCommon/react/nativemodule/samples/platform/ios"
+      },
+      {
+        "name": "ReactRCTPushNotification",
+        "path": "../react-native/Libraries/PushNotificationIOS",
+        "exclude": [
+          "React-RCTPushNotification.podspec"
+        ]
+      },
+      {
+        "name": "ScreenshotManager",
+        "path": "NativeModuleExample"
+      },
+      {
+        "name": "MyNativeView",
+        "path": "NativeComponentExample/ios"
+      },
+      {
+        "name": "RNTesterTabsIOS",
+        "path": "RNTesterTabsIOS/ios"
+      },
+      {
+        "name": "NativeCxxModuleExample",
+        "path": "NativeCxxModuleExample"
+      }
+    ]
   }
 }

@@ -23,25 +23,17 @@ import LogBoxInspectorSection from './LogBoxInspectorSection';
 import * as LogBoxStyle from './LogBoxStyle';
 import * as React from 'react';
 
-type Props = Readonly<{
-  componentCodeFrame: ?CodeFrame,
-  codeFrame: ?CodeFrame,
-}>;
-
-function CodeFrameDisplay({codeFrame}: {codeFrame: CodeFrame}): React.Node {
+component CodeFrameDisplay(codeFrame: CodeFrame) {
   function getFileName() {
-    // $FlowFixMe[incompatible-use]
     const matches = /[^/]*$/.exec(codeFrame.fileName);
     if (matches && matches.length > 0) {
       return matches[0];
     }
 
-    // $FlowFixMe[incompatible-use]
     return codeFrame.fileName;
   }
 
   function getLocation() {
-    // $FlowFixMe[incompatible-use]
     const location = codeFrame.location;
     if (location != null) {
       return ` (${location.row}:${
@@ -68,7 +60,7 @@ function CodeFrameDisplay({codeFrame}: {codeFrame: CodeFrame}): React.Node {
         onPress={() => {
           openFileInEditor(codeFrame.fileName, codeFrame.location?.row ?? 0);
         }}>
-        <Text style={styles.fileText}>
+        <Text maxFontSizeMultiplier={1.5} style={styles.fileText}>
           {getFileName()}
           {getLocation()}
         </Text>
@@ -77,8 +69,10 @@ function CodeFrameDisplay({codeFrame}: {codeFrame: CodeFrame}): React.Node {
   );
 }
 
-function LogBoxInspectorCodeFrame(props: Props): React.Node {
-  const {codeFrame, componentCodeFrame} = props;
+component LogBoxInspectorCodeFrame(
+  componentCodeFrame: ?CodeFrame,
+  codeFrame: ?CodeFrame,
+) {
   let sources = [];
   if (codeFrame != null) {
     sources.push(codeFrame);
@@ -103,7 +97,7 @@ function LogBoxInspectorCodeFrame(props: Props): React.Node {
   );
 }
 
-function AppInfo() {
+component AppInfo() {
   const appInfo = LogBoxData.getAppInfo();
   if (appInfo == null) {
     return null;
@@ -119,7 +113,7 @@ function AppInfo() {
       }}
       style={appInfoStyles.buildButton}
       onPress={appInfo.onPress}>
-      <Text style={appInfoStyles.text}>
+      <Text maxFontSizeMultiplier={1.5} style={appInfoStyles.text}>
         {appInfo.appVersion} ({appInfo.engine})
       </Text>
     </LogBoxButton>

@@ -15,9 +15,10 @@ import type {
   RNTesterModuleExample,
 } from '../../types/RNTesterTypes';
 
+import RNTesterText from '../../components/RNTesterText';
 import ExampleTextInput from './ExampleTextInput';
 import TextInputSharedExamples from './TextInputSharedExamples';
-import React from 'react';
+import * as React from 'react';
 import {useState} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 
@@ -27,7 +28,9 @@ const ToggleDefaultPaddingExample = (): React.Node => {
   return (
     <View>
       <ExampleTextInput style={hasPadding ? {padding: 0} : null} />
-      <Text onPress={() => setHasPadding(!hasPadding)}>Toggle padding</Text>
+      <RNTesterText onPress={() => setHasPadding(!hasPadding)}>
+        Toggle padding
+      </RNTesterText>
     </View>
   );
 };
@@ -313,12 +316,12 @@ const examples: Array<RNTesterModuleExample> = [
     render: function (): React.Node {
       return (
         <View>
-          <Text>
+          <RNTesterText>
             By default, text will respect Text Size accessibility setting on
             Android. It means that all font sizes will be increased or decreased
             depending on the value of the Text Size setting in the OS's Settings
             app.
-          </Text>
+          </RNTesterText>
           <ExampleTextInput
             placeholder="allowFontScaling = false"
             allowFontScaling={false}
@@ -338,11 +341,11 @@ const examples: Array<RNTesterModuleExample> = [
     render(): React.Node {
       return (
         <View testID={'max-font-size-multiplier'}>
-          <Text>
+          <RNTesterText>
             When allowFontScaling is enabled, you can use the
             maxFontSizeMultiplier prop to set an upper limit on how much the
             font size will be scaled.
-          </Text>
+          </RNTesterText>
           <ExampleTextInput
             allowFontScaling={true}
             maxFontSizeMultiplier={1}
@@ -375,7 +378,49 @@ const examples: Array<RNTesterModuleExample> = [
             autoComplete="one-time-code"
             placeholder="one-time-code"
           />
+          <ExampleTextInput
+            autoComplete="2fa-app-otp"
+            placeholder="2fa-app-otp"
+          />
+          <ExampleTextInput autoComplete="email-otp" placeholder="email-otp" />
+          <ExampleTextInput
+            autoComplete="flight-number"
+            placeholder="flight-number"
+          />
+          <ExampleTextInput
+            autoComplete="flight-confirmation-code"
+            placeholder="flight-confirmation-code"
+          />
+          <ExampleTextInput
+            autoComplete="gift-card-number"
+            placeholder="gift-card-number"
+          />
+          <ExampleTextInput
+            autoComplete="gift-card-pin"
+            placeholder="gift-card-pin"
+          />
+          <ExampleTextInput
+            autoComplete="loyalty-account-number"
+            placeholder="loyalty-account-number"
+          />
+          <ExampleTextInput
+            autoComplete="postal-address-unit"
+            placeholder="postal-address-unit"
+          />
+          <ExampleTextInput
+            autoComplete="postal-address-dependent-locality"
+            placeholder="postal-address-dependent-locality"
+          />
+          <ExampleTextInput
+            autoComplete="promo-code"
+            placeholder="promo-code"
+          />
           <ExampleTextInput autoComplete="sms-otp" placeholder="sms-otp" />
+          <ExampleTextInput autoComplete="upi-vpa" placeholder="upi-vpa" />
+          <ExampleTextInput
+            autoComplete="wifi-password"
+            placeholder="wifi-password"
+          />
         </View>
       );
     },
@@ -456,9 +501,9 @@ const examples: Array<RNTesterModuleExample> = [
     render: function (): React.Node {
       return (
         <View>
-          <Text>accessibilityLabel prop</Text>
+          <RNTesterText>accessibilityLabel prop</RNTesterText>
           <ExampleTextInput accessibilityLabel="This is Accessibility Label" />
-          <Text>aria-label prop</Text>
+          <RNTesterText>aria-label prop</RNTesterText>
           <ExampleTextInput aria-label="This is Aria Label" />
         </View>
       );
@@ -466,11 +511,11 @@ const examples: Array<RNTesterModuleExample> = [
   },
 ];
 
-module.exports = ({
-  displayName: (undefined: ?string),
+module.exports = {
+  displayName: undefined as ?string,
   title: 'TextInput',
   documentationURL: 'https://reactnative.dev/docs/textinput',
   category: 'Basic',
   description: 'Single and multi-line text inputs.',
   examples,
-}: RNTesterModule);
+} as RNTesterModule;

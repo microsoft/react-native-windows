@@ -21,7 +21,7 @@
     "@typescript-eslint/parser": "^8.36.0",
     "async": "^3.2.3",
     "clang-format": "^1.7.0",
-    "minimatch": "^10.0.3",
+    "minimatch": "^11.0.9",
     "source-map-support": "^0.5.19"
   },
   "devDependencies": {
@@ -32,7 +32,7 @@
     "@types/node": "^22.14.0",
     "eslint": "^8.19.0",
     "prettier": "^3.6.2",
-    "typescript": "5.0.4"
+    "typescript": "^6.0.3"
   },
   "files": [
     "bin.js",

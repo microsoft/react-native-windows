@@ -5,19 +5,19 @@
   "excludePatterns": [
     "src/js/examples-win32/**"
   ],
-  "baseVersion": "0.85.0-nightly-20260114-f15985f4f",
+  "baseVersion": "0.90.0-nightly-20261123-3f00329b5",
   "overrides": [
     {
       "type": "patch",
       "file": "src/js/components/ListExampleShared.win32.js",
       "baseFile": "packages/rn-tester/js/components/ListExampleShared.js",
-      "baseHash": "5eddedbaff0a785757713beb25750aac98e40fcb"
+      "baseHash": "4586a00a1d332871067c64d2e4808900314a000c"
     },
     {
       "type": "patch",
       "file": "src/js/components/RNTesterExampleFilter.win32.js",
       "baseFile": "packages/rn-tester/js/components/RNTesterExampleFilter.js",
-      "baseHash": "142194524dd3dfc8d28f2b77fb26cd819ce0236c"
+      "baseHash": "bd4da8572ea55f5caaf3dad70d4a894028e7c4d4"
     },
     {
       "type": "platform",
@@ -42,7 +42,7 @@
       "type": "derived",
       "file": "src/js/utils/RNTesterList.win32.js",
       "baseFile": "packages/rn-tester/js/utils/RNTesterList.android.js",
-      "baseHash": "21f111f08b53ae5d60a7c03044ae64d867d93dbb"
+      "baseHash": "3158ede9c4424beb08583806394f6c0cd96f3d13"
     }
   ]
 }

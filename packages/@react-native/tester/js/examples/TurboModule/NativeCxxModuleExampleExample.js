@@ -27,7 +27,7 @@ import {
 
 type State = {
   testResults: {
-    [string]: {
+    [key: string]: {
       type: string,
       value: unknown,
       ...
@@ -40,6 +40,9 @@ type Examples =
   | 'callback'
   | 'callbackWithSubscription'
   | 'getArray'
+  | 'getArrayBuffer'
+  | 'processAsyncBuffer'
+  | 'getAsyncBuffer'
   | 'getBool'
   | 'getConstants'
   | 'getCustomEnum'
@@ -102,6 +105,31 @@ class NativeCxxModuleExampleExample extends React.Component<{}, State> {
         {a: 2, b: 'bar'},
         null,
       ]),
+    getArrayBuffer: () => {
+      const view = new Uint8Array([1, 2, 3, 4, 5]);
+      const buffer = NativeCxxModuleExample?.getArrayBuffer(view.buffer);
+      return new Uint8Array(buffer || []).toString();
+    },
+    processAsyncBuffer: async () => {
+      const view = new Uint8Array([10, 20, 30, 40, 50]);
+      const nativeBuffer = NativeCxxModuleExample?.createNativeBuffer(10);
+
+      const [byteSum, zeroCopyByteSum] = await Promise.all([
+        NativeCxxModuleExample?.processAsyncBuffer(view.buffer),
+        nativeBuffer != null
+          ? NativeCxxModuleExample?.processAsyncBuffer(nativeBuffer)
+          : Promise.resolve(0),
+      ]);
+
+      this._setResult(
+        'processAsyncBuffer',
+        `sum=${(byteSum ?? 0) + (zeroCopyByteSum ?? 0)}`,
+      );
+    },
+    getAsyncBuffer: () =>
+      NativeCxxModuleExample?.getAsyncBuffer(10).then(buffer => {
+        this._setResult('getAsyncBuffer', new Uint8Array(buffer).toString());
+      }),
     getBool: () => NativeCxxModuleExample?.getBool(true),
     getConstants: () => NativeCxxModuleExample?.getConstants(),
     getCustomEnum: () => NativeCxxModuleExample?.getCustomEnum(EnumInt.IB),
@@ -246,9 +274,6 @@ class NativeCxxModuleExampleExample extends React.Component<{}, State> {
     this.setState(({testResults}) => ({
       testResults: {
         ...testResults,
-        /* $FlowFixMe[invalid-computed-prop] (>=0.111.0 site=react_native_fb)
-         * This comment suppresses an error found when Flow v0.111 was
-         * deployed. To see the error, delete this comment and run Flow. */
         [name]: {value: result, type: typeof result},
       },
     }));
@@ -313,7 +338,6 @@ class NativeCxxModuleExampleExample extends React.Component<{}, State> {
             style={[styles.column, styles.button]}
             onPress={() =>
               Object.keys(this._tests).forEach(item =>
-                // $FlowFixMe[incompatible-type]
                 this._setResult(item, this._tests[item]()),
               )
             }>
@@ -330,7 +354,6 @@ class NativeCxxModuleExampleExample extends React.Component<{}, State> {
           </TouchableOpacity>
         </View>
         <FlatList
-          // $FlowFixMe[incompatible-type]
           data={Object.keys(this._tests)}
           keyExtractor={item => item}
           renderItem={({item}: {item: Examples, ...}) => (
@@ -350,7 +373,6 @@ class NativeCxxModuleExampleExample extends React.Component<{}, State> {
           </RNTesterText>
         </View>
         <FlatList
-          // $FlowFixMe[incompatible-type]
           data={Object.keys(this._errorTests)}
           keyExtractor={item => item}
           renderItem={({item}: {item: ErrorExamples, ...}) => (

@@ -10,9 +10,10 @@
 // https://jestjs.io/docs/en/configuration.html
 
 const assetTransform = 'react-native-windows/jest/assetFileTransformer.js';
+const rnxPreset = require('@rnx-kit/jest-preset')('windows');
 
 module.exports = {
-  preset: '@rnx-kit/jest-preset',
+  ...rnxPreset,
 
   // A list of paths to directories that Jest should use to search for files in
   roots: ['<rootDir>/test/'],
@@ -28,6 +29,12 @@ module.exports = {
 
   // Default timeout of a test in milliseconds
   testTimeout: 70000,
+
+  // Serves the Image example assets over loopback for the lifetime of the run,
+  // so tests that wait for an image download to complete do not depend on
+  // public network access.
+  globalSetup: '<rootDir>/globalSetup.js',
+  globalTeardown: '<rootDir>/globalTeardown.js',
 
   // A map from regular expressions to paths to transformers
   transform: {
@@ -53,6 +60,15 @@ module.exports = {
   // A list of paths to modules that run some code to configure or set up the testing framework
   // before each test file in the suite is executed
   setupFilesAfterEnv: ['react-native-windows/jest/setup', './jest.setup.js'],
+
+  moduleNameMapper: {
+    '^react-native/react-private-interface$':
+      '<rootDir>/../../vnext/src/react-private-interface.js',
+    '^react-native/setup-env$': '<rootDir>/../../vnext/src/setup-env.js',
+    '^react-native/unstable-internals-do-not-use$':
+      '<rootDir>/../../vnext/src/unstable-internals-do-not-use.js',
+    ...rnxPreset.moduleNameMapper,
+  },
 
   testEnvironmentOptions: {
     app: 'RNTesterApp-Fabric', // Both the app package to launch and the window to attach to

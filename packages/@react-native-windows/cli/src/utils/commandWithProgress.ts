@@ -48,7 +48,7 @@ export function newSpinner(text: string) {
   return ora(options).start();
 }
 
-const powershell = findPowerShell();
+let powershell: string | undefined;
 
 export async function runPowerShellScriptFunction(
   taskDescription: string,
@@ -58,10 +58,12 @@ export async function runPowerShellScriptFunction(
   errorCategory: CodedErrorType,
   useAppxCompatibility = false,
 ) {
+  powershell ??= findPowerShell();
+
   try {
     const printException = verbose ? '$_;' : '';
     const importAppx = useAppxCompatibility
-      ? 'Import-Module Appx -UseWindowsPowerShell -WarningAction SilentlyContinue; '
+      ? 'Import-Module Appx -WarningAction SilentlyContinue; '
       : '';
     const importScript = script ? `Import-Module '${script}'; ` : '';
     const powershellCommand = `${importAppx}${importScript}try { ${funcName} -ErrorAction Stop; $lec = $LASTEXITCODE; } catch { $lec = 1; ${printException} }; exit $lec`;
@@ -95,7 +97,7 @@ export function commandWithProgress(
   errorCategory: CodedErrorType,
 ) {
   return new Promise<void>((resolve, reject) => {
-    const spawnOptions: SpawnOptions = verbose ? { stdio: 'inherit' } : {};
+    const spawnOptions: SpawnOptions = verbose ? {stdio: 'inherit'} : {};
 
     if (verbose) {
       spinner.stop();

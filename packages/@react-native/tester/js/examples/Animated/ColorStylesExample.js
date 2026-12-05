@@ -12,12 +12,13 @@ import type {RNTesterModuleExample} from '../../types/RNTesterTypes';
 
 import RNTConfigurationBlock from '../../components/RNTConfigurationBlock';
 import RNTesterButton from '../../components/RNTesterButton';
+import RNTesterText from '../../components/RNTesterText';
 import ToggleNativeDriver from './utils/ToggleNativeDriver';
 import * as React from 'react';
 import {useState} from 'react';
 import {Animated, StyleSheet, Text, View} from 'react-native';
 
-function AnimatedView({useNativeDriver}: {useNativeDriver: boolean}) {
+component AnimatedView(useNativeDriver: boolean) {
   const animations = [];
 
   const animatedViewStyle = {
@@ -108,13 +109,13 @@ function AnimatedView({useNativeDriver}: {useNativeDriver: boolean}) {
           style={[styles.animatedView, interpolationAnimatedStyle]}
         />
       </View>
-      <Text style={styles.animatedText}>
+      <RNTesterText style={styles.animatedText}>
         <Text>The </Text>
         <Animated.Text style={animatedFirstSpanTextStyle}>quick</Animated.Text>
         <Text> brown </Text>
         <Animated.Text style={animatedSecondSpanTextStyle}>fox</Animated.Text>
         <Text> jumps over the lazy dog</Text>
-      </Text>
+      </RNTesterText>
       <Animated.Image
         style={[styles.animatedImage, animatedImageStyle]}
         source={require('../../assets/bunny.png')}
@@ -123,7 +124,7 @@ function AnimatedView({useNativeDriver}: {useNativeDriver: boolean}) {
   );
 }
 
-function AnimatedColorStyleExample(): React.Node {
+component AnimatedColorStyleExample() {
   const [useNativeDriver, setUseNativeDriver] = useState(false);
 
   return (
@@ -162,9 +163,9 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ({
+export default {
   title: 'Color Styles',
   name: 'colorStyles',
   description: 'Animations of color styles.',
   render: () => <AnimatedColorStyleExample />,
-}: RNTesterModuleExample);
+} as RNTesterModuleExample;

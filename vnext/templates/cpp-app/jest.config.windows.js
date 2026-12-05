@@ -1,3 +1,3 @@
-const config = {};
+const config = require('@rnx-kit/jest-preset')('windows');
 
-module.exports = require('@rnx-kit/jest-preset')('windows', config);
+module.exports = config;

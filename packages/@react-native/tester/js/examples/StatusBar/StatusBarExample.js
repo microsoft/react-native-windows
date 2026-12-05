@@ -13,18 +13,17 @@
 import type {RNTesterModuleExample} from '../../types/RNTesterTypes';
 
 import RNTesterText from '../../components/RNTesterText';
-import React from 'react';
+import * as React from 'react';
 import {
   Modal,
   StatusBar,
   StyleSheet,
   TouchableHighlight,
   View,
+  useVerticalBarEdgeIOS,
 } from 'react-native';
 
-const colors = ['#ff0000', '#00ff00', '#0000ff', 'rgba(0, 0, 0, 0.4)'];
-
-const barStyles = ['default', 'light-content', 'dark-content'];
+const barStyles = ['default', 'auto', 'light-content', 'dark-content'];
 
 const showHideTransitions = ['fade', 'slide'];
 
@@ -157,85 +156,6 @@ class StatusBarStyleExample extends React.Component<{...}, $FlowFixMe> {
   }
 }
 
-class StatusBarBackgroundColorExample extends React.Component<
-  {...},
-  $FlowFixMe,
-> {
-  state: $FlowFixMe | {animated: boolean, backgroundColor: string} = {
-    animated: true,
-    backgroundColor: getValue(colors, 0),
-  };
-
-  _colorIndex = 0;
-
-  _onChangeBackgroundColor = () => {
-    this._colorIndex++;
-    this.setState({backgroundColor: getValue(colors, this._colorIndex)});
-  };
-
-  _onChangeAnimated = () => {
-    this.setState({animated: !this.state.animated});
-  };
-
-  render(): React.Node {
-    return (
-      <View>
-        <StatusBar
-          backgroundColor={this.state.backgroundColor}
-          animated={this.state.animated}
-        />
-        <TouchableHighlight
-          style={styles.wrapper}
-          onPress={this._onChangeBackgroundColor}>
-          <View style={styles.button}>
-            <RNTesterText style={styles.buttonText}>
-              backgroundColor: '{getValue(colors, this._colorIndex)}'
-            </RNTesterText>
-          </View>
-        </TouchableHighlight>
-        <TouchableHighlight
-          style={styles.wrapper}
-          onPress={this._onChangeAnimated}>
-          <View style={styles.button}>
-            <RNTesterText style={styles.buttonText}>
-              animated: {this.state.animated ? 'true' : 'false'}
-            </RNTesterText>
-          </View>
-        </TouchableHighlight>
-      </View>
-    );
-  }
-}
-
-class StatusBarTranslucentExample extends React.Component<{...}, $FlowFixMe> {
-  state: $FlowFixMe | {translucent: boolean} = {
-    translucent: false,
-  };
-
-  _onChangeTranslucent = () => {
-    this.setState({
-      translucent: !this.state.translucent,
-    });
-  };
-
-  render(): React.Node {
-    return (
-      <View>
-        <StatusBar translucent={this.state.translucent} />
-        <TouchableHighlight
-          style={styles.wrapper}
-          onPress={this._onChangeTranslucent}>
-          <View style={styles.button}>
-            <RNTesterText style={styles.buttonText}>
-              translucent: {this.state.translucent ? 'true' : 'false'}
-            </RNTesterText>
-          </View>
-        </TouchableHighlight>
-      </View>
-    );
-  }
-}
-
 class StatusBarStaticIOSExample extends React.Component<{...}> {
   render(): React.Node {
     return (
@@ -358,56 +278,21 @@ class StatusBarStaticAndroidExample extends React.Component<{...}> {
             (default is dark for iOS, light for Android)
           </RNTesterText>
         </View>
-        <TouchableHighlight
-          style={styles.wrapper}
-          onPress={() => {
-            StatusBar.setBackgroundColor('#ff00ff', true);
-          }}>
-          <View style={styles.button}>
-            <RNTesterText style={styles.buttonText}>
-              setBackgroundColor('#ff00ff', true)
-            </RNTesterText>
-          </View>
-        </TouchableHighlight>
-        <TouchableHighlight
-          style={styles.wrapper}
-          onPress={() => {
-            StatusBar.setBackgroundColor('#00ff00', true);
-          }}>
-          <View style={styles.button}>
-            <RNTesterText style={styles.buttonText}>
-              setBackgroundColor('#00ff00', true)
-            </RNTesterText>
-          </View>
-        </TouchableHighlight>
-        <TouchableHighlight
-          style={styles.wrapper}
-          onPress={() => {
-            StatusBar.setTranslucent(true);
-            StatusBar.setBackgroundColor('rgba(0, 0, 0, 0.4)', true);
-          }}>
-          <View style={styles.button}>
-            <RNTesterText style={styles.buttonText}>
-              setTranslucent(true) and setBackgroundColor('rgba(0, 0, 0, 0.4)',
-              true)
-            </RNTesterText>
-          </View>
-        </TouchableHighlight>
-        <TouchableHighlight
-          style={styles.wrapper}
-          onPress={() => {
-            StatusBar.setTranslucent(false);
-            StatusBar.setBackgroundColor('black', true);
-          }}>
-          <View style={styles.button}>
-            <RNTesterText style={styles.buttonText}>
-              setTranslucent(false) and setBackgroundColor('black', true)
-            </RNTesterText>
-          </View>
-        </TouchableHighlight>
       </View>
     );
   }
+}
+
+function StatusBarVerticalBarEdgeExample(): React.Node {
+  const edge = useVerticalBarEdgeIOS();
+
+  return (
+    <View>
+      <RNTesterText testID="vertical-bar-edge">
+        Vertical bar edge: {edge ?? 'none'}
+      </RNTesterText>
+    </View>
+  );
 }
 
 class ModalExample extends React.Component<{...}, $FlowFixMe> {
@@ -474,23 +359,17 @@ exports.examples = [
     },
   },
   {
-    title: 'StatusBar background color',
-    render(): React.Node {
-      return <StatusBarBackgroundColorExample />;
-    },
-    platform: 'android',
-  },
-  {
-    title: 'StatusBar translucent',
-    render(): React.Node {
-      return <StatusBarTranslucentExample />;
-    },
-    platform: 'android',
-  },
-  {
     title: 'StatusBar static API',
     render(): React.Node {
       return <StatusBarStaticIOSExample />;
+    },
+    platform: 'ios',
+  },
+  {
+    title: 'StatusBar vertical bar edge',
+    name: 'vertical-bar-edge',
+    render(): React.Node {
+      return <StatusBarVerticalBarEdgeExample />;
     },
     platform: 'ios',
   },

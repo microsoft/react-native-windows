@@ -1,8 +1,37 @@
 # Change Log - react-native-platform-override
 
-<!-- This log was last generated on Tue, 07 Apr 2026 05:29:55 GMT and should not be manually modified. -->
+<!-- This log was last generated on Wed, 04 Nov 2026 19:50:01 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.0.0-canary.1025
+
+Wed, 04 Nov 2026 19:50:01 GMT
+
+### Changes
+
+- Remove @react-native-windows/fs and use Node's built-in fs (vmorozov@microsoft.com)
+- Bump @react-native-windows/package-utils to v0.0.0-canary.100
+
+## 0.0.0-canary.1024
+
+Thu, 29 Oct 2026 05:31:44 GMT
+
+### Changes
+
+- Integrate RN nightly 0.88.0-nightly-20260805-f2188610c (Aug 5th)
+- Update simple-git to include fixed unsafe-operation and editor guards. (anuagra@microsoft.com)
+- Bump @react-native-windows/fs to v0.0.0-canary.73
+- Bump @react-native-windows/package-utils to v0.0.0-canary.99
+
+## 0.0.0-canary.1023
+
+Mon, 20 Jul 2026 21:19:50 GMT
+
+### Changes
+
+- Update GitHub org from facebook/react-native to react/react-native (anuagra@microsoft.com)
+- Enable core.longpaths in override scratch repo to fix validate-overrides on Windows for deeply-nested upstream paths (email not defined)
 
 ## 0.0.0-canary.1022
 

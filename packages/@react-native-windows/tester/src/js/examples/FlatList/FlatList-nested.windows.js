@@ -11,8 +11,7 @@
 'use strict';
 
 import type {RNTesterModuleExample} from '../../types/RNTesterTypes';
-import type {ListRenderItemInfo} from 'react-native';
-import type {ViewToken} from 'react-native/Libraries/Lists/ViewabilityHelper';
+import type {ListRenderItemInfo, ListViewToken} from 'react-native';
 
 import RNTesterPage from '../../components/RNTesterPage';
 import RNTesterText from '../../components/RNTesterText';
@@ -76,7 +75,7 @@ function reducer(state: ItemsState, action: ItemsAction): ItemsState {
   return state;
 }
 
-function NestedListExample(): React.Node {
+component NestedListExample() {
   const [outer, dispatchOuter] = useReducer(reducer, initialItemsState);
   const [inner, dispatchInner] = useReducer(reducer, initialItemsState);
   const sortedInnerViewableItems = useMemo(
@@ -92,8 +91,8 @@ function NestedListExample(): React.Node {
     ({
       changed,
     }: {
-      changed: Array<ViewToken>,
-      viewableItems: Array<ViewToken>,
+      changed: Array<ListViewToken>,
+      viewableItems: Array<ListViewToken>,
       ...
     }) => {
       for (const token of changed) {
@@ -154,18 +153,12 @@ function NestedListExample(): React.Node {
   );
 }
 
-function OuterItemRenderer({
-  index,
-  item,
-  dispatchOuter,
-  dispatchInner,
-}: {
+component OuterItemRenderer(
   index: number,
   item: OuterItem,
-  dispatchOuter: ItemsAction => void,
-  dispatchInner: ItemsAction => void,
-  ...
-}) {
+  dispatchOuter: (v: ItemsAction) => void,
+  dispatchInner: (v: ItemsAction) => void,
+) {
   useEffect(() => {
     dispatchOuter({
       type: 'add-rendered',
@@ -184,8 +177,8 @@ function OuterItemRenderer({
     ({
       changed,
     }: {
-      changed: Array<ViewToken>,
-      viewableItems: Array<ViewToken>,
+      changed: Array<ListViewToken>,
+      viewableItems: Array<ListViewToken>,
       ...
     }) => {
       for (const token of changed) {
@@ -264,14 +257,10 @@ function OuterItemRenderer({
   }
 }
 
-function InnerItemRenderer({
-  item,
-  dispatchInner,
-}: {
+component InnerItemRenderer(
   item: number,
-  dispatchInner: ItemsAction => void,
-  ...
-}) {
+  dispatchInner: (v: ItemsAction) => void,
+) {
   useEffect(() => {
     dispatchInner({
       type: 'add-rendered',
@@ -344,9 +333,9 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ({
+export default {
   title: 'Nested',
   description: 'Nested FlatLists of same and opposite orientation',
   name: 'nested',
   render: NestedListExample,
-}: RNTesterModuleExample);
+} as RNTesterModuleExample;

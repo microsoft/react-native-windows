@@ -7,7 +7,7 @@
 
 import chalk from 'chalk';
 import {spawnSync, spawn, ChildProcess} from 'child_process';
-import fs from '@react-native-windows/fs';
+import fs from 'node:fs';
 import {findPowerShell} from '@react-native-windows/find-dotnet-tools';
 import path from 'path';
 import readlineSync from 'readline-sync';
@@ -338,7 +338,7 @@ function resolveAppName(appName: string): string {
   try {
     const useAppxCompatibility = !!process.env.TF_BUILD;
     const packageFamilyNameCommand = useAppxCompatibility
-      ? `& { Import-Module Appx -UseWindowsPowerShell -WarningAction SilentlyContinue; (Get-AppxPackage -Name '${appName}').PackageFamilyName }`
+      ? `& { Import-Module Appx -WarningAction SilentlyContinue; (Get-AppxPackage -Name '${appName}').PackageFamilyName }`
       : `(Get-AppxPackage -Name '${appName}').PackageFamilyName`;
     const packageFamilyName = spawnSync(findPowerShell(), [
       '-NoProfile',

@@ -17,7 +17,7 @@
     "directory": "packages/@rnw-scripts/beachball-config"
   },
   "dependencies": {
-    "@react-native-windows/package-utils": "0.0.0-canary.98",
+    "@react-native-windows/package-utils": "0.0.0-canary.100",
     "@rnw-scripts/stamp-version": "0.0.0",
     "find-up": "^4.1.0"
   },
@@ -32,7 +32,7 @@
     "eslint": "^8.19.0",
     "prettier": "^3.6.2",
     "shell-quote": "^1.8.1",
-    "typescript": "5.0.4"
+    "typescript": "^6.0.3"
   },
   "files": [
     "lib-commonjs"
