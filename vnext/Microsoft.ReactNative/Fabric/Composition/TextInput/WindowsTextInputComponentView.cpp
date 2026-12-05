@@ -173,7 +173,8 @@ struct CompTextHost : public winrt::implements<CompTextHost, ITextHost> {
   BOOL TxCreateCaret(HBITMAP hbmp, INT xWidth, INT yHeight) override {
     if (!m_outer)
       return false;
-    m_outer->m_caretVisual.Size({static_cast<float>(xWidth), static_cast<float>(yHeight)});
+    m_outer->m_caretSize = {static_cast<float>(xWidth), static_cast<float>(yHeight)};
+    m_outer->m_caretVisual.Size({m_outer->m_caretSize.Width, m_outer->m_caretSize.Height});
     return true;
   }
 
@@ -1527,7 +1528,10 @@ void WindowsTextInputComponentView::UpdateText(const facebook::react::Attributed
 
   m_recalculateContentVerticalOffset = true;
   winrt::check_hresult(m_textServices->TxSendMessage(EM_SETEVENTMASK, 0, eventMask, &res));
-  if ((eventMask & ENM_CHANGE) && !m_comingFromState) {
+  if (m_comingFromState) {
+    // Notify native subscribers without writing the text back to state or notifying JS.
+    m_textChangedEvent(*this, winrt::IInspectable{});
+  } else if (eventMask & ENM_CHANGE) {
     OnTextUpdated();
   }
   if (eventMask & ENM_SELCHANGE) {
@@ -1624,6 +1628,35 @@ std::pair<float, float> WindowsTextInputComponentView::GetContentSize() const no
   return {contentWidth, contentHeight};
 }
 
+winrt::event_token WindowsTextInputComponentView::TextChanged(
+    winrt::Windows::Foundation::TypedEventHandler<
+        winrt::Microsoft::ReactNative::Composition::WindowsTextInputComponentView,
+        winrt::IInspectable> const &handler) noexcept {
+  return m_textChangedEvent.add(handler);
+}
+
+void WindowsTextInputComponentView::TextChanged(winrt::event_token const &token) noexcept {
+  m_textChangedEvent.remove(token);
+}
+
+winrt::event_token WindowsTextInputComponentView::SelectionChanged(
+    winrt::Windows::Foundation::TypedEventHandler<
+        winrt::Microsoft::ReactNative::Composition::WindowsTextInputComponentView,
+        winrt::IInspectable> const &handler) noexcept {
+  return m_selectionChangedEvent.add(handler);
+}
+void WindowsTextInputComponentView::SelectionChanged(winrt::event_token const &token) noexcept {
+  m_selectionChangedEvent.remove(token);
+}
+
+winrt::Windows::Foundation::Rect WindowsTextInputComponentView::CaretRect() const noexcept {
+  return {
+      static_cast<float>(m_caretPosition.x),
+      static_cast<float>(m_caretPosition.y),
+      m_caretSize.Width,
+      m_caretSize.Height};
+}
+
 // When we are notified by RichEdit that the text changed, we need to notify JS
 void WindowsTextInputComponentView::OnTextUpdated() noexcept {
   if (m_comingFromState) {
@@ -1649,6 +1682,8 @@ void WindowsTextInputComponentView::OnTextUpdated() noexcept {
     data.mostRecentEventCount = m_nativeEventCount;
     m_state->updateState(std::move(data));
   }
+
+  m_textChangedEvent(*this, winrt::IInspectable{});
 
   if (m_eventEmitter && !m_comingFromJS) {
     // call onChange event
@@ -1690,6 +1725,8 @@ void WindowsTextInputComponentView::EmitOnScrollEvent() noexcept {
 }
 
 void WindowsTextInputComponentView::OnSelectionChanged(LONG start, LONG end) noexcept {
+  m_selectionChangedEvent(*this, winrt::IInspectable{});
+
   if (m_eventEmitter && !m_comingFromState && !m_comingFromJS) {
     auto emitter = std::static_pointer_cast<const facebook::react::WindowsTextInputEventEmitter>(m_eventEmitter);
     facebook::react::WindowsTextInputEventEmitter::OnSelectionChange onSelectionChangeArgs;
@@ -2317,12 +2354,10 @@ void WindowsTextInputComponentView::ShowContextMenu(const winrt::Windows::Founda
 
   if (cmd == 1) { // Cut
     m_textServices->TxSendMessage(WM_CUT, 0, 0, &res);
-    OnTextUpdated();
   } else if (cmd == 2) { // Copy
     m_textServices->TxSendMessage(WM_COPY, 0, 0, &res);
   } else if (cmd == 3) { // Paste
     m_textServices->TxSendMessage(WM_PASTE, 0, 0, &res);
-    OnTextUpdated();
   } else if (cmd == 4) { // Select All
     m_textServices->TxSendMessage(EM_SETSEL, 0, -1, &res);
   }
