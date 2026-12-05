@@ -1,8 +1,17 @@
 # Change Log - react-native-windows
 
-<!-- This log was last generated on Fri, 20 Nov 2026 02:36:33 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 05 Dec 2026 01:36:47 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.81.44
+
+Sat, 05 Dec 2026 01:36:47 GMT
+
+### Patches
+
+- Expose native TextChanged, SelectedChanged events and get CaretRect on WindowsTextInputComponentView (30809111+acoates-ms@users.noreply.github.com)
+- Apply origin policy checks when a same-origin request is redirected to another origin (anuagra@microsoft.com)
 
 ## 0.81.43
 
