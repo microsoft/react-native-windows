@@ -69,6 +69,12 @@ struct CustomTextInputEventEmitter {
   winrt::Microsoft::ReactNative::EventEmitter m_eventEmitter{nullptr};
 };
 
+// Defer WinRT UserData lookup until a generated handler is instantiated.
+template<typename TUserData, typename TView>
+winrt::com_ptr<TUserData> GetCustomTextInputUserData(const TView &view) noexcept {
+  return view.UserData().template as<TUserData>();
+}
+
 template<typename TUserData>
 struct BaseCustomTextInput {
 
@@ -133,7 +139,7 @@ struct BaseCustomTextInput {
   virtual void HandleSetFormattedTextCommand(std::string json) noexcept = 0;
 
   void HandleCommand(const winrt::Microsoft::ReactNative::ComponentView &view, const winrt::Microsoft::ReactNative::HandleCommandArgs& args) noexcept {
-    auto userData = view.UserData().as<TUserData>();
+    auto userData = GetCustomTextInputUserData<TUserData>(view);
     auto commandName = args.CommandName();
     if (commandName == L"setLightOn") {
       bool value;
@@ -174,27 +180,27 @@ void RegisterCustomTextInputNativeComponent(
         builder.SetUpdatePropsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::IComponentProps &newProps,
                                      const winrt::Microsoft::ReactNative::IComponentProps &oldProps) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetCustomTextInputUserData<TUserData>(view);
             userData->UpdateProps(view, newProps ? newProps.as<CustomTextInputProps>() : nullptr, oldProps ? oldProps.as<CustomTextInputProps>() : nullptr);
         });
 
         compBuilder.SetUpdateLayoutMetricsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                       const winrt::Microsoft::ReactNative::LayoutMetrics &newLayoutMetrics,
                                       const winrt::Microsoft::ReactNative::LayoutMetrics &oldLayoutMetrics) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetCustomTextInputUserData<TUserData>(view);
             userData->UpdateLayoutMetrics(view, newLayoutMetrics, oldLayoutMetrics);
         });
 
         builder.SetUpdateEventEmitterHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::EventEmitter &eventEmitter) noexcept {
-          auto userData = view.UserData().as<TUserData>();
+          auto userData = GetCustomTextInputUserData<TUserData>(view);
           userData->UpdateEventEmitter(std::make_shared<CustomTextInputEventEmitter>(eventEmitter));
         });
 
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::FinalizeUpdate != &BaseCustomTextInput<TUserData>::FinalizeUpdate) {
             builder.SetFinalizeUpdateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      winrt::Microsoft::ReactNative::ComponentViewUpdateMask mask) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetCustomTextInputUserData<TUserData>(view);
             userData->FinalizeUpdate(view, mask);
           });
         } 
@@ -202,21 +208,21 @@ void RegisterCustomTextInputNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UpdateState != &BaseCustomTextInput<TUserData>::UpdateState) {
           builder.SetUpdateStateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::IComponentState &newState) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetCustomTextInputUserData<TUserData>(view);
             userData->UpdateState(view, newState);
           });
         }
 
         builder.SetCustomCommandHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                           const winrt::Microsoft::ReactNative::HandleCommandArgs& args) noexcept {
-          auto userData = view.UserData().as<TUserData>();
+          auto userData = GetCustomTextInputUserData<TUserData>(view);
           userData->HandleCommand(view, args);
         });
 
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::MountChildComponentView != &BaseCustomTextInput<TUserData>::MountChildComponentView) {
           builder.SetMountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                       const winrt::Microsoft::ReactNative::MountChildComponentViewArgs &args) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetCustomTextInputUserData<TUserData>(view);
             return userData->MountChildComponentView(view, args);
           });
         }
@@ -224,7 +230,7 @@ void RegisterCustomTextInputNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UnmountChildComponentView != &BaseCustomTextInput<TUserData>::UnmountChildComponentView) {
           builder.SetUnmountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                       const winrt::Microsoft::ReactNative::UnmountChildComponentViewArgs &args) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetCustomTextInputUserData<TUserData>(view);
             return userData->UnmountChildComponentView(view, args);
           });
         }
@@ -232,7 +238,7 @@ void RegisterCustomTextInputNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::CreateAutomationPeer != &BaseCustomTextInput<TUserData>::CreateAutomationPeer) {
             builder.SetCreateAutomationPeerHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::CreateAutomationPeerArgs& args) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetCustomTextInputUserData<TUserData>(view);
             return userData->CreateAutomationPeer(view, args);
           });
         } 
@@ -247,7 +253,7 @@ void RegisterCustomTextInputNativeComponent(
 
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::CreateVisual != &BaseCustomTextInput<TUserData>::CreateVisual) {
           compBuilder.SetCreateVisualHandler([](const winrt::Microsoft::ReactNative::ComponentView &view) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetCustomTextInputUserData<TUserData>(view);
             return userData->CreateVisual(view);
           });
         }
