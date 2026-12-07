@@ -1,5 +1,5 @@
 {
-  "baseVersion": "0.90.0-nightly-20261123-3f00329b5",
+  "baseVersion": "0.90.0-nightly-20261130-868828f0d",
   "overrides": [
     {
       "type": "copy",
@@ -12,7 +12,7 @@
       "type": "copy",
       "directory": "js/components",
       "baseDirectory": "packages/rn-tester/js/components",
-      "baseHash": "c17c4c9a453ce7015134a9aad5bfd9025b30df77",
+      "baseHash": "c9b61c65d4e03f1df19a557a45818cd3696624d7",
       "issue": 4054
     },
     {
@@ -411,7 +411,7 @@
       "type": "copy",
       "file": "js/examples/IntersectionObserver/IntersectionObserverIndex.js",
       "baseFile": "packages/rn-tester/js/examples/IntersectionObserver/IntersectionObserverIndex.js",
-      "baseHash": "2e233373a9e65403050e7066a3df016b4d9b479c",
+      "baseHash": "8cf6b0b99886d78eb5dd32e0f1402298dde262da",
       "issue": 4054
     },
     {
@@ -634,7 +634,7 @@
       "type": "copy",
       "directory": "js/examples/RTL",
       "baseDirectory": "packages/rn-tester/js/examples/RTL",
-      "baseHash": "8e0d7fecbcddbc4b6803cf2c5d0e573c996535dd",
+      "baseHash": "f47b9a5190b03235ff85ee90d199f088e3c1cb16",
       "issue": 4054
     },
     {
@@ -711,7 +711,7 @@
       "type": "copy",
       "directory": "js/examples/Text",
       "baseDirectory": "packages/rn-tester/js/examples/Text",
-      "baseHash": "1d610f2b93f47e2b26ba471cc19302796e310d92",
+      "baseHash": "34bad9228fc03bcee70cedb2b94e5e43d4c4d49e",
       "issue": 4054
     },
     {
@@ -850,7 +850,7 @@
       "type": "copy",
       "file": "js/RNTesterAppShared.js",
       "baseFile": "packages/rn-tester/js/RNTesterAppShared.js",
-      "baseHash": "2c6a5ee6d1c774fa7b3a725600ca6d02d58a4e64",
+      "baseHash": "4756c1150bbb7d6f65fb3ec39bb0aa83a7c2e964",
       "issue": 4054
     },
     {

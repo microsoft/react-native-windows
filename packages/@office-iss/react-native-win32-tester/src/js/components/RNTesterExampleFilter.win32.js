@@ -30,7 +30,14 @@ type Props<T> = {
   disableSearch?: boolean,
   testID?: string,
   hideFilterPills?: boolean,
+<<<<<<< Upstream
+  bottomInset?: number,
+  page: 'examples_page' | 'components_page',
+||||||| base
+  page: 'examples_page' | 'components_page',
+=======
   page: 'examples_page' | 'components_page' | 'bookmarks_page',
+>>>>>>> Override
   sections: ReadonlyArray<SectionData<T>>,
   ...
 };
@@ -91,6 +98,14 @@ class RNTesterExampleFilter<T> extends React.Component<Props<T>, State> {
     if (this.props.page === 'examples_page') {
       return (
         <ScrollView
+          contentContainerStyle={
+            this.props.bottomInset != null
+              ? {paddingBottom: this.props.bottomInset}
+              : undefined
+          }
+          automaticallyAdjustContentInsets={
+            this.props.bottomInset != null ? false : undefined
+          }
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="interactive">
           {this.props.render({filteredSections})}
