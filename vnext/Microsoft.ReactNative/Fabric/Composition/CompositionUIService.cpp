@@ -51,8 +51,9 @@ winrt::Microsoft::ReactNative::ComponentView CompositionUIService::ComponentFrom
 
 winrt::Microsoft::UI::Composition::CompositionGraphicsDevice CompositionUIService::GetCompositionGraphicsDevice(
     Microsoft::ReactNative::IReactPropertyBag properties) noexcept {
-  return winrt::Microsoft::ReactNative::Composition::Experimental::MicrosoftCompositionContextHelper::InnerCompositionGraphicsDevice(
-      GetCompositionContext(properties));
+  return winrt::get_self<winrt::Microsoft::ReactNative::Composition::Experimental::implementation::
+                             MicrosoftCompositionContextHelper>(GetCompositionContext(properties))
+      ->CompositionGraphicsDevice();
 }
 
 } // namespace winrt::Microsoft::ReactNative::Composition::implementation
