@@ -430,6 +430,13 @@
     },
     {
       "type": "copy",
+      "file": "js/examples/IntersectionObserver/IntersectionObserverScrollMarginPrefetch.js",
+      "baseFile": "packages/rn-tester/js/examples/IntersectionObserver/IntersectionObserverScrollMarginPrefetch.js",
+      "baseHash": "074d9310b29151e2554fb65e1a2c3f0397d64842",
+      "issue": 4054
+    },
+    {
+      "type": "copy",
       "directory": "js/examples/InvalidProps",
       "baseDirectory": "packages/rn-tester/js/examples/InvalidProps",
       "baseHash": "30085d94aba3dca12945460b6e53ac8dd1a82936",
