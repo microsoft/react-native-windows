@@ -2483,15 +2483,12 @@ const styles = StyleSheet.create({
     fontSize: 16,
     width: 150,
   },
-<<<<<<< Upstream
   adjustsFontSizeToFitHeightBox: {
     backgroundColor: '#E4E6EB',
     height: 40,
     justifyContent: 'center',
     marginBottom: 2,
   },
-||||||| base
-=======
   borderedText: {
     margin: 100,
     fontSize: 18,
@@ -2507,7 +2504,6 @@ const styles = StyleSheet.create({
     borderColor: 'black',
     width: 400,
   },
->>>>>>> Override
 });
 
 module.exports = {

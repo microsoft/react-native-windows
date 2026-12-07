@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Integrate React Native November 30, 2026 nightly (0.90.0-nightly-20261130-868828f0d).",
+  "packageName": "@react-native-windows/perf-testing",
+  "email": "email not defined",
+  "dependentChangeType": "patch"
+}

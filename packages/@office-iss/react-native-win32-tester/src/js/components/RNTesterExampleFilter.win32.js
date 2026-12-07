@@ -30,14 +30,8 @@ type Props<T> = {
   disableSearch?: boolean,
   testID?: string,
   hideFilterPills?: boolean,
-<<<<<<< Upstream
   bottomInset?: number,
-  page: 'examples_page' | 'components_page',
-||||||| base
-  page: 'examples_page' | 'components_page',
-=======
   page: 'examples_page' | 'components_page' | 'bookmarks_page',
->>>>>>> Override
   sections: ReadonlyArray<SectionData<T>>,
   ...
 };

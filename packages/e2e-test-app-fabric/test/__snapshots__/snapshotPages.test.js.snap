@@ -46678,6 +46678,207 @@ exports[`snapshotAllPages RTLExample 16`] = `
 </View>
 `;
 
+exports[`snapshotAllPages RTLExample 17`] = `
+<View>
+  <View
+    accessibilityLabel="Toggle direction style"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onKeyDown={[Function]}
+    onKeyUp={[Function]}
+    onMouseEnter={[Function]}
+    onMouseLeave={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "borderRadius": 3,
+      }
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "backgroundColor": {
+              "windowsbrush": [
+                "ButtonBackground",
+              ],
+            },
+            "borderBottomWidth": 1.5,
+            "borderColor": {
+              "windowsbrush": [
+                "ButtonBorderBrush",
+              ],
+            },
+            "borderRadius": 3,
+            "borderWidth": 1,
+          },
+          {
+            "backgroundColor": "gray",
+          },
+        ]
+      }
+    >
+      <View
+        style={{}}
+      >
+        <Text
+          style={
+            [
+              {
+                "color": {
+                  "windowsbrush": [
+                    "ButtonForeground",
+                  ],
+                },
+                "fontSize": 14,
+                "fontWeight": "400",
+                "margin": 8,
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          direction: ltr
+        </Text>
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "direction": "ltr",
+      }
+    }
+  >
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderTopStartRadius": 30,
+            "height": 60,
+            "justifyContent": "center",
+            "marginTop": 8,
+          },
+          {
+            "backgroundColor": "#ddd",
+          },
+        ]
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#000000ff",
+            },
+            {
+              "textAlign": "center",
+            },
+          ]
+        }
+      >
+        backgroundColor
+      </Text>
+    </View>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderTopStartRadius": 30,
+            "height": 60,
+            "justifyContent": "center",
+            "marginTop": 8,
+          },
+          {
+            "borderEndColor": "green",
+            "borderStartColor": "red",
+            "borderWidth": 6,
+          },
+        ]
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#000000ff",
+            },
+            {
+              "textAlign": "center",
+            },
+          ]
+        }
+      >
+        border (start: red, end: green)
+      </Text>
+    </View>
+    <View
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderTopStartRadius": 30,
+            "height": 60,
+            "justifyContent": "center",
+            "marginTop": 8,
+          },
+          {
+            "backgroundImage": "linear-gradient(90deg, #e66465, #9198e5)",
+          },
+        ]
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#000000ff",
+            },
+            {
+              "textAlign": "center",
+            },
+          ]
+        }
+      >
+        backgroundImage
+      </Text>
+    </View>
+  </View>
+</View>
+`;
+
 exports[`snapshotAllPages ScrollView 1`] = `
 <View>
   <RCTScrollView
@@ -74325,6 +74526,79 @@ exports[`snapshotAllPages Text 4`] = `
 `;
 
 exports[`snapshotAllPages Text 5`] = `
+<View
+  testID="text-adjusts-font-size-to-fit-height"
+>
+  <View
+    style={
+      {
+        "backgroundColor": "#E4E6EB",
+        "height": 40,
+        "justifyContent": "center",
+        "marginBottom": 2,
+      }
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        {
+          "fontSize": 40,
+        }
+      }
+    >
+      Done
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "backgroundColor": "#E4E6EB",
+        "height": 40,
+        "justifyContent": "center",
+        "marginBottom": 2,
+      }
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        {
+          "fontSize": 48,
+        }
+      }
+    >
+      Done
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "backgroundColor": "#E4E6EB",
+        "height": 40,
+        "justifyContent": "center",
+        "marginBottom": 2,
+      }
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        {
+          "fontSize": 64,
+        }
+      }
+    >
+      Done
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`snapshotAllPages Text 6`] = `
 <Text
   style={
     [
@@ -74342,7 +74616,7 @@ exports[`snapshotAllPages Text 5`] = `
 </Text>
 `;
 
-exports[`snapshotAllPages Text 6`] = `
+exports[`snapshotAllPages Text 7`] = `
 <View
   testID="text-fit-content-whole-pixel-width"
 >
@@ -74944,7 +75218,7 @@ exports[`snapshotAllPages Text 6`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 7`] = `
+exports[`snapshotAllPages Text 8`] = `
 <View
   testID="text-adjusts-font-size-to-fit-whole-pixel-height"
 >
@@ -75478,7 +75752,590 @@ exports[`snapshotAllPages Text 7`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 8`] = `
+exports[`snapshotAllPages Text 9`] = `
+<View
+  testID="text-adjusts-font-size-to-fit-line-height"
+>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        false,
+        {
+          "height": 16,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 16,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        false,
+        {
+          "height": 16.25,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 16.25,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        false,
+        {
+          "height": 16.5,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 16.5,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        false,
+        {
+          "height": 16.75,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 16.75,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        false,
+        {
+          "height": 17,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 17,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        false,
+        {
+          "height": 17.25,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 17.25,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        false,
+        {
+          "height": 17.5,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 17.5,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        false,
+        {
+          "height": 17.75,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 17.75,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        false,
+        {
+          "height": 18,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 18,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        {
+          "width": 90,
+        },
+        {
+          "height": 32,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={2}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 16,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        {
+          "width": 90,
+        },
+        {
+          "height": 32.5,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={2}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 16.25,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        {
+          "width": 90,
+        },
+        {
+          "height": 33,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={2}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 16.5,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        {
+          "width": 90,
+        },
+        {
+          "height": 33.5,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={2}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 16.75,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        {
+          "width": 90,
+        },
+        {
+          "height": 34,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={2}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 17,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        {
+          "width": 90,
+        },
+        {
+          "height": 34.5,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={2}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 17.25,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        {
+          "width": 90,
+        },
+        {
+          "height": 35,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={2}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 17.5,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        {
+          "width": 90,
+        },
+        {
+          "height": 35.5,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={2}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 17.75,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+        },
+        {
+          "width": 90,
+        },
+        {
+          "height": 36,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={2}
+      style={
+        [
+          {
+            "fontSize": 12,
+          },
+          {
+            "lineHeight": 18,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`snapshotAllPages Text 10`] = `
 [
   <Text
     android_hyphenationFrequency="normal"
@@ -75570,7 +76427,7 @@ exports[`snapshotAllPages Text 8`] = `
 ]
 `;
 
-exports[`snapshotAllPages Text 9`] = `
+exports[`snapshotAllPages Text 11`] = `
 [
   <View
     style={
@@ -75821,7 +76678,7 @@ exports[`snapshotAllPages Text 9`] = `
 ]
 `;
 
-exports[`snapshotAllPages Text 10`] = `
+exports[`snapshotAllPages Text 12`] = `
 <Text
   style={
     [
@@ -75839,7 +76696,7 @@ exports[`snapshotAllPages Text 10`] = `
 </Text>
 `;
 
-exports[`snapshotAllPages Text 11`] = `
+exports[`snapshotAllPages Text 13`] = `
 <View>
   <View
     style={
@@ -76210,7 +77067,7 @@ exports[`snapshotAllPages Text 11`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 12`] = `
+exports[`snapshotAllPages Text 14`] = `
 <View>
   <Text
     onPress={[Function]}
@@ -77835,7 +78692,7 @@ exports[`snapshotAllPages Text 12`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 13`] = `
+exports[`snapshotAllPages Text 15`] = `
 <View
   testID="text-font-family"
 >
@@ -77944,7 +78801,7 @@ exports[`snapshotAllPages Text 13`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 14`] = `
+exports[`snapshotAllPages Text 16`] = `
 <View
   style={
     {
@@ -78171,7 +79028,7 @@ exports[`snapshotAllPages Text 14`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 15`] = `
+exports[`snapshotAllPages Text 17`] = `
 <View
   style={
     {
@@ -78312,7 +79169,7 @@ exports[`snapshotAllPages Text 15`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 16`] = `
+exports[`snapshotAllPages Text 18`] = `
 <View
   testID="text-font-size"
 >
@@ -78348,7 +79205,7 @@ exports[`snapshotAllPages Text 16`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 17`] = `
+exports[`snapshotAllPages Text 19`] = `
 <View
   testID="text-test-color"
 >
@@ -78374,7 +79231,7 @@ exports[`snapshotAllPages Text 17`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 18`] = `
+exports[`snapshotAllPages Text 20`] = `
 <View
   testID="text-font-weight"
 >
@@ -78661,7 +79518,7 @@ exports[`snapshotAllPages Text 18`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 19`] = `
+exports[`snapshotAllPages Text 21`] = `
 <View
   testID="text-font-style"
 >
@@ -78710,7 +79567,7 @@ exports[`snapshotAllPages Text 19`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 20`] = `
+exports[`snapshotAllPages Text 22`] = `
 <Text
   style={
     [
@@ -78728,7 +79585,7 @@ exports[`snapshotAllPages Text 20`] = `
 </Text>
 `;
 
-exports[`snapshotAllPages Text 21`] = `
+exports[`snapshotAllPages Text 23`] = `
 <View
   testID="text-text-decoration"
 >
@@ -79001,7 +79858,7 @@ exports[`snapshotAllPages Text 21`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 22`] = `
+exports[`snapshotAllPages Text 24`] = `
 <View
   testID="text-test-nested"
 >
@@ -79342,7 +80199,7 @@ exports[`snapshotAllPages Text 22`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 23`] = `
+exports[`snapshotAllPages Text 25`] = `
 <View
   testID="text-align"
 >
@@ -79431,7 +80288,7 @@ exports[`snapshotAllPages Text 23`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 24`] = `
+exports[`snapshotAllPages Text 26`] = `
 <View
   testID="text-unicode"
 >
@@ -79514,7 +80371,7 @@ exports[`snapshotAllPages Text 24`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 25`] = `
+exports[`snapshotAllPages Text 27`] = `
 <Text
   style={
     [
@@ -79534,7 +80391,7 @@ exports[`snapshotAllPages Text 25`] = `
 </Text>
 `;
 
-exports[`snapshotAllPages Text 26`] = `
+exports[`snapshotAllPages Text 28`] = `
 [
   <Text
     style={
@@ -79688,7 +80545,7 @@ exports[`snapshotAllPages Text 26`] = `
 ]
 `;
 
-exports[`snapshotAllPages Text 27`] = `
+exports[`snapshotAllPages Text 29`] = `
 <View
   testID="text-letter-spacing"
 >
@@ -79825,7 +80682,7 @@ exports[`snapshotAllPages Text 27`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 28`] = `
+exports[`snapshotAllPages Text 30`] = `
 <View
   testID="text-with-toggle-attributes"
 >
@@ -79925,7 +80782,7 @@ exports[`snapshotAllPages Text 28`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 29`] = `
+exports[`snapshotAllPages Text 31`] = `
 <View
   testID="text-bg-color-attr"
 >
@@ -80029,7 +80886,7 @@ exports[`snapshotAllPages Text 29`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 30`] = `
+exports[`snapshotAllPages Text 32`] = `
 [
   <View
     style={
@@ -80100,7 +80957,7 @@ exports[`snapshotAllPages Text 30`] = `
 ]
 `;
 
-exports[`snapshotAllPages Text 31`] = `
+exports[`snapshotAllPages Text 33`] = `
 <View
   testID="number-of-lines"
 >
@@ -80205,7 +81062,7 @@ exports[`snapshotAllPages Text 31`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 32`] = `
+exports[`snapshotAllPages Text 34`] = `
 [
   <Text
     style={
@@ -80273,7 +81130,7 @@ exports[`snapshotAllPages Text 32`] = `
 ]
 `;
 
-exports[`snapshotAllPages Text 33`] = `
+exports[`snapshotAllPages Text 35`] = `
 <View
   testID="max-font-size-multiplier"
 >
@@ -80388,7 +81245,7 @@ exports[`snapshotAllPages Text 33`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 34`] = `
+exports[`snapshotAllPages Text 36`] = `
 <Text
   selectable={true}
   style={
@@ -80405,7 +81262,7 @@ exports[`snapshotAllPages Text 34`] = `
 </Text>
 `;
 
-exports[`snapshotAllPages Text 35`] = `
+exports[`snapshotAllPages Text 37`] = `
 <Text
   selectable={true}
   selectionColor="orange"
@@ -80423,7 +81280,7 @@ exports[`snapshotAllPages Text 35`] = `
 </Text>
 `;
 
-exports[`snapshotAllPages Text 36`] = `
+exports[`snapshotAllPages Text 38`] = `
 <View
   testID="text-text-shadow"
 >
@@ -80451,7 +81308,7 @@ exports[`snapshotAllPages Text 36`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 37`] = `
+exports[`snapshotAllPages Text 39`] = `
 <View
   testID="text-ellipsize-mode"
 >
@@ -80521,7 +81378,7 @@ exports[`snapshotAllPages Text 37`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 38`] = `
+exports[`snapshotAllPages Text 40`] = `
 <View
   testID="text-font-variants"
 >
@@ -80664,7 +81521,7 @@ exports[`snapshotAllPages Text 38`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 39`] = `
+exports[`snapshotAllPages Text 41`] = `
 [
   <View
     style={
@@ -80776,7 +81633,7 @@ exports[`snapshotAllPages Text 39`] = `
 ]
 `;
 
-exports[`snapshotAllPages Text 40`] = `
+exports[`snapshotAllPages Text 42`] = `
 <View
   testID="text-transform"
 >
@@ -81036,7 +81893,7 @@ exports[`snapshotAllPages Text 40`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 41`] = `
+exports[`snapshotAllPages Text 43`] = `
 [
   <Text
     dataDetectorType="phoneNumber"
@@ -81106,7 +81963,7 @@ exports[`snapshotAllPages Text 41`] = `
 ]
 `;
 
-exports[`snapshotAllPages Text 42`] = `
+exports[`snapshotAllPages Text 44`] = `
 <View>
   <Text
     style={
@@ -81528,7 +82385,7 @@ exports[`snapshotAllPages Text 42`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 43`] = `
+exports[`snapshotAllPages Text 45`] = `
 <View>
   <Text
     style={
@@ -81547,7 +82404,7 @@ exports[`snapshotAllPages Text 43`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 44`] = `
+exports[`snapshotAllPages Text 46`] = `
 <View>
   <Text
     style={
@@ -81616,7 +82473,7 @@ exports[`snapshotAllPages Text 44`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 45`] = `
+exports[`snapshotAllPages Text 47`] = `
 <View>
   <Text
     style={
@@ -81641,7 +82498,7 @@ exports[`snapshotAllPages Text 45`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 46`] = `
+exports[`snapshotAllPages Text 48`] = `
 <View>
   <Text
     style={
@@ -81662,7 +82519,7 @@ exports[`snapshotAllPages Text 46`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 47`] = `
+exports[`snapshotAllPages Text 49`] = `
 <View>
   <Text
     disabled={true}
@@ -81681,7 +82538,7 @@ exports[`snapshotAllPages Text 47`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 48`] = `
+exports[`snapshotAllPages Text 50`] = `
 <Text
   style={
     [
@@ -81698,7 +82555,7 @@ exports[`snapshotAllPages Text 48`] = `
 />
 `;
 
-exports[`snapshotAllPages Text 49`] = `
+exports[`snapshotAllPages Text 51`] = `
 <View
   style={
     {
@@ -82276,7 +83133,7 @@ exports[`snapshotAllPages Text 49`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 50`] = `
+exports[`snapshotAllPages Text 52`] = `
 <View
   style={
     {
@@ -82651,7 +83508,7 @@ exports[`snapshotAllPages Text 50`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 51`] = `
+exports[`snapshotAllPages Text 53`] = `
 <View
   style={
     {
@@ -82838,7 +83695,7 @@ exports[`snapshotAllPages Text 51`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 52`] = `
+exports[`snapshotAllPages Text 54`] = `
 <View
   testID="text-with-link-role"
 >
@@ -82948,7 +83805,7 @@ exports[`snapshotAllPages Text 52`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 53`] = `
+exports[`snapshotAllPages Text 55`] = `
 <View
   testID="last-line-clipping-example"
 >
@@ -83123,7 +83980,7 @@ exports[`snapshotAllPages Text 53`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 54`] = `
+exports[`snapshotAllPages Text 56`] = `
 <View
   accessible={true}
   testID="text-accessibility"
@@ -83141,7 +83998,7 @@ exports[`snapshotAllPages Text 54`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 55`] = `
+exports[`snapshotAllPages Text 57`] = `
 <View
   accessibilityLabel="Border Example"
   accessible={true}
@@ -83218,7 +84075,7 @@ exports[`snapshotAllPages Text 55`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 56`] = `
+exports[`snapshotAllPages Text 58`] = `
 <View
   accessibilityLabel="Advanced Border Example"
   accessible={true}
@@ -83274,7 +84131,7 @@ exports[`snapshotAllPages Text 56`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 57`] = `
+exports[`snapshotAllPages Text 59`] = `
 <View
   testID="text-opacity"
 >
@@ -83381,7 +84238,7 @@ exports[`snapshotAllPages Text 57`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 58`] = `
+exports[`snapshotAllPages Text 60`] = `
 <View
   accessible={true}
   testID="text-height-width"
@@ -83399,7 +84256,7 @@ exports[`snapshotAllPages Text 58`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 59`] = `
+exports[`snapshotAllPages Text 61`] = `
 <View>
   <Text
     style={
