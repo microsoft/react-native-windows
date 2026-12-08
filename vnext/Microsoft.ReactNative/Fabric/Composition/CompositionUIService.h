@@ -20,6 +20,12 @@ struct CompositionUIService : CompositionUIServiceT<CompositionUIService> {
   static winrt::Microsoft::ReactNative::ComponentView ComponentFromReactTag(
       const winrt::Microsoft::ReactNative::IReactContext &context,
       int64_t reactTag) noexcept;
+
+  static winrt::Microsoft::UI::Composition::CompositionGraphicsDevice GetCompositionGraphicsDevice(
+      const IReactPropertyBag &properties) noexcept;
+
+  static winrt::Windows::Foundation::IInspectable GetGraphicsInterop(
+      winrt::Microsoft::ReactNative::IReactPropertyBag const &properties) noexcept;
 };
 
 } // namespace winrt::Microsoft::ReactNative::Composition::implementation

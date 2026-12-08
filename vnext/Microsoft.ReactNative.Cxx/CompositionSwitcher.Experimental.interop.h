@@ -11,6 +11,7 @@
 #include <d3d11_4.h>
 #include <winrt/Microsoft.ReactNative.Composition.h>
 #include <winrt/Windows.Graphics.DirectX.Direct3D11.h>
+#include "Microsoft.ReactNative.Composition.interop.h"
 
 namespace Microsoft::ReactNative::Composition::Experimental {
 
@@ -27,8 +28,6 @@ struct __declspec(uuid("50E66581-E917-45F4-AC22-1BC953CFA2A8")) IVisualInterop :
   virtual void SetClippingPath(ID2D1Geometry *clippingPath) noexcept = 0;
 };
 
-struct __declspec(uuid("4742F122-3EE0-48AA-9EA9-44A00147B55F")) ICompositionContextInterop : IUnknown {
-  virtual void D2DFactory(ID2D1Factory1 **outD2DFactory) noexcept = 0;
-};
+using ICompositionContextInterop = IGraphicsInterop;
 
 } // namespace Microsoft::ReactNative::Composition::Experimental
