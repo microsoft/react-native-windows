@@ -40,8 +40,6 @@ struct MicrosoftCompositionContextHelper : MicrosoftCompositionContextHelperT<Mi
   static winrt::Microsoft::UI::Composition::ICompositionSurface InnerSurface(IDrawingSurfaceBrush surface) noexcept;
 
   static IBrush WrapBrush(const winrt::Microsoft::UI::Composition::CompositionBrush &brush) noexcept;
-
-  winrt::Microsoft::UI::Composition::CompositionGraphicsDevice CompositionGraphicsDevice() noexcept;
 };
 
 } // namespace winrt::Microsoft::ReactNative::Composition::Experimental::implementation

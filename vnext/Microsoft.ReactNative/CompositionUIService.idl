@@ -24,7 +24,7 @@ namespace Microsoft.ReactNative.Composition
     static Microsoft.UI.Composition.Compositor GetCompositor(Microsoft.ReactNative.IReactPropertyBag properties);
 
     DOC_STRING(
-      "Gets the CompositionGraphicsDevice used by this ReactNative instance.")
+      "Gets the WinUI CompositionGraphicsDevice used by this ReactNative instance, or null if no WinUI composition context is configured.")
     static Microsoft.UI.Composition.CompositionGraphicsDevice GetCompositionGraphicsDevice(Microsoft.ReactNative.IReactPropertyBag properties);
 
     DOC_STRING("Gets the ComponentView from a react tag.")

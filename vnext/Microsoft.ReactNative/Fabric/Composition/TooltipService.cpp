@@ -6,8 +6,8 @@
 
 #include <react/renderer/textlayoutmanager/WindowsTextLayoutManager.h>
 
-#include <CompositionSwitcher.Experimental.interop.h>
 #include <Fabric/Composition/CompositionViewComponentView.h>
+#include <Microsoft.ReactNative.Composition.interop.h>
 #include <react/renderer/attributedstring/AttributedStringBox.h>
 #include <react/renderer/core/LayoutConstraints.h>
 #include <winrt/Microsoft.ReactNative.Composition.h>
@@ -78,8 +78,7 @@ LRESULT CALLBACK TooltipWndProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM l
       if (auto view = data->view.view()) {
         auto scaleFactor = view.LayoutMetrics().PointScaleFactor;
 
-        auto ccInterop = data->compositionContext
-                             .as<::Microsoft::ReactNative::Composition::Experimental::ICompositionContextInterop>();
+        auto ccInterop = data->compositionContext.as<::Microsoft::ReactNative::Composition::IGraphicsInterop>();
         winrt::com_ptr<ID2D1Factory1> factory;
         ccInterop->D2DFactory(factory.put());
 

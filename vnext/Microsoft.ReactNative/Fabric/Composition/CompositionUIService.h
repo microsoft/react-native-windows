@@ -22,7 +22,7 @@ struct CompositionUIService : CompositionUIServiceT<CompositionUIService> {
       int64_t reactTag) noexcept;
 
   static winrt::Microsoft::UI::Composition::CompositionGraphicsDevice GetCompositionGraphicsDevice(
-      Microsoft::ReactNative::IReactPropertyBag properties) noexcept;
+      const IReactPropertyBag &properties) noexcept;
 };
 
 } // namespace winrt::Microsoft::ReactNative::Composition::implementation

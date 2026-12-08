@@ -42,10 +42,11 @@ struct IWindowsCompositionDrawingSurfaceInner : public IUnknown {
   virtual winrt::Windows::UI::Composition::ICompositionSurface Inner() const noexcept = 0;
 };
 
-// Windows composition specific interface to extract the inner compositor object
+// Microsoft composition specific interface to extract the inner compositor and its graphics device.
 MSO_STRUCT_GUID(IMicrosoftCompositionCompositor, "B7B3E027-6A87-4946-B397-247AAB8634C6")
 struct IMicrosoftCompositionCompositor : public IUnknown {
   virtual winrt::Microsoft::UI::Composition::Compositor InnerCompositor() const noexcept = 0;
+  virtual winrt::Microsoft::UI::Composition::CompositionGraphicsDevice CompositionGraphicsDevice() noexcept = 0;
 };
 
 // Microsoft composition specific interface to extract the inner composition object

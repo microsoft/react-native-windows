@@ -4,8 +4,10 @@
 #include "pch.h"
 #include "CompositionUIService.h"
 #include "Composition.CompositionUIService.g.cpp"
+#include <CompositionSwitcher.Experimental.interop.h>
 #include <Fabric/FabricUIManagerModule.h>
 #include <QuirkSettings.h>
+#include "CompositionContextHelper.h"
 
 #include <ReactPropertyBag.h>
 
@@ -50,10 +52,21 @@ winrt::Microsoft::ReactNative::ComponentView CompositionUIService::ComponentFrom
 }
 
 winrt::Microsoft::UI::Composition::CompositionGraphicsDevice CompositionUIService::GetCompositionGraphicsDevice(
-    Microsoft::ReactNative::IReactPropertyBag properties) noexcept {
-  return winrt::get_self<winrt::Microsoft::ReactNative::Composition::Experimental::implementation::
-                             MicrosoftCompositionContextHelper>(GetCompositionContext(properties))
-      ->CompositionGraphicsDevice();
+    const IReactPropertyBag &properties) noexcept {
+  auto context = GetCompositionContext(properties);
+  auto compositor = context.try_as<::Microsoft::ReactNative::Composition::IMicrosoftCompositionCompositor>();
+  return compositor ? compositor->CompositionGraphicsDevice() : nullptr;
 }
 
 } // namespace winrt::Microsoft::ReactNative::Composition::implementation
+
+namespace Microsoft::ReactNative::Composition {
+
+winrt::com_ptr<IGraphicsInterop> GetGraphicsInterop(
+    winrt::Microsoft::ReactNative::IReactPropertyBag const &properties) noexcept {
+  return winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositionContext(
+             properties)
+      .as<IGraphicsInterop>();
+}
+
+} // namespace Microsoft::ReactNative::Composition
