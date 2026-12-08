@@ -30,5 +30,7 @@ namespace Microsoft.ReactNative.Composition
     DOC_STRING("Gets the ComponentView from a react tag.")
     static Microsoft.ReactNative.ComponentView ComponentFromReactTag(Microsoft.ReactNative.IReactContext context, Int64 reactTag);
 
+    DOC_STRING("Gets the graphics interop interface from the react property bag. This can be queried for IGraphicsInterop.")
+    static IInspectable GetGraphicsInterop(Microsoft.ReactNative.IReactPropertyBag properties);
   }
 } // namespace Microsoft.ReactNative.Composition

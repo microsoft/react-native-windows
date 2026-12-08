@@ -23,6 +23,9 @@ struct CompositionUIService : CompositionUIServiceT<CompositionUIService> {
 
   static winrt::Microsoft::UI::Composition::CompositionGraphicsDevice GetCompositionGraphicsDevice(
       const IReactPropertyBag &properties) noexcept;
+
+  static winrt::Windows::Foundation::IInspectable GetGraphicsInterop(
+      winrt::Microsoft::ReactNative::IReactPropertyBag const &properties) noexcept;
 };
 
 } // namespace winrt::Microsoft::ReactNative::Composition::implementation

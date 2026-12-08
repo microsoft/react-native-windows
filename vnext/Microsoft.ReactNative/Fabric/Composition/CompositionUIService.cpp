@@ -58,15 +58,10 @@ winrt::Microsoft::UI::Composition::CompositionGraphicsDevice CompositionUIServic
   return compositor ? compositor->CompositionGraphicsDevice() : nullptr;
 }
 
-} // namespace winrt::Microsoft::ReactNative::Composition::implementation
-
-namespace Microsoft::ReactNative::Composition {
-
-winrt::com_ptr<IGraphicsInterop> GetGraphicsInterop(
+winrt::Windows::Foundation::IInspectable CompositionUIService::GetGraphicsInterop(
     winrt::Microsoft::ReactNative::IReactPropertyBag const &properties) noexcept {
   return winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositionContext(
-             properties)
-      .as<IGraphicsInterop>();
+      properties);
 }
 
-} // namespace Microsoft::ReactNative::Composition
+} // namespace winrt::Microsoft::ReactNative::Composition::implementation
