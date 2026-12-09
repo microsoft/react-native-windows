@@ -286,6 +286,12 @@ struct MovingLightEventEmitter {
   winrt::Microsoft::ReactNative::EventEmitter m_eventEmitter{nullptr};
 };
 
+// Defer WinRT UserData lookup until a generated handler is instantiated.
+template<typename TUserData, typename TView>
+winrt::com_ptr<TUserData> GetMovingLightUserData(const TView &view) noexcept {
+  return view.UserData().template as<TUserData>();
+}
+
 template<typename TUserData>
 struct BaseMovingLight {
 
@@ -347,7 +353,7 @@ struct BaseMovingLight {
   virtual void HandleSetLightOnCommand(bool value) noexcept = 0;
 
   void HandleCommand(const winrt::Microsoft::ReactNative::ComponentView &view, const winrt::Microsoft::ReactNative::HandleCommandArgs& args) noexcept {
-    auto userData = view.UserData().as<TUserData>();
+    auto userData = GetMovingLightUserData<TUserData>(view);
     auto commandName = args.CommandName();
     if (commandName == L"setLightOn") {
       bool value;
@@ -381,27 +387,27 @@ void RegisterMovingLightNativeComponent(
         builder.SetUpdatePropsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::IComponentProps &newProps,
                                      const winrt::Microsoft::ReactNative::IComponentProps &oldProps) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetMovingLightUserData<TUserData>(view);
             userData->UpdateProps(view, newProps ? newProps.as<MovingLightProps>() : nullptr, oldProps ? oldProps.as<MovingLightProps>() : nullptr);
         });
 
         compBuilder.SetUpdateLayoutMetricsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                       const winrt::Microsoft::ReactNative::LayoutMetrics &newLayoutMetrics,
                                       const winrt::Microsoft::ReactNative::LayoutMetrics &oldLayoutMetrics) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetMovingLightUserData<TUserData>(view);
             userData->UpdateLayoutMetrics(view, newLayoutMetrics, oldLayoutMetrics);
         });
 
         builder.SetUpdateEventEmitterHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::EventEmitter &eventEmitter) noexcept {
-          auto userData = view.UserData().as<TUserData>();
+          auto userData = GetMovingLightUserData<TUserData>(view);
           userData->UpdateEventEmitter(std::make_shared<MovingLightEventEmitter>(eventEmitter));
         });
 
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::FinalizeUpdate != &BaseMovingLight<TUserData>::FinalizeUpdate) {
             builder.SetFinalizeUpdateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      winrt::Microsoft::ReactNative::ComponentViewUpdateMask mask) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetMovingLightUserData<TUserData>(view);
             userData->FinalizeUpdate(view, mask);
           });
         } 
@@ -409,21 +415,21 @@ void RegisterMovingLightNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UpdateState != &BaseMovingLight<TUserData>::UpdateState) {
           builder.SetUpdateStateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::IComponentState &newState) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetMovingLightUserData<TUserData>(view);
             userData->UpdateState(view, newState);
           });
         }
 
         builder.SetCustomCommandHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                           const winrt::Microsoft::ReactNative::HandleCommandArgs& args) noexcept {
-          auto userData = view.UserData().as<TUserData>();
+          auto userData = GetMovingLightUserData<TUserData>(view);
           userData->HandleCommand(view, args);
         });
 
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::MountChildComponentView != &BaseMovingLight<TUserData>::MountChildComponentView) {
           builder.SetMountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                       const winrt::Microsoft::ReactNative::MountChildComponentViewArgs &args) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetMovingLightUserData<TUserData>(view);
             return userData->MountChildComponentView(view, args);
           });
         }
@@ -431,7 +437,7 @@ void RegisterMovingLightNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UnmountChildComponentView != &BaseMovingLight<TUserData>::UnmountChildComponentView) {
           builder.SetUnmountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                       const winrt::Microsoft::ReactNative::UnmountChildComponentViewArgs &args) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetMovingLightUserData<TUserData>(view);
             return userData->UnmountChildComponentView(view, args);
           });
         }
@@ -439,7 +445,7 @@ void RegisterMovingLightNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::CreateAutomationPeer != &BaseMovingLight<TUserData>::CreateAutomationPeer) {
             builder.SetCreateAutomationPeerHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::CreateAutomationPeerArgs& args) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetMovingLightUserData<TUserData>(view);
             return userData->CreateAutomationPeer(view, args);
           });
         } 
@@ -454,7 +460,7 @@ void RegisterMovingLightNativeComponent(
 
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::CreateVisual != &BaseMovingLight<TUserData>::CreateVisual) {
           compBuilder.SetCreateVisualHandler([](const winrt::Microsoft::ReactNative::ComponentView &view) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetMovingLightUserData<TUserData>(view);
             return userData->CreateVisual(view);
           });
         }

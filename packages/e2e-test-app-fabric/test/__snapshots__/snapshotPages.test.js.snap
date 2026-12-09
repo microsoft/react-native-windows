@@ -368,10 +368,6 @@ exports[`snapshotAllPages Accessibility Windows 4`] = `
             accessibilityRole="button"
             accessibilityState={
               {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": undefined,
-                "expanded": undefined,
                 "selected": false,
               }
             }
@@ -422,10 +418,6 @@ exports[`snapshotAllPages Accessibility Windows 4`] = `
             accessibilityRole="button"
             accessibilityState={
               {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": undefined,
-                "expanded": undefined,
                 "selected": false,
               }
             }
@@ -476,10 +468,6 @@ exports[`snapshotAllPages Accessibility Windows 4`] = `
             accessibilityRole="button"
             accessibilityState={
               {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": undefined,
-                "expanded": undefined,
                 "selected": false,
               }
             }
@@ -7210,6 +7198,9 @@ exports[`snapshotAllPages Animated 13`] = `
           "checked": undefined,
           "disabled": undefined,
           "expanded": undefined,
+          "multiselectable": undefined,
+          "readOnly": undefined,
+          "required": undefined,
           "selected": undefined,
         }
       }
@@ -7640,6 +7631,9 @@ exports[`snapshotAllPages Animated 14`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -8127,6 +8121,79 @@ exports[`snapshotAllPages Border 9`] = `
 exports[`snapshotAllPages Border 10`] = `
 <View
   style={
+    {
+      "flexDirection": "row",
+    }
+  }
+  testID="border-test-logical-borders"
+>
+  <View
+    style={
+      [
+        {
+          "height": 100,
+          "width": 100,
+        },
+        {
+          "borderBlockEndColor": "green",
+          "borderBlockEndWidth": 20,
+          "borderBlockStartColor": "red",
+          "borderBlockStartWidth": 10,
+          "borderInlineEndColor": "yellow",
+          "borderInlineEndWidth": 40,
+          "borderInlineStartColor": "blue",
+          "borderInlineStartWidth": 30,
+          "marginRight": 10,
+        },
+      ]
+    }
+  />
+  <View
+    style={
+      [
+        {
+          "height": 100,
+          "width": 100,
+        },
+        {
+          "borderBlockEndColor": "green",
+          "borderBlockEndWidth": 20,
+          "borderBlockStartColor": "red",
+          "borderBlockStartWidth": 10,
+          "borderInlineEndColor": "yellow",
+          "borderInlineEndWidth": 40,
+          "borderInlineStartColor": "blue",
+          "borderInlineStartWidth": 30,
+          "marginRight": 10,
+        },
+        {
+          "direction": "rtl",
+        },
+      ]
+    }
+  />
+  <View
+    style={
+      [
+        {
+          "height": 100,
+          "width": 100,
+        },
+        {
+          "borderBlockColor": "red",
+          "borderBlockWidth": 10,
+          "borderInlineColor": "blue",
+          "borderInlineWidth": 20,
+        },
+      ]
+    }
+  />
+</View>
+`;
+
+exports[`snapshotAllPages Border 11`] = `
+<View
+  style={
     [
       {
         "height": 100,
@@ -8144,7 +8211,7 @@ exports[`snapshotAllPages Border 10`] = `
 />
 `;
 
-exports[`snapshotAllPages Border 11`] = `
+exports[`snapshotAllPages Border 12`] = `
 <View
   style={
     [
@@ -8164,7 +8231,7 @@ exports[`snapshotAllPages Border 11`] = `
 />
 `;
 
-exports[`snapshotAllPages Border 12`] = `
+exports[`snapshotAllPages Border 13`] = `
 <View
   style={
     [
@@ -8186,7 +8253,7 @@ exports[`snapshotAllPages Border 12`] = `
 />
 `;
 
-exports[`snapshotAllPages Border 13`] = `
+exports[`snapshotAllPages Border 14`] = `
 <View
   style={
     [
@@ -8208,7 +8275,7 @@ exports[`snapshotAllPages Border 13`] = `
 />
 `;
 
-exports[`snapshotAllPages Border 14`] = `
+exports[`snapshotAllPages Border 15`] = `
 <View
   style={
     [
@@ -8232,7 +8299,7 @@ exports[`snapshotAllPages Border 14`] = `
 />
 `;
 
-exports[`snapshotAllPages Border 15`] = `
+exports[`snapshotAllPages Border 16`] = `
 <View
   style={
     [
@@ -8255,7 +8322,7 @@ exports[`snapshotAllPages Border 15`] = `
 />
 `;
 
-exports[`snapshotAllPages Border 16`] = `
+exports[`snapshotAllPages Border 17`] = `
 <View
   style={
     [
@@ -8282,7 +8349,7 @@ exports[`snapshotAllPages Border 16`] = `
 />
 `;
 
-exports[`snapshotAllPages Border 17`] = `
+exports[`snapshotAllPages Border 18`] = `
 <View
   style={
     [
@@ -8312,7 +8379,7 @@ exports[`snapshotAllPages Border 17`] = `
 />
 `;
 
-exports[`snapshotAllPages Border 18`] = `
+exports[`snapshotAllPages Border 19`] = `
 <View
   style={
     [
@@ -8334,7 +8401,7 @@ exports[`snapshotAllPages Border 18`] = `
 />
 `;
 
-exports[`snapshotAllPages Border 19`] = `
+exports[`snapshotAllPages Border 20`] = `
 <View
   style={
     [
@@ -8352,7 +8419,7 @@ exports[`snapshotAllPages Border 19`] = `
 />
 `;
 
-exports[`snapshotAllPages Border 20`] = `
+exports[`snapshotAllPages Border 21`] = `
 <View
   style={
     [
@@ -8384,7 +8451,7 @@ exports[`snapshotAllPages Border 20`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Border 21`] = `
+exports[`snapshotAllPages Border 22`] = `
 <View
   style={
     [
@@ -8416,7 +8483,7 @@ exports[`snapshotAllPages Border 21`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Border 22`] = `
+exports[`snapshotAllPages Border 23`] = `
 <View
   style={
     [
@@ -8449,7 +8516,7 @@ exports[`snapshotAllPages Border 22`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Border 23`] = `
+exports[`snapshotAllPages Border 24`] = `
 <View
   style={
     {
@@ -8594,7 +8661,89 @@ exports[`snapshotAllPages Border 23`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Border 24`] = `
+exports[`snapshotAllPages Border 25`] = `
+<View
+  accessibilityState={
+    {
+      "busy": undefined,
+      "checked": undefined,
+      "disabled": undefined,
+      "expanded": undefined,
+      "multiselectable": undefined,
+      "readOnly": undefined,
+      "required": undefined,
+      "selected": undefined,
+    }
+  }
+  accessibilityValue={
+    {
+      "max": undefined,
+      "min": undefined,
+      "now": undefined,
+      "text": undefined,
+    }
+  }
+  accessible={true}
+  disabled={false}
+  focusable={true}
+  onBlur={[Function]}
+  onClick={[Function]}
+  onFocus={[Function]}
+  onKeyDown={[Function]}
+  onKeyUp={[Function]}
+  onMouseEnter={[Function]}
+  onMouseLeave={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
+  testID="border-color-change-button"
+>
+  <Text
+    style={
+      [
+        {
+          "color": "#000000ff",
+        },
+        undefined,
+      ]
+    }
+  >
+    One color
+     (tap to change)
+  </Text>
+  <View
+    style={
+      {
+        "alignSelf": "flex-start",
+        "padding": 10,
+      }
+    }
+    testID="border-test-color-change"
+  >
+    <View
+      style={
+        [
+          {
+            "height": 100,
+            "width": 100,
+          },
+          {
+            "borderWidth": 10,
+          },
+          {
+            "borderColor": "black",
+          },
+        ]
+      }
+    />
+  </View>
+</View>
+`;
+
+exports[`snapshotAllPages Border 26`] = `
 <View
   style={
     {
@@ -8636,6 +8785,9 @@ exports[`snapshotAllPages Button 1`] = `
       "checked": undefined,
       "disabled": undefined,
       "expanded": undefined,
+      "multiselectable": undefined,
+      "readOnly": undefined,
+      "required": undefined,
       "selected": undefined,
     }
   }
@@ -8723,6 +8875,9 @@ exports[`snapshotAllPages Button 2`] = `
       "checked": undefined,
       "disabled": undefined,
       "expanded": undefined,
+      "multiselectable": undefined,
+      "readOnly": undefined,
+      "required": undefined,
       "selected": undefined,
     }
   }
@@ -8827,6 +8982,9 @@ exports[`snapshotAllPages Button 3`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -8919,6 +9077,9 @@ exports[`snapshotAllPages Button 3`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -9024,6 +9185,9 @@ exports[`snapshotAllPages Button 4`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -9115,6 +9279,9 @@ exports[`snapshotAllPages Button 4`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -9206,6 +9373,9 @@ exports[`snapshotAllPages Button 4`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -9301,6 +9471,9 @@ exports[`snapshotAllPages Button 5`] = `
       "checked": undefined,
       "disabled": true,
       "expanded": undefined,
+      "multiselectable": undefined,
+      "readOnly": undefined,
+      "required": undefined,
       "selected": undefined,
     }
   }
@@ -9416,6 +9589,9 @@ exports[`snapshotAllPages Button 6`] = `
       "checked": undefined,
       "disabled": undefined,
       "expanded": undefined,
+      "multiselectable": undefined,
+      "readOnly": undefined,
+      "required": undefined,
       "selected": undefined,
     }
   }
@@ -9510,6 +9686,9 @@ exports[`snapshotAllPages Button 7`] = `
       "checked": undefined,
       "disabled": true,
       "expanded": undefined,
+      "multiselectable": undefined,
+      "readOnly": undefined,
+      "required": undefined,
       "selected": undefined,
     }
   }
@@ -9626,6 +9805,9 @@ exports[`snapshotAllPages Button 8`] = `
       "checked": undefined,
       "disabled": undefined,
       "expanded": undefined,
+      "multiselectable": undefined,
+      "readOnly": undefined,
+      "required": undefined,
       "selected": undefined,
     }
   }
@@ -9716,6 +9898,9 @@ exports[`snapshotAllPages Button 9`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -9800,6 +9985,9 @@ exports[`snapshotAllPages Button 9`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -9884,6 +10072,9 @@ exports[`snapshotAllPages Button 9`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -9968,6 +10159,9 @@ exports[`snapshotAllPages Button 9`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -10818,6 +11012,9 @@ exports[`snapshotAllPages Crash 1`] = `
       "checked": undefined,
       "disabled": undefined,
       "expanded": undefined,
+      "multiselectable": undefined,
+      "readOnly": undefined,
+      "required": undefined,
       "selected": undefined,
     }
   }
@@ -10927,193 +11124,6 @@ exports[`snapshotAllPages Custom Native Accessibility Example 1`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Custom TextInput component Example 1`] = `
-<View
-  accessibilityLabel="example root"
-  accessible={true}
-  testID="custom-textinput-root-1"
->
-  <Text
-    style={
-      [
-        {
-          "color": "#000000ff",
-        },
-        undefined,
-      ]
-    }
-  >
-    The below text input is a custom text input component
-  </Text>
-  <CustomTextInput
-    accessibilityLabel="Custom TextInput"
-    accessible={true}
-    focusable={true}
-    mostRecentEventCount={0}
-    onChange={[Function]}
-    onSelectionChange={[Function]}
-    style={
-      {
-        "borderWidth": 1,
-        "width": 500,
-      }
-    }
-    testID="custom-textinput-1"
-    text="hello"
-  />
-  <Text
-    style={
-      [
-        {
-          "color": "#000000ff",
-        },
-        undefined,
-      ]
-    }
-    testID="custom-textinput-change"
-  />
-  <CustomTextInput
-    accessible={true}
-    focusable={true}
-    mostRecentEventCount={0}
-    onChange={[Function]}
-    onSelectionChange={[Function]}
-    style={
-      {
-        "borderWidth": 1,
-        "width": 500,
-      }
-    }
-    testID="custom-textinput-default"
-    text="default value"
-  />
-  <Text
-    style={
-      [
-        {
-          "color": "#000000ff",
-        },
-        undefined,
-      ]
-    }
-    testID="custom-textinput-default-change"
-  />
-  <CustomTextInput
-    accessible={true}
-    focusable={true}
-    mostRecentEventCount={0}
-    onChange={[Function]}
-    onSelectionChange={[Function]}
-    style={
-      {
-        "borderWidth": 1,
-        "width": 500,
-      }
-    }
-    testID="custom-textinput-fixed"
-    text="fixed"
-  />
-  <CustomTextInput
-    accessible={true}
-    focusable={true}
-    mostRecentEventCount={0}
-    onChange={[Function]}
-    onSelectionChange={[Function]}
-    style={
-      {
-        "borderWidth": 1,
-        "width": 500,
-      }
-    }
-    testID="custom-textinput-set-formatted-text"
-    text="set content with button"
-  />
-  <View
-    accessibilityRole="button"
-    accessibilityState={
-      {
-        "busy": undefined,
-        "checked": undefined,
-        "disabled": undefined,
-        "expanded": undefined,
-        "selected": undefined,
-      }
-    }
-    accessibilityValue={
-      {
-        "max": undefined,
-        "min": undefined,
-        "now": undefined,
-        "text": undefined,
-      }
-    }
-    accessible={true}
-    focusable={true}
-    onBlur={[Function]}
-    onClick={[Function]}
-    onFocus={[Function]}
-    onKeyDown={[Function]}
-    onKeyUp={[Function]}
-    onMouseEnter={[Function]}
-    onMouseLeave={[Function]}
-    onResponderGrant={[Function]}
-    onResponderMove={[Function]}
-    onResponderRelease={[Function]}
-    onResponderTerminate={[Function]}
-    onResponderTerminationRequest={[Function]}
-    onStartShouldSetResponder={[Function]}
-    style={
-      [
-        {
-          "backgroundColor": {
-            "windowsbrush": [
-              "ButtonBackground",
-            ],
-          },
-          "borderBottomWidth": 1.5,
-          "borderColor": {
-            "windowsbrush": [
-              "ButtonBorderBrush",
-            ],
-          },
-          "borderRadius": 3,
-          "borderWidth": 1,
-        },
-      ]
-    }
-    testID="custom-textinput-set-formatted-text-button"
-  >
-    <View
-      style={{}}
-    >
-      <View
-        style={{}}
-      >
-        <Text
-          style={
-            [
-              {
-                "color": {
-                  "windowsbrush": [
-                    "ButtonForeground",
-                  ],
-                },
-                "fontSize": 14,
-                "fontWeight": "400",
-                "margin": 8,
-                "textAlign": "center",
-              },
-            ]
-          }
-        >
-          Set Formatted Text
-        </Text>
-      </View>
-    </View>
-  </View>
-</View>
-`;
-
 exports[`snapshotAllPages DevSettings 1`] = `
 <View
   accessibilityRole="button"
@@ -11123,6 +11133,9 @@ exports[`snapshotAllPages DevSettings 1`] = `
       "checked": undefined,
       "disabled": undefined,
       "expanded": undefined,
+      "multiselectable": undefined,
+      "readOnly": undefined,
+      "required": undefined,
       "selected": undefined,
     }
   }
@@ -11208,6 +11221,9 @@ exports[`snapshotAllPages DevSettings 2`] = `
       "checked": undefined,
       "disabled": undefined,
       "expanded": undefined,
+      "multiselectable": undefined,
+      "readOnly": undefined,
+      "required": undefined,
       "selected": undefined,
     }
   }
@@ -11354,6 +11370,9 @@ exports[`snapshotAllPages Dimensions 4`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -11458,6 +11477,9 @@ exports[`snapshotAllPages Dimensions 5`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -12543,6 +12565,9 @@ exports[`snapshotAllPages Fast Path Texts 4`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -12633,6 +12658,9 @@ exports[`snapshotAllPages Fast Path Texts 5`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -12742,6 +12770,9 @@ exports[`snapshotAllPages Fast Path Texts 7`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -14162,6 +14193,9 @@ exports[`snapshotAllPages Filter 11`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -16347,6 +16381,9 @@ exports[`snapshotAllPages FlatList 2`] = `
           "checked": undefined,
           "disabled": undefined,
           "expanded": undefined,
+          "multiselectable": undefined,
+          "readOnly": undefined,
+          "required": undefined,
           "selected": undefined,
         }
       }
@@ -16923,6 +16960,9 @@ exports[`snapshotAllPages FlatList 3`] = `
           "checked": undefined,
           "disabled": undefined,
           "expanded": undefined,
+          "multiselectable": undefined,
+          "readOnly": undefined,
+          "required": undefined,
           "selected": undefined,
         }
       }
@@ -17743,6 +17783,622 @@ exports[`snapshotAllPages FlatList 3`] = `
 `;
 
 exports[`snapshotAllPages FlatList 4`] = `
+<View
+  style={
+    {
+      "flex": 1,
+      "padding": 8,
+    }
+  }
+>
+  <Text
+    testID="flatlist_momentum_begin_count"
+  >
+    begin:
+    0
+  </Text>
+  <Text
+    testID="flatlist_momentum_end_count"
+  >
+    end:
+    0
+  </Text>
+  <RCTScrollView
+    data={
+      [
+        "Item 0",
+        "Item 1",
+        "Item 2",
+        "Item 3",
+        "Item 4",
+        "Item 5",
+        "Item 6",
+        "Item 7",
+        "Item 8",
+        "Item 9",
+        "Item 10",
+        "Item 11",
+        "Item 12",
+        "Item 13",
+        "Item 14",
+        "Item 15",
+        "Item 16",
+        "Item 17",
+        "Item 18",
+        "Item 19",
+        "Item 20",
+        "Item 21",
+        "Item 22",
+        "Item 23",
+        "Item 24",
+        "Item 25",
+        "Item 26",
+        "Item 27",
+        "Item 28",
+        "Item 29",
+      ]
+    }
+    getItem={[Function]}
+    getItemCount={[Function]}
+    getItemLayout={[Function]}
+    keyExtractor={[Function]}
+    onContentSizeChange={[Function]}
+    onLayout={[Function]}
+    onMomentumScrollBegin={[Function]}
+    onMomentumScrollEnd={[Function]}
+    onScroll={[Function]}
+    onScrollBeginDrag={[Function]}
+    onScrollEndDrag={[Function]}
+    removeClippedSubviews={false}
+    renderItem={[Function]}
+    scrollEventThrottle={0.0001}
+    stickyHeaderIndices={[]}
+    style={
+      {
+        "height": 200,
+      }
+    }
+    testID="flatlist_momentum_list"
+    viewabilityConfigCallbackPairs={[]}
+  >
+    <View>
+      <View
+        onFocusCapture={[Function]}
+        style={null}
+      >
+        <View
+          style={
+            {
+              "height": 40,
+              "justifyContent": "center",
+              "paddingHorizontal": 8,
+            }
+          }
+        >
+          <Text>
+            Item 0
+          </Text>
+        </View>
+      </View>
+      <View
+        onFocusCapture={[Function]}
+        style={null}
+      >
+        <View
+          style={
+            {
+              "height": 40,
+              "justifyContent": "center",
+              "paddingHorizontal": 8,
+            }
+          }
+        >
+          <Text>
+            Item 1
+          </Text>
+        </View>
+      </View>
+      <View
+        onFocusCapture={[Function]}
+        style={null}
+      >
+        <View
+          style={
+            {
+              "height": 40,
+              "justifyContent": "center",
+              "paddingHorizontal": 8,
+            }
+          }
+        >
+          <Text>
+            Item 2
+          </Text>
+        </View>
+      </View>
+      <View
+        onFocusCapture={[Function]}
+        style={null}
+      >
+        <View
+          style={
+            {
+              "height": 40,
+              "justifyContent": "center",
+              "paddingHorizontal": 8,
+            }
+          }
+        >
+          <Text>
+            Item 3
+          </Text>
+        </View>
+      </View>
+      <View
+        onFocusCapture={[Function]}
+        style={null}
+      >
+        <View
+          style={
+            {
+              "height": 40,
+              "justifyContent": "center",
+              "paddingHorizontal": 8,
+            }
+          }
+        >
+          <Text>
+            Item 4
+          </Text>
+        </View>
+      </View>
+      <View
+        onFocusCapture={[Function]}
+        style={null}
+      >
+        <View
+          style={
+            {
+              "height": 40,
+              "justifyContent": "center",
+              "paddingHorizontal": 8,
+            }
+          }
+        >
+          <Text>
+            Item 5
+          </Text>
+        </View>
+      </View>
+      <View
+        onFocusCapture={[Function]}
+        style={null}
+      >
+        <View
+          style={
+            {
+              "height": 40,
+              "justifyContent": "center",
+              "paddingHorizontal": 8,
+            }
+          }
+        >
+          <Text>
+            Item 6
+          </Text>
+        </View>
+      </View>
+      <View
+        onFocusCapture={[Function]}
+        style={null}
+      >
+        <View
+          style={
+            {
+              "height": 40,
+              "justifyContent": "center",
+              "paddingHorizontal": 8,
+            }
+          }
+        >
+          <Text>
+            Item 7
+          </Text>
+        </View>
+      </View>
+      <View
+        onFocusCapture={[Function]}
+        style={null}
+      >
+        <View
+          style={
+            {
+              "height": 40,
+              "justifyContent": "center",
+              "paddingHorizontal": 8,
+            }
+          }
+        >
+          <Text>
+            Item 8
+          </Text>
+        </View>
+      </View>
+      <View
+        onFocusCapture={[Function]}
+        style={null}
+      >
+        <View
+          style={
+            {
+              "height": 40,
+              "justifyContent": "center",
+              "paddingHorizontal": 8,
+            }
+          }
+        >
+          <Text>
+            Item 9
+          </Text>
+        </View>
+      </View>
+      <View
+        style={
+          {
+            "height": 800,
+          }
+        }
+      />
+    </View>
+  </RCTScrollView>
+  <View
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onKeyDown={[Function]}
+    onKeyUp={[Function]}
+    onMouseEnter={[Function]}
+    onMouseLeave={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "backgroundColor": {
+            "windowsbrush": [
+              "ButtonBackground",
+            ],
+          },
+          "borderBottomWidth": 1.5,
+          "borderColor": {
+            "windowsbrush": [
+              "ButtonBorderBrush",
+            ],
+          },
+          "borderRadius": 3,
+          "borderWidth": 1,
+        },
+      ]
+    }
+    testID="flatlist_momentum_scroll_to_offset_600_animated"
+  >
+    <View
+      style={{}}
+    >
+      <View
+        style={{}}
+      >
+        <Text
+          style={
+            [
+              {
+                "color": {
+                  "windowsbrush": [
+                    "ButtonForeground",
+                  ],
+                },
+                "fontSize": 14,
+                "fontWeight": "400",
+                "margin": 8,
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          scrollToOffset 600 (animated)
+        </Text>
+      </View>
+    </View>
+  </View>
+  <View
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onKeyDown={[Function]}
+    onKeyUp={[Function]}
+    onMouseEnter={[Function]}
+    onMouseLeave={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "backgroundColor": {
+            "windowsbrush": [
+              "ButtonBackground",
+            ],
+          },
+          "borderBottomWidth": 1.5,
+          "borderColor": {
+            "windowsbrush": [
+              "ButtonBorderBrush",
+            ],
+          },
+          "borderRadius": 3,
+          "borderWidth": 1,
+        },
+      ]
+    }
+    testID="flatlist_momentum_scroll_to_offset_0_animated"
+  >
+    <View
+      style={{}}
+    >
+      <View
+        style={{}}
+      >
+        <Text
+          style={
+            [
+              {
+                "color": {
+                  "windowsbrush": [
+                    "ButtonForeground",
+                  ],
+                },
+                "fontSize": 14,
+                "fontWeight": "400",
+                "margin": 8,
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          scrollToOffset 0 (animated)
+        </Text>
+      </View>
+    </View>
+  </View>
+  <View
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onKeyDown={[Function]}
+    onKeyUp={[Function]}
+    onMouseEnter={[Function]}
+    onMouseLeave={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "backgroundColor": {
+            "windowsbrush": [
+              "ButtonBackground",
+            ],
+          },
+          "borderBottomWidth": 1.5,
+          "borderColor": {
+            "windowsbrush": [
+              "ButtonBorderBrush",
+            ],
+          },
+          "borderRadius": 3,
+          "borderWidth": 1,
+        },
+      ]
+    }
+    testID="flatlist_momentum_scroll_to_offset_0_not_animated"
+  >
+    <View
+      style={{}}
+    >
+      <View
+        style={{}}
+      >
+        <Text
+          style={
+            [
+              {
+                "color": {
+                  "windowsbrush": [
+                    "ButtonForeground",
+                  ],
+                },
+                "fontSize": 14,
+                "fontWeight": "400",
+                "margin": 8,
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          scrollToOffset 0 (not animated)
+        </Text>
+      </View>
+    </View>
+  </View>
+  <View
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onKeyDown={[Function]}
+    onKeyUp={[Function]}
+    onMouseEnter={[Function]}
+    onMouseLeave={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "backgroundColor": {
+            "windowsbrush": [
+              "ButtonBackground",
+            ],
+          },
+          "borderBottomWidth": 1.5,
+          "borderColor": {
+            "windowsbrush": [
+              "ButtonBorderBrush",
+            ],
+          },
+          "borderRadius": 3,
+          "borderWidth": 1,
+        },
+      ]
+    }
+    testID="flatlist_momentum_reset"
+  >
+    <View
+      style={{}}
+    >
+      <View
+        style={{}}
+      >
+        <Text
+          style={
+            [
+              {
+                "color": {
+                  "windowsbrush": [
+                    "ButtonForeground",
+                  ],
+                },
+                "fontSize": 14,
+                "fontWeight": "400",
+                "margin": 8,
+                "textAlign": "center",
+              },
+            ]
+          }
+        >
+          Reset counts
+        </Text>
+      </View>
+    </View>
+  </View>
+</View>
+`;
+
+exports[`snapshotAllPages FlatList 5`] = `
 [
   <View
     style={
@@ -17813,6 +18469,9 @@ exports[`snapshotAllPages FlatList 4`] = `
             "checked": undefined,
             "disabled": undefined,
             "expanded": undefined,
+            "multiselectable": undefined,
+            "readOnly": undefined,
+            "required": undefined,
             "selected": undefined,
           }
         }
@@ -18643,7 +19302,7 @@ exports[`snapshotAllPages FlatList 4`] = `
 ]
 `;
 
-exports[`snapshotAllPages FlatList 5`] = `
+exports[`snapshotAllPages FlatList 6`] = `
 <View
   style={
     {
@@ -18682,6 +19341,9 @@ exports[`snapshotAllPages FlatList 5`] = `
           "checked": undefined,
           "disabled": undefined,
           "expanded": undefined,
+          "multiselectable": undefined,
+          "readOnly": undefined,
+          "required": undefined,
           "selected": undefined,
         }
       }
@@ -19502,7 +20164,7 @@ exports[`snapshotAllPages FlatList 5`] = `
 </View>
 `;
 
-exports[`snapshotAllPages FlatList 6`] = `
+exports[`snapshotAllPages FlatList 7`] = `
 <View
   style={
     {
@@ -20293,7 +20955,7 @@ exports[`snapshotAllPages FlatList 6`] = `
 </View>
 `;
 
-exports[`snapshotAllPages FlatList 7`] = `
+exports[`snapshotAllPages FlatList 8`] = `
 <View
   style={
     {
@@ -21273,7 +21935,7 @@ exports[`snapshotAllPages FlatList 7`] = `
 </View>
 `;
 
-exports[`snapshotAllPages FlatList 8`] = `
+exports[`snapshotAllPages FlatList 9`] = `
 <RCTScrollView
   accessible={true}
   data={
@@ -21581,7 +22243,7 @@ exports[`snapshotAllPages FlatList 8`] = `
 </RCTScrollView>
 `;
 
-exports[`snapshotAllPages FlatList 9`] = `
+exports[`snapshotAllPages FlatList 10`] = `
 <View
   style={
     [
@@ -21780,7 +22442,7 @@ exports[`snapshotAllPages FlatList 9`] = `
 </View>
 `;
 
-exports[`snapshotAllPages FlatList 10`] = `
+exports[`snapshotAllPages FlatList 11`] = `
 <View
   style={
     {
@@ -22571,7 +23233,7 @@ exports[`snapshotAllPages FlatList 10`] = `
 </View>
 `;
 
-exports[`snapshotAllPages FlatList 11`] = `
+exports[`snapshotAllPages FlatList 12`] = `
 <View
   style={
     {
@@ -23362,7 +24024,7 @@ exports[`snapshotAllPages FlatList 11`] = `
 </View>
 `;
 
-exports[`snapshotAllPages FlatList 12`] = `
+exports[`snapshotAllPages FlatList 13`] = `
 <View
   style={
     {
@@ -24224,7 +24886,7 @@ exports[`snapshotAllPages FlatList 12`] = `
 </View>
 `;
 
-exports[`snapshotAllPages FlatList 13`] = `
+exports[`snapshotAllPages FlatList 14`] = `
 <View
   style={
     {
@@ -25086,7 +25748,7 @@ exports[`snapshotAllPages FlatList 13`] = `
 </View>
 `;
 
-exports[`snapshotAllPages FlatList 14`] = `
+exports[`snapshotAllPages FlatList 15`] = `
 <View
   style={
     {
@@ -25884,7 +26546,7 @@ exports[`snapshotAllPages FlatList 14`] = `
 </View>
 `;
 
-exports[`snapshotAllPages FlatList 15`] = `
+exports[`snapshotAllPages FlatList 16`] = `
 <View
   style={
     {
@@ -26746,501 +27408,6 @@ exports[`snapshotAllPages FlatList 15`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Flyout 1`] = `
-<View
-  testID="flyout"
->
-  <View
-    style={
-      {
-        "flexDirection": "row",
-        "paddingTop": 20,
-      }
-    }
-  >
-    <Text
-      style={
-        {
-          "padding": 10,
-        }
-      }
-    >
-      Placement Options: 
-    </Text>
-    <RNCPicker
-      items={
-        [
-          {
-            "label": "top",
-            "testID": undefined,
-            "textColor": undefined,
-            "value": "top",
-          },
-          {
-            "label": "bottom",
-            "testID": undefined,
-            "textColor": undefined,
-            "value": "bottom",
-          },
-          {
-            "label": "left",
-            "testID": undefined,
-            "textColor": undefined,
-            "value": "left",
-          },
-          {
-            "label": "right",
-            "testID": undefined,
-            "textColor": undefined,
-            "value": "right",
-          },
-          {
-            "label": "full",
-            "testID": undefined,
-            "textColor": undefined,
-            "value": "full",
-          },
-          {
-            "label": "top-edge-aligned-left",
-            "testID": undefined,
-            "textColor": undefined,
-            "value": "top-edge-aligned-left",
-          },
-          {
-            "label": "top-edge-aligned-right",
-            "testID": undefined,
-            "textColor": undefined,
-            "value": "top-edge-aligned-right",
-          },
-          {
-            "label": "bottom-edge-aligned-left",
-            "testID": undefined,
-            "textColor": undefined,
-            "value": "bottom-edge-aligned-left",
-          },
-          {
-            "label": "bottom-edge-aligned-right",
-            "testID": undefined,
-            "textColor": undefined,
-            "value": "bottom-edge-aligned-right",
-          },
-          {
-            "label": "left-edge-aligned-top",
-            "testID": undefined,
-            "textColor": undefined,
-            "value": "left-edge-aligned-top",
-          },
-          {
-            "label": "right-edge-aligned-top",
-            "testID": undefined,
-            "textColor": undefined,
-            "value": "right-edge-aligned-top",
-          },
-          {
-            "label": "left-edge-aligned-bottom",
-            "testID": undefined,
-            "textColor": undefined,
-            "value": "left-edge-aligned-bottom",
-          },
-          {
-            "label": "right-edge-aligned-bottom",
-            "testID": undefined,
-            "textColor": undefined,
-            "value": "right-edge-aligned-bottom",
-          },
-        ]
-      }
-      onChange={[Function]}
-      onResponderTerminationRequest={[Function]}
-      onStartShouldSetResponder={[Function]}
-      selectedIndex={0}
-      style={
-        [
-          {
-            "height": 32,
-          },
-          {
-            "height": 35,
-            "width": 200,
-          },
-          undefined,
-        ]
-      }
-    />
-  </View>
-  <View
-    style={
-      {
-        "justifyContent": "center",
-        "padding": 20,
-        "width": 200,
-      }
-    }
-  >
-    <View
-      accessibilityRole="button"
-      accessibilityState={
-        {
-          "busy": undefined,
-          "checked": undefined,
-          "disabled": undefined,
-          "expanded": undefined,
-          "selected": undefined,
-        }
-      }
-      accessibilityValue={
-        {
-          "max": undefined,
-          "min": undefined,
-          "now": undefined,
-          "text": undefined,
-        }
-      }
-      accessible={true}
-      focusable={true}
-      onBlur={[Function]}
-      onClick={[Function]}
-      onFocus={[Function]}
-      onKeyDown={[Function]}
-      onKeyUp={[Function]}
-      onMouseEnter={[Function]}
-      onMouseLeave={[Function]}
-      onResponderGrant={[Function]}
-      onResponderMove={[Function]}
-      onResponderRelease={[Function]}
-      onResponderTerminate={[Function]}
-      onResponderTerminationRequest={[Function]}
-      onStartShouldSetResponder={[Function]}
-      style={
-        [
-          {
-            "backgroundColor": {
-              "windowsbrush": [
-                "ButtonBackground",
-              ],
-            },
-            "borderBottomWidth": 1.5,
-            "borderColor": {
-              "windowsbrush": [
-                "ButtonBorderBrush",
-              ],
-            },
-            "borderRadius": 3,
-            "borderWidth": 1,
-          },
-        ]
-      }
-    >
-      <View
-        style={{}}
-      >
-        <View
-          style={{}}
-        >
-          <Text
-            style={
-              [
-                {
-                  "color": {
-                    "windowsbrush": [
-                      "ButtonForeground",
-                    ],
-                  },
-                  "fontSize": 14,
-                  "fontWeight": "400",
-                  "margin": 8,
-                  "textAlign": "center",
-                },
-              ]
-            }
-          >
-            Open Flyout
-          </Text>
-        </View>
-      </View>
-    </View>
-  </View>
-  <View
-    style={
-      {
-        "justifyContent": "center",
-        "padding": 20,
-        "width": 200,
-      }
-    }
-  >
-    <View
-      accessibilityRole="button"
-      accessibilityState={
-        {
-          "busy": undefined,
-          "checked": undefined,
-          "disabled": undefined,
-          "expanded": undefined,
-          "selected": undefined,
-        }
-      }
-      accessibilityValue={
-        {
-          "max": undefined,
-          "min": undefined,
-          "now": undefined,
-          "text": undefined,
-        }
-      }
-      accessible={true}
-      focusable={true}
-      onBlur={[Function]}
-      onClick={[Function]}
-      onFocus={[Function]}
-      onKeyDown={[Function]}
-      onKeyUp={[Function]}
-      onMouseEnter={[Function]}
-      onMouseLeave={[Function]}
-      onResponderGrant={[Function]}
-      onResponderMove={[Function]}
-      onResponderRelease={[Function]}
-      onResponderTerminate={[Function]}
-      onResponderTerminationRequest={[Function]}
-      onStartShouldSetResponder={[Function]}
-      style={
-        [
-          {
-            "backgroundColor": {
-              "windowsbrush": [
-                "ButtonBackground",
-              ],
-            },
-            "borderBottomWidth": 1.5,
-            "borderColor": {
-              "windowsbrush": [
-                "ButtonBorderBrush",
-              ],
-            },
-            "borderRadius": 3,
-            "borderWidth": 1,
-          },
-        ]
-      }
-    >
-      <View
-        style={{}}
-      >
-        <View
-          style={{}}
-        >
-          <Text
-            style={
-              [
-                {
-                  "color": {
-                    "windowsbrush": [
-                      "ButtonForeground",
-                    ],
-                  },
-                  "fontSize": 14,
-                  "fontWeight": "400",
-                  "margin": 8,
-                  "textAlign": "center",
-                },
-              ]
-            }
-          >
-            Open Flyout without Target
-          </Text>
-        </View>
-      </View>
-    </View>
-  </View>
-  <View
-    style={
-      {
-        "justifyContent": "center",
-        "padding": 20,
-        "width": 200,
-      }
-    }
-  >
-    <View
-      accessibilityRole="button"
-      accessibilityState={
-        {
-          "busy": undefined,
-          "checked": undefined,
-          "disabled": undefined,
-          "expanded": undefined,
-          "selected": undefined,
-        }
-      }
-      accessibilityValue={
-        {
-          "max": undefined,
-          "min": undefined,
-          "now": undefined,
-          "text": undefined,
-        }
-      }
-      accessible={true}
-      focusable={true}
-      onBlur={[Function]}
-      onClick={[Function]}
-      onFocus={[Function]}
-      onKeyDown={[Function]}
-      onKeyUp={[Function]}
-      onMouseEnter={[Function]}
-      onMouseLeave={[Function]}
-      onResponderGrant={[Function]}
-      onResponderMove={[Function]}
-      onResponderRelease={[Function]}
-      onResponderTerminate={[Function]}
-      onResponderTerminationRequest={[Function]}
-      onStartShouldSetResponder={[Function]}
-      style={
-        [
-          {
-            "backgroundColor": {
-              "windowsbrush": [
-                "ButtonBackground",
-              ],
-            },
-            "borderBottomWidth": 1.5,
-            "borderColor": {
-              "windowsbrush": [
-                "ButtonBorderBrush",
-              ],
-            },
-            "borderRadius": 3,
-            "borderWidth": 1,
-          },
-        ]
-      }
-    >
-      <View
-        style={{}}
-      >
-        <View
-          style={{}}
-        >
-          <Text
-            style={
-              [
-                {
-                  "color": {
-                    "windowsbrush": [
-                      "ButtonForeground",
-                    ],
-                  },
-                  "fontSize": 14,
-                  "fontWeight": "400",
-                  "margin": 8,
-                  "textAlign": "center",
-                },
-              ]
-            }
-          >
-            Open Flyout with Offset
-          </Text>
-        </View>
-      </View>
-    </View>
-  </View>
-  <View
-    style={
-      {
-        "flexDirection": "row",
-        "paddingTop": 200,
-      }
-    }
-  >
-    <Text
-      style={
-        {
-          "height": 32,
-          "padding": 10,
-          "width": 300,
-        }
-      }
-    >
-      Text Input to Anchor flyout to:
-       
-    </Text>
-    <TextInput
-      style={
-        {
-          "height": 32,
-          "width": 250,
-        }
-      }
-    />
-  </View>
-</View>
-`;
-
-exports[`snapshotAllPages Glyph UWP 1`] = `
-<View>
-  <Text>
-    Glyph: default Accent color
-  </Text>
-  <PLYIcon
-    emSize={24}
-    fontUri="ms-appx:///Assets/seguiemj.ttf"
-    glyph="300"
-    style={
-      {
-        "height": 32,
-        "width": 32,
-      }
-    }
-  />
-  <Text>
-    Glyph: red
-  </Text>
-  <PLYIcon
-    emSize={24}
-    fontUri="ms-appx:///Assets/seguiemj.ttf"
-    glyph="300"
-    style={
-      {
-        "color": "red",
-        "height": 32,
-        "width": 32,
-      }
-    }
-  />
-  <Text>
-    Multiple glyphs: red
-  </Text>
-  <PLYIcon
-    emSize={24}
-    fontUri="ms-appx:///Assets/seguiemj.ttf"
-    glyph="300;304;703;802;803"
-    style={
-      {
-        "color": "red",
-        "height": 32,
-        "width": 150,
-      }
-    }
-  />
-  <Text>
-    Multiple glyphs
-  </Text>
-  <PLYIcon
-    colorEnabled={true}
-    emSize={24}
-    fontUri="ms-appx:///Assets/seguiemj.ttf"
-    glyph="804;805;806;807;808;809"
-    style={
-      {
-        "color": "red",
-        "height": 32,
-        "width": 150,
-      }
-    }
-  />
-</View>
-`;
-
 exports[`snapshotAllPages Hit Testing 1`] = `
 <View>
   <Text>
@@ -27994,8 +28161,7 @@ exports[`snapshotAllPages Keyboard Focus Example 1`] = `
       />
     </View>
     <Text>
-      Last focus event for TouchableHighlight:
-       
+      Last focus event for TouchableHighlight: 
     </Text>
     <View
       accessibilityState={
@@ -28051,186 +28217,8 @@ exports[`snapshotAllPages Keyboard Focus Example 1`] = `
       />
     </View>
     <Text>
-      Last focus event for TouchableOpacity:
-       
+      Last focus event for TouchableOpacity: 
     </Text>
-    <View
-      accessibilityState={
-        {
-          "busy": undefined,
-          "checked": undefined,
-          "disabled": undefined,
-          "expanded": undefined,
-          "multiselectable": undefined,
-          "readonly": undefined,
-          "required": undefined,
-          "selected": undefined,
-        }
-      }
-      accessible={true}
-      focusable={false}
-      onBlur={[Function]}
-      onClick={[Function]}
-      onFocus={[Function]}
-      onKeyDown={[Function]}
-      onKeyUp={[Function]}
-      onMouseEnter={[Function]}
-      onMouseLeave={[Function]}
-      onResponderGrant={[Function]}
-      onResponderMove={[Function]}
-      onResponderRelease={[Function]}
-      onResponderTerminate={[Function]}
-      onResponderTerminationRequest={[Function]}
-      onStartShouldSetResponder={[Function]}
-      style={
-        {
-          "backgroundColor": "green",
-          "height": 50,
-          "width": 50,
-        }
-      }
-    />
-    <Text>
-      Last focus event for TouchableWithoutFeedback:
-       
-    </Text>
-  </View>
-</View>
-`;
-
-exports[`snapshotAllPages Keyboard extension Example 1`] = `
-<View>
-  <View
-    keyDownEvents={
-      [
-        {
-          "code": "KeyA",
-          "handledEventPhase": 1,
-        },
-        {
-          "code": "KeyB",
-        },
-        {
-          "code": "Digit1",
-          "handledEventPhase": 3,
-        },
-        {
-          "code": "Tab",
-          "handledEventPhase": 1,
-        },
-      ]
-    }
-    keyUpEvents={
-      [
-        {
-          "code": "KeyA",
-          "handledEventPhase": 1,
-        },
-        {
-          "code": "KeyB",
-        },
-        {
-          "code": "Digit1",
-          "handledEventPhase": 3,
-        },
-        {
-          "code": "Tab",
-          "handledEventPhase": 1,
-        },
-      ]
-    }
-    onKeyDown={[Function]}
-    onKeyDownCapture={[Function]}
-    onKeyUp={[Function]}
-    onKeyUpCapture={[Function]}
-    style={
-      {
-        "backgroundColor": "whitesmoke",
-        "borderWidth": 2,
-        "flexDirection": "row",
-        "justifyContent": "space-around",
-        "marginVertical": 5,
-      }
-    }
-  >
-    <View
-      style={
-        {
-          "alignItems": "center",
-          "margin": 5,
-          "minHeight": 30,
-          "minWidth": 100,
-        }
-      }
-    >
-      <Text>
-        OnKeyDown Key and Code
-      </Text>
-      <Text>
-         
-      </Text>
-      <Text>
-         
-      </Text>
-      <Text>
-        OnKeyDownCapture Key and Code
-      </Text>
-      <Text>
-         
-      </Text>
-      <Text>
-         
-      </Text>
-    </View>
-    <View
-      style={
-        {
-          "alignItems": "center",
-          "margin": 5,
-          "minHeight": 30,
-          "minWidth": 100,
-        }
-      }
-    >
-      <Text>
-        OnKeyUp Key and Code
-      </Text>
-      <Text>
-         
-      </Text>
-      <Text>
-         
-      </Text>
-      <Text>
-        OnKeyUpCapture Key and Code
-      </Text>
-      <Text>
-         
-      </Text>
-      <Text>
-         
-      </Text>
-    </View>
-    <View
-      style={
-        {
-          "alignItems": "center",
-          "margin": 5,
-          "minHeight": 30,
-          "minWidth": 100,
-        }
-      }
-    >
-      <TextInput
-        placeholder="I got focus"
-        style={
-          {
-            "height": 32,
-            "width": 100,
-          }
-        }
-      />
-    </View>
   </View>
 </View>
 `;
@@ -30372,6 +30360,9 @@ exports[`snapshotAllPages LegacyControlStyleTest 1`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -30487,6 +30478,9 @@ exports[`snapshotAllPages LegacyImageTest 1`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -30570,6 +30564,9 @@ exports[`snapshotAllPages LegacyImageTest 1`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -30689,6 +30686,9 @@ exports[`snapshotAllPages LegacyLoginTest 1`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -30871,6 +30871,9 @@ exports[`snapshotAllPages LegacySelectableTextTest 1`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -30954,6 +30957,9 @@ exports[`snapshotAllPages LegacySelectableTextTest 1`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -31311,6 +31317,9 @@ or click here.
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -31868,6 +31877,9 @@ exports[`snapshotAllPages Linking 2`] = `
       "checked": undefined,
       "disabled": undefined,
       "expanded": undefined,
+      "multiselectable": undefined,
+      "readOnly": undefined,
+      "required": undefined,
       "selected": undefined,
     }
   }
@@ -33975,6 +33987,9 @@ exports[`snapshotAllPages Mouse Click Events 1`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -34078,6 +34093,9 @@ exports[`snapshotAllPages Mouse Click Events 1`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -34323,6 +34341,9 @@ exports[`snapshotAllPages Moving Light Example 1`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -35989,6 +36010,9 @@ exports[`snapshotAllPages Performance API Examples 1`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -36120,6 +36144,9 @@ exports[`snapshotAllPages Performance API Examples 2`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -36263,6 +36290,9 @@ exports[`snapshotAllPages Performance API Examples 3`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -36357,6 +36387,9 @@ exports[`snapshotAllPages Performance API Examples 4`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -37483,6 +37516,9 @@ exports[`snapshotAllPages PixelRatio 1`] = `
           "checked": undefined,
           "disabled": undefined,
           "expanded": undefined,
+          "multiselectable": undefined,
+          "readOnly": undefined,
+          "required": undefined,
           "selected": undefined,
         }
       }
@@ -37589,6 +37625,9 @@ exports[`snapshotAllPages PixelRatio 2`] = `
           "checked": undefined,
           "disabled": undefined,
           "expanded": undefined,
+          "multiselectable": undefined,
+          "readOnly": undefined,
+          "required": undefined,
           "selected": undefined,
         }
       }
@@ -38474,6 +38513,9 @@ exports[`snapshotAllPages PlatformColor 6`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -39908,331 +39950,6 @@ exports[`snapshotAllPages Pointer Events 8`] = `
           }
         }
       />
-    </View>
-  </View>
-</View>
-`;
-
-exports[`snapshotAllPages Popup 1`] = `
-<View
-  testID="anchor-popup"
->
-  <Text
-    style={
-      {
-        "width": 250,
-      }
-    }
-  >
-    The following tests popup Anchor
-  </Text>
-  <View
-    style={
-      {
-        "flexDirection": "row",
-      }
-    }
-  >
-    <Text
-      style={
-        {
-          "height": 32,
-          "padding": 10,
-          "width": 300,
-        }
-      }
-    >
-      Text Input to Anchor popup to:
-       
-    </Text>
-    <TextInput
-      style={
-        {
-          "height": 32,
-          "width": 300,
-        }
-      }
-    />
-  </View>
-  <View
-    style={
-      {
-        "justifyContent": "center",
-        "padding": 50,
-      }
-    }
-  >
-    <View
-      accessibilityRole="button"
-      accessibilityState={
-        {
-          "busy": undefined,
-          "checked": undefined,
-          "disabled": undefined,
-          "expanded": undefined,
-          "selected": undefined,
-        }
-      }
-      accessibilityValue={
-        {
-          "max": undefined,
-          "min": undefined,
-          "now": undefined,
-          "text": undefined,
-        }
-      }
-      accessible={true}
-      focusable={true}
-      onBlur={[Function]}
-      onClick={[Function]}
-      onFocus={[Function]}
-      onKeyDown={[Function]}
-      onKeyUp={[Function]}
-      onMouseEnter={[Function]}
-      onMouseLeave={[Function]}
-      onResponderGrant={[Function]}
-      onResponderMove={[Function]}
-      onResponderRelease={[Function]}
-      onResponderTerminate={[Function]}
-      onResponderTerminationRequest={[Function]}
-      onStartShouldSetResponder={[Function]}
-      style={
-        [
-          {
-            "backgroundColor": {
-              "windowsbrush": [
-                "ButtonBackground",
-              ],
-            },
-            "borderBottomWidth": 1.5,
-            "borderColor": {
-              "windowsbrush": [
-                "ButtonBorderBrush",
-              ],
-            },
-            "borderRadius": 3,
-            "borderWidth": 1,
-          },
-        ]
-      }
-    >
-      <View
-        style={{}}
-      >
-        <View
-          style={{}}
-        >
-          <Text
-            style={
-              [
-                {
-                  "color": {
-                    "windowsbrush": [
-                      "ButtonForeground",
-                    ],
-                  },
-                  "fontSize": 14,
-                  "fontWeight": "400",
-                  "margin": 8,
-                  "textAlign": "center",
-                },
-              ]
-            }
-          >
-            Open Popup
-          </Text>
-        </View>
-      </View>
-    </View>
-  </View>
-</View>
-`;
-
-exports[`snapshotAllPages Popup 2`] = `
-<View
-  style={
-    {
-      "height": 500,
-      "width": 500,
-    }
-  }
-  testID="popup-placement"
->
-  <View
-    accessibilityRole="button"
-    accessibilityState={
-      {
-        "busy": undefined,
-        "checked": undefined,
-        "disabled": undefined,
-        "expanded": undefined,
-        "selected": undefined,
-      }
-    }
-    accessibilityValue={
-      {
-        "max": undefined,
-        "min": undefined,
-        "now": undefined,
-        "text": undefined,
-      }
-    }
-    accessible={true}
-    focusable={true}
-    onBlur={[Function]}
-    onClick={[Function]}
-    onFocus={[Function]}
-    onKeyDown={[Function]}
-    onKeyUp={[Function]}
-    onMouseEnter={[Function]}
-    onMouseLeave={[Function]}
-    onResponderGrant={[Function]}
-    onResponderMove={[Function]}
-    onResponderRelease={[Function]}
-    onResponderTerminate={[Function]}
-    onResponderTerminationRequest={[Function]}
-    onStartShouldSetResponder={[Function]}
-    style={
-      [
-        {
-          "backgroundColor": {
-            "windowsbrush": [
-              "ButtonBackground",
-            ],
-          },
-          "borderBottomWidth": 1.5,
-          "borderColor": {
-            "windowsbrush": [
-              "ButtonBorderBrush",
-            ],
-          },
-          "borderRadius": 3,
-          "borderWidth": 1,
-        },
-      ]
-    }
-  >
-    <View
-      style={{}}
-    >
-      <View
-        style={{}}
-      >
-        <Text
-          style={
-            [
-              {
-                "color": {
-                  "windowsbrush": [
-                    "ButtonForeground",
-                  ],
-                },
-                "fontSize": 14,
-                "fontWeight": "400",
-                "margin": 8,
-                "textAlign": "center",
-              },
-            ]
-          }
-        >
-          Toggle popup
-        </Text>
-      </View>
-    </View>
-  </View>
-</View>
-`;
-
-exports[`snapshotAllPages Popup 3`] = `
-<View
-  style={
-    {
-      "height": 500,
-      "width": 500,
-    }
-  }
-  testID="popup-accessibility"
->
-  <View
-    accessibilityRole="button"
-    accessibilityState={
-      {
-        "busy": undefined,
-        "checked": undefined,
-        "disabled": undefined,
-        "expanded": undefined,
-        "selected": undefined,
-      }
-    }
-    accessibilityValue={
-      {
-        "max": undefined,
-        "min": undefined,
-        "now": undefined,
-        "text": undefined,
-      }
-    }
-    accessible={true}
-    focusable={true}
-    onBlur={[Function]}
-    onClick={[Function]}
-    onFocus={[Function]}
-    onKeyDown={[Function]}
-    onKeyUp={[Function]}
-    onMouseEnter={[Function]}
-    onMouseLeave={[Function]}
-    onResponderGrant={[Function]}
-    onResponderMove={[Function]}
-    onResponderRelease={[Function]}
-    onResponderTerminate={[Function]}
-    onResponderTerminationRequest={[Function]}
-    onStartShouldSetResponder={[Function]}
-    style={
-      [
-        {
-          "backgroundColor": {
-            "windowsbrush": [
-              "ButtonBackground",
-            ],
-          },
-          "borderBottomWidth": 1.5,
-          "borderColor": {
-            "windowsbrush": [
-              "ButtonBorderBrush",
-            ],
-          },
-          "borderRadius": 3,
-          "borderWidth": 1,
-        },
-      ]
-    }
-  >
-    <View
-      style={{}}
-    >
-      <View
-        style={{}}
-      >
-        <Text
-          style={
-            [
-              {
-                "color": {
-                  "windowsbrush": [
-                    "ButtonForeground",
-                  ],
-                },
-                "fontSize": 14,
-                "fontWeight": "400",
-                "margin": 8,
-                "textAlign": "center",
-              },
-            ]
-          }
-        >
-          Toggle popup
-        </Text>
-      </View>
     </View>
   </View>
 </View>
@@ -44003,6 +43720,9 @@ exports[`snapshotAllPages RTLExample 2`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -44306,6 +44026,9 @@ exports[`snapshotAllPages RTLExample 3`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -44451,6 +44174,9 @@ exports[`snapshotAllPages RTLExample 4`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -44611,6 +44337,9 @@ exports[`snapshotAllPages RTLExample 5`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -44771,6 +44500,9 @@ exports[`snapshotAllPages RTLExample 6`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -44899,6 +44631,9 @@ exports[`snapshotAllPages RTLExample 7`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -45083,6 +44818,9 @@ exports[`snapshotAllPages RTLExample 8`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -45334,6 +45072,9 @@ exports[`snapshotAllPages RTLExample 9`] = `
             "checked": undefined,
             "disabled": undefined,
             "expanded": undefined,
+            "multiselectable": undefined,
+            "readOnly": undefined,
+            "required": undefined,
             "selected": undefined,
           }
         }
@@ -45520,6 +45261,9 @@ exports[`snapshotAllPages RTLExample 10`] = `
             "checked": undefined,
             "disabled": undefined,
             "expanded": undefined,
+            "multiselectable": undefined,
+            "readOnly": undefined,
+            "required": undefined,
             "selected": undefined,
           }
         }
@@ -45689,6 +45433,9 @@ exports[`snapshotAllPages RTLExample 11`] = `
             "checked": undefined,
             "disabled": undefined,
             "expanded": undefined,
+            "multiselectable": undefined,
+            "readOnly": undefined,
+            "required": undefined,
             "selected": undefined,
           }
         }
@@ -45854,6 +45601,9 @@ exports[`snapshotAllPages RTLExample 11`] = `
             "checked": undefined,
             "disabled": undefined,
             "expanded": undefined,
+            "multiselectable": undefined,
+            "readOnly": undefined,
+            "required": undefined,
             "selected": undefined,
           }
         }
@@ -46020,6 +45770,9 @@ exports[`snapshotAllPages RTLExample 12`] = `
               "checked": undefined,
               "disabled": undefined,
               "expanded": undefined,
+              "multiselectable": undefined,
+              "readOnly": undefined,
+              "required": undefined,
               "selected": undefined,
             }
           }
@@ -46190,6 +45943,9 @@ exports[`snapshotAllPages RTLExample 13`] = `
               "checked": undefined,
               "disabled": undefined,
               "expanded": undefined,
+              "multiselectable": undefined,
+              "readOnly": undefined,
+              "required": undefined,
               "selected": undefined,
             }
           }
@@ -46385,6 +46141,9 @@ exports[`snapshotAllPages RTLExample 14`] = `
               "checked": undefined,
               "disabled": undefined,
               "expanded": undefined,
+              "multiselectable": undefined,
+              "readOnly": undefined,
+              "required": undefined,
               "selected": undefined,
             }
           }
@@ -46580,6 +46339,9 @@ exports[`snapshotAllPages RTLExample 15`] = `
               "checked": undefined,
               "disabled": undefined,
               "expanded": undefined,
+              "multiselectable": undefined,
+              "readOnly": undefined,
+              "required": undefined,
               "selected": undefined,
             }
           }
@@ -46826,6 +46588,9 @@ exports[`snapshotAllPages RTLExample 16`] = `
               "checked": undefined,
               "disabled": undefined,
               "expanded": undefined,
+              "multiselectable": undefined,
+              "readOnly": undefined,
+              "required": undefined,
               "selected": undefined,
             }
           }
@@ -49121,6 +48886,75 @@ exports[`snapshotAllPages ScrollView 6`] = `
 
 exports[`snapshotAllPages ScrollView 7`] = `
 <View>
+  <Text
+    style={
+      [
+        {
+          "color": "#000000ff",
+        },
+        undefined,
+      ]
+    }
+  >
+    Opens a full screen ScrollView that extends under the system UI, including the rail on iPhone Duo and the notch in landscape. "under header" places a custom header above it, so it starts clear of the status bar.
+  </Text>
+  <View
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onKeyDown={[Function]}
+    onKeyUp={[Function]}
+    onMouseEnter={[Function]}
+    onMouseLeave={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "backgroundColor": "#cccccc",
+        "borderRadius": 3,
+        "margin": 5,
+        "opacity": 1,
+        "padding": 5,
+      }
+    }
+  >
+    <Text>
+      Open full screen
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`snapshotAllPages ScrollView 8`] = `
+<View>
   <RCTScrollView
     decelerationRate="normal"
     nestedScrollEnabled={true}
@@ -49448,7 +49282,7 @@ exports[`snapshotAllPages ScrollView 7`] = `
 </View>
 `;
 
-exports[`snapshotAllPages ScrollView 8`] = `
+exports[`snapshotAllPages ScrollView 9`] = `
 <View>
   <RCTScrollView
     contentInset={
@@ -49840,7 +49674,7 @@ exports[`snapshotAllPages ScrollView 8`] = `
 </View>
 `;
 
-exports[`snapshotAllPages ScrollView 9`] = `
+exports[`snapshotAllPages ScrollView 10`] = `
 <View>
   <RCTScrollView
     invertStickyHeaders={false}
@@ -50284,7 +50118,7 @@ exports[`snapshotAllPages ScrollView 9`] = `
 </View>
 `;
 
-exports[`snapshotAllPages ScrollView 10`] = `
+exports[`snapshotAllPages ScrollView 11`] = `
 <View>
   <RCTScrollView
     nestedScrollEnabled={true}
@@ -51247,7 +51081,7 @@ exports[`snapshotAllPages ScrollView 10`] = `
 </View>
 `;
 
-exports[`snapshotAllPages ScrollView 11`] = `
+exports[`snapshotAllPages ScrollView 12`] = `
 <View
   style={
     {
@@ -51273,6 +51107,9 @@ exports[`snapshotAllPages ScrollView 11`] = `
             "checked": undefined,
             "disabled": undefined,
             "expanded": undefined,
+            "multiselectable": undefined,
+            "readOnly": undefined,
+            "required": undefined,
             "selected": undefined,
           }
         }
@@ -51356,6 +51193,9 @@ exports[`snapshotAllPages ScrollView 11`] = `
             "checked": undefined,
             "disabled": undefined,
             "expanded": undefined,
+            "multiselectable": undefined,
+            "readOnly": undefined,
+            "required": undefined,
             "selected": undefined,
           }
         }
@@ -51603,7 +51443,7 @@ exports[`snapshotAllPages ScrollView 11`] = `
 </View>
 `;
 
-exports[`snapshotAllPages ScrollView 12`] = `
+exports[`snapshotAllPages ScrollView 13`] = `
 <View>
   <TextInput
     onChangeText={[Function]}
@@ -52253,7 +52093,7 @@ exports[`snapshotAllPages ScrollView 12`] = `
 </View>
 `;
 
-exports[`snapshotAllPages ScrollView 13`] = `
+exports[`snapshotAllPages ScrollView 14`] = `
 <View>
   <Text
     style={
@@ -52593,7 +52433,7 @@ exports[`snapshotAllPages ScrollView 13`] = `
 </View>
 `;
 
-exports[`snapshotAllPages ScrollView 14`] = `
+exports[`snapshotAllPages ScrollView 15`] = `
 <View>
   <Text
     style={
@@ -52604,9 +52444,52 @@ exports[`snapshotAllPages ScrollView 14`] = `
         undefined,
       ]
     }
+    testID="momentum_last_event"
   >
-    Scroll State: 
+    Last event: 
     none
+  </Text>
+  <Text
+    style={
+      [
+        {
+          "color": "#000000ff",
+        },
+        undefined,
+      ]
+    }
+    testID="momentum_begin_count"
+  >
+    begin:
+    0
+  </Text>
+  <Text
+    style={
+      [
+        {
+          "color": "#000000ff",
+        },
+        undefined,
+      ]
+    }
+    testID="momentum_end_count"
+  >
+    end:
+    0
+  </Text>
+  <Text
+    style={
+      [
+        {
+          "color": "#000000ff",
+        },
+        undefined,
+      ]
+    }
+    testID="momentum_errors"
+  >
+    errors:
+    0
   </Text>
   <RCTScrollView
     nestedScrollEnabled={true}
@@ -52623,6 +52506,7 @@ exports[`snapshotAllPages ScrollView 14`] = `
         },
       ]
     }
+    testID="momentum_scroll_view"
   >
     <View>
       <View
@@ -52879,10 +52763,222 @@ exports[`snapshotAllPages ScrollView 14`] = `
       </View>
     </View>
   </RCTScrollView>
+  <View
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onKeyDown={[Function]}
+    onKeyUp={[Function]}
+    onMouseEnter={[Function]}
+    onMouseLeave={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "backgroundColor": "#cccccc",
+        "borderRadius": 3,
+        "margin": 5,
+        "opacity": 1,
+        "padding": 5,
+      }
+    }
+    testID="momentum_scroll_to_bottom_animated"
+  >
+    <Text>
+      scrollTo bottom (animated)
+    </Text>
+  </View>
+  <View
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onKeyDown={[Function]}
+    onKeyUp={[Function]}
+    onMouseEnter={[Function]}
+    onMouseLeave={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "backgroundColor": "#cccccc",
+        "borderRadius": 3,
+        "margin": 5,
+        "opacity": 1,
+        "padding": 5,
+      }
+    }
+    testID="momentum_scroll_to_top_animated"
+  >
+    <Text>
+      scrollTo top (animated)
+    </Text>
+  </View>
+  <View
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onKeyDown={[Function]}
+    onKeyUp={[Function]}
+    onMouseEnter={[Function]}
+    onMouseLeave={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "backgroundColor": "#cccccc",
+        "borderRadius": 3,
+        "margin": 5,
+        "opacity": 1,
+        "padding": 5,
+      }
+    }
+    testID="momentum_scroll_to_top_not_animated"
+  >
+    <Text>
+      scrollTo top (not animated)
+    </Text>
+  </View>
+  <View
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onKeyDown={[Function]}
+    onKeyUp={[Function]}
+    onMouseEnter={[Function]}
+    onMouseLeave={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "backgroundColor": "#cccccc",
+        "borderRadius": 3,
+        "margin": 5,
+        "opacity": 1,
+        "padding": 5,
+      }
+    }
+    testID="momentum_reset"
+  >
+    <Text>
+      Reset counts
+    </Text>
+  </View>
 </View>
 `;
 
-exports[`snapshotAllPages ScrollView 15`] = `
+exports[`snapshotAllPages ScrollView 16`] = `
 <View>
   <Text
     style={
@@ -53173,7 +53269,7 @@ exports[`snapshotAllPages ScrollView 15`] = `
 </View>
 `;
 
-exports[`snapshotAllPages ScrollView 16`] = `
+exports[`snapshotAllPages ScrollView 17`] = `
 <View>
   <RCTScrollView
     nestedScrollEnabled={true}
@@ -53500,7 +53596,7 @@ exports[`snapshotAllPages ScrollView 16`] = `
 </View>
 `;
 
-exports[`snapshotAllPages ScrollView 17`] = `
+exports[`snapshotAllPages ScrollView 18`] = `
 <View>
   <RCTScrollView
     contentInset={
@@ -53941,7 +54037,7 @@ exports[`snapshotAllPages ScrollView 17`] = `
 </View>
 `;
 
-exports[`snapshotAllPages ScrollView 18`] = `
+exports[`snapshotAllPages ScrollView 19`] = `
 <View>
   <RCTScrollView
     nestedScrollEnabled={true}
@@ -54428,7 +54524,7 @@ exports[`snapshotAllPages ScrollView 18`] = `
 </View>
 `;
 
-exports[`snapshotAllPages ScrollView 19`] = `
+exports[`snapshotAllPages ScrollView 20`] = `
 <RCTScrollView
   contentOffset={
     {
@@ -54706,7 +54802,7 @@ exports[`snapshotAllPages ScrollView 19`] = `
 </RCTScrollView>
 `;
 
-exports[`snapshotAllPages ScrollView 20`] = `
+exports[`snapshotAllPages ScrollView 21`] = `
 <View>
   <RCTScrollView
     automaticallyAdjustContentInsets={false}
@@ -55452,7 +55548,7 @@ exports[`snapshotAllPages ScrollView 20`] = `
 </View>
 `;
 
-exports[`snapshotAllPages ScrollView 21`] = `
+exports[`snapshotAllPages ScrollView 22`] = `
 <RCTScrollView
   nestedScrollEnabled={true}
   style={
@@ -55728,7 +55824,7 @@ exports[`snapshotAllPages ScrollView 21`] = `
 </RCTScrollView>
 `;
 
-exports[`snapshotAllPages ScrollView 22`] = `
+exports[`snapshotAllPages ScrollView 23`] = `
 <RCTScrollView
   horizontal={true}
   nestedScrollEnabled={true}
@@ -56005,7 +56101,7 @@ exports[`snapshotAllPages ScrollView 22`] = `
 </RCTScrollView>
 `;
 
-exports[`snapshotAllPages ScrollView 23`] = `
+exports[`snapshotAllPages ScrollView 24`] = `
 <RCTScrollView
   contentContainerStyle={
     {
@@ -56112,7 +56208,7 @@ exports[`snapshotAllPages ScrollView 23`] = `
 </RCTScrollView>
 `;
 
-exports[`snapshotAllPages ScrollView 24`] = `
+exports[`snapshotAllPages ScrollView 25`] = `
 <View>
   <Text
     style={
@@ -56292,7 +56388,7 @@ scrolled vertically."
 </View>
 `;
 
-exports[`snapshotAllPages ScrollView 25`] = `
+exports[`snapshotAllPages ScrollView 26`] = `
 <View>
   <Text
     style={
@@ -57119,6 +57215,9 @@ exports[`snapshotAllPages ScrollViewMaintainVisibleContentPositionExample 1`] = 
             "checked": undefined,
             "disabled": undefined,
             "expanded": undefined,
+            "multiselectable": undefined,
+            "readOnly": undefined,
+            "required": undefined,
             "selected": undefined,
           }
         }
@@ -57201,6 +57300,9 @@ exports[`snapshotAllPages ScrollViewMaintainVisibleContentPositionExample 1`] = 
             "checked": undefined,
             "disabled": undefined,
             "expanded": undefined,
+            "multiselectable": undefined,
+            "readOnly": undefined,
+            "required": undefined,
             "selected": undefined,
           }
         }
@@ -57293,6 +57395,9 @@ exports[`snapshotAllPages ScrollViewMaintainVisibleContentPositionExample 1`] = 
             "checked": undefined,
             "disabled": undefined,
             "expanded": undefined,
+            "multiselectable": undefined,
+            "readOnly": undefined,
+            "required": undefined,
             "selected": undefined,
           }
         }
@@ -57375,6 +57480,9 @@ exports[`snapshotAllPages ScrollViewMaintainVisibleContentPositionExample 1`] = 
             "checked": undefined,
             "disabled": undefined,
             "expanded": undefined,
+            "multiselectable": undefined,
+            "readOnly": undefined,
+            "required": undefined,
             "selected": undefined,
           }
         }
@@ -57467,6 +57575,9 @@ exports[`snapshotAllPages ScrollViewMaintainVisibleContentPositionExample 1`] = 
             "checked": undefined,
             "disabled": undefined,
             "expanded": undefined,
+            "multiselectable": undefined,
+            "readOnly": undefined,
+            "required": undefined,
             "selected": undefined,
           }
         }
@@ -57549,6 +57660,9 @@ exports[`snapshotAllPages ScrollViewMaintainVisibleContentPositionExample 1`] = 
             "checked": undefined,
             "disabled": undefined,
             "expanded": undefined,
+            "multiselectable": undefined,
+            "readOnly": undefined,
+            "required": undefined,
             "selected": undefined,
           }
         }
@@ -64495,6 +64609,9 @@ exports[`snapshotAllPages SectionList 1`] = `
             "checked": undefined,
             "disabled": undefined,
             "expanded": undefined,
+            "multiselectable": undefined,
+            "readOnly": undefined,
+            "required": undefined,
             "selected": undefined,
           }
         }
@@ -65136,6 +65253,9 @@ exports[`snapshotAllPages SectionList 2`] = `
           "checked": undefined,
           "disabled": undefined,
           "expanded": undefined,
+          "multiselectable": undefined,
+          "readOnly": undefined,
+          "required": undefined,
           "selected": undefined,
         }
       }
@@ -67020,6 +67140,9 @@ exports[`snapshotAllPages SectionList 5`] = `
           "checked": undefined,
           "disabled": undefined,
           "expanded": undefined,
+          "multiselectable": undefined,
+          "readOnly": undefined,
+          "required": undefined,
           "selected": undefined,
         }
       }
@@ -67650,6 +67773,9 @@ exports[`snapshotAllPages SectionList 6`] = `
           "checked": undefined,
           "disabled": undefined,
           "expanded": undefined,
+          "multiselectable": undefined,
+          "readOnly": undefined,
+          "required": undefined,
           "selected": undefined,
         }
       }
@@ -71840,6 +71966,9 @@ exports[`snapshotAllPages Share 1`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -71963,6 +72092,9 @@ exports[`snapshotAllPages Share 2`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -72099,6 +72231,9 @@ exports[`snapshotAllPages Share 3`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -73919,6 +74054,9 @@ exports[`snapshotAllPages Text 4`] = `
           "checked": undefined,
           "disabled": undefined,
           "expanded": undefined,
+          "multiselectable": undefined,
+          "readOnly": undefined,
+          "required": undefined,
           "selected": undefined,
         }
       }
@@ -74010,6 +74148,9 @@ exports[`snapshotAllPages Text 4`] = `
           "checked": undefined,
           "disabled": undefined,
           "expanded": undefined,
+          "multiselectable": undefined,
+          "readOnly": undefined,
+          "required": undefined,
           "selected": undefined,
         }
       }
@@ -74101,6 +74242,9 @@ exports[`snapshotAllPages Text 4`] = `
           "checked": undefined,
           "disabled": undefined,
           "expanded": undefined,
+          "multiselectable": undefined,
+          "readOnly": undefined,
+          "required": undefined,
           "selected": undefined,
         }
       }
@@ -74801,6 +74945,540 @@ exports[`snapshotAllPages Text 6`] = `
 `;
 
 exports[`snapshotAllPages Text 7`] = `
+<View
+  testID="text-adjusts-font-size-to-fit-whole-pixel-height"
+>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 27.1,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 20,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 27.6,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 20.5,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 28.1,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 21,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 28.6,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 21.5,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 29.1,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 22,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 29.6,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 22.5,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 30.1,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 23,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 30.6,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 23.5,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 31.1,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 24,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 31.6,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 24.5,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 32.1,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 25,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 32.6,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 25.5,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 33.1,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 26,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 33.6,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 26.5,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 34.1,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 27,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 34.6,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 27.5,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+  <View
+    style={
+      [
+        {
+          "backgroundColor": "#E4E6EB",
+          "marginBottom": 2,
+          "paddingTop": 7.1,
+        },
+        {
+          "height": 35.1,
+        },
+      ]
+    }
+  >
+    <Text
+      adjustsFontSizeToFit={true}
+      numberOfLines={1}
+      style={
+        [
+          {
+            "fontSize": 16,
+          },
+          {
+            "lineHeight": 28,
+          },
+        ]
+      }
+    >
+      Add payment method
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`snapshotAllPages Text 8`] = `
 [
   <Text
     android_hyphenationFrequency="normal"
@@ -74892,7 +75570,7 @@ exports[`snapshotAllPages Text 7`] = `
 ]
 `;
 
-exports[`snapshotAllPages Text 8`] = `
+exports[`snapshotAllPages Text 9`] = `
 [
   <View
     style={
@@ -75143,7 +75821,7 @@ exports[`snapshotAllPages Text 8`] = `
 ]
 `;
 
-exports[`snapshotAllPages Text 9`] = `
+exports[`snapshotAllPages Text 10`] = `
 <Text
   style={
     [
@@ -75161,7 +75839,7 @@ exports[`snapshotAllPages Text 9`] = `
 </Text>
 `;
 
-exports[`snapshotAllPages Text 10`] = `
+exports[`snapshotAllPages Text 11`] = `
 <View>
   <View
     style={
@@ -75532,7 +76210,7 @@ exports[`snapshotAllPages Text 10`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 11`] = `
+exports[`snapshotAllPages Text 12`] = `
 <View>
   <Text
     onPress={[Function]}
@@ -77157,7 +77835,7 @@ exports[`snapshotAllPages Text 11`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 12`] = `
+exports[`snapshotAllPages Text 13`] = `
 <View
   testID="text-font-family"
 >
@@ -77266,7 +77944,7 @@ exports[`snapshotAllPages Text 12`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 13`] = `
+exports[`snapshotAllPages Text 14`] = `
 <View
   style={
     {
@@ -77493,7 +78171,7 @@ exports[`snapshotAllPages Text 13`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 14`] = `
+exports[`snapshotAllPages Text 15`] = `
 <View
   style={
     {
@@ -77634,7 +78312,7 @@ exports[`snapshotAllPages Text 14`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 15`] = `
+exports[`snapshotAllPages Text 16`] = `
 <View
   testID="text-font-size"
 >
@@ -77670,7 +78348,7 @@ exports[`snapshotAllPages Text 15`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 16`] = `
+exports[`snapshotAllPages Text 17`] = `
 <View
   testID="text-test-color"
 >
@@ -77696,7 +78374,7 @@ exports[`snapshotAllPages Text 16`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 17`] = `
+exports[`snapshotAllPages Text 18`] = `
 <View
   testID="text-font-weight"
 >
@@ -77983,7 +78661,7 @@ exports[`snapshotAllPages Text 17`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 18`] = `
+exports[`snapshotAllPages Text 19`] = `
 <View
   testID="text-font-style"
 >
@@ -78032,7 +78710,7 @@ exports[`snapshotAllPages Text 18`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 19`] = `
+exports[`snapshotAllPages Text 20`] = `
 <Text
   style={
     [
@@ -78050,7 +78728,7 @@ exports[`snapshotAllPages Text 19`] = `
 </Text>
 `;
 
-exports[`snapshotAllPages Text 20`] = `
+exports[`snapshotAllPages Text 21`] = `
 <View
   testID="text-text-decoration"
 >
@@ -78323,7 +79001,7 @@ exports[`snapshotAllPages Text 20`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 21`] = `
+exports[`snapshotAllPages Text 22`] = `
 <View
   testID="text-test-nested"
 >
@@ -78664,7 +79342,7 @@ exports[`snapshotAllPages Text 21`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 22`] = `
+exports[`snapshotAllPages Text 23`] = `
 <View
   testID="text-align"
 >
@@ -78753,7 +79431,7 @@ exports[`snapshotAllPages Text 22`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 23`] = `
+exports[`snapshotAllPages Text 24`] = `
 <View
   testID="text-unicode"
 >
@@ -78836,7 +79514,7 @@ exports[`snapshotAllPages Text 23`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 24`] = `
+exports[`snapshotAllPages Text 25`] = `
 <Text
   style={
     [
@@ -78856,7 +79534,7 @@ exports[`snapshotAllPages Text 24`] = `
 </Text>
 `;
 
-exports[`snapshotAllPages Text 25`] = `
+exports[`snapshotAllPages Text 26`] = `
 [
   <Text
     style={
@@ -79010,7 +79688,7 @@ exports[`snapshotAllPages Text 25`] = `
 ]
 `;
 
-exports[`snapshotAllPages Text 26`] = `
+exports[`snapshotAllPages Text 27`] = `
 <View
   testID="text-letter-spacing"
 >
@@ -79147,7 +79825,7 @@ exports[`snapshotAllPages Text 26`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 27`] = `
+exports[`snapshotAllPages Text 28`] = `
 <View
   testID="text-with-toggle-attributes"
 >
@@ -79247,7 +79925,7 @@ exports[`snapshotAllPages Text 27`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 28`] = `
+exports[`snapshotAllPages Text 29`] = `
 <View
   testID="text-bg-color-attr"
 >
@@ -79351,7 +80029,7 @@ exports[`snapshotAllPages Text 28`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 29`] = `
+exports[`snapshotAllPages Text 30`] = `
 [
   <View
     style={
@@ -79422,7 +80100,7 @@ exports[`snapshotAllPages Text 29`] = `
 ]
 `;
 
-exports[`snapshotAllPages Text 30`] = `
+exports[`snapshotAllPages Text 31`] = `
 <View
   testID="number-of-lines"
 >
@@ -79527,7 +80205,7 @@ exports[`snapshotAllPages Text 30`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 31`] = `
+exports[`snapshotAllPages Text 32`] = `
 [
   <Text
     style={
@@ -79595,7 +80273,7 @@ exports[`snapshotAllPages Text 31`] = `
 ]
 `;
 
-exports[`snapshotAllPages Text 32`] = `
+exports[`snapshotAllPages Text 33`] = `
 <View
   testID="max-font-size-multiplier"
 >
@@ -79710,7 +80388,7 @@ exports[`snapshotAllPages Text 32`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 33`] = `
+exports[`snapshotAllPages Text 34`] = `
 <Text
   selectable={true}
   style={
@@ -79727,7 +80405,7 @@ exports[`snapshotAllPages Text 33`] = `
 </Text>
 `;
 
-exports[`snapshotAllPages Text 34`] = `
+exports[`snapshotAllPages Text 35`] = `
 <Text
   selectable={true}
   selectionColor="orange"
@@ -79745,7 +80423,7 @@ exports[`snapshotAllPages Text 34`] = `
 </Text>
 `;
 
-exports[`snapshotAllPages Text 35`] = `
+exports[`snapshotAllPages Text 36`] = `
 <View
   testID="text-text-shadow"
 >
@@ -79773,7 +80451,7 @@ exports[`snapshotAllPages Text 35`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 36`] = `
+exports[`snapshotAllPages Text 37`] = `
 <View
   testID="text-ellipsize-mode"
 >
@@ -79843,7 +80521,7 @@ exports[`snapshotAllPages Text 36`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 37`] = `
+exports[`snapshotAllPages Text 38`] = `
 <View
   testID="text-font-variants"
 >
@@ -79986,7 +80664,7 @@ exports[`snapshotAllPages Text 37`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 38`] = `
+exports[`snapshotAllPages Text 39`] = `
 [
   <View
     style={
@@ -80098,7 +80776,7 @@ exports[`snapshotAllPages Text 38`] = `
 ]
 `;
 
-exports[`snapshotAllPages Text 39`] = `
+exports[`snapshotAllPages Text 40`] = `
 <View
   testID="text-transform"
 >
@@ -80358,7 +81036,7 @@ exports[`snapshotAllPages Text 39`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 40`] = `
+exports[`snapshotAllPages Text 41`] = `
 [
   <Text
     dataDetectorType="phoneNumber"
@@ -80428,7 +81106,7 @@ exports[`snapshotAllPages Text 40`] = `
 ]
 `;
 
-exports[`snapshotAllPages Text 41`] = `
+exports[`snapshotAllPages Text 42`] = `
 <View>
   <Text
     style={
@@ -80850,7 +81528,7 @@ exports[`snapshotAllPages Text 41`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 42`] = `
+exports[`snapshotAllPages Text 43`] = `
 <View>
   <Text
     style={
@@ -80869,7 +81547,7 @@ exports[`snapshotAllPages Text 42`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 43`] = `
+exports[`snapshotAllPages Text 44`] = `
 <View>
   <Text
     style={
@@ -80938,7 +81616,7 @@ exports[`snapshotAllPages Text 43`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 44`] = `
+exports[`snapshotAllPages Text 45`] = `
 <View>
   <Text
     style={
@@ -80963,7 +81641,7 @@ exports[`snapshotAllPages Text 44`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 45`] = `
+exports[`snapshotAllPages Text 46`] = `
 <View>
   <Text
     style={
@@ -80984,7 +81662,7 @@ exports[`snapshotAllPages Text 45`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 46`] = `
+exports[`snapshotAllPages Text 47`] = `
 <View>
   <Text
     disabled={true}
@@ -81003,7 +81681,7 @@ exports[`snapshotAllPages Text 46`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 47`] = `
+exports[`snapshotAllPages Text 48`] = `
 <Text
   style={
     [
@@ -81020,7 +81698,7 @@ exports[`snapshotAllPages Text 47`] = `
 />
 `;
 
-exports[`snapshotAllPages Text 48`] = `
+exports[`snapshotAllPages Text 49`] = `
 <View
   style={
     {
@@ -81598,7 +82276,7 @@ exports[`snapshotAllPages Text 48`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 49`] = `
+exports[`snapshotAllPages Text 50`] = `
 <View
   style={
     {
@@ -81973,7 +82651,7 @@ exports[`snapshotAllPages Text 49`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 50`] = `
+exports[`snapshotAllPages Text 51`] = `
 <View
   style={
     {
@@ -82160,7 +82838,7 @@ exports[`snapshotAllPages Text 50`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 51`] = `
+exports[`snapshotAllPages Text 52`] = `
 <View
   testID="text-with-link-role"
 >
@@ -82270,7 +82948,7 @@ exports[`snapshotAllPages Text 51`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 52`] = `
+exports[`snapshotAllPages Text 53`] = `
 <View
   testID="last-line-clipping-example"
 >
@@ -82445,7 +83123,7 @@ exports[`snapshotAllPages Text 52`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 53`] = `
+exports[`snapshotAllPages Text 54`] = `
 <View
   accessible={true}
   testID="text-accessibility"
@@ -82463,7 +83141,7 @@ exports[`snapshotAllPages Text 53`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 54`] = `
+exports[`snapshotAllPages Text 55`] = `
 <View
   accessibilityLabel="Border Example"
   accessible={true}
@@ -82540,7 +83218,7 @@ exports[`snapshotAllPages Text 54`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 55`] = `
+exports[`snapshotAllPages Text 56`] = `
 <View
   accessibilityLabel="Advanced Border Example"
   accessible={true}
@@ -82596,7 +83274,7 @@ exports[`snapshotAllPages Text 55`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 56`] = `
+exports[`snapshotAllPages Text 57`] = `
 <View
   testID="text-opacity"
 >
@@ -82703,7 +83381,7 @@ exports[`snapshotAllPages Text 56`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 57`] = `
+exports[`snapshotAllPages Text 58`] = `
 <View
   accessible={true}
   testID="text-height-width"
@@ -82721,7 +83399,7 @@ exports[`snapshotAllPages Text 57`] = `
 </View>
 `;
 
-exports[`snapshotAllPages Text 58`] = `
+exports[`snapshotAllPages Text 59`] = `
 <View>
   <Text
     style={
@@ -83078,6 +83756,9 @@ exports[`snapshotAllPages TextInput 4`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -87523,6 +88204,9 @@ exports[`snapshotAllPages TextInput 20`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -94245,6 +94929,9 @@ exports[`snapshotAllPages TransferProperties 1`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -94436,6 +95123,9 @@ exports[`snapshotAllPages TransferProperties 2`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -94518,6 +95208,9 @@ exports[`snapshotAllPages TransferProperties 2`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -100268,6 +100961,9 @@ exports[`snapshotAllPages XMLHttpRequest 3`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -100505,6 +101201,9 @@ exports[`snapshotAllPages XMLHttpRequest 6`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -100587,6 +101286,9 @@ exports[`snapshotAllPages XMLHttpRequest 6`] = `
         "checked": undefined,
         "disabled": undefined,
         "expanded": undefined,
+        "multiselectable": undefined,
+        "readOnly": undefined,
+        "required": undefined,
         "selected": undefined,
       }
     }
@@ -100684,6 +101386,9 @@ exports[`snapshotAllPages Xaml WinUI3 (Experimental, for Fabric) 1`] = `
             "checked": undefined,
             "disabled": undefined,
             "expanded": undefined,
+            "multiselectable": undefined,
+            "readOnly": undefined,
+            "required": undefined,
             "selected": undefined,
           }
         }
@@ -100780,6 +101485,9 @@ exports[`snapshotAllPages Xaml WinUI3 (Experimental, for Fabric) 1`] = `
             "checked": undefined,
             "disabled": undefined,
             "expanded": undefined,
+            "multiselectable": undefined,
+            "readOnly": undefined,
+            "required": undefined,
             "selected": undefined,
           }
         }

@@ -358,7 +358,6 @@ const APIs: Array<RNTesterModuleInfo> = (
       module: require('../examples/XHR/XHRExample'),
     },
     // Basic check to detect the availability of the IntersectionObserver API.
-    // $FlowExpectedError[cannot-resolve-name]
     ...(typeof IntersectionObserver === 'function'
       ? [
           {
@@ -369,7 +368,6 @@ const APIs: Array<RNTesterModuleInfo> = (
         ]
       : []),
     // Basic check to detect the availability of the MutationObserver API.
-    // $FlowExpectedError[cannot-resolve-name]
     ...(typeof MutationObserver === 'function'
       ? [
           {
@@ -380,7 +378,6 @@ const APIs: Array<RNTesterModuleInfo> = (
         ]
       : []),
     // Basic check to detect the availability of the ResizeObserver API.
-    // $FlowExpectedError[cannot-resolve-name]
     ...(typeof ResizeObserver === 'function'
       ? [
           {

@@ -10,7 +10,7 @@ import type {TurboModule} from '../../../../Libraries/TurboModule/RCTExport';
 
 import * as TurboModuleRegistry from '../../../../Libraries/TurboModule/TurboModuleRegistry';
 
-export type HighContrastColors = {|
+export type HighContrastColors = {
   ButtonFaceColor: string,
   ButtonTextColor: string,
   GrayTextColor: string,
@@ -19,15 +19,15 @@ export type HighContrastColors = {|
   HotlightColor: string,
   WindowColor: string,
   WindowTextColor: string,
-|};
+};
 
-export type AppThemeData = {|
+export type IHighContrastChangedEvent = {
   isHighContrast: boolean,
   highContrastColors: HighContrastColors,
-|};
+};
 
 export interface Spec extends TurboModule {
-  readonly getConstants: () => AppThemeData;
+  readonly getConstants: () => IHighContrastChangedEvent;
 }
 
 export default TurboModuleRegistry.get<Spec>('AppTheme') as ?Spec;

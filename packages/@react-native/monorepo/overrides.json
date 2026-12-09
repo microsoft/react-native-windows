@@ -1,11 +1,11 @@
 {
-  "baseVersion": "0.90.0-nightly-20261110-9a3047391",
+  "baseVersion": "0.90.0-nightly-20261123-3f00329b5",
   "overrides": [
     {
       "type": "patch",
       "file": "package.json",
       "baseFile": "package.json",
-      "baseHash": "2af7bf8d6edd5c38b7dbd87d040ce5ff4ebdd087"
+      "baseHash": "7be199156757089521b89bdb49d60e793c4d1792"
     }
   ]
 }

@@ -24,7 +24,7 @@
     "ci-info": "^3.2.0",
     "envinfo": "^7.8.1",
     "lodash": "^4.17.21",
-    "minimatch": "^10.0.3",
+    "minimatch": "^11.0.9",
     "os-locale": "^5.0.0",
     "xpath": "^0.0.27"
   },
@@ -46,7 +46,7 @@
     "lookpath": "^1.2.1",
     "prettier": "^3.6.2",
     "semver": "^7.6.3",
-    "typescript": "5.1.6"
+    "typescript": "^6.0.3"
   },
   "files": [
     "lib-commonjs"

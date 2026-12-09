@@ -22,7 +22,7 @@
     "@typescript-eslint/eslint-plugin": "^8.36.0",
     "@typescript-eslint/parser": "^8.36.0",
     "chalk": "^4.1.0",
-    "minimatch": "^10.0.3",
+    "minimatch": "^11.0.9",
     "simple-git": "^4.0.2",
     "source-map-support": "^0.5.19",
     "yargs": "^16.2.0"
@@ -36,7 +36,7 @@
     "@types/yargs": "^16.0.0",
     "eslint": "^8.19.0",
     "prettier": "^3.6.2",
-    "typescript": "5.1.6"
+    "typescript": "^6.0.3"
   },
   "files": [
     "bin.js",

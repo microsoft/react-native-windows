@@ -48,15 +48,17 @@
     "beachball": "^2.20.0",
     "eslint": "^8.19.0",
     "fast-glob": "^3.2.11",
+    "flow-api-translator": "0.336.0",
+    "flow-transform": "0.336.0",
     "husky": "^4.2.5",
     "lage": "^2.7.1",
     "lodash": "^4.17.15",
     "prettier": "^3.6.2",
     "prettier-plugin-hermes-parser": "0.21.1",
     "react": "19.3.0",
-    "react-native": "0.90.0-nightly-20261110-9a3047391",
+    "react-native": "0.90.0-nightly-20261123-3f00329b5",
     "react-native-platform-override": "workspace:*",
-    "typescript": "5.1.6"
+    "typescript": "^6.0.3"
   },
   "resolutions": {
     "react": "19.3.0",
@@ -79,13 +81,18 @@
     "uuid": "^11.0.0",
     "launch-editor": "^2.14.0",
     "qs": "^6.15.0",
-    "ip-address": "10.3.1",
+    "ip-address": "^10.7.4",
     "@tootallnate/once": "^2.0.0",
     "brace-expansion@^1.1.7": "^1.1.14",
     "brace-expansion@^2.0.1": "^2.1.0",
     "brace-expansion@^2.0.2": "^2.1.0",
     "brace-expansion@^5.0.2": "^5.0.7",
     "brace-expansion@^5.0.5": "^5.0.7",
+    "@microsoft/api-extractor/minimatch@10.2.3": "^11.0.9",
+    "@typescript-eslint/typescript-estree/minimatch@^9.0.4": "^11.0.9",
+    "@typescript-eslint/typescript-estree/minimatch@^10.2.2": "^11.0.9",
+    "cacache/glob@^13.0.0": "^14.0.6",
+    "@types/shelljs/glob@^11.0.3": "^14.0.6",
     "js-yaml@4.1.0": "^4.3.2",
     "js-yaml@^4.0.0": "^4.3.2",
     "js-yaml@^4.1.0": "^4.3.2",
@@ -98,7 +105,7 @@
     "fast-xml-parser@^4.4.1": "^5.0.0",
     "tar@^7.5.4": "^7.5.14",
     "string_decoder": "portal:./packages/@rnw-scripts/shims/string_decoder",
-    "extract-zip@npm:^2.0.0": "patch:extract-zip@npm%3A2.0.1#~/.yarn/patches/extract-zip-npm-2.0.1-92a28e392b.patch"
+    "extract-zip@npm:^2.0.0": "workspace:packages/@rnw-scripts/extract-zip"
   },
   "packageManager": "yarn@4.13.0"
 }

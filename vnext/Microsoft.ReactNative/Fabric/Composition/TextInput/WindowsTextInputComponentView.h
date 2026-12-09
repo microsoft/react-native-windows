@@ -103,6 +103,18 @@ struct WindowsTextInputComponentView
   HRESULT GetTextServices(ITextServices2 **textServices) noexcept;
   HRESULT GetTextHost(ITextHost **textHost) noexcept;
 
+  winrt::event_token TextChanged(winrt::Windows::Foundation::TypedEventHandler<
+                                 winrt::Microsoft::ReactNative::Composition::WindowsTextInputComponentView,
+                                 winrt::IInspectable> const &handler) noexcept;
+  void TextChanged(winrt::event_token const &token) noexcept;
+
+  winrt::event_token SelectionChanged(winrt::Windows::Foundation::TypedEventHandler<
+                                      winrt::Microsoft::ReactNative::Composition::WindowsTextInputComponentView,
+                                      winrt::IInspectable> const &handler) noexcept;
+  void SelectionChanged(winrt::event_token const &token) noexcept;
+
+  winrt::Windows::Foundation::Rect CaretRect() const noexcept;
+
  private:
   struct DrawBlock {
     DrawBlock(WindowsTextInputComponentView &view);
@@ -175,8 +187,17 @@ struct WindowsTextInputComponentView
   DWORD m_propBits{0};
   HCURSOR m_hcursor{nullptr};
   POINT m_caretPosition{0, 0};
+  winrt::Windows::Foundation::Size m_caretSize{0, 0};
   std::unordered_map<uint32_t, std::chrono::steady_clock::time_point> m_lastClickTimeByPointer;
   std::vector<facebook::react::CompWindowsTextInputSubmitKeyEventsStruct> m_submitKeyEvents;
+  winrt::event<winrt::Windows::Foundation::TypedEventHandler<
+      winrt::Microsoft::ReactNative::Composition::WindowsTextInputComponentView,
+      winrt::IInspectable>>
+      m_textChangedEvent;
+  winrt::event<winrt::Windows::Foundation::TypedEventHandler<
+      winrt::Microsoft::ReactNative::Composition::WindowsTextInputComponentView,
+      winrt::IInspectable>>
+      m_selectionChangedEvent;
 };
 
 } // namespace winrt::Microsoft::ReactNative::Composition::implementation

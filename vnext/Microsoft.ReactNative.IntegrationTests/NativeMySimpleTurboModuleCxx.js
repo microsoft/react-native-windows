@@ -13,11 +13,11 @@ import type {UnsafeObject} from 'react-native/Libraries/Types/CodegenTypes';
 import * as TurboModuleRegistry from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 
 export interface Spec extends TurboModule {
-  readonly getConstants: () => {|
+  readonly getConstants: () => {
     const1: boolean,
     const2: number,
     const3: string,
-  |};
+  };
   readonly logAction: (actionName: string, value: unknown) => void;
   readonly voidFunc: () => void;
   readonly getBool: (arg: boolean) => boolean;

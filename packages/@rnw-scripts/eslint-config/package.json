@@ -13,7 +13,7 @@
     "@babel/core": "^7.25.2",
     "@babel/eslint-parser": "^7.25.1",
     "@microsoft/eslint-plugin-sdl": "^0.2.0",
-    "@react-native/eslint-config": "0.90.0-nightly-20261110-9a3047391",
+    "@react-native/eslint-config": "0.90.0-nightly-20261123-3f00329b5",
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-ft-flow": "^2.0.1",
     "hermes-eslint": "0.37.0"
@@ -23,7 +23,7 @@
     "eslint": "^8.19.0",
     "eslint-plugin-jest": "^29.0.1",
     "prettier": "^3.6.2",
-    "typescript": "5.1.6"
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
     "eslint": "*",

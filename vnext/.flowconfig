@@ -8,6 +8,9 @@
 ; Ignore fb_internal modules
 packages/react-native/src/fb_internal/**
 
+; Ignore files excluded from the open-source repository
+**/*.fb.*
+
 ; These modules have base components and Windows versions.
 ; Ideally we'd delete the base versions of files that had .windows overrides as part of the
 ; initRNLibraries build step
@@ -16,14 +19,11 @@ Libraries/Alert/Alert.js
 Libraries/Components/Button.js
 Libraries/Components/Picker/RCTPickerNativeComponent.js
 Libraries/Components/RefreshControl/RefreshControl.js
-Libraries/Components/TextInput/TextInput.js
 Libraries/Components/TextInput/TextInputState.js
 Libraries/Components/Touchable/Touchable.js
 Libraries/Components/Touchable/TouchableHighlight.js
 Libraries/Components/Touchable/TouchableOpacity.js
 Libraries/Components/Touchable/TouchableWithoutFeedback.js
-Libraries/Components/View/ViewAccessibility.js
-Libraries/Components/View/ViewPropTypes.js
 Libraries/Components/View/View.js
 Libraries/DeprecatedPropTypes/DeprecatedViewAccessibility.js
 Libraries/Image/resolveAssetSource.js
@@ -33,8 +33,6 @@ Libraries/Components/Pressable/Pressable.js
 Libraries/Image/Image.android.js
 
 Libraries/Renderer/shims/ReactNativeTypes.js
-Libraries/Text/TextProps.js
-Libraries/Types/CoreEventTypes.js
 Libraries/LogBox/UI/LogBoxInspectorCodeFrame.js
 Libraries/LogBox/UI/LogBoxInspectorHeader.js
 Libraries/LogBox/UI/LogBoxInspectorStackFrame.js
@@ -126,6 +124,7 @@ interface.js
 src/types/
 
 [options]
+experimental.tslib_syntax=true
 builtin_lib=core-only
 
 emoji=true
@@ -150,13 +149,31 @@ module.name_mapper='^react-native/setup-env$' -> '<PROJECT_ROOT>/src/setup-env.j
 module.name_mapper='^react-native/\(.*\)$' -> '<PROJECT_ROOT>/\1'
 module.name_mapper='^react-native-windows/\(.*\)$' -> '<PROJECT_ROOT>/\1'
 module.name_mapper='^@react-native/dev-middleware$' -> '<PROJECT_ROOT>/\1'
-module.name_mapper='^@?[./a-zA-Z0-9$_-]+\.\(bmp\|gif\|jpg\|jpeg\|png\|psd\|svg\|webp\|m4v\|mov\|mp4\|mpeg\|mpg\|webm\|aac\|aiff\|caf\|m4a\|mp3\|wav\|html\|pdf\|xml\|ktx\|heic\|heif\)$' -> '<PROJECT_ROOT>/Libraries/Image/RelativeImageStub'
+module.name_mapper='^@?[./a-zA-Z0-9$_-]+\.\(bmp\|gif\|jpg\|jpeg\|png\|psd\|svg\|webp\|m4v\|mov\|mp4\|mpeg\|mpg\|webm\|aac\|aiff\|caf\|m4a\|mp3\|wav\|html\|pdf\|xml\|ktx\|heic\|ttf\|heif\)$' -> '<PROJECT_ROOT>/Libraries/Image/RelativeImageStub'
 
 module.system.haste.module_ref_prefix=m#
 
 react.runtime=automatic
 
 ban_spread_key_props=true
+
+experimental.react_managed_attributes=true
+experimental.jsx_intrinsic_elements=true
+experimental.require_function_type_param_name=true
+experimental.require_dictionary_key_label=true
+experimental.ban_explicit_exact_object_types=true
+experimental.strict_es6_import_export=true
+experimental.export_star_excludes_default=true
+
+unsuppressable_error_codes=invalid-type-cast-syntax
+unsuppressable_error_codes=deprecated-utility
+unsuppressable_error_codes=missing-function-type-param-name
+unsuppressable_error_codes=missing-dictionary-key-label
+unsuppressable_error_codes=unsupported-exact-object-type
+unsuppressable_error_codes=react-rule-hook-naming-convention
+unsuppressable_error_codes=react-rule-hook-definitely-not-in-component-or-hook
+unsuppressable_error_codes=react-rule-hook-mixed-with-non-hook
+unsuppressable_error_codes=react-rule-hook-non-hook-syntax
 
 [lints]
 sketchy-null-number=warn
@@ -179,4 +196,4 @@ untyped-import
 untyped-type-import
 
 [version]
-^0.338.0
+^0.342.0

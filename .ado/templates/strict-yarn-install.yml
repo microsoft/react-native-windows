@@ -13,8 +13,8 @@ steps:
 
   - task: UseNode@1
     inputs:
-      version: '24.x'
-    displayName: Use Node.js 24.x
+      version: '24.22.x'
+    displayName: Use Node.js 24.22.x
 
   # TODO: REMOVE. Should be included in image.
   - task: CmdLine@2

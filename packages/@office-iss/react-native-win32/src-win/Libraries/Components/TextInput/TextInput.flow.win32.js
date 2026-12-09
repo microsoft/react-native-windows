@@ -494,15 +494,15 @@ export type TextInputAndroidProps = Readonly<{
 
 // [Windows
 
-type SubmitKeyEvent = Readonly<{|
+type SubmitKeyEvent = Readonly<{
   altKey?: ?boolean,
   ctrlKey?: ?boolean,
   metaKey?: ?boolean,
   shiftKey?: ?boolean,
   code: string,
-|}>;
+}>;
 
-export type TextInputWindowsProps = Readonly<{|
+export type TextInputWindowsProps = Readonly<{
   /**
    * If `true`, clears the text field synchronously before `onSubmitEditing` is emitted.
    * @platform windows
@@ -514,7 +514,7 @@ export type TextInputWindowsProps = Readonly<{|
    * @platform windows
    */
   submitKeyEvents?: ?ReadonlyArray<SubmitKeyEvent>,
-|}>;
+}>;
 
 // Windows]
 

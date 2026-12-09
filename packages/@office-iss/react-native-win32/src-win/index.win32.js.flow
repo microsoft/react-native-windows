@@ -140,6 +140,7 @@ export type {
   StatusBarInstance,
   StatusBarProps,
   StatusBarStyle,
+  StatusBarVerticalBarEdgeIOS,
 } from './Libraries/Components/StatusBar/StatusBar';
 export {default as StatusBar} from './Libraries/Components/StatusBar/StatusBar';
 
@@ -469,6 +470,7 @@ export type {
 export {default as usePressability} from './Libraries/Pressability/usePressability';
 export {default as useAppState} from './Libraries/AppState/useAppState';
 export {default as useColorScheme} from './Libraries/Utilities/useColorScheme';
+export {default as useVerticalBarEdgeIOS} from './Libraries/Components/StatusBar/useVerticalBarEdgeIOS';
 export {default as useWindowDimensions} from './Libraries/Utilities/useWindowDimensions';
 export {default as UTFSequence} from './Libraries/UTFSequence';
 export {default as Vibration} from './Libraries/Vibration/Vibration';
@@ -551,16 +553,8 @@ export {DEFAULT_INITIAL_NUM_TO_RENDER as unstable_DEFAULT_INITIAL_NUM_TO_RENDER}
 export {ColorGradientWin32} from './Libraries/StyleSheet/PlatformColorValueTypesWin32';
 /* $FlowFixMe[untyped-import] ViewWin32 defined in TS not flow */
 export {default as ViewWin32} from './Libraries/Components/View/ViewWin32';
-/* $FlowFixMe[untyped-import] ButtonWin32 defined in TS not flow */
-export {ButtonWin32} from './Libraries/Components/Button/ButtonWin32';
 /* $FlowFixMe[untyped-import] TouchableWin32 defined in TS not flow */
 export {TouchableWin32} from './Libraries/Components/Touchable/TouchableWin32';
-/* $FlowFixMe[untyped-import] PersonaCoin defined in TS not flow */
-export {PersonaCoin} from './Libraries/PersonaCoin/PersonaCoin';
-/* $FlowFixMe[untyped-import] PersonaCoinSize defined in TS not flow */
-export {PersonaCoinSize} from './Libraries/PersonaCoin/PersonaCoinTypes';
-/* $FlowFixMe[untyped-import] PersonaCoinPresence defined in TS not flow */
-export {PersonaCoinPresence} from './Libraries/PersonaCoin/PersonaCoinTypes';
 // TextWin32 is a legacy export that maps to Text
 export {default as TextWin32} from './Libraries/Text/Text';
 /* $FlowFixMe[untyped-import] FocusManager defined in TS not flow */

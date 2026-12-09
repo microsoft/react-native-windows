@@ -24,7 +24,7 @@
     "chalk": "^4.1.0",
     "glob": "^7.1.6",
     "lodash": "^4.17.15",
-    "minimatch": "^10.0.3",
+    "minimatch": "^11.0.9",
     "semver": "^7.6.3",
     "simple-git": "^4.0.2",
     "source-map-support": "^0.5.19",
@@ -42,7 +42,7 @@
     "@types/yargs": "^16.0.0",
     "eslint": "^8.19.0",
     "prettier": "^3.6.2",
-    "typescript": "5.1.6"
+    "typescript": "^6.0.3"
   },
   "files": [
     "bin.js",
