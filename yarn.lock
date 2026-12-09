@@ -13628,7 +13628,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"just-scripts@npm:^1.3.2, just-scripts@npm:^1.3.3":
+"just-scripts@npm:1.8.2":
   version: 1.8.2
   resolution: "just-scripts@npm:1.8.2"
   dependencies:
@@ -13647,6 +13647,28 @@ __metadata:
   bin:
     just-scripts: bin/just-scripts.js
   checksum: 10c0/f5c7777b05351a946c10dcb8aa1f8cc7ceccdfc2ad4ee22bf7e732541823bf3606124aee3195ddab997602dcfb2fc7bc9a801aa00084d124116771e8688dc64a
+  languageName: node
+  linkType: hard
+
+"just-scripts@patch:just-scripts@npm%3A1.8.2#./.yarn/patches/just-scripts-npm-1.8.2-dd55411cda.patch::locator=%40rnw-scripts%2Freact-native-windows-repo%40workspace%3A.":
+  version: 1.8.2
+  resolution: "just-scripts@patch:just-scripts@npm%3A1.8.2#./.yarn/patches/just-scripts-npm-1.8.2-dd55411cda.patch::version=1.8.2&hash=12e98b&locator=%40rnw-scripts%2Freact-native-windows-repo%40workspace%3A."
+  dependencies:
+    "@types/node": "npm:^10.12.18"
+    chalk: "npm:^4.0.0"
+    diff-match-patch: "npm:1.0.5"
+    fs-extra: "npm:^8.0.0"
+    glob: "npm:^7.1.3"
+    just-scripts-utils: "npm:>=1.1.5 <2.0.0"
+    just-task: "npm:>=1.5.0 <2.0.0"
+    prompts: "npm:^2.4.0"
+    run-parallel-limit: "npm:^1.0.6"
+    semver: "npm:^7.0.0"
+    supports-color: "npm:^8.1.0"
+    webpack-merge: "npm:^5.7.3"
+  bin:
+    just-scripts: bin/just-scripts.js
+  checksum: 10c0/d1a1a99a6a605867883295b5392404c9b022fefc10b821d9dba7ef6aa78258f3d584b3dd72fade16d707334f56fe1f07d8117972de187711bcfdc7bea95673a2
   languageName: node
   linkType: hard
 
