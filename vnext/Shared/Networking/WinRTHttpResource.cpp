@@ -21,10 +21,23 @@
 #include <boost/algorithm/string.hpp>
 
 // Windows API
+#include <winapifamily.h>
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Windows.Security.Cryptography.h>
 #include <winrt/Windows.Storage.Streams.h>
 #include <winrt/Windows.Web.Http.Headers.h>
+#if WINAPI_FAMILY_PARTITION(WINAPI_PARTITION_DESKTOP)
+#include <WinInet.h>
+#else
+#define INTERNET_ERROR_BASE 12000
+#define ERROR_INTERNET_TIMEOUT (INTERNET_ERROR_BASE + 2)
+#define ERROR_INTERNET_NAME_NOT_RESOLVED (INTERNET_ERROR_BASE + 7)
+#define ERROR_INTERNET_CANNOT_CONNECT (INTERNET_ERROR_BASE + 29)
+#define ERROR_INTERNET_CONNECTION_ABORTED (INTERNET_ERROR_BASE + 30)
+#define ERROR_INTERNET_CONNECTION_RESET (INTERNET_ERROR_BASE + 31)
+#define ERROR_INTERNET_DISCONNECTED (INTERNET_ERROR_BASE + 163)
+#define ERROR_INTERNET_PROXY_SERVER_UNREACHABLE (INTERNET_ERROR_BASE + 165)
+#endif
 
 // Standard Library
 #include <chrono>
@@ -81,13 +94,13 @@ bool IsRetryableMethod(HttpMethod const &method) {
 
 bool IsRetryableTransportError(HRESULT error) noexcept {
   switch (static_cast<uint32_t>(error)) {
-    case 0x80072EE2: // ERROR_INTERNET_TIMEOUT
-    case 0x80072EE7: // ERROR_INTERNET_NAME_NOT_RESOLVED
-    case 0x80072EFD: // ERROR_INTERNET_CANNOT_CONNECT
-    case 0x80072EFE: // ERROR_INTERNET_CONNECTION_ABORTED
-    case 0x80072EFF: // ERROR_INTERNET_CONNECTION_RESET
-    case 0x80072F83: // ERROR_INTERNET_DISCONNECTED
-    case 0x80072F85: // ERROR_INTERNET_PROXY_SERVER_UNREACHABLE
+    case static_cast<uint32_t>(HRESULT_FROM_WIN32(ERROR_INTERNET_TIMEOUT)):
+    case static_cast<uint32_t>(HRESULT_FROM_WIN32(ERROR_INTERNET_NAME_NOT_RESOLVED)):
+    case static_cast<uint32_t>(HRESULT_FROM_WIN32(ERROR_INTERNET_CANNOT_CONNECT)):
+    case static_cast<uint32_t>(HRESULT_FROM_WIN32(ERROR_INTERNET_CONNECTION_ABORTED)):
+    case static_cast<uint32_t>(HRESULT_FROM_WIN32(ERROR_INTERNET_CONNECTION_RESET)):
+    case static_cast<uint32_t>(HRESULT_FROM_WIN32(ERROR_INTERNET_DISCONNECTED)):
+    case static_cast<uint32_t>(HRESULT_FROM_WIN32(ERROR_INTERNET_PROXY_SERVER_UNREACHABLE)):
       return true;
     default:
       return false;
