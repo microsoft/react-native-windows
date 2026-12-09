@@ -1,8 +1,16 @@
 # Change Log - @react-native-windows/automation-commands
 
-<!-- This log was last generated on Tue, 17 Nov 2026 03:16:36 GMT and should not be manually modified. -->
+<!-- This log was last generated on Thu, 03 Dec 2026 22:30:00 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.85.4
+
+Thu, 03 Dec 2026 22:30:00 GMT
+
+### Patches
+
+- Bump @react-native-windows/automation-channel to v0.85.4
 
 ## 0.85.3
 

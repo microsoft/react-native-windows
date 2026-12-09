@@ -2,6 +2,21 @@
   "name": "@react-native-windows/cli",
   "entries": [
     {
+      "date": "Thu, 03 Dec 2026 22:30:00 GMT",
+      "version": "0.85.2",
+      "tag": "@react-native-windows/cli_v0.85.2",
+      "comments": {
+        "patch": [
+          {
+            "author": "14055146+shirakaba@users.noreply.github.com",
+            "package": "@react-native-windows/cli",
+            "commit": "0d3e58bfd6d9abf040d7d12360855ae22268d082",
+            "comment": "Defer PowerShell discovery until a command or health check needs it so CLI configuration can load without Windows build tools."
+          }
+        ]
+      }
+    },
+    {
       "date": "Thu, 05 Nov 2026 01:38:55 GMT",
       "version": "0.85.1",
       "tag": "@react-native-windows/cli_v0.85.1",
