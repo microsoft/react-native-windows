@@ -14,6 +14,7 @@
 #include <winrt/Windows.Web.Http.h>
 
 // Standard Library
+#include <chrono>
 #include <mutex>
 
 namespace Microsoft::React::Networking {
@@ -55,13 +56,23 @@ class WinRTHttpResource : public IHttpResource,
 
   void TrackResponse(int64_t requestId, ResponseOperation response) noexcept;
 
-  ResponseOperation TryStartRetry(
+  struct RetryStartResult {
+    ResponseOperation Operation{nullptr};
+    bool TimedOut{false};
+  };
+
+  // Dispatches a retry if requestId is still tracked as expected. Returns a null Operation if the request was aborted.
+  // If the deadline expired (e.g. while waiting for m_mutex), untracks the request without dispatching and sets
+  // TimedOut.
+  RetryStartResult TryStartRetry(
       int64_t requestId,
       ResponseOperation const &expected,
+      std::chrono::steady_clock::time_point deadline,
       winrt::Windows::Web::Http::IHttpClient const &client,
       winrt::Windows::Web::Http::HttpRequestMessage const &request);
 
-  void UntrackResponse(int64_t requestId) noexcept;
+  // Removes the tracked operation for requestId. Returns false if nothing was removed (e.g. the request was aborted).
+  bool TryUntrackResponse(int64_t requestId) noexcept;
 
   HttpClientSnapshot GetHttpClientSnapshot() noexcept;
 
