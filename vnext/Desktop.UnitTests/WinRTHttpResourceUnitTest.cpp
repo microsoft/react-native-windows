@@ -444,6 +444,105 @@ TEST_CLASS (WinRTHttpResourceUnitTest) {
     Assert::AreEqual(2, completions->load());
   }
 
+  // Regression test for a Copilot PR review comment on #16717: a retry that waits for m_mutex while a concurrent
+  // retry dispatches must not dispatch once its timeout deadline has expired.
+  TEST_METHOD(RetryBlockedByConcurrentDispatchPastDeadlineReportsTimeoutWithoutDispatch) {
+    auto clientCreations = std::make_shared<std::atomic<int>>(0);
+    auto replacementDispatches = std::make_shared<std::atomic<int>>(0);
+    auto replacementDispatchStarted = std::make_shared<std::atomic<bool>>(false);
+    auto firstSucceeded = std::make_shared<std::atomic<bool>>(false);
+    auto secondTimedOut = std::make_shared<std::atomic<bool>>(false);
+    auto completions = std::make_shared<std::atomic<int>>(0);
+    auto completed = std::make_shared<std::promise<void>>();
+    Microsoft::React::SetRuntimeOptionBool("Http.RetryOnTransientNetworkError", true);
+
+    WinRTHttpResource::HttpClientFactory clientFactory =
+        [clientCreations, replacementDispatches, replacementDispatchStarted]() {
+          auto filter = winrt::make<MockHttpBaseFilter>();
+          if (++(*clientCreations) == 1) {
+            // The first request fails immediately. The second fails only after the first request's retry holds
+            // m_mutex while dispatching.
+            filter.as<MockHttpBaseFilter>()->Mocks.SendRequestAsync =
+                [replacementDispatchStarted](HttpRequestMessage const &request) -> ResponseOperation {
+              // Lambda captures and reference parameters do not outlive suspension. Copy them before suspending.
+              auto coStarted = replacementDispatchStarted;
+              auto isFirstRequest = request.RequestUri().Path() == L"/first";
+              while (!isFirstRequest && !coStarted->load()) {
+                co_await winrt::resume_after(winrt::Windows::Foundation::TimeSpan{10000});
+              }
+              throw winrt::hresult_error{HRESULT_FROM_WIN32(ERROR_INTERNET_CANNOT_CONNECT)};
+              co_return nullptr;
+            };
+          } else {
+            filter.as<MockHttpBaseFilter>()->Mocks.SendRequestAsync =
+                [replacementDispatches,
+                 replacementDispatchStarted](HttpRequestMessage const &request) -> ResponseOperation {
+              if (++(*replacementDispatches) == 1) {
+                replacementDispatchStarted->store(true);
+                // Runs synchronously inside TryStartRetry, holding m_mutex past the second request's deadline.
+                std::this_thread::sleep_for(std::chrono::milliseconds{600});
+              }
+              HttpResponseMessage response{HttpStatusCode::Ok};
+              response.RequestMessage(request);
+              response.Content(HttpStringContent{L"recovered"});
+              co_return response;
+            };
+          }
+          return HttpClient{filter};
+        };
+
+    auto initialClient = clientFactory();
+    auto resource = std::make_shared<WinRTHttpResource>(std::move(initialClient), std::move(clientFactory));
+    resource->SetOnResponse([](int64_t, Microsoft::React::Networking::IHttpResource::Response &&) {});
+    resource->SetOnData([](int64_t, std::string &&) {});
+    resource->SetOnResponseComplete([firstSucceeded, completions, completed](int64_t requestId) {
+      if (requestId == 1) {
+        firstSucceeded->store(true);
+      }
+      if (++(*completions) == 2) {
+        completed->set_value();
+      }
+    });
+    resource->SetOnError([secondTimedOut, completions, completed](int64_t requestId, std::string &&, bool isTimeout) {
+      if (requestId == 2 && isTimeout) {
+        secondTimedOut->store(true);
+      }
+      if (++(*completions) == 2) {
+        completed->set_value();
+      }
+    });
+
+    resource->SendRequest(
+        "GET",
+        "http://mockserver.rnw/first",
+        1, /*requestId*/
+        {}, /*headers*/
+        {}, /*data*/
+        "text",
+        false, /*useIncrementalUpdates*/
+        0, /*timeout*/
+        false, /*withCredentials*/
+        [](int64_t) {});
+    resource->SendRequest(
+        "GET",
+        "http://mockserver.rnw/second",
+        2, /*requestId*/
+        {}, /*headers*/
+        {}, /*data*/
+        "text",
+        false, /*useIncrementalUpdates*/
+        300, /*timeout*/
+        false, /*withCredentials*/
+        [](int64_t) {});
+
+    completed->get_future().wait();
+
+    Assert::AreEqual(2, clientCreations->load());
+    Assert::AreEqual(1, replacementDispatches->load());
+    Assert::IsTrue(firstSucceeded->load());
+    Assert::IsTrue(secondTimedOut->load());
+  }
+
   TEST_METHOD(CertificateValidationFailureDoesNotRetry) {
     auto attempts = std::make_shared<std::atomic<int>>(0);
     auto clientCreations = std::make_shared<std::atomic<int>>(0);

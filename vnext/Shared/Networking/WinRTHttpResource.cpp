@@ -438,31 +438,33 @@ void WinRTHttpResource::TrackResponse(int64_t requestId, ResponseOperation respo
   m_responses[requestId] = response;
 }
 
-ResponseOperation WinRTHttpResource::TryStartRetry(
+WinRTHttpResource::RetryStartResult WinRTHttpResource::TryStartRetry(
     int64_t requestId,
     ResponseOperation const &expected,
+    std::chrono::steady_clock::time_point deadline,
     IHttpClient const &client,
     HttpRequestMessage const &request) {
   scoped_lock lock{m_mutex};
   auto iter = m_responses.find(requestId);
   if (iter == m_responses.end() || iter->second != expected) {
-    return nullptr;
+    return {};
+  }
+
+  // Client replacement, request reconstruction, or waiting for m_mutex (held by a concurrent retry while it
+  // dispatches) may have consumed the remaining timeout budget. Check under the lock so dispatch never starts late.
+  if (std::chrono::steady_clock::now() >= deadline) {
+    m_responses.erase(iter);
+    return {nullptr, true};
   }
 
   auto replacement = client.SendRequestAsync(request);
   iter->second = replacement;
-  return replacement;
+  return {replacement, false};
 }
 
-bool WinRTHttpResource::TryUntrackResponse(int64_t requestId, ResponseOperation const &expected) noexcept {
+bool WinRTHttpResource::TryUntrackResponse(int64_t requestId) noexcept {
   scoped_lock lock{m_mutex};
-  auto iter = m_responses.find(requestId);
-  if (iter == m_responses.end() || (expected && iter->second != expected)) {
-    return false;
-  }
-
-  m_responses.erase(iter);
-  return true;
+  return m_responses.erase(requestId) > 0;
 }
 
 WinRTHttpResource::HttpClientSnapshot WinRTHttpResource::GetHttpClientSnapshot() noexcept {
@@ -571,32 +573,24 @@ WinRTHttpResource::PerformSendRequest(HttpMethod &&method, Uri &&rtUri, IInspect
 
       auto clientSnapshot = self->GetHttpClientSnapshot();
 
-      if (reqArgs->Timeout > 0) {
-        if (timeoutDeadline == std::chrono::steady_clock::time_point::max()) {
-          timeoutDeadline = std::chrono::steady_clock::now() + std::chrono::milliseconds{reqArgs->Timeout};
-        }
-        auto remainingBeforeDispatch = std::chrono::duration_cast<winrt::Windows::Foundation::TimeSpan>(
-            timeoutDeadline - std::chrono::steady_clock::now());
-        if (remainingBeforeDispatch.count() <= 0) {
-          // Client replacement, the factory mutex wait, or request reconstruction consumed the remaining
-          // timeout budget. Report the timeout here instead of dispatching another request.
-          // On retries, atomically claim the tracked operation first so a concurrent AbortRequest stays silent.
-          if (attempt > 0 && !self->TryUntrackResponse(reqArgs->RequestId, trackedRequestOp)) {
-            co_return;
-          }
-
-          if (self->m_onError) {
-            self->m_onError(reqArgs->RequestId, Utilities::HResultToString(HRESULT_FROM_WIN32(ERROR_TIMEOUT)), true);
-          }
-          co_return;
-        }
+      if (reqArgs->Timeout > 0 && timeoutDeadline == std::chrono::steady_clock::time_point::max()) {
+        timeoutDeadline = std::chrono::steady_clock::now() + std::chrono::milliseconds{reqArgs->Timeout};
       }
 
       if (attempt == 0) {
         sendRequestOp = clientSnapshot.Client.SendRequestAsync(coRequest);
         self->TrackResponse(reqArgs->RequestId, sendRequestOp);
       } else {
-        sendRequestOp = self->TryStartRetry(reqArgs->RequestId, trackedRequestOp, clientSnapshot.Client, coRequest);
+        auto retryStart = self->TryStartRetry(
+            reqArgs->RequestId, trackedRequestOp, timeoutDeadline, clientSnapshot.Client, coRequest);
+        if (retryStart.TimedOut) {
+          if (self->m_onError) {
+            self->m_onError(reqArgs->RequestId, Utilities::HResultToString(HRESULT_FROM_WIN32(ERROR_TIMEOUT)), true);
+          }
+          co_return;
+        }
+
+        sendRequestOp = std::move(retryStart.Operation);
         if (!sendRequestOp) {
           co_return;
         }
