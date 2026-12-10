@@ -21,7 +21,7 @@ This has the following benefits:
 * We don't need to have have a copy and edit for large differences like we had for experimental NuGet, it is now a single template for each language.
 * We can now generate a cpp template that use both NuGet AND WinUI3.
 
-### Research before setteling on Mustache
+### Research before settling on Mustache
 There are several templating schemes we could have chosen. We had a quick discussion and chose [mustache](https://www.npmjs.com/package/mustache) as it is a well-adopted, lightweight library dedicated for templating.
 Alternatives considered:
  * js template expression: This would have required all files to become js programs that needed to be imported and evaluated. Since a lot of files contain data format or code, we would have likely had quite a few ugly escaping cases.
