@@ -37,28 +37,18 @@ void ImageComponentView::WindowsImageResponseObserver::didReceiveProgress(float 
     const {
   int loadedInt = static_cast<int>(loaded);
   int totalInt = static_cast<int>(total);
-  m_reactContext.UIDispatcher().Post([progress, wkImage = m_wkImage, loadedInt, totalInt]() {
-    if (auto image = wkImage.get()) {
-      image->didReceiveProgress(progress, loadedInt, totalInt);
-    }
-  });
+  PostToView([progress, loadedInt, totalInt](auto &view) { view.didReceiveProgress(progress, loadedInt, totalInt); });
 }
 
 void ImageComponentView::WindowsImageResponseObserver::didReceiveImage(
     facebook::react::ImageResponse const &imageResponse) const {
   auto imageResponseImage = std::static_pointer_cast<ImageResponseImage>(imageResponse.getImage());
-  m_reactContext.UIDispatcher().Post([imageResponseImage, wkImage = m_wkImage]() {
-    if (auto image{wkImage.get()}) {
-      image->didReceiveImage(imageResponseImage);
-    }
-  });
+  PostToView([imageResponseImage](auto &view) { view.didReceiveImage(imageResponseImage); });
 }
 
 void ImageComponentView::WindowsImageResponseObserver::didReceiveFailure(
     facebook::react::ImageLoadError const &error) const {
-  if (auto imgComponentView{m_wkImage.get()}) {
-    imgComponentView->didReceiveFailureFromObserver(error);
-  }
+  PostToView([error](auto &view) { view.didReceiveFailureFromObserver(error); });
 }
 
 facebook::react::SharedViewProps ImageComponentView::defaultProps() noexcept {
@@ -114,8 +104,6 @@ void ImageComponentView::didReceiveProgress(float progress, int loaded, int tota
 }
 
 void ImageComponentView::didReceiveImage(const std::shared_ptr<ImageResponseImage> &imageResponseImage) noexcept {
-  // TODO check for recycled?
-
   auto imageEventEmitter = std::static_pointer_cast<facebook::react::ImageEventEmitter const>(m_eventEmitter);
   if (imageEventEmitter) {
     imageEventEmitter->onLoad(m_state->getData().getImageSource());
@@ -129,6 +117,9 @@ void ImageComponentView::didReceiveImage(const std::shared_ptr<ImageResponseImag
   assert(uiDispatcher.HasThreadAccess());
 #endif
 
+  if (m_imageResponseImage != imageResponseImage) {
+    m_drawingSurface = nullptr;
+  }
   m_imageResponseImage = imageResponseImage;
   m_requiresImageRedraw = true;
   ensureDrawingSurface();
@@ -170,10 +161,6 @@ void ImageComponentView::updateState(
   auto oldImageState = std::static_pointer_cast<facebook::react::ImageShadowNode::ConcreteState const>(m_state);
   auto newImageState = std::static_pointer_cast<facebook::react::ImageShadowNode::ConcreteState const>(state);
 
-  if (!m_imageResponseObserver) {
-    m_imageResponseObserver = std::make_shared<WindowsImageResponseObserver>(this->m_reactContext, get_weak());
-  }
-
   setStateAndResubscribeImageResponseObserver(newImageState);
   bool havePreviousData = oldImageState && oldImageState->getData().getImageSource() != facebook::react::ImageSource{};
 
@@ -187,14 +174,22 @@ void ImageComponentView::updateState(
 
 void ImageComponentView::setStateAndResubscribeImageResponseObserver(
     facebook::react::ImageShadowNode::ConcreteState::Shared const &state) noexcept {
+  if (state && m_state &&
+      &state->getData().getImageRequest().getObserverCoordinator() ==
+          &m_state->getData().getImageRequest().getObserverCoordinator()) {
+    m_state = state;
+    return;
+  }
   if (m_state) {
     auto &observerCoordinator = m_state->getData().getImageRequest().getObserverCoordinator();
     observerCoordinator.removeObserver(m_imageResponseObserver);
+    m_imageResponseObserver.reset();
   }
 
   m_state = state;
 
   if (m_state) {
+    m_imageResponseObserver = std::make_shared<WindowsImageResponseObserver>(m_reactContext, get_weak());
     auto &observerCoordinator = m_state->getData().getImageRequest().getObserverCoordinator();
     observerCoordinator.addObserver(m_imageResponseObserver);
   }
@@ -202,6 +197,11 @@ void ImageComponentView::setStateAndResubscribeImageResponseObserver(
 
 void ImageComponentView::prepareForRecycle() noexcept {
   setStateAndResubscribeImageResponseObserver(nullptr);
+  if (m_imageResponseImage) {
+    Visual().as<Experimental::ISpriteVisual>().Brush(nullptr);
+    m_imageResponseImage.reset();
+    m_drawingSurface = nullptr;
+  }
 }
 
 winrt::Microsoft::ReactNative::ImageProps ImageComponentView::ImageProps() noexcept {
