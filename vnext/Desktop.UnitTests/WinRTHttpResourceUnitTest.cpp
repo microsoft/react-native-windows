@@ -110,9 +110,11 @@ MakeDelayedFailingClient(std::shared_ptr<std::atomic<int>> attempts, HRESULT err
   auto filter = winrt::make<MockHttpBaseFilter>();
   filter.as<MockHttpBaseFilter>()->Mocks.SendRequestAsync =
       [attempts, error, delay](HttpRequestMessage const &) -> ResponseOperation {
+    // Lambda captures are not part of the coroutine frame. Copy them before suspending.
+    auto coError = error;
     ++(*attempts);
     co_await winrt::resume_after(winrt::Windows::Foundation::TimeSpan{delay.count() * 10000});
-    throw winrt::hresult_error{error};
+    throw winrt::hresult_error{coError};
     co_return nullptr;
   };
 
@@ -123,10 +125,12 @@ HttpClient MakeDelayedSuccessfulClient(std::shared_ptr<std::atomic<int>> attempt
   auto filter = winrt::make<MockHttpBaseFilter>();
   filter.as<MockHttpBaseFilter>()->Mocks.SendRequestAsync =
       [attempts, delay](HttpRequestMessage const &request) -> ResponseOperation {
+    // Lambda captures and reference parameters do not outlive suspension. Copy them before suspending.
+    auto coRequest = request;
     ++(*attempts);
     co_await winrt::resume_after(winrt::Windows::Foundation::TimeSpan{delay.count() * 10000});
     HttpResponseMessage response{HttpStatusCode::Ok};
-    response.RequestMessage(request);
+    response.RequestMessage(coRequest);
     response.Content(HttpStringContent{L"recovered"});
     co_return response;
   };
@@ -314,7 +318,9 @@ TEST_CLASS (WinRTHttpResourceUnitTest) {
     Assert::AreNotEqual("", result.Error.c_str());
   }
 
-  TEST_METHOD(AbortDuringClientReplacementDoesNotDeliverRetryResponse) {
+  // Aborts the request while the replacement client is being created, optionally waiting past the request timeout
+  // before letting replacement finish, and verifies no callback is delivered for the aborted request.
+  void TestAbortDuringClientReplacement(int64_t timeout, std::chrono::milliseconds delayAfterAbort) {
     auto attempts = std::make_shared<std::atomic<int>>(0);
     auto clientCreations = std::make_shared<std::atomic<int>>(0);
     auto callbackCount = std::make_shared<std::atomic<int>>(0);
@@ -351,18 +357,27 @@ TEST_CLASS (WinRTHttpResourceUnitTest) {
         {}, /*data*/
         "text",
         false, /*useIncrementalUpdates*/
-        0, /*timeout*/
+        timeout,
         false, /*withCredentials*/
         [](int64_t) {});
 
     replacementStarted->get_future().wait();
     resource->AbortRequest(1);
+    std::this_thread::sleep_for(delayAfterAbort);
     allowReplacement->set_value();
     std::this_thread::sleep_for(std::chrono::milliseconds{50});
 
     Assert::AreEqual(1, attempts->load());
     Assert::AreEqual(2, clientCreations->load());
     Assert::AreEqual(0, callbackCount->load());
+  }
+
+  TEST_METHOD(AbortDuringClientReplacementDoesNotDeliverRetryResponse) {
+    TestAbortDuringClientReplacement(0 /*timeout*/, std::chrono::milliseconds{0});
+  }
+
+  TEST_METHOD(AbortDuringClientReplacementDoesNotDeliverTimeoutAfterDeadline) {
+    TestAbortDuringClientReplacement(100 /*timeout*/, std::chrono::milliseconds{300});
   }
 
   TEST_METHOD(ConcurrentFailuresShareOneReplacementClient) {
@@ -381,8 +396,10 @@ TEST_CLASS (WinRTHttpResourceUnitTest) {
       auto filter = winrt::make<MockHttpBaseFilter>();
       filter.as<MockHttpBaseFilter>()->Mocks.SendRequestAsync =
           [attempts](HttpRequestMessage const &) -> ResponseOperation {
-        ++(*attempts);
-        while (attempts->load() < 2) {
+        // Lambda captures are not part of the coroutine frame. Copy them before suspending.
+        auto coAttempts = attempts;
+        ++(*coAttempts);
+        while (coAttempts->load() < 2) {
           co_await winrt::resume_after(winrt::Windows::Foundation::TimeSpan{10000});
         }
         throw winrt::hresult_error{HRESULT_FROM_WIN32(ERROR_INTERNET_CANNOT_CONNECT)};

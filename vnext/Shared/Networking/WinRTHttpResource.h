@@ -61,7 +61,9 @@ class WinRTHttpResource : public IHttpResource,
       winrt::Windows::Web::Http::IHttpClient const &client,
       winrt::Windows::Web::Http::HttpRequestMessage const &request);
 
-  void UntrackResponse(int64_t requestId) noexcept;
+  // Removes the tracked operation for requestId. If expected is non-null, removes it only if it is still the tracked
+  // operation. Returns false if nothing was removed (e.g. the request was aborted).
+  bool TryUntrackResponse(int64_t requestId, ResponseOperation const &expected = nullptr) noexcept;
 
   HttpClientSnapshot GetHttpClientSnapshot() noexcept;
 
