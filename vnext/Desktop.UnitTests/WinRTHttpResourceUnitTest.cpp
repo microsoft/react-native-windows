@@ -4,8 +4,8 @@
 #include <CppUnitTest.h>
 
 #include <CppRuntimeOptions.h>
-#include <Networking\WinRTHttpResource.h>
-#include <Networking\WinRTTypes.h>
+#include <Networking/WinRTHttpResource.h>
+#include <Networking/WinRTTypes.h>
 #include "WinRTNetworkingMocks.h"
 
 // Windows API
@@ -283,6 +283,35 @@ TEST_CLASS (WinRTHttpResourceUnitTest) {
     Assert::IsTrue(result.IsTimeout);
     Assert::AreNotEqual("", result.Error.c_str());
     Assert::IsTrue(elapsed < std::chrono::milliseconds{1200});
+  }
+
+  // Regression test for a Copilot PR review comment on #16662: if client replacement, the factory mutex wait, or
+  // request reconstruction consumes the remaining timeout budget, the retry loop must report the timeout instead
+  // of dispatching another request.
+  TEST_METHOD(SlowClientReplacementExceedingTimeoutReportsTimeoutWithoutRetryDispatch) {
+    auto attempts = std::make_shared<std::atomic<int>>(0);
+    auto clientCreations = std::make_shared<std::atomic<int>>(0);
+    Microsoft::React::SetRuntimeOptionBool("Http.RetryOnTransientNetworkError", true);
+
+    auto result = SendRequest(
+        "GET",
+        [attempts, clientCreations]() {
+          auto creation = ++(*clientCreations);
+          if (creation == 1) {
+            return MakeFailingClient(attempts, HRESULT_FROM_WIN32(ERROR_INTERNET_CANNOT_CONNECT));
+          }
+
+          // Simulate a slow replacement client creation (e.g. factory-mutex contention or expensive
+          // reconstruction) that, by itself, consumes the remaining request timeout budget.
+          std::this_thread::sleep_for(std::chrono::milliseconds{300});
+          return MakeSuccessfulClient(attempts);
+        },
+        100);
+
+    Assert::AreEqual(1, attempts->load());
+    Assert::AreEqual(2, clientCreations->load());
+    Assert::IsTrue(result.IsTimeout);
+    Assert::AreNotEqual("", result.Error.c_str());
   }
 
   TEST_METHOD(AbortDuringClientReplacementDoesNotDeliverRetryResponse) {

@@ -560,6 +560,23 @@ WinRTHttpResource::PerformSendRequest(HttpMethod &&method, Uri &&rtUri, IInspect
       }
 
       auto clientSnapshot = self->GetHttpClientSnapshot();
+
+      if (reqArgs->Timeout > 0) {
+        if (timeoutDeadline == std::chrono::steady_clock::time_point::max()) {
+          timeoutDeadline = std::chrono::steady_clock::now() + std::chrono::milliseconds{reqArgs->Timeout};
+        }
+        auto remainingBeforeDispatch = std::chrono::duration_cast<winrt::Windows::Foundation::TimeSpan>(
+            timeoutDeadline - std::chrono::steady_clock::now());
+        if (remainingBeforeDispatch.count() <= 0) {
+          // Client replacement, the factory mutex wait, or request reconstruction consumed the remaining
+          // timeout budget. Report the timeout here instead of dispatching another request.
+          if (self->m_onError) {
+            self->m_onError(reqArgs->RequestId, Utilities::HResultToString(HRESULT_FROM_WIN32(ERROR_TIMEOUT)), true);
+          }
+          co_return self->UntrackResponse(reqArgs->RequestId);
+        }
+      }
+
       if (attempt == 0) {
         sendRequestOp = clientSnapshot.Client.SendRequestAsync(coRequest);
         self->TrackResponse(reqArgs->RequestId, sendRequestOp);
@@ -572,9 +589,6 @@ WinRTHttpResource::PerformSendRequest(HttpMethod &&method, Uri &&rtUri, IInspect
       trackedRequestOp = sendRequestOp;
 
       if (reqArgs->Timeout > 0) {
-        if (timeoutDeadline == std::chrono::steady_clock::time_point::max()) {
-          timeoutDeadline = std::chrono::steady_clock::now() + std::chrono::milliseconds{reqArgs->Timeout};
-        }
         auto remainingTimeout = std::chrono::duration_cast<winrt::Windows::Foundation::TimeSpan>(
             timeoutDeadline - std::chrono::steady_clock::now());
         if (remainingTimeout.count() <= 0) {
