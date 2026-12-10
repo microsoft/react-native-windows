@@ -52,7 +52,7 @@
     "jest": "^29.7.0",
     "prettier": "^3.6.2",
     "react": "19.3.0",
-    "react-native": "0.90.0-nightly-20261123-3f00329b5",
+    "react-native": "0.90.0-nightly-20261130-868828f0d",
     "typescript": "^6.0.3"
   },
   "files": [
