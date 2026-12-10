@@ -448,6 +448,7 @@ TEST_CLASS (WinRTHttpResourceUnitTest) {
   // retry dispatches must not dispatch once its timeout deadline has expired.
   TEST_METHOD(RetryBlockedByConcurrentDispatchPastDeadlineReportsTimeoutWithoutDispatch) {
     auto clientCreations = std::make_shared<std::atomic<int>>(0);
+    auto originalDispatches = std::make_shared<std::atomic<int>>(0);
     auto replacementDispatches = std::make_shared<std::atomic<int>>(0);
     auto replacementDispatchStarted = std::make_shared<std::atomic<bool>>(false);
     auto firstSucceeded = std::make_shared<std::atomic<bool>>(false);
@@ -457,17 +458,21 @@ TEST_CLASS (WinRTHttpResourceUnitTest) {
     Microsoft::React::SetRuntimeOptionBool("Http.RetryOnTransientNetworkError", true);
 
     WinRTHttpResource::HttpClientFactory clientFactory =
-        [clientCreations, replacementDispatches, replacementDispatchStarted]() {
+        [clientCreations, originalDispatches, replacementDispatches, replacementDispatchStarted]() {
           auto filter = winrt::make<MockHttpBaseFilter>();
           if (++(*clientCreations) == 1) {
-            // The first request fails immediately. The second fails only after the first request's retry holds
+            // The first request fails once both requests have been dispatched to the original client, so neither
+            // starts on the replacement client. The second fails only after the first request's retry holds
             // m_mutex while dispatching.
             filter.as<MockHttpBaseFilter>()->Mocks.SendRequestAsync =
-                [replacementDispatchStarted](HttpRequestMessage const &request) -> ResponseOperation {
+                [originalDispatches,
+                 replacementDispatchStarted](HttpRequestMessage const &request) -> ResponseOperation {
               // Lambda captures and reference parameters do not outlive suspension. Copy them before suspending.
+              auto coDispatches = originalDispatches;
               auto coStarted = replacementDispatchStarted;
               auto isFirstRequest = request.RequestUri().Path() == L"/first";
-              while (!isFirstRequest && !coStarted->load()) {
+              ++(*coDispatches);
+              while (isFirstRequest ? coDispatches->load() < 2 : !coStarted->load()) {
                 co_await winrt::resume_after(winrt::Windows::Foundation::TimeSpan{10000});
               }
               throw winrt::hresult_error{HRESULT_FROM_WIN32(ERROR_INTERNET_CANNOT_CONNECT)};
