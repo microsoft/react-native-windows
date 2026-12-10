@@ -126,6 +126,10 @@ void ImageComponentView::didReceiveImage(const std::shared_ptr<ImageResponseImag
 }
 
 void ImageComponentView::didReceiveFailureFromObserver(const facebook::react::ImageLoadError &error) noexcept {
+  m_imageResponseImage.reset();
+  m_drawingSurface = nullptr;
+  ensureDrawingSurface();
+
   auto imageEventEmitter = std::static_pointer_cast<facebook::react::ImageEventEmitter const>(m_eventEmitter);
   if (imageEventEmitter) {
     std::shared_ptr<facebook::react::ImageErrorInfo> errorInfo =

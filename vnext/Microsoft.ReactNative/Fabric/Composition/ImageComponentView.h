@@ -82,13 +82,14 @@ struct ImageComponentView : ImageComponentViewT<ImageComponentView, ViewComponen
    private:
     template <typename Callback>
     void PostToView(Callback callback) const {
-      m_reactContext.UIDispatcher().Post([observer = weak_from_this(), wkImage = m_wkImage, callback = std::move(callback)] {
-        if (auto current = observer.lock()) {
-          if (auto view = wkImage.get(); view && view->m_imageResponseObserver == current) {
-            callback(*view);
-          }
-        }
-      });
+      m_reactContext.UIDispatcher().Post(
+          [observer = weak_from_this(), wkImage = m_wkImage, callback = std::move(callback)] {
+            if (auto current = observer.lock()) {
+              if (auto view = wkImage.get(); view && view->m_imageResponseObserver == current) {
+                callback(*view);
+              }
+            }
+          });
     }
 
     winrt::weak_ref<winrt::Microsoft::ReactNative::Composition::implementation::ImageComponentView> m_wkImage;
