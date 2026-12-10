@@ -438,25 +438,33 @@ void WinRTHttpResource::TrackResponse(int64_t requestId, ResponseOperation respo
   m_responses[requestId] = response;
 }
 
-ResponseOperation WinRTHttpResource::TryStartRetry(
+WinRTHttpResource::RetryStartResult WinRTHttpResource::TryStartRetry(
     int64_t requestId,
     ResponseOperation const &expected,
+    std::chrono::steady_clock::time_point deadline,
     IHttpClient const &client,
     HttpRequestMessage const &request) {
   scoped_lock lock{m_mutex};
   auto iter = m_responses.find(requestId);
   if (iter == m_responses.end() || iter->second != expected) {
-    return nullptr;
+    return {};
+  }
+
+  // Client replacement, request reconstruction, or waiting for m_mutex (held by a concurrent retry while it
+  // dispatches) may have consumed the remaining timeout budget. Check under the lock so dispatch never starts late.
+  if (std::chrono::steady_clock::now() >= deadline) {
+    m_responses.erase(iter);
+    return {nullptr, true};
   }
 
   auto replacement = client.SendRequestAsync(request);
   iter->second = replacement;
-  return replacement;
+  return {replacement, false};
 }
 
-void WinRTHttpResource::UntrackResponse(int64_t requestId) noexcept {
+bool WinRTHttpResource::TryUntrackResponse(int64_t requestId) noexcept {
   scoped_lock lock{m_mutex};
-  m_responses.erase(requestId);
+  return m_responses.erase(requestId) > 0;
 }
 
 WinRTHttpResource::HttpClientSnapshot WinRTHttpResource::GetHttpClientSnapshot() noexcept {
@@ -524,7 +532,8 @@ WinRTHttpResource::PerformSendRequest(HttpMethod &&method, Uri &&rtUri, IInspect
         if (self->m_onError) {
           self->m_onError(reqArgs->RequestId, Utilities::HResultToString(std::move(coRequestOpHR)), false);
         }
-        co_return self->UntrackResponse(reqArgs->RequestId);
+        self->TryUntrackResponse(reqArgs->RequestId);
+        co_return;
       }
 
       coRequest = coRequestOp.GetResults();
@@ -544,27 +553,44 @@ WinRTHttpResource::PerformSendRequest(HttpMethod &&method, Uri &&rtUri, IInspect
               self->m_onComplete(reqArgs->RequestId);
             }
 
-            co_return self->UntrackResponse(reqArgs->RequestId);
+            self->TryUntrackResponse(reqArgs->RequestId);
+            co_return;
           }
         } catch (const hresult_error &e) {
           if (self->m_onError) {
             self->m_onError(reqArgs->RequestId, Utilities::HResultToString(e), false);
           }
-          co_return self->UntrackResponse(reqArgs->RequestId);
+          self->TryUntrackResponse(reqArgs->RequestId);
+          co_return;
         } catch (const std::exception &e) {
           if (self->m_onError) {
             self->m_onError(reqArgs->RequestId, e.what(), false);
           }
-          co_return self->UntrackResponse(reqArgs->RequestId);
+          self->TryUntrackResponse(reqArgs->RequestId);
+          co_return;
         }
       }
 
       auto clientSnapshot = self->GetHttpClientSnapshot();
+
+      if (reqArgs->Timeout > 0 && timeoutDeadline == std::chrono::steady_clock::time_point::max()) {
+        timeoutDeadline = std::chrono::steady_clock::now() + std::chrono::milliseconds{reqArgs->Timeout};
+      }
+
       if (attempt == 0) {
         sendRequestOp = clientSnapshot.Client.SendRequestAsync(coRequest);
         self->TrackResponse(reqArgs->RequestId, sendRequestOp);
       } else {
-        sendRequestOp = self->TryStartRetry(reqArgs->RequestId, trackedRequestOp, clientSnapshot.Client, coRequest);
+        auto retryStart = self->TryStartRetry(
+            reqArgs->RequestId, trackedRequestOp, timeoutDeadline, clientSnapshot.Client, coRequest);
+        if (retryStart.TimedOut) {
+          if (self->m_onError) {
+            self->m_onError(reqArgs->RequestId, Utilities::HResultToString(HRESULT_FROM_WIN32(ERROR_TIMEOUT)), true);
+          }
+          co_return;
+        }
+
+        sendRequestOp = std::move(retryStart.Operation);
         if (!sendRequestOp) {
           co_return;
         }
@@ -572,9 +598,6 @@ WinRTHttpResource::PerformSendRequest(HttpMethod &&method, Uri &&rtUri, IInspect
       trackedRequestOp = sendRequestOp;
 
       if (reqArgs->Timeout > 0) {
-        if (timeoutDeadline == std::chrono::steady_clock::time_point::max()) {
-          timeoutDeadline = std::chrono::steady_clock::now() + std::chrono::milliseconds{reqArgs->Timeout};
-        }
         auto remainingTimeout = std::chrono::duration_cast<winrt::Windows::Foundation::TimeSpan>(
             timeoutDeadline - std::chrono::steady_clock::now());
         if (remainingTimeout.count() <= 0) {
@@ -582,7 +605,8 @@ WinRTHttpResource::PerformSendRequest(HttpMethod &&method, Uri &&rtUri, IInspect
           if (self->m_onError) {
             self->m_onError(reqArgs->RequestId, Utilities::HResultToString(HRESULT_FROM_WIN32(ERROR_TIMEOUT)), true);
           }
-          co_return self->UntrackResponse(reqArgs->RequestId);
+          self->TryUntrackResponse(reqArgs->RequestId);
+          co_return;
         }
 
         // See https://devblogs.microsoft.com/oldnewthing/20220415-00/?p=106486
@@ -607,7 +631,8 @@ WinRTHttpResource::PerformSendRequest(HttpMethod &&method, Uri &&rtUri, IInspect
             //       INET_E_CONNECTION_TIMEOUT
             self->m_onError(reqArgs->RequestId, Utilities::HResultToString(HRESULT_FROM_WIN32(ERROR_TIMEOUT)), true);
           }
-          co_return self->UntrackResponse(reqArgs->RequestId);
+          self->TryUntrackResponse(reqArgs->RequestId);
+          co_return;
         }
       } else {
         co_await lessthrow_await_adapter<ResponseOperation>{sendRequestOp};
@@ -626,7 +651,8 @@ WinRTHttpResource::PerformSendRequest(HttpMethod &&method, Uri &&rtUri, IInspect
       if (self->m_onError) {
         self->m_onError(reqArgs->RequestId, Utilities::HResultToString(std::move(result)), false);
       }
-      co_return self->UntrackResponse(reqArgs->RequestId);
+      self->TryUntrackResponse(reqArgs->RequestId);
+      co_return;
     }
 
     auto response = sendRequestOp.GetResults();
@@ -682,7 +708,8 @@ WinRTHttpResource::PerformSendRequest(HttpMethod &&method, Uri &&rtUri, IInspect
           if (self->m_onComplete) {
             self->m_onComplete(reqArgs->RequestId);
           }
-          co_return self->UntrackResponse(reqArgs->RequestId);
+          self->TryUntrackResponse(reqArgs->RequestId);
+          co_return;
         }
       }
 
@@ -754,7 +781,7 @@ WinRTHttpResource::PerformSendRequest(HttpMethod &&method, Uri &&rtUri, IInspect
     }
   }
 
-  self->UntrackResponse(reqArgs->RequestId);
+  self->TryUntrackResponse(reqArgs->RequestId);
 } // PerformSendRequest
 
 #pragma region IHttpModuleProxy
