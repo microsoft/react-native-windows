@@ -327,19 +327,7 @@ ImageResponseOrImageErrorInfo UriBrushFactoryImageResponse::ResolveImage() {
   imageOrError.image =
       std::make_shared<winrt::Microsoft::ReactNative::Composition::implementation::ImageResponseImage>();
 
-  // Wrap the UriBrushFactory to provide the internal CompositionContext types
-  imageOrError.image
-      ->m_brushFactory = [factory = m_factory](
-                             const winrt::Microsoft::ReactNative::IReactContext &context,
-                             const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext
-                                 &compositionContext) {
-    auto compositor =
-        winrt::Microsoft::ReactNative::Composition::Experimental::MicrosoftCompositionContextHelper::InnerCompositor(
-            compositionContext);
-    auto brush = factory(context, compositor);
-    return winrt::Microsoft::ReactNative::Composition::Experimental::implementation::MicrosoftCompositionContextHelper::
-        WrapBrush(brush);
-  };
+  imageOrError.image->m_brushFactory = m_factory;
   return imageOrError;
 }
 
@@ -352,7 +340,14 @@ UriBrushFactoryImageResponse::ResolveImage() {
   winrt::Microsoft::ReactNative::Composition::implementation::ImageResponseOrImageErrorInfo imageOrError;
   imageOrError.image =
       std::make_shared<winrt::Microsoft::ReactNative::Composition::implementation::ImageResponseImage>();
-  imageOrError.image->m_brushFactory = m_factory;
+  if (m_factory) {
+    imageOrError.image->m_brushFactory = [factory = m_factory](
+                                             const winrt::Microsoft::ReactNative::IReactContext &context,
+                                             const comp::Compositor &compositor) {
+      auto legacyContext = MicrosoftCompositionContextHelper::CreateContext(compositor);
+      return MicrosoftCompositionContextHelper::InnerBrush(factory(context, legacyContext));
+    };
+  }
   return imageOrError;
 }
 

@@ -15,10 +15,6 @@
 #include "Composition.ComponentView.g.h"
 #include "Composition.ViewComponentView.g.h"
 
-namespace Microsoft::ReactNative {
-struct CompContext;
-} // namespace Microsoft::ReactNative
-
 namespace winrt::Microsoft::ReactNative::implementation {
 class CompositionDynamicAutomationProvider;
 }
@@ -28,7 +24,7 @@ struct FocusPrimitive {
   std::shared_ptr<BorderPrimitive> m_focusInnerPrimitive;
   std::shared_ptr<BorderPrimitive> m_focusOuterPrimitive;
   winrt::com_ptr<ComponentView> m_focusVisualComponent{nullptr}; // The owning component of focus visuals being hosted
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual m_focusVisual{nullptr};
+  comp::ContainerVisual m_focusVisual{nullptr};
 };
 
 struct ComponentView : public ComponentViewT<
@@ -36,18 +32,18 @@ struct ComponentView : public ComponentViewT<
                            winrt::Microsoft::ReactNative::implementation::ComponentView,
                            winrt::Microsoft::ReactNative::Composition::Experimental::IInternalComponentView> {
   ComponentView(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext,
       ComponentViewFeatures flags,
       winrt::Microsoft::ReactNative::Composition::ReactCompositionViewComponentBuilder *builder);
   virtual ~ComponentView();
 
-  virtual winrt::Microsoft::ReactNative::Composition::Experimental::IVisual Visual() const noexcept {
+  virtual comp::Visual Visual() const noexcept {
     return nullptr;
   };
   // Visual that should be parented to this ComponentView's parent
-  virtual winrt::Microsoft::ReactNative::Composition::Experimental::IVisual OuterVisual() const noexcept;
+  virtual comp::Visual OuterVisual() const noexcept;
   void updateEventEmitter(facebook::react::EventEmitter::Shared const &eventEmitter) noexcept override;
   const facebook::react::SharedViewEventEmitter &GetEventEmitter() const noexcept;
   void HandleCommand(const winrt::Microsoft::ReactNative::HandleCommandArgs &args) noexcept override;
@@ -91,7 +87,7 @@ struct ComponentView : public ComponentViewT<
   void updateTransformProps(
       const facebook::react::ViewProps &oldViewProps,
       const facebook::react::ViewProps &newViewProps,
-      winrt::Microsoft::ReactNative::Composition::Experimental::IVisual m_visual) noexcept;
+      comp::Visual m_visual) noexcept;
   void updateAccessibilityProps(
       const facebook::react::ViewProps &oldView,
       const facebook::react::ViewProps &newViewProps) noexcept;
@@ -104,8 +100,8 @@ struct ComponentView : public ComponentViewT<
   void EnsureTransformMatrixFacade() noexcept;
 
   winrt::Windows::Foundation::IInspectable CreateAutomationProvider() noexcept override;
-  const winrt::com_ptr<winrt::Microsoft::ReactNative::implementation::CompositionDynamicAutomationProvider>
-      &InnerAutomationProvider() const noexcept;
+  const winrt::com_ptr<winrt::Microsoft::ReactNative::implementation::CompositionDynamicAutomationProvider> &
+  InnerAutomationProvider() const noexcept;
   std::optional<std::string> getAccessiblityValue() noexcept override;
   void setAcccessiblityValue(std::string &&value) noexcept override;
   bool getAcccessiblityIsReadOnly() noexcept override;
@@ -133,8 +129,7 @@ struct ComponentView : public ComponentViewT<
   void ThemeChanged(winrt::event_token const &token) noexcept;
 
  protected:
-  virtual winrt::Microsoft::ReactNative::Composition::Experimental::IVisual VisualToApplyBackgroundClipTo()
-      const noexcept;
+  virtual comp::Visual VisualToApplyBackgroundClipTo() const noexcept;
   bool anyHitTestHelper(
       facebook::react::Tag &targetTag,
       facebook::react::Point &ptContent,
@@ -143,10 +138,10 @@ struct ComponentView : public ComponentViewT<
   // Most access should be through EnsureUIAProvider, instead of direct access to this.
   winrt::com_ptr<winrt::Microsoft::ReactNative::implementation::CompositionDynamicAutomationProvider>
       m_innerAutomationProvider;
-  winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext m_compContext;
+  comp::Compositor m_compositor;
   comp::CompositionPropertySet m_centerPropSet{nullptr};
   facebook::react::SharedViewEventEmitter m_eventEmitter;
-  winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual m_backgroundVisual{nullptr};
+  comp::SpriteVisual m_backgroundVisual{nullptr};
 
  private:
   void updateFocusLayoutMetrics() noexcept;
@@ -166,7 +161,7 @@ struct ComponentView : public ComponentViewT<
   facebook::react::LayoutMetrics outlineLayoutMetrics() const noexcept;
   facebook::react::BorderMetrics outlineBorderMetrics() const noexcept;
 
-  virtual winrt::Microsoft::ReactNative::Composition::Experimental::IVisual visualToHostFocus() noexcept;
+  virtual comp::Visual visualToHostFocus() noexcept;
   virtual winrt::com_ptr<ComponentView> focusVisualRoot(const facebook::react::Rect &focusRect) noexcept;
 
   bool m_hasTransformMatrixFacade : 1 {false};
@@ -179,7 +174,7 @@ struct ComponentView : public ComponentViewT<
   std::shared_ptr<BorderPrimitive> m_borderPrimitive;
   std::shared_ptr<BorderPrimitive> m_outlinePrimitive;
   std::unique_ptr<FocusPrimitive> m_focusPrimitive{nullptr};
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual m_outerVisual{nullptr};
+  comp::SpriteVisual m_outerVisual{nullptr};
   winrt::event<winrt::Windows::Foundation::EventHandler<winrt::IInspectable>> m_themeChangedEvent;
 };
 
@@ -188,11 +183,11 @@ struct ViewComponentView : public ViewComponentViewT<
                                ComponentView,
                                winrt::Microsoft::ReactNative::Composition::Experimental::IInternalCreateVisual> {
   [[nodiscard]] static winrt::Microsoft::ReactNative::ComponentView Create(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept;
 
-  virtual winrt::Microsoft::ReactNative::Composition::Experimental::IVisual VisualToMountChildrenInto() noexcept;
+  virtual comp::Visual VisualToMountChildrenInto() noexcept;
   void MountChildComponentView(
       const winrt::Microsoft::ReactNative::ComponentView &childComponentView,
       uint32_t index) noexcept override;
@@ -219,20 +214,20 @@ struct ViewComponentView : public ViewComponentViewT<
       bool ignorePointerEvents = false) const noexcept override;
   const winrt::Microsoft::ReactNative::IComponentProps userProps(
       facebook::react::Props::Shared const &props) noexcept override;
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual Visual() const noexcept override;
+  comp::Visual Visual() const noexcept override;
   void ensureVisual() noexcept;
 
   static facebook::react::SharedViewProps defaultProps() noexcept;
 
   ViewComponentView(
       const facebook::react::SharedViewProps &defaultProps,
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext,
       ComponentViewFeatures flags,
       winrt::Microsoft::ReactNative::Composition::ReactCompositionViewComponentBuilder *builder = nullptr);
 
-  virtual winrt::Microsoft::ReactNative::Composition::Experimental::IVisual createVisual() noexcept;
+  virtual comp::Visual createVisual() noexcept;
 
   void CreateVisualHandler(const winrt::Microsoft::ReactNative::Composition::CreateVisualDelegate &handler);
   winrt::Microsoft::ReactNative::Composition::CreateVisualDelegate CreateVisualHandler() const noexcept;
@@ -250,8 +245,8 @@ struct ViewComponentView : public ViewComponentViewT<
  private:
   bool m_hasNonVisualChildren{false};
   facebook::react::SharedViewProps m_props;
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual m_visual{nullptr};
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual m_childrenContainer{nullptr};
+  comp::Visual m_visual{nullptr};
+  comp::ContainerVisual m_childrenContainer{nullptr};
   winrt::Microsoft::ReactNative::Composition::Experimental::CreateInternalVisualDelegate m_createInternalVisualHandler{
       nullptr};
 };

@@ -7,11 +7,11 @@
 #include <react/renderer/textlayoutmanager/WindowsTextLayoutManager.h>
 
 #include <Fabric/Composition/CompositionViewComponentView.h>
-#include <Microsoft.ReactNative.Composition.interop.h>
 #include <react/renderer/attributedstring/AttributedStringBox.h>
 #include <react/renderer/core/LayoutConstraints.h>
 #include <winrt/Microsoft.ReactNative.Composition.h>
 #include <winrt/Windows.UI.ViewManagement.h>
+#include "NativeDrawing.h"
 #include "TextDrawing.h"
 #include "dwmapi.h"
 
@@ -43,7 +43,7 @@ struct TooltipData {
   ::Microsoft::ReactNative::ReactTaggedView view;
   winrt::com_ptr<::IDWriteTextLayout> textLayout;
   facebook::react::AttributedStringBox attributedString;
-  winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext compositionContext;
+  winrt::com_ptr<ID2D1Factory1> factory;
 };
 
 facebook::react::AttributedStringBox CreateTooltipAttributedString(const std::string &tooltip) noexcept {
@@ -78,10 +78,6 @@ LRESULT CALLBACK TooltipWndProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM l
       if (auto view = data->view.view()) {
         auto scaleFactor = view.LayoutMetrics().PointScaleFactor;
 
-        auto ccInterop = data->compositionContext.as<::Microsoft::ReactNative::Composition::IGraphicsInterop>();
-        winrt::com_ptr<ID2D1Factory1> factory;
-        ccInterop->D2DFactory(factory.put());
-
         winrt::com_ptr<ID2D1DCRenderTarget> renderTarget;
 
         D2D1_RENDER_TARGET_PROPERTIES props = D2D1::RenderTargetProperties(
@@ -91,7 +87,7 @@ LRESULT CALLBACK TooltipWndProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM l
             0,
             D2D1_RENDER_TARGET_USAGE_NONE,
             D2D1_FEATURE_LEVEL_DEFAULT);
-        winrt::check_hresult(factory->CreateDCRenderTarget(&props, renderTarget.put()));
+        winrt::check_hresult(data->factory->CreateDCRenderTarget(&props, renderTarget.put()));
         RECT rc;
         GetClientRect(hwnd, &rc);
         winrt::check_hresult(renderTarget->BindDC(hdc, &rc));
@@ -351,7 +347,8 @@ void TooltipTracker::ShowTooltip(const winrt::Microsoft::ReactNative::ComponentV
     auto tooltipData = std::make_unique<TooltipData>(view);
     tooltipData->attributedString = CreateTooltipAttributedString(*selfView->viewProps()->tooltip);
 
-    tooltipData->compositionContext = selfView->CompositionContext();
+    tooltipData->factory =
+        ::Microsoft::ReactNative::Composition::GetDrawingResources(selfView->Compositor())->D2DFactory();
     tooltipData->view = view;
 
     auto scaleFactor = view.LayoutMetrics().PointScaleFactor;

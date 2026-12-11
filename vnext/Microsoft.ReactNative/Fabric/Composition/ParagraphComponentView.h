@@ -10,8 +10,6 @@
 #include <dwrite.h>
 #include <react/renderer/attributedstring/AttributedStringBox.h>
 #include <react/renderer/components/text/ParagraphProps.h>
-#include <windows.ui.composition.interop.h>
-#include <winrt/Windows.UI.Composition.h>
 #include <chrono>
 #include "CompositionHelpers.h"
 #include "CompositionViewComponentView.h"
@@ -22,7 +20,7 @@ struct ParagraphComponentView : ParagraphComponentViewT<ParagraphComponentView, 
   using Super = ParagraphComponentViewT<ParagraphComponentView, ViewComponentView>;
 
   [[nodiscard]] static winrt::Microsoft::ReactNative::ComponentView Create(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept;
 
@@ -77,7 +75,7 @@ struct ParagraphComponentView : ParagraphComponentViewT<ParagraphComponentView, 
   void OnKeyDown(const winrt::Microsoft::ReactNative::Composition::Input::KeyRoutedEventArgs &args) noexcept override;
 
   ParagraphComponentView(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext);
 
@@ -113,7 +111,7 @@ struct ParagraphComponentView : ParagraphComponentViewT<ParagraphComponentView, 
   facebook::react::ParagraphAttributes m_paragraphAttributes;
 
   bool m_requireRedraw{true};
-  winrt::Microsoft::ReactNative::Composition::Experimental::IDrawingSurfaceBrush m_drawingSurface;
+  comp::CompositionSurfaceBrush m_drawingSurface{nullptr};
 
   std::optional<int32_t> m_selectionStart;
   std::optional<int32_t> m_selectionEnd;

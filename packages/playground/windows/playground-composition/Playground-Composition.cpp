@@ -8,15 +8,14 @@
 // Disabled until we have a 3rd party story for custom components
 // #include "AutolinkedNativeModules.g.h"
 
-#include <winrt/Microsoft.ReactNative.Composition.Experimental.h>
 #include <winrt/Microsoft.ReactNative.Composition.h>
 
 #include <DesktopWindowBridge.h>
 #include "App.xaml.h"
-#include "AutoDraw.h"
 #include "NativeModules.h"
-#include "ReactPropertyBag.h"
+#include "NativeSurfaceDraw.h"
 
+#include <winrt/Microsoft.Graphics.DirectX.h>
 #include <winrt/Microsoft.UI.Composition.h>
 #include <winrt/Microsoft.UI.Composition.interop.h>
 #include <winrt/Microsoft.UI.Content.h>
@@ -53,22 +52,24 @@ struct EllipseImageHandler
 
   winrt::Windows::Foundation::IAsyncOperation<winrt::Microsoft::ReactNative::Composition::ImageResponse>
   GetImageResponseAsync(
-      const winrt::Microsoft::ReactNative::IReactContext &context,
+      const winrt::Microsoft::ReactNative::IReactContext &,
       const winrt::Microsoft::ReactNative::Composition::ImageSource &imageSource) {
-    co_return winrt::Microsoft::ReactNative::Composition::Experimental::UriBrushFactoryImageResponse(
-        [uri = imageSource.Uri(), size = imageSource.Size(), scale = imageSource.Scale(), context](
-            const winrt::Microsoft::ReactNative::IReactContext & /*reactContext*/,
-            const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compositionContext)
-            -> winrt::Microsoft::ReactNative::Composition::Experimental::IBrush {
-          auto compositor = winrt::Microsoft::ReactNative::Composition::Experimental::
-              MicrosoftCompositionContextHelper::InnerCompositor(compositionContext);
-          auto drawingBrush = compositionContext.CreateDrawingSurfaceBrush(
+    co_return winrt::Microsoft::ReactNative::Composition::UriBrushFactoryImageResponse(
+        [size = imageSource.Size(), scale = imageSource.Scale()](
+            const winrt::Microsoft::ReactNative::IReactContext &reactContext,
+            const winrt::Microsoft::UI::Composition::Compositor &compositor)
+            -> winrt::Microsoft::UI::Composition::CompositionBrush {
+          auto device = winrt::Microsoft::ReactNative::Composition::CompositionUIService::GetCompositionGraphicsDevice(
+              reactContext.Properties());
+          auto surface = device.CreateDrawingSurface(
               size,
-              winrt::Windows::Graphics::DirectX::DirectXPixelFormat::B8G8R8A8UIntNormalized,
-              winrt::Windows::Graphics::DirectX::DirectXAlphaMode::Premultiplied);
+              winrt::Microsoft::Graphics::DirectX::DirectXPixelFormat::B8G8R8A8UIntNormalized,
+              winrt::Microsoft::Graphics::DirectX::DirectXAlphaMode::Premultiplied);
           POINT pt;
-          Microsoft::ReactNative::Composition::AutoDrawDrawingSurface autoDraw(drawingBrush, scale, &pt);
+          Microsoft::ReactNative::Composition::NativeSurfaceDraw autoDraw(surface, scale, &pt);
           auto renderTarget = autoDraw.GetRenderTarget();
+          if (!renderTarget)
+            return nullptr;
 
           winrt::com_ptr<ID2D1SolidColorBrush> brush;
           renderTarget->CreateSolidColorBrush({1.0f, 0.0f, 0.0f, 1.0f}, brush.put());
@@ -78,7 +79,7 @@ struct EllipseImageHandler
                (size.Height / 2) / scale},
               brush.get());
 
-          return drawingBrush;
+          return compositor.CreateSurfaceBrush(surface);
         });
   }
 };
@@ -448,11 +449,8 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) 
         if (data->m_host) {
           shouldPostQuitMessage = false;
 
-          winrt::Microsoft::ReactNative::ReactPropertyBag properties(data->m_host.InstanceSettings().Properties());
-
-          properties.Remove(winrt::Microsoft::ReactNative::ReactPropertyId<
-                            winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext>{
-              L"ReactNative.Composition", L"CompositionContext"});
+          winrt::Microsoft::ReactNative::Composition::CompositionUIService::SetCompositor(
+              data->m_host.InstanceSettings(), nullptr);
 
           auto async = data->m_host.UnloadInstance();
           async.Completed(

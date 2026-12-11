@@ -2,7 +2,6 @@
 // Licensed under the MIT License.
 #pragma once
 
-#include <winrt/Microsoft.ReactNative.Composition.Experimental.h>
 #include <winrt/Microsoft.ReactNative.Composition.h>
 
 namespace winrt::Microsoft::ReactNative::implementation {
@@ -10,7 +9,6 @@ namespace winrt::Microsoft::ReactNative::implementation {
 struct DebuggerUIIsland : std::enable_shared_from_this<DebuggerUIIsland> {
   DebuggerUIIsland(
       const winrt::Microsoft::UI::Composition::Compositor &compositor,
-      winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
       winrt::Microsoft::ReactNative::Composition::Theme theme) noexcept;
   ~DebuggerUIIsland() noexcept;
   winrt::Microsoft::UI::Content::ContentIsland Island() noexcept;
@@ -35,7 +33,6 @@ struct DebuggerUIIsland : std::enable_shared_from_this<DebuggerUIIsland> {
 
   winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable>> m_resumedEvent;
   winrt::Microsoft::UI::Composition::Compositor m_compositor{nullptr};
-  winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext m_compContext{nullptr};
   winrt::Microsoft::UI::Content::ContentIsland m_island{nullptr};
 };
 

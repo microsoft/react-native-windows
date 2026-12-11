@@ -9,7 +9,6 @@
 #include "ReactNativeHost.h"
 #include "Utils/Helpers.h"
 
-#include <Fabric/Composition/CompositionContextHelper.h>
 #include <Fabric/Composition/CompositionUIService.h>
 #include <winrt/Microsoft.UI.Windowing.h>
 #include <winrt/Windows.UI.Composition.h>

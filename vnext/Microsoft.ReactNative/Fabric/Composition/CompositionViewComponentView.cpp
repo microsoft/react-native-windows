@@ -8,7 +8,6 @@
 
 #include <vector>
 
-#include <AutoDraw.h>
 #include <Fabric/AbiState.h>
 #include <Fabric/AbiViewProps.h>
 #include <Fabric/Composition/ReactNativeIsland.h>
@@ -18,7 +17,6 @@
 #include <atlcomcli.h>
 #include <winrt/Microsoft.ReactNative.Composition.Experimental.h>
 #include <winrt/Microsoft.UI.Input.h>
-#include <winrt/Windows.UI.Composition.h>
 #include "CompositionContextHelper.h"
 #include "CompositionDynamicAutomationProvider.h"
 #include "CompositionHelpers.h"
@@ -33,6 +31,9 @@
 #include "Composition.ViewComponentView.g.cpp"
 
 namespace winrt::Microsoft::ReactNative::Composition::implementation {
+
+using ::Microsoft::ReactNative::Composition::InsertVisualAt;
+using ::Microsoft::ReactNative::Composition::SetClippingPath;
 
 constexpr float FOCUS_VISUAL_WIDTH = 2.0f;
 constexpr float FOCUS_VISUAL_RADIUS = 3.0f;
@@ -56,14 +57,13 @@ constexpr float FOCUS_VISUAL_RADIUS = 3.0f;
 //                     ------ Border Visuals x N (BorderPrimitive)
 
 ComponentView::ComponentView(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext,
     ComponentViewFeatures flags,
     winrt::Microsoft::ReactNative::Composition::ReactCompositionViewComponentBuilder *builder)
-    : base_type(tag, reactContext, builder), m_compContext(compContext), m_flags(flags) {
-  m_outerVisual = compContext.CreateSpriteVisual(); // TODO could be a raw ContainerVisual if we had a
-                                                    // CreateContainerVisual in ICompositionContext
+    : base_type(tag, reactContext, builder), m_compositor(compositor), m_flags(flags) {
+  m_outerVisual = compositor.CreateSpriteVisual();
 }
 
 ComponentView::~ComponentView() {
@@ -137,13 +137,12 @@ winrt::Microsoft::ReactNative::Composition::RootComponentView ComponentView::Roo
 }
 
 winrt::Microsoft::UI::Composition::Compositor ComponentView::Compositor() const noexcept {
-  return winrt::Microsoft::ReactNative::Composition::Experimental::MicrosoftCompositionContextHelper::InnerCompositor(
-      m_compContext);
+  return m_compositor;
 }
 
 winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext ComponentView::CompositionContext()
     const noexcept {
-  return m_compContext;
+  return Experimental::MicrosoftCompositionContextHelper::CreateContext(m_compositor);
 }
 
 void ComponentView::updateProps(
@@ -157,9 +156,9 @@ void ComponentView::updateProps(
     if (oldViewProps.backgroundColor != newViewProps.backgroundColor) {
       if (facebook::react::isColorMeaningful(newViewProps.backgroundColor)) {
         if (!m_backgroundVisual) {
-          m_backgroundVisual = m_compContext.CreateSpriteVisual();
-          m_backgroundVisual.RelativeSizeWithOffset({0, 0}, {1.0f, 1.0f});
-          Visual().InsertAt(m_backgroundVisual, 0);
+          m_backgroundVisual = m_compositor.CreateSpriteVisual();
+          m_backgroundVisual.RelativeSizeAdjustment({1.0f, 1.0f});
+          Visual().as<comp::ContainerVisual>().Children().InsertAtBottom(m_backgroundVisual);
         }
         m_backgroundVisual.Brush(theme()->Brush(*newViewProps.backgroundColor));
         updateClippingPath(m_layoutMetrics, *viewProps());
@@ -328,7 +327,8 @@ void ComponentView::FinalizeUpdates(winrt::Microsoft::ReactNative::ComponentView
     auto outlineMetrics = outlineBorderMetrics();
     if (!m_outlinePrimitive && BorderPrimitive::requiresBorder(outlineMetrics, theme())) {
       m_outlinePrimitive = std::make_shared<BorderPrimitive>(*this);
-      Visual().InsertAt(
+      InsertVisualAt(
+          Visual(),
           m_outlinePrimitive->RootVisual(),
           (m_backgroundVisual ? 1 : 0) + (m_borderPrimitive ? m_borderPrimitive->numberOfVisuals() : 0));
     }
@@ -337,7 +337,8 @@ void ComponentView::FinalizeUpdates(winrt::Microsoft::ReactNative::ComponentView
       auto offset = pixelRoundAndScaleBorderWidth(viewProps()->outlineWidth, m_layoutMetrics.pointScaleFactor) +
           std::round(viewProps()->outlineOffset * m_layoutMetrics.pointScaleFactor);
       m_outlinePrimitive->RootVisual().Offset({-offset, -offset, 0.0f});
-      m_outlinePrimitive->RootVisual().RelativeSizeWithOffset({offset * 2, offset * 2}, {1.0f, 1.0f});
+      m_outlinePrimitive->RootVisual().Size({offset * 2, offset * 2});
+      m_outlinePrimitive->RootVisual().RelativeSizeAdjustment({1.0f, 1.0f});
 
       m_outlinePrimitive->finalize(outlineLayoutMetrics(), outlineMetrics);
     }
@@ -382,7 +383,7 @@ void ComponentView::onLostFocus(
   base_type::onLostFocus(args);
 }
 
-winrt::Microsoft::ReactNative::Composition::Experimental::IVisual ComponentView::visualToHostFocus() noexcept {
+comp::Visual ComponentView::visualToHostFocus() noexcept {
   return OuterVisual();
 }
 
@@ -391,14 +392,6 @@ winrt::Microsoft::ReactNative::Composition::Experimental::IVisual ComponentView:
 // get zorder issues causing most of the focus rect to be obscured. So we go up the tree until we find a component who's
 // bounds will fix the entire focus rect.
 winrt::com_ptr<ComponentView> ComponentView::focusVisualRoot(const facebook::react::Rect &focusRect) noexcept {
-  auto compVisual =
-      winrt::Microsoft::ReactNative::Composition::Experimental::CompositionContextHelper::InnerVisual(OuterVisual());
-  if (!compVisual) {
-    return get_strong();
-    // When not using lifted composition, force the focus visual to host within its own component, as we do not support
-    // ParentForTransform
-  }
-
   if (facebook::react::Rect::intersect(focusRect, m_layoutMetrics.frame) == focusRect) {
     return get_strong();
   }
@@ -562,7 +555,7 @@ const facebook::react::SharedViewEventEmitter &ComponentView::GetEventEmitter() 
   return m_eventEmitter;
 }
 
-winrt::Microsoft::ReactNative::Composition::Experimental::IVisual ComponentView::OuterVisual() const noexcept {
+comp::Visual ComponentView::OuterVisual() const noexcept {
   return m_outerVisual ? m_outerVisual : Visual();
 }
 
@@ -744,41 +737,23 @@ void ComponentView::hostFocusVisual(bool show, winrt::com_ptr<ComponentView> vie
       m_focusPrimitive->m_focusVisualComponent = view;
 
       if (!m_focusPrimitive->m_focusVisual) {
-        m_focusPrimitive->m_focusVisual = m_compContext.CreateSpriteVisual();
-        auto hostingVisual =
-            winrt::Microsoft::ReactNative::Composition::Experimental::CompositionContextHelper::InnerVisual(
-                visualToHostFocus())
-                .as<winrt::Microsoft::UI::Composition::ContainerVisual>();
-        if (hostingVisual) {
-          hostingVisual.Children().InsertAtTop(
-              winrt::Microsoft::ReactNative::Composition::Experimental::CompositionContextHelper::InnerVisual(
-                  m_focusPrimitive->m_focusVisual));
-        } else {
-          assert(
-              view.get() ==
-              this); // When not using lifted comp, focus visuals should always host within their own component
-          OuterVisual().InsertAt(m_focusPrimitive->m_focusVisual, (m_backgroundVisual ? 2 : 1));
-        }
+        m_focusPrimitive->m_focusVisual = m_compositor.CreateContainerVisual();
+        visualToHostFocus().as<comp::ContainerVisual>().Children().InsertAtTop(m_focusPrimitive->m_focusVisual);
       }
 
       m_focusPrimitive->m_focusVisual.IsVisible(true);
       assert(view->viewProps()->enableFocusRing);
       if (!m_focusPrimitive->m_focusInnerPrimitive) {
         m_focusPrimitive->m_focusInnerPrimitive = std::make_shared<BorderPrimitive>(*this);
-        m_focusPrimitive->m_focusVisual.InsertAt(m_focusPrimitive->m_focusInnerPrimitive->RootVisual(), 0);
+        m_focusPrimitive->m_focusVisual.Children().InsertAtBottom(
+            m_focusPrimitive->m_focusInnerPrimitive->RootVisual());
       }
       if (!m_focusPrimitive->m_focusOuterPrimitive) {
         m_focusPrimitive->m_focusOuterPrimitive = std::make_shared<BorderPrimitive>(*this);
-        m_focusPrimitive->m_focusVisual.InsertAt(m_focusPrimitive->m_focusOuterPrimitive->RootVisual(), 0);
+        m_focusPrimitive->m_focusVisual.Children().InsertAtBottom(
+            m_focusPrimitive->m_focusOuterPrimitive->RootVisual());
       }
-      if (auto focusVisual =
-              winrt::Microsoft::ReactNative::Composition::Experimental::CompositionContextHelper::InnerVisual(
-                  m_focusPrimitive->m_focusVisual)) {
-        auto outerVisual =
-            winrt::Microsoft::ReactNative::Composition::Experimental::CompositionContextHelper::InnerVisual(
-                view->OuterVisual());
-        focusVisual.ParentForTransform(outerVisual);
-      }
+      m_focusPrimitive->m_focusVisual.ParentForTransform(view->OuterVisual());
       updateFocusLayoutMetrics();
       auto innerFocusMetrics = view->focusLayoutMetrics(true /*inner*/);
       m_focusPrimitive->m_focusInnerPrimitive->finalize(
@@ -806,7 +781,7 @@ void ComponentView::updateShadowProps(
 }
 
 void ComponentView::applyShadowProps(const facebook::react::ViewProps &viewProps) noexcept {
-  auto shadow = m_compContext.CreateDropShadow();
+  auto shadow = m_compositor.CreateDropShadow();
   if (!viewProps.boxShadow.empty()) {
     shadow.Offset({viewProps.boxShadow[0].offsetX, viewProps.boxShadow[0].offsetY, 0});
     shadow.Opacity(1);
@@ -822,29 +797,25 @@ void ComponentView::applyShadowProps(const facebook::react::ViewProps &viewProps
 
   // Apply shadow to OuterVisual (not Visual) because Visual may have a rounded-corner clip
   // from updateClippingPath, which would clip the shadow. OuterVisual is not clipped.
-  OuterVisual().as<winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual>().Shadow(shadow);
+  m_outerVisual.Shadow(shadow);
 }
 
 void ComponentView::updateTransformProps(
     const facebook::react::ViewProps &oldViewProps,
     const facebook::react::ViewProps &newViewProps,
-    winrt::Microsoft::ReactNative::Composition::Experimental::IVisual visual) noexcept {
+    comp::Visual visual) noexcept {
   // check for backfaceVisibility prop
   if (oldViewProps.backfaceVisibility != newViewProps.backfaceVisibility) {
     static_assert(
-        static_cast<facebook::react::BackfaceVisibility>(
-            winrt::Microsoft::ReactNative::Composition::Experimental::BackfaceVisibility::Inherit) ==
+        static_cast<facebook::react::BackfaceVisibility>(comp::CompositionBackfaceVisibility::Inherit) ==
         facebook::react::BackfaceVisibility::Auto);
     static_assert(
-        static_cast<facebook::react::BackfaceVisibility>(
-            winrt::Microsoft::ReactNative::Composition::Experimental::BackfaceVisibility::Visible) ==
+        static_cast<facebook::react::BackfaceVisibility>(comp::CompositionBackfaceVisibility::Visible) ==
         facebook::react::BackfaceVisibility::Visible);
     static_assert(
-        static_cast<facebook::react::BackfaceVisibility>(
-            winrt::Microsoft::ReactNative::Composition::Experimental::BackfaceVisibility::Hidden) ==
+        static_cast<facebook::react::BackfaceVisibility>(comp::CompositionBackfaceVisibility::Hidden) ==
         facebook::react::BackfaceVisibility::Hidden);
-    visual.BackfaceVisibility(static_cast<winrt::Microsoft::ReactNative::Composition::Experimental::BackfaceVisibility>(
-        newViewProps.backfaceVisibility));
+    visual.BackfaceVisibility(static_cast<comp::CompositionBackfaceVisibility>(newViewProps.backfaceVisibility));
   }
 
   // Transform - TODO doesn't handle multiple of the same kind of transform -- Doesn't handle hittesting updates
@@ -993,8 +964,7 @@ int32_t ComponentView::borderInsertAtIndex() const noexcept {
   return m_backgroundVisual ? 1 : 0;
 }
 
-winrt::Microsoft::ReactNative::Composition::Experimental::IVisual ComponentView::VisualToApplyBackgroundClipTo()
-    const noexcept {
+comp::Visual ComponentView::VisualToApplyBackgroundClipTo() const noexcept {
   return m_backgroundVisual;
 }
 
@@ -1021,12 +991,11 @@ void ComponentView::updateClippingPath(
   // overflow:hidden clipping is handled separately via m_childrenContainer in ViewComponentView
   if (hasRoundedCorners) {
     winrt::com_ptr<ID2D1PathGeometry> pathGeometry = BorderPrimitive::GenerateRoundedRectPathGeometry(
-        m_compContext, borderMetrics.borderRadii, {0, 0, 0, 0}, {0, 0, viewWidth, viewHeight});
+        m_compositor, borderMetrics.borderRadii, {0, 0, 0, 0}, {0, 0, viewWidth, viewHeight});
 
-    clipTarget.as<::Microsoft::ReactNative::Composition::Experimental::IVisualInterop>()->SetClippingPath(
-        pathGeometry.get());
+    SetClippingPath(clipTarget, pathGeometry.get());
   } else {
-    clipTarget.as<::Microsoft::ReactNative::Composition::Experimental::IVisualInterop>()->SetClippingPath(nullptr);
+    clipTarget.Clip(nullptr);
   }
 }
 
@@ -1052,14 +1021,10 @@ ComponentView::supplementalComponentDescriptorProviders() noexcept {
 
 comp::CompositionPropertySet ComponentView::EnsureCenterPointPropertySet() noexcept {
   if (m_centerPropSet == nullptr) {
-    if (auto compositor =
-            winrt::Microsoft::ReactNative::Composition::Experimental::CompositionContextHelper::InnerCompositor(
-                m_compContext)) {
-      m_centerPropSet = compositor.CreatePropertySet();
-      UpdateCenterPropertySet();
-      m_centerPropSet.InsertMatrix4x4(L"transform", winrt::Windows::Foundation::Numerics::float4x4::identity());
-      m_centerPropSet.InsertVector3(L"translation", {0, 0, 0});
-    }
+    m_centerPropSet = m_compositor.CreatePropertySet();
+    UpdateCenterPropertySet();
+    m_centerPropSet.InsertMatrix4x4(L"transform", winrt::Windows::Foundation::Numerics::float4x4::identity());
+    m_centerPropSet.InsertVector3(L"translation", {0, 0, 0});
   }
 
   return m_centerPropSet;
@@ -1098,16 +1063,11 @@ void ComponentView::EnsureTransformMatrixFacade() noexcept {
   m_hasTransformMatrixFacade = true;
 
   auto centerPointPropSet = EnsureCenterPointPropertySet();
-  if (auto compositor =
-          winrt::Microsoft::ReactNative::Composition::Experimental::CompositionContextHelper::InnerCompositor(
-              m_compContext)) {
-    // TODO cache expression instead of creating new ones all the time
-    auto expression = compositor.CreateExpressionAnimation(
-        L"Matrix4x4.CreateFromScale(PS.dpiScale3Inv) * Matrix4x4.CreateFromTranslation(PS.translation) * PS.transform * Matrix4x4.CreateFromScale(PS.dpiScale3)");
-    expression.SetReferenceParameter(L"PS", centerPointPropSet);
-    winrt::Microsoft::ReactNative::Composition::Experimental::CompositionContextHelper::InnerVisual(OuterVisual())
-        .StartAnimation(L"TransformMatrix", expression);
-  }
+  // TODO cache expression instead of creating new ones all the time
+  auto expression = m_compositor.CreateExpressionAnimation(
+      L"Matrix4x4.CreateFromScale(PS.dpiScale3Inv) * Matrix4x4.CreateFromTranslation(PS.translation) * PS.transform * Matrix4x4.CreateFromScale(PS.dpiScale3)");
+  expression.SetReferenceParameter(L"PS", centerPointPropSet);
+  OuterVisual().StartAnimation(L"TransformMatrix", expression);
 }
 
 facebook::react::SharedViewEventEmitter ComponentView::eventEmitter() noexcept {
@@ -1158,16 +1118,16 @@ facebook::react::SharedViewProps ViewComponentView::defaultProps() noexcept {
 
 ViewComponentView::ViewComponentView(
     const facebook::react::SharedViewProps &defaultProps,
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext,
     ComponentViewFeatures flags,
     winrt::Microsoft::ReactNative::Composition::ReactCompositionViewComponentBuilder *builder)
-    : base_type(compContext, tag, reactContext, flags, builder),
+    : base_type(compositor, tag, reactContext, flags, builder),
       m_props(defaultProps ? defaultProps : ViewComponentView::defaultProps()) {}
 
-winrt::Microsoft::ReactNative::Composition::Experimental::IVisual ViewComponentView::createVisual() noexcept {
-  return m_compContext.CreateSpriteVisual();
+comp::Visual ViewComponentView::createVisual() noexcept {
+  return m_compositor.CreateSpriteVisual();
 }
 
 void ViewComponentView::CreateInternalVisualHandler(
@@ -1183,28 +1143,25 @@ ViewComponentView::CreateInternalVisualHandler() const noexcept {
 void ViewComponentView::ensureVisual() noexcept {
   if (!m_visual) {
     if (m_createInternalVisualHandler) {
-      m_visual = m_createInternalVisualHandler(*this);
+      m_visual = Experimental::MicrosoftCompositionContextHelper::InnerVisual(m_createInternalVisualHandler(*this));
     } else if (m_builder && m_builder->CreateVisualHandler()) {
-      m_visual =
-          winrt::Microsoft::ReactNative::Composition::Experimental::MicrosoftCompositionContextHelper::CreateVisual(
-              m_builder->CreateVisualHandler()(*this));
+      m_visual = m_builder->CreateVisualHandler()(*this);
     } else {
       m_visual = createVisual();
     }
-    OuterVisual().InsertAt(m_visual, m_backgroundVisual ? 1 : 0);
+    InsertVisualAt(OuterVisual(), m_visual, m_backgroundVisual ? 1 : 0);
   }
 }
 
 winrt::Microsoft::ReactNative::ComponentView ViewComponentView::Create(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept {
   return winrt::make<ViewComponentView>(
-      ViewComponentView::defaultProps(), compContext, tag, reactContext, ComponentViewFeatures::Default);
+      ViewComponentView::defaultProps(), compositor, tag, reactContext, ComponentViewFeatures::Default);
 }
 
-winrt::Microsoft::ReactNative::Composition::Experimental::IVisual
-ViewComponentView::VisualToMountChildrenInto() noexcept {
+comp::Visual ViewComponentView::VisualToMountChildrenInto() noexcept {
   if (m_builder && m_builder->VisualToMountChildrenIntoHandler())
     return m_builder->VisualToMountChildrenIntoHandler()(*this);
   // When overflow:hidden, children are hosted in m_childrenContainer (child of m_visual)
@@ -1245,7 +1202,7 @@ void ViewComponentView::MountChildComponentView(
       }
     }
 
-    VisualToMountChildrenInto().InsertAt(compositionChild->OuterVisual(), visualIndex + visualOffset);
+    InsertVisualAt(VisualToMountChildrenInto(), compositionChild->OuterVisual(), visualIndex + visualOffset);
   } else {
     m_hasNonVisualChildren = true;
   }
@@ -1257,7 +1214,7 @@ void ViewComponentView::UnmountChildComponentView(
   base_type::UnmountChildComponentView(childComponentView, index);
 
   if (auto compositionChild = childComponentView.try_as<ComponentView>()) {
-    VisualToMountChildrenInto().Remove(compositionChild->OuterVisual());
+    VisualToMountChildrenInto().as<comp::ContainerVisual>().Children().Remove(compositionChild->OuterVisual());
   }
 }
 
@@ -1495,7 +1452,7 @@ void ViewComponentView::updateChildrenClippingPath(
     // Create m_childrenContainer on demand (like iOS _containerView pattern)
     // m_childrenContainer is a child of m_visual, placed after border visuals.
     if (!m_childrenContainer) {
-      m_childrenContainer = m_compContext.CreateSpriteVisual();
+      m_childrenContainer = m_compositor.CreateContainerVisual();
 
       // Insert at the end of m_visual's children (after border visuals + existing children)
       // Then move existing children from m_visual into m_childrenContainer
@@ -1503,32 +1460,29 @@ void ViewComponentView::updateChildrenClippingPath(
       indexOffsetForBorder(borderCount);
 
       // Move existing child visuals from m_visual to m_childrenContainer
-      uint32_t childVisualIndex = 0;
       for (auto it = m_children.begin(); it != m_children.end(); ++it) {
         if (auto compositionChild = (*it).try_as<ComponentView>()) {
-          Visual().Remove(compositionChild->OuterVisual());
-          m_childrenContainer.InsertAt(compositionChild->OuterVisual(), childVisualIndex++);
+          Visual().as<comp::ContainerVisual>().Children().Remove(compositionChild->OuterVisual());
+          m_childrenContainer.Children().InsertAtTop(compositionChild->OuterVisual());
         }
       }
 
       // Insert m_childrenContainer after border visuals in m_visual
-      Visual().InsertAt(m_childrenContainer, (m_backgroundVisual ? 1 : 0) + borderCount);
+      InsertVisualAt(Visual(), m_childrenContainer, (m_backgroundVisual ? 1 : 0) + borderCount);
 
       // Use relative sizing so container automatically tracks parent's size
-      m_childrenContainer.RelativeSizeWithOffset({0, 0}, {1, 1});
+      m_childrenContainer.RelativeSizeAdjustment({1, 1});
     }
 
     // Clip children to view bounds using outer border radii (matches iOS default behavior)
     auto borderMetrics = BorderPrimitive::resolveAndAlignBorderMetrics(layoutMetrics, viewProps);
     winrt::com_ptr<ID2D1PathGeometry> pathGeometry = BorderPrimitive::GenerateRoundedRectPathGeometry(
-        m_compContext, borderMetrics.borderRadii, {0, 0, 0, 0}, {0, 0, viewWidth, viewHeight});
+        m_compositor, borderMetrics.borderRadii, {0, 0, 0, 0}, {0, 0, viewWidth, viewHeight});
 
-    m_childrenContainer.as<::Microsoft::ReactNative::Composition::Experimental::IVisualInterop>()->SetClippingPath(
-        pathGeometry.get());
+    SetClippingPath(m_childrenContainer, pathGeometry.get());
   } else if (m_childrenContainer) {
     // overflow changed from hidden to visible. Keep container, just remove clip.
-    m_childrenContainer.as<::Microsoft::ReactNative::Composition::Experimental::IVisualInterop>()->SetClippingPath(
-        nullptr);
+    m_childrenContainer.Clip(nullptr);
   }
 }
 
@@ -1552,7 +1506,7 @@ winrt::Microsoft::ReactNative::ViewProps ViewComponentView::ViewPropsInner() noe
   return winrt::make<winrt::Microsoft::ReactNative::implementation::ViewProps>(m_props);
 }
 
-winrt::Microsoft::ReactNative::Composition::Experimental::IVisual ViewComponentView::Visual() const noexcept {
+comp::Visual ViewComponentView::Visual() const noexcept {
   assert(m_visual);
   return m_visual;
 }
@@ -1573,8 +1527,8 @@ winrt::Windows::Foundation::IInspectable ComponentView::CreateAutomationProvider
   return *m_innerAutomationProvider;
 }
 
-const winrt::com_ptr<winrt::Microsoft::ReactNative::implementation::CompositionDynamicAutomationProvider>
-    &ComponentView::InnerAutomationProvider() const noexcept {
+const winrt::com_ptr<winrt::Microsoft::ReactNative::implementation::CompositionDynamicAutomationProvider> &
+ComponentView::InnerAutomationProvider() const noexcept {
   return m_innerAutomationProvider;
 }
 

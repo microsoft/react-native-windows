@@ -10,7 +10,6 @@
 #include <Composition.ImageResponse.g.cpp>
 #include <Composition.StreamImageResponse.g.cpp>
 #include <Composition.UriBrushFactoryImageResponse.g.cpp>
-#include <AutoDraw.h>
 #include <IBlobPersistor.h>
 #include <Networking/NetworkPropertyIds.h>
 #include <ReactPropertyBag.h>
@@ -20,6 +19,7 @@
 #include <winrt/Microsoft.ReactNative.Composition.h>
 #include <winrt/Windows.Security.Cryptography.h>
 #include <winrt/Windows.Storage.Streams.h>
+#include "NativeDrawing.h"
 
 namespace winrt::Microsoft::ReactNative::Composition::implementation {
 
@@ -74,7 +74,6 @@ struct SvgDataImageHandler
       const winrt::Microsoft::ReactNative::Composition::ImageSource &imageSource) {
     auto path = winrt::to_string(imageSource.Uri().Path());
     auto size = imageSource.Size();
-    auto scale = imageSource.Scale();
 
     size_t start = path.find(',');
     if (start == std::string::npos || start + 1 > path.length())
@@ -91,17 +90,17 @@ struct SvgDataImageHandler
       co_await memoryStream.WriteAsync(buffer);
       memoryStream.Seek(0);
 
-      co_return winrt::Microsoft::ReactNative::Composition::Experimental::UriBrushFactoryImageResponse(
-          [memoryStream, size, scale](
-              const winrt::Microsoft::ReactNative::IReactContext &reactContext,
-              const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compositionContext)
-              -> winrt::Microsoft::ReactNative::Composition::Experimental::IBrush {
-            auto drawingBrush = compositionContext.CreateDrawingSurfaceBrush(
+      co_return winrt::Microsoft::ReactNative::Composition::UriBrushFactoryImageResponse(
+          [memoryStream, size](
+              const winrt::Microsoft::ReactNative::IReactContext &,
+              const comp::Compositor &compositor) -> comp::CompositionBrush {
+            auto drawingBrush = ::Microsoft::ReactNative::Composition::CreateDrawingSurfaceBrush(
+                compositor,
                 size,
                 winrt::Windows::Graphics::DirectX::DirectXPixelFormat::B8G8R8A8UIntNormalized,
                 winrt::Windows::Graphics::DirectX::DirectXAlphaMode::Premultiplied);
             POINT pt;
-            ::Microsoft::ReactNative::Composition::AutoDrawDrawingSurface autoDraw(drawingBrush, 1.0, &pt);
+            ::Microsoft::ReactNative::Composition::NativeSurfaceDraw autoDraw(drawingBrush, 1.0, &pt);
             auto renderTarget = autoDraw.GetRenderTarget();
 
             // Defensive check: ensure device context is valid before D2D operations

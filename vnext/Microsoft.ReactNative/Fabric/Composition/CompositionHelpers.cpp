@@ -7,6 +7,7 @@
 #include "CompositionHelpers.h"
 #include <Utils/ValueUtils.h>
 #include <Windows.Graphics.DirectX.Direct3D11.interop.h>
+#include <Windows.Graphics.Interop.h>
 #include <d2d1_1.h>
 #include <d3d11.h>
 #include <d3d11_4.h>
@@ -17,6 +18,62 @@
 #include <winrt/Windows.UI.Composition.h>
 
 namespace Microsoft::ReactNative {
+
+namespace Composition {
+
+void InsertVisualAt(
+    const winrt::Microsoft::UI::Composition::Visual &parent,
+    const winrt::Microsoft::UI::Composition::Visual &child,
+    uint32_t index) noexcept {
+  auto children = parent.as<winrt::Microsoft::UI::Composition::ContainerVisual>().Children();
+  if (index == 0) {
+    children.InsertAtBottom(child);
+  } else {
+    auto previous = children.First();
+    for (uint32_t i = 1; i < index; ++i) {
+      previous.MoveNext();
+    }
+    children.InsertAbove(child, previous.Current());
+  }
+}
+
+struct GeometrySource : winrt::implements<
+                            GeometrySource,
+                            winrt::Windows::Graphics::IGeometrySource2D,
+                            ABI::Windows::Graphics::IGeometrySource2DInterop> {
+  explicit GeometrySource(ID2D1Geometry *geometry) noexcept {
+    m_geometry.copy_from(geometry);
+  }
+
+  IFACEMETHODIMP GetGeometry(ID2D1Geometry **value) noexcept override {
+    m_geometry.copy_to(value);
+    return S_OK;
+  }
+
+  IFACEMETHODIMP TryGetGeometryUsingFactory(ID2D1Factory *, ID2D1Geometry **) noexcept override {
+    return E_NOTIMPL;
+  }
+
+ private:
+  winrt::com_ptr<ID2D1Geometry> m_geometry;
+};
+
+winrt::Windows::Graphics::IGeometrySource2D CreateGeometrySource(ID2D1Geometry *geometry) noexcept {
+  return winrt::make<GeometrySource>(geometry);
+}
+
+void SetClippingPath(const winrt::Microsoft::UI::Composition::Visual &visual, ID2D1Geometry *path) noexcept {
+  if (!path) {
+    visual.Clip(nullptr);
+    return;
+  }
+  auto compositor = visual.Compositor();
+  auto geometry =
+      compositor.CreatePathGeometry(winrt::Microsoft::UI::Composition::CompositionPath(CreateGeometrySource(path)));
+  visual.Clip(compositor.CreateGeometricClip(geometry));
+}
+
+} // namespace Composition
 
 bool CheckForDeviceRemoved(HRESULT hr) {
   if (SUCCEEDED(hr)) {

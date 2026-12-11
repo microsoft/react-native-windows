@@ -14,19 +14,21 @@
 #include <react/renderer/components/scrollview/ScrollViewShadowNode.h>
 #pragma warning(pop)
 
-#include <windows.ui.composition.interop.h>
 #include <winrt/Windows.UI.ViewManagement.Core.h>
 
-#include <AutoDraw.h>
 #include <Fabric/DWriteHelpers.h>
 #include <unicode.h>
 #include <functional>
+#include "CompositionHelpers.h"
 #include "ContentIslandComponentView.h"
 #include "JSValueReader.h"
+#include "NativeDrawing.h"
 #include "ReactNativeIsland.h"
 #include "RootComponentView.h"
 
 namespace winrt::Microsoft::ReactNative::Composition::implementation {
+
+namespace controls = ::Microsoft::ReactNative::Composition;
 
 constexpr float c_scrollerLineDelta = 16.0f;
 
@@ -42,29 +44,28 @@ enum class ScrollbarHitRegion : int {
 struct ScrollBarComponent {
   ScrollBarComponent(
       const winrt::Microsoft::ReactNative::Composition::ScrollViewComponentView &outer,
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext,
       bool vertical)
-      : m_wkOuter(outer), m_compContext(compContext), m_reactContext(reactContext), m_vertical(vertical) {
-    m_rootVisual = m_compContext.CreateSpriteVisual();
-    m_trackVisual = m_compContext.CreateRoundedRectangleVisual();
-    m_thumbVisual = m_compContext.CreateRoundedRectangleVisual();
-    m_arrowVisualFirst = m_compContext.CreateSpriteVisual();
-    m_arrowVisualLast = m_compContext.CreateSpriteVisual();
+      : m_wkOuter(outer), m_compositor(compositor), m_reactContext(reactContext), m_vertical(vertical) {
+    m_rootVisual = m_compositor.CreateSpriteVisual();
+    m_trackVisual = controls::RoundedRectangleVisual(m_compositor.CreateShapeVisual());
+    m_thumbVisual = controls::RoundedRectangleVisual(m_compositor.CreateShapeVisual());
+    m_arrowVisualFirst = m_compositor.CreateSpriteVisual();
+    m_arrowVisualLast = m_compositor.CreateSpriteVisual();
 
-    m_rootVisual.InsertAt(m_trackVisual, 0);
-    m_rootVisual.InsertAt(m_arrowVisualFirst, 1);
-    m_rootVisual.InsertAt(m_arrowVisualLast, 2);
-    m_rootVisual.InsertAt(m_thumbVisual, 3);
+    m_rootVisual.Children().InsertAtTop(m_trackVisual.visual);
+    m_rootVisual.Children().InsertAtTop(m_arrowVisualFirst);
+    m_rootVisual.Children().InsertAtTop(m_arrowVisualLast);
+    m_rootVisual.Children().InsertAtTop(m_thumbVisual.visual);
 
-    m_trackVisual.AnimationClass(winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::ScrollBar);
-    m_arrowVisualFirst.AnimationClass(
-        winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::ScrollBar);
-    m_arrowVisualLast.AnimationClass(
-        winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::ScrollBar);
-    m_thumbVisual.AnimationClass(
-        vertical ? winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::ScrollBarThumbVertical
-                 : winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::ScrollBarThumbHorizontal);
+    controls::SetControlAnimation(m_trackVisual.visual, controls::ControlAnimation::ScrollBar);
+    controls::SetControlAnimation(m_arrowVisualFirst, controls::ControlAnimation::ScrollBar);
+    controls::SetControlAnimation(m_arrowVisualLast, controls::ControlAnimation::ScrollBar);
+    controls::SetControlAnimation(
+        m_thumbVisual.visual,
+        vertical ? controls::ControlAnimation::ScrollBarThumbVertical
+                 : controls::ControlAnimation::ScrollBarThumbHorizontal);
 
     updateShy(true);
     onScaleChanged();
@@ -77,9 +78,7 @@ struct ScrollBarComponent {
     updateHighlight(ScrollbarHitRegion::Thumb);
 
     if (auto outer = m_wkOuter.get()) {
-      m_trackVisual.Brush(
-          winrt::get_self<winrt::Microsoft::ReactNative::Composition::implementation::Theme>(outer.Theme())
-              ->InternalPlatformBrush(L"ScrollBarTrackFill"));
+      m_trackVisual.Brush(outer.Theme().PlatformBrush(L"ScrollBarTrackFill"));
     }
   }
 
@@ -95,10 +94,12 @@ struct ScrollBarComponent {
   void updateTrack() noexcept {
     if (m_vertical) {
       m_trackVisual.Size({m_arrowSize, std::max(m_size.Height - (m_trackMargin * 2), 0.0f)});
-      m_trackVisual.Offset({-m_arrowSize, m_trackMargin, 0.0f}, {1.0f, 0.0f, 0.0f});
+      m_trackVisual.visual.Offset({-m_arrowSize, m_trackMargin, 0.0f});
+      m_trackVisual.visual.RelativeOffsetAdjustment({1.0f, 0.0f, 0.0f});
     } else {
       m_trackVisual.Size({std::max(m_size.Width - (m_trackMargin * 2), 0.0f), m_arrowSize});
-      m_trackVisual.Offset({m_trackMargin, -m_arrowSize, 0.0f}, {0.0f, 1.0f, 0.0f});
+      m_trackVisual.visual.Offset({m_trackMargin, -m_arrowSize, 0.0f});
+      m_trackVisual.visual.RelativeOffsetAdjustment({0.0f, 1.0f, 0.0f});
     }
   }
 
@@ -143,15 +144,21 @@ struct ScrollBarComponent {
 
   void updateRootAndArrowVisualOffsets() noexcept {
     if (m_vertical) {
-      m_rootVisual.RelativeSizeWithOffset({m_arrowSize, 0.0f}, {0.0f, 1.0f});
-      m_rootVisual.Offset({-(m_arrowSize + m_trackEdgeMargin), 0.0f, 0.0f}, {1.0f, 0.0f, 0.0f});
+      m_rootVisual.Size({m_arrowSize, 0.0f});
+      m_rootVisual.RelativeSizeAdjustment({0.0f, 1.0f});
+      m_rootVisual.Offset({-(m_arrowSize + m_trackEdgeMargin), 0.0f, 0.0f});
+      m_rootVisual.RelativeOffsetAdjustment({1.0f, 0.0f, 0.0f});
       m_arrowVisualFirst.Offset({0.0f, m_arrowMargin, 0.0f});
-      m_arrowVisualLast.Offset({0.0f, -(m_arrowSize + m_arrowMargin), 0.0f}, {0.0f, 1.0f, 0.0f});
+      m_arrowVisualLast.Offset({0.0f, -(m_arrowSize + m_arrowMargin), 0.0f});
+      m_arrowVisualLast.RelativeOffsetAdjustment({0.0f, 1.0f, 0.0f});
     } else {
-      m_rootVisual.RelativeSizeWithOffset({0.0f, m_arrowSize}, {1.0f, 0.0f});
-      m_rootVisual.Offset({0.0f, -(m_arrowSize + m_trackEdgeMargin), 0.0f}, {0.0f, 1.0f, 0.0f});
+      m_rootVisual.Size({0.0f, m_arrowSize});
+      m_rootVisual.RelativeSizeAdjustment({1.0f, 0.0f});
+      m_rootVisual.Offset({0.0f, -(m_arrowSize + m_trackEdgeMargin), 0.0f});
+      m_rootVisual.RelativeOffsetAdjustment({0.0f, 1.0f, 0.0f});
       m_arrowVisualFirst.Offset({m_arrowMargin, 0.0f, 0.0f});
-      m_arrowVisualLast.Offset({-(m_arrowSize + m_arrowMargin), 0.0f, 0.0f}, {1.0f, 0.0f, 0.0f});
+      m_arrowVisualLast.Offset({-(m_arrowSize + m_arrowMargin), 0.0f, 0.0f});
+      m_arrowVisualLast.RelativeOffsetAdjustment({1.0f, 0.0f, 0.0f});
     }
   }
 
@@ -293,20 +300,20 @@ struct ScrollBarComponent {
 
     if (m_vertical) {
       m_thumbVisual.Size({m_thumbWidth, static_cast<float>(m_thumbSize)});
-      m_thumbVisual.Offset(
-          {-m_arrowSize + thumbOffset + shyOffset, m_arrowSize + m_arrowMargin + static_cast<float>(m_thumbPos), 0.0f},
-          {1.0f, 0.0f, 0.0f});
-      m_thumbVisual.Scale({thumbScale, 1.0f, 1.0f});
+      m_thumbVisual.visual.Offset(
+          {-m_arrowSize + thumbOffset + shyOffset, m_arrowSize + m_arrowMargin + static_cast<float>(m_thumbPos), 0.0f});
+      m_thumbVisual.visual.RelativeOffsetAdjustment({1.0f, 0.0f, 0.0f});
+      m_thumbVisual.visual.Scale({thumbScale, 1.0f, 1.0f});
     } else {
       m_thumbVisual.Size({static_cast<float>(m_thumbSize), m_thumbWidth});
-      m_thumbVisual.Offset(
-          {m_arrowSize + m_arrowMargin + static_cast<float>(m_thumbPos), -m_arrowSize + thumbOffset + shyOffset, 0.0f},
-          {0.0f, 1.0f, 0.0f});
-      m_thumbVisual.Scale({1.0f, thumbScale, 1.0f});
+      m_thumbVisual.visual.Offset(
+          {m_arrowSize + m_arrowMargin + static_cast<float>(m_thumbPos), -m_arrowSize + thumbOffset + shyOffset, 0.0f});
+      m_thumbVisual.visual.RelativeOffsetAdjustment({0.0f, 1.0f, 0.0f});
+      m_thumbVisual.visual.Scale({1.0f, thumbScale, 1.0f});
     }
   }
 
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual Visual() const noexcept {
+  comp::Visual Visual() const noexcept {
     return m_rootVisual;
   }
 
@@ -331,10 +338,10 @@ struct ScrollBarComponent {
 
   void stopTrackingThumb() noexcept {
     m_nTrackInputOffset = -1;
-    m_thumbVisual.AnimationClass(
-        m_vertical
-            ? winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::ScrollBarThumbVertical
-            : winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::ScrollBarThumbHorizontal);
+    controls::SetControlAnimation(
+        m_thumbVisual.visual,
+        m_vertical ? controls::ControlAnimation::ScrollBarThumbVertical
+                   : controls::ControlAnimation::ScrollBarThumbHorizontal);
   }
 
   void handleMoveThumb(const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs &args) {
@@ -394,8 +401,7 @@ struct ScrollBarComponent {
           case ScrollbarHitRegion::Thumb: {
             outer.CapturePointer(args.Pointer());
             m_nTrackInputOffset = static_cast<int>((m_vertical ? pos.Y : pos.X) * m_scaleFactor) - m_thumbPos;
-            m_thumbVisual.AnimationClass(
-                winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::None);
+            controls::SetControlAnimation(m_thumbVisual.visual, controls::ControlAnimation::None);
             handleMoveThumb(args);
           }
         }
@@ -435,7 +441,7 @@ struct ScrollBarComponent {
 
     m_shy = shy;
 
-    m_trackVisual.Opacity(m_shy ? 0.0f : 1.0f);
+    m_trackVisual.visual.Opacity(m_shy ? 0.0f : 1.0f);
     m_arrowVisualFirst.Opacity(m_shy ? 0.0f : 1.0f);
     m_arrowVisualLast.Opacity(m_shy ? 0.0f : 1.0f);
 
@@ -458,7 +464,8 @@ struct ScrollBarComponent {
       auto &drawingSurface =
           (region == ScrollbarHitRegion::ArrowFirst) ? m_arrowFirstDrawingSurface : m_arrowLastDrawingSurface;
       if (!drawingSurface) {
-        drawingSurface = m_compContext.CreateDrawingSurfaceBrush(
+        drawingSurface = controls::CreateDrawingSurfaceBrush(
+            m_compositor,
             {m_arrowSize, m_arrowSize},
             winrt::Windows::Graphics::DirectX::DirectXPixelFormat::B8G8R8A8UIntNormalized,
             winrt::Windows::Graphics::DirectX::DirectXAlphaMode::Premultiplied);
@@ -469,32 +476,34 @@ struct ScrollBarComponent {
       }
 
       winrt::com_ptr<IDWriteTextFormat> spTextFormat;
-      winrt::check_hresult(::Microsoft::ReactNative::DWriteFactory()->CreateTextFormat(
-          L"Segoe Fluent Icons",
-          nullptr, // Font collection (nullptr sets it to use the system font collection).
-          DWRITE_FONT_WEIGHT_REGULAR,
-          DWRITE_FONT_STYLE_NORMAL,
-          DWRITE_FONT_STRETCH_NORMAL,
-          8, //  Xaml resource: ScrollBarButtonArrowIconFontSize
-          L"",
-          spTextFormat.put()));
+      winrt::check_hresult(
+          ::Microsoft::ReactNative::DWriteFactory()->CreateTextFormat(
+              L"Segoe Fluent Icons",
+              nullptr, // Font collection (nullptr sets it to use the system font collection).
+              DWRITE_FONT_WEIGHT_REGULAR,
+              DWRITE_FONT_STYLE_NORMAL,
+              DWRITE_FONT_STRETCH_NORMAL,
+              8, //  Xaml resource: ScrollBarButtonArrowIconFontSize
+              L"",
+              spTextFormat.put()));
 
       winrt::check_hresult(spTextFormat->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER));
 
       winrt::com_ptr<IDWriteTextLayout> spTextLayout;
-      winrt::check_hresult(::Microsoft::ReactNative::DWriteFactory()->CreateTextLayout(
-          m_vertical ? ((region == ScrollbarHitRegion::ArrowFirst) ? L"\uEDDB" : L"\uEDDC")
-                     : ((region == ScrollbarHitRegion::ArrowFirst) ? L"\uEDD9" : L"\uEDDA"),
-          1, // The length of the string.
-          spTextFormat.get(), // The text format to apply to the string (contains font information, etc).
-          (m_arrowSize / m_scaleFactor), // The width of the layout box.
-          (m_arrowSize / m_scaleFactor), // The height of the layout box.
-          spTextLayout.put() // The IDWriteTextLayout interface pointer.
-          ));
+      winrt::check_hresult(
+          ::Microsoft::ReactNative::DWriteFactory()->CreateTextLayout(
+              m_vertical ? ((region == ScrollbarHitRegion::ArrowFirst) ? L"\uEDDB" : L"\uEDDC")
+                         : ((region == ScrollbarHitRegion::ArrowFirst) ? L"\uEDD9" : L"\uEDDA"),
+              1, // The length of the string.
+              spTextFormat.get(), // The text format to apply to the string (contains font information, etc).
+              (m_arrowSize / m_scaleFactor), // The width of the layout box.
+              (m_arrowSize / m_scaleFactor), // The height of the layout box.
+              spTextLayout.put() // The IDWriteTextLayout interface pointer.
+              ));
 
       POINT offset;
       {
-        ::Microsoft::ReactNative::Composition::AutoDrawDrawingSurface autoDraw(drawingSurface, m_scaleFactor, &offset);
+        controls::NativeSurfaceDraw autoDraw(drawingSurface, m_scaleFactor, &offset);
         if (auto d2dDeviceContext = autoDraw.GetRenderTarget()) {
           d2dDeviceContext->Clear(D2D1::ColorF(D2D1::ColorF::Black, 0.0f));
           assert(d2dDeviceContext->GetUnitMode() == D2D1_UNIT_MODE_DIPS);
@@ -537,7 +546,7 @@ struct ScrollBarComponent {
       if (drawingSurface) {
         drawingSurface.HorizontalAlignmentRatio(0.0f);
         drawingSurface.VerticalAlignmentRatio(0.0f);
-        drawingSurface.Stretch(winrt::Microsoft::ReactNative::Composition::Experimental::CompositionStretch::None);
+        drawingSurface.Stretch(comp::CompositionStretch::None);
       }
 
       auto &arrowVisual = (region == ScrollbarHitRegion::ArrowFirst) ? m_arrowVisualFirst : m_arrowVisualLast;
@@ -559,13 +568,11 @@ struct ScrollBarComponent {
           if (!std::static_pointer_cast<const facebook::react::ScrollViewProps>(
                    winrt::get_self<ScrollViewComponentView>(outer)->viewProps())
                    ->scrollEnabled) {
-            m_thumbVisual.Brush(
-                winrt::get_self<Theme>(outer.Theme())->InternalPlatformBrush(L"ScrollBarThumbFillDisabled"));
+            m_thumbVisual.Brush(outer.Theme().PlatformBrush(L"ScrollBarThumbFillDisabled"));
           } else if (m_highlightedRegion == region) {
-            m_thumbVisual.Brush(
-                winrt::get_self<Theme>(outer.Theme())->InternalPlatformBrush(L"ScrollBarThumbFillPointerOver"));
+            m_thumbVisual.Brush(outer.Theme().PlatformBrush(L"ScrollBarThumbFillPointerOver"));
           } else {
-            m_thumbVisual.Brush(winrt::get_self<Theme>(outer.Theme())->InternalPlatformBrush(L"ScrollBarThumbFill"));
+            m_thumbVisual.Brush(outer.Theme().PlatformBrush(L"ScrollBarThumbFill"));
           }
         }
       }
@@ -574,7 +581,7 @@ struct ScrollBarComponent {
 
  private:
   winrt::weak_ref<winrt::Microsoft::ReactNative::Composition::ScrollViewComponentView> m_wkOuter;
-  winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext m_compContext;
+  comp::Compositor m_compositor;
   winrt::Microsoft::ReactNative::ReactContext m_reactContext;
   const bool m_vertical;
   bool m_visible{true};
@@ -594,20 +601,20 @@ struct ScrollBarComponent {
   winrt::Windows::Foundation::Numerics::float3 m_offset{0};
   winrt::Windows::Foundation::Size m_contentSize{0, 0};
   winrt::Windows::Foundation::Size m_size{0, 0};
-  winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual m_rootVisual{nullptr};
-  winrt::Microsoft::ReactNative::Composition::Experimental::IRoundedRectangleVisual m_thumbVisual{nullptr};
-  winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual m_arrowVisualFirst{nullptr};
-  winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual m_arrowVisualLast{nullptr};
-  winrt::Microsoft::ReactNative::Composition::Experimental::IDrawingSurfaceBrush m_arrowFirstDrawingSurface{nullptr};
-  winrt::Microsoft::ReactNative::Composition::Experimental::IDrawingSurfaceBrush m_arrowLastDrawingSurface{nullptr};
-  winrt::Microsoft::ReactNative::Composition::Experimental::IRoundedRectangleVisual m_trackVisual{nullptr};
+  comp::SpriteVisual m_rootVisual{nullptr};
+  controls::RoundedRectangleVisual m_thumbVisual;
+  comp::SpriteVisual m_arrowVisualFirst{nullptr};
+  comp::SpriteVisual m_arrowVisualLast{nullptr};
+  comp::CompositionSurfaceBrush m_arrowFirstDrawingSurface{nullptr};
+  comp::CompositionSurfaceBrush m_arrowLastDrawingSurface{nullptr};
+  controls::RoundedRectangleVisual m_trackVisual;
 };
 
 winrt::Microsoft::ReactNative::ComponentView ScrollViewComponentView::Create(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept {
-  return winrt::make<ScrollViewComponentView>(compContext, tag, reactContext);
+  return winrt::make<ScrollViewComponentView>(compositor, tag, reactContext);
 }
 
 facebook::react::SharedViewProps ScrollViewComponentView::defaultProps() noexcept {
@@ -616,103 +623,15 @@ facebook::react::SharedViewProps ScrollViewComponentView::defaultProps() noexcep
 }
 
 ScrollViewComponentView::ScrollViewComponentView(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext)
     : Super(
           ScrollViewComponentView::defaultProps(),
-          compContext,
+          compositor,
           tag,
           reactContext,
-          ComponentViewFeatures::Default & ~ComponentViewFeatures::Background) {
-  // m_element.Content(m_contentPanel);
-
-  /*
-    m_scrollViewerViewChangingRevoker =
-        m_element.ViewChanging(winrt::auto_revoke, [this](const auto &sender, const auto &args) {
-          const auto scrollViewerNotNull = sender.as<xaml::Controls::ScrollViewer>();
-
-          facebook::react::ScrollViewMetrics scrollMetrics;
-          scrollMetrics.containerSize.height = static_cast<facebook::react::Float>(m_element.ActualHeight());
-          scrollMetrics.containerSize.width = static_cast<facebook::react::Float>(m_element.ActualWidth());
-          scrollMetrics.contentOffset.x = static_cast<facebook::react::Float>(args.NextView().HorizontalOffset());
-          scrollMetrics.contentOffset.y = static_cast<facebook::react::Float>(args.NextView().VerticalOffset());
-          scrollMetrics.zoomScale = args.NextView().ZoomFactor();
-          scrollMetrics.contentSize.height = static_cast<facebook::react::Float>(m_contentPanel.ActualHeight());
-          scrollMetrics.contentSize.width = static_cast<facebook::react::Float>(m_contentPanel.ActualWidth());
-
-          // If we are transitioning to inertial scrolling.
-          if (m_isScrolling && !m_isScrollingFromInertia && args.IsInertial()) {
-            m_isScrollingFromInertia = true;
-
-            if (m_eventEmitter) {
-              std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(m_eventEmitter)
-                  ->onScrollEndDrag(scrollMetrics);
-              std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(m_eventEmitter)
-                  ->onMomentumScrollBegin(scrollMetrics);
-            }
-          }
-
-          if (m_eventEmitter) {
-            std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(m_eventEmitter)
-                ->onScroll(scrollMetrics);
-          }
-        });
-
-    m_scrollViewerDirectManipulationStartedRevoker =
-        m_element.DirectManipulationStarted(winrt::auto_revoke, [this](const auto &sender, const auto &) {
-          m_isScrolling = true;
-
-
-          //if (m_dismissKeyboardOnDrag && m_SIPEventHandler) {
-          //  m_SIPEventHandler->TryHide();
-          //}
-
-
-          facebook::react::ScrollViewMetrics scrollMetrics;
-          scrollMetrics.containerSize.height = static_cast<facebook::react::Float>(m_element.ActualHeight());
-          scrollMetrics.containerSize.width = static_cast<facebook::react::Float>(m_element.ActualWidth());
-          scrollMetrics.contentOffset.x = static_cast<facebook::react::Float>(m_element.HorizontalOffset());
-          scrollMetrics.contentOffset.y = static_cast<facebook::react::Float>(m_element.VerticalOffset());
-          scrollMetrics.zoomScale = m_element.ZoomFactor();
-          scrollMetrics.contentSize.height = static_cast<facebook::react::Float>(m_contentPanel.ActualHeight());
-          scrollMetrics.contentSize.width = static_cast<facebook::react::Float>(m_contentPanel.ActualWidth());
-
-          const auto scrollViewer = sender.as<xaml::Controls::ScrollViewer>();
-          if (m_eventEmitter) {
-            std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(m_eventEmitter)
-                ->onScrollBeginDrag(scrollMetrics);
-          }
-        });
-
-    m_scrollViewerDirectManipulationCompletedRevoker =
-        m_element.DirectManipulationCompleted(winrt::auto_revoke, [this](const auto &sender, const auto &args) {
-          const auto scrollViewer = sender.as<xaml::Controls::ScrollViewer>();
-
-          facebook::react::ScrollViewMetrics scrollMetrics;
-          scrollMetrics.containerSize.height = static_cast<facebook::react::Float>(m_element.ActualHeight());
-          scrollMetrics.containerSize.width = static_cast<facebook::react::Float>(m_element.ActualWidth());
-          scrollMetrics.contentOffset.x = static_cast<facebook::react::Float>(m_element.HorizontalOffset());
-          scrollMetrics.contentOffset.y = static_cast<facebook::react::Float>(m_element.VerticalOffset());
-          scrollMetrics.zoomScale = m_element.ZoomFactor();
-          scrollMetrics.contentSize.height = static_cast<facebook::react::Float>(m_contentPanel.ActualHeight());
-          scrollMetrics.contentSize.width = static_cast<facebook::react::Float>(m_contentPanel.ActualWidth());
-
-          if (m_eventEmitter) {
-            if (m_isScrollingFromInertia) {
-              std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(m_eventEmitter)
-                  ->onMomentumScrollEnd(scrollMetrics);
-            } else {
-              std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(m_eventEmitter)
-                  ->onScrollEndDrag(scrollMetrics);
-            }
-          }
-
-          m_isScrolling = false;
-          m_isScrollingFromInertia = false;
-        });
-        */
-}
+          ComponentViewFeatures::Default & ~ComponentViewFeatures::Background) {}
 
 void ScrollViewComponentView::MountChildComponentView(
     const winrt::Microsoft::ReactNative::ComponentView &childComponentView,
@@ -721,7 +640,8 @@ void ScrollViewComponentView::MountChildComponentView(
   ComponentView::MountChildComponentView(childComponentView, index);
 
   ensureVisual();
-  m_scrollVisual.InsertAt(
+  controls::InsertVisualAt(
+      m_scrollVisual->ContentVisual(),
       childComponentView.as<winrt::Microsoft::ReactNative::Composition::implementation::ComponentView>()->OuterVisual(),
       index);
 }
@@ -731,14 +651,14 @@ void ScrollViewComponentView::UnmountChildComponentView(
     uint32_t index) noexcept {
   // Call ComponentView::UnmountChildComponentView instead of base to handle out own Visual hosting
   ComponentView::UnmountChildComponentView(childComponentView, index);
-  m_scrollVisual.Remove(childComponentView.as<ComponentView>()->OuterVisual());
+  m_scrollVisual->ContentVisual().Children().Remove(childComponentView.as<ComponentView>()->OuterVisual());
 }
 
 void ScrollViewComponentView::updateBackgroundColor(const facebook::react::SharedColor &color) noexcept {
   if (color) {
-    m_scrollVisual.Brush(theme()->Brush(*color));
+    m_scrollVisual->Visual().Brush(theme()->Brush(*color));
   } else {
-    m_scrollVisual.Brush(m_compContext.CreateColorBrush({0, 0, 0, 0}));
+    m_scrollVisual->Visual().Brush(m_compositor.CreateColorBrush({0, 0, 0, 0}));
   }
 }
 
@@ -761,13 +681,13 @@ void ScrollViewComponentView::updateProps(
   // Update the color only after updating the m_props in BaseComponentView
   // to avoid scrollbarcomponents reading outdated scrollEnabled value.
   if (!oldProps || oldViewProps.scrollEnabled != newViewProps.scrollEnabled) {
-    m_scrollVisual.ScrollEnabled(newViewProps.scrollEnabled);
+    m_scrollVisual->ScrollEnabled(newViewProps.scrollEnabled);
     m_horizontalScrollbarComponent->UpdateColorForScrollBarRegions();
     m_verticalScrollbarComponent->UpdateColorForScrollBarRegions();
   }
 
   if (!oldProps || oldViewProps.horizontal != newViewProps.horizontal) {
-    m_scrollVisual.Horizontal(newViewProps.horizontal);
+    m_scrollVisual->Horizontal(newViewProps.horizontal);
   }
 
   if (!oldProps || oldViewProps.showsHorizontalScrollIndicator != newViewProps.showsHorizontalScrollIndicator) {
@@ -797,15 +717,15 @@ void ScrollViewComponentView::updateProps(
   }
 
   if (oldViewProps.maximumZoomScale != newViewProps.maximumZoomScale) {
-    m_scrollVisual.SetMaximumZoomScale(newViewProps.maximumZoomScale);
+    m_scrollVisual->SetMaximumZoomScale(newViewProps.maximumZoomScale);
   }
 
   if (oldViewProps.minimumZoomScale != newViewProps.minimumZoomScale) {
-    m_scrollVisual.SetMinimumZoomScale(newViewProps.minimumZoomScale);
+    m_scrollVisual->SetMinimumZoomScale(newViewProps.minimumZoomScale);
   }
 
   if (oldViewProps.zoomScale != newViewProps.zoomScale) {
-    m_scrollVisual.Scale({newViewProps.zoomScale, newViewProps.zoomScale, newViewProps.zoomScale});
+    m_scrollVisual->Visual().Scale({newViewProps.zoomScale, newViewProps.zoomScale, newViewProps.zoomScale});
   }
 
   if (oldViewProps.snapToStart != newViewProps.snapToStart || oldViewProps.snapToEnd != newViewProps.snapToEnd ||
@@ -814,26 +734,26 @@ void ScrollViewComponentView::updateProps(
     for (const auto &offset : newViewProps.snapToOffsets) {
       snapToOffsets.Append(static_cast<float>(offset));
     }
-    m_scrollVisual.SetSnapPoints(newViewProps.snapToStart, newViewProps.snapToEnd, snapToOffsets.GetView());
+    m_scrollVisual->SetSnapPoints(newViewProps.snapToStart, newViewProps.snapToEnd, snapToOffsets.GetView());
   }
 
   if (!oldProps || oldViewProps.pagingEnabled != newViewProps.pagingEnabled) {
-    m_scrollVisual.PagingEnabled(newViewProps.pagingEnabled);
+    m_scrollVisual->PagingEnabled(newViewProps.pagingEnabled);
   }
 
   if (!oldProps || oldViewProps.snapToInterval != newViewProps.snapToInterval) {
-    m_scrollVisual.SnapToInterval(static_cast<float>(newViewProps.snapToInterval));
+    m_scrollVisual->SnapToInterval(static_cast<float>(newViewProps.snapToInterval));
   }
 
   if (!oldProps || oldViewProps.snapToAlignment != newViewProps.snapToAlignment) {
-    using SnapPointsAlignment = winrt::Microsoft::ReactNative::Composition::Experimental::SnapPointsAlignment;
+    using SnapPointsAlignment = controls::SnapAlignment;
     SnapPointsAlignment alignment = SnapPointsAlignment::Near; // default is "start"
     if (newViewProps.snapToAlignment == facebook::react::ScrollViewSnapToAlignment::Center) {
       alignment = SnapPointsAlignment::Center;
     } else if (newViewProps.snapToAlignment == facebook::react::ScrollViewSnapToAlignment::End) {
       alignment = SnapPointsAlignment::Far;
     }
-    m_scrollVisual.SnapToAlignment(alignment);
+    m_scrollVisual->SnapToAlignment(alignment);
   }
 }
 
@@ -850,7 +770,7 @@ void ScrollViewComponentView::updateStateWithContentOffset() noexcept {
     return;
   }
 
-  // Issue #16047: m_scrollVisual.ScrollPosition() returns the InteractionTracker
+  // Issue #16047: m_scrollVisual->ScrollPosition() returns the InteractionTracker
   // position in PHYSICAL pixels (the visual is sized as
   // layoutMetrics.frame.size.* * pointScaleFactor — see updateLayoutMetrics /
   // updateContentVisualSize) but ScrollViewShadowNode state's contentOffset is
@@ -860,7 +780,7 @@ void ScrollViewComponentView::updateStateWithContentOffset() noexcept {
   // touch — Pressability fires LEAVE_PRESS_RECT inside pressIn and suppresses
   // press. The JS-event-emitter paths in this file (see lines using
   // args.Position() / pointScaleFactor) already do this division.
-  auto rawScrollPosition = m_scrollVisual.ScrollPosition();
+  auto rawScrollPosition = m_scrollVisual->ScrollPosition();
   const float pointScaleFactor = m_layoutMetrics.pointScaleFactor > 0.0f ? m_layoutMetrics.pointScaleFactor : 1.0f;
   facebook::react::Point contentOffsetDips{
       rawScrollPosition.x / pointScaleFactor, rawScrollPosition.y / pointScaleFactor};
@@ -884,7 +804,7 @@ void ScrollViewComponentView::updateLayoutMetrics(
     m_verticalScrollbarComponent->updateLayoutMetrics(layoutMetrics);
     m_horizontalScrollbarComponent->updateLayoutMetrics(layoutMetrics);
     base_type::updateLayoutMetrics(layoutMetrics, oldLayoutMetrics);
-    m_scrollVisual.Size(
+    m_scrollVisual->Size(
         {layoutMetrics.frame.size.width * layoutMetrics.pointScaleFactor,
          layoutMetrics.frame.size.height * layoutMetrics.pointScaleFactor});
     updateContentVisualSize();
@@ -897,7 +817,7 @@ void ScrollViewComponentView::updateContentVisualSize() noexcept {
       std::max(m_contentSize.height, m_layoutMetrics.frame.size.height) * m_layoutMetrics.pointScaleFactor};
   m_verticalScrollbarComponent->ContentSize(contentSize);
   m_horizontalScrollbarComponent->ContentSize(contentSize);
-  m_scrollVisual.ContentSize(contentSize);
+  m_scrollVisual->ContentSize(contentSize);
 }
 
 void ScrollViewComponentView::prepareForRecycle() noexcept {}
@@ -908,51 +828,6 @@ void ScrollViewComponentView::updateChildrenClippingPath(
   // No-op: ScrollView mounts children into m_scrollVisual (not Visual()),
   // and scroll visuals inherently clip their content.
 }
-
-/*
-ScrollViewComponentView::ScrollInteractionTrackerOwner::ScrollInteractionTrackerOwner(
-    ScrollViewComponentView *outer)
-    : m_outer(outer) {}
-
-void ScrollViewComponentView::ScrollInteractionTrackerOwner::CustomAnimationStateEntered(
-    winrt::Windows::UI::Composition::Interactions::InteractionTracker sender,
-    winrt::Windows::UI::Composition::Interactions::InteractionTrackerCustomAnimationStateEnteredArgs args) noexcept {}
-void ScrollViewComponentView::ScrollInteractionTrackerOwner::IdleStateEntered(
-    winrt::Windows::UI::Composition::Interactions::InteractionTracker sender,
-    winrt::Windows::UI::Composition::Interactions::InteractionTrackerIdleStateEnteredArgs args) noexcept {}
-void ScrollViewComponentView::ScrollInteractionTrackerOwner::InertiaStateEntered(
-    winrt::Windows::UI::Composition::Interactions::InteractionTracker sender,
-    winrt::Windows::UI::Composition::Interactions::InteractionTrackerInertiaStateEnteredArgs args) noexcept {}
-void ScrollViewComponentView::ScrollInteractionTrackerOwner::InteractingStateEntered(
-    winrt::Windows::UI::Composition::Interactions::InteractionTracker sender,
-    winrt::Windows::UI::Composition::Interactions::InteractionTrackerInteractingStateEnteredArgs args) noexcept {}
-void ScrollViewComponentView::ScrollInteractionTrackerOwner::RequestIgnored(
-    winrt::Windows::UI::Composition::Interactions::InteractionTracker sender,
-    winrt::Windows::UI::Composition::Interactions::InteractionTrackerRequestIgnoredArgs args) noexcept {}
-
-void ScrollViewComponentView::ScrollInteractionTrackerOwner::ValuesChanged(
-    winrt::Windows::UI::Composition::Interactions::InteractionTracker sender,
-    winrt::Windows::UI::Composition::Interactions::InteractionTrackerValuesChangedArgs args) noexcept {
-
-  auto eventEmitter = m_outer->GetEventEmitter();
-  if (eventEmitter) {
-    facebook::react::ScrollViewMetrics scrollMetrics;
-    scrollMetrics.containerSize.height = m_outer->Visual().Size().y / m_outer->m_layoutMetrics.pointScaleFactor;
-    scrollMetrics.containerSize.width = m_outer->Visual().Size().x / m_outer->m_layoutMetrics.pointScaleFactor;
-    scrollMetrics.contentOffset.x = args.Position().x / m_outer->m_layoutMetrics.pointScaleFactor;
-    scrollMetrics.contentOffset.y = args.Position().y / m_outer->m_layoutMetrics.pointScaleFactor;
-    scrollMetrics.zoomScale = m_outer->ContentVisual().Scale().x;
-    scrollMetrics.contentSize.height = m_outer->ContentVisual().Size().y / m_outer->m_layoutMetrics.pointScaleFactor;
-    scrollMetrics.contentSize.width = m_outer->ContentVisual().Size().x / m_outer->m_layoutMetrics.pointScaleFactor;
-    std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(eventEmitter)->onScroll(scrollMetrics);
-  }
-}
-*/
-/*
-void ScrollViewComponentView::OnPointerDown(const winrt::Windows::UI::Input::PointerPoint &pp) noexcept {
-  m_visualInteractionSource.TryRedirectForManipulation(pp);
-}
-*/
 
 void ScrollViewComponentView::onThemeChanged() noexcept {
   updateBackgroundColor(std::static_pointer_cast<const facebook::react::ScrollViewProps>(viewProps())->backgroundColor);
@@ -996,7 +871,7 @@ void ScrollViewComponentView::OnPointerPressed(
   Super::OnPointerPressed(args);
 
   if (!args.Handled()) {
-    m_scrollVisual.OnPointerPressed(args);
+    m_scrollVisual->OnPointerPressed(args);
   }
 }
 
@@ -1058,7 +933,7 @@ bool ScrollViewComponentView::scrollToEnd(bool animate) noexcept {
   }
 
   if ((((m_contentSize.height - m_layoutMetrics.frame.size.height) * m_layoutMetrics.pointScaleFactor) -
-       m_scrollVisual.ScrollPosition().y) < 1.0f) {
+       m_scrollVisual->ScrollPosition().y) < 1.0f) {
     return false;
   }
 
@@ -1066,7 +941,7 @@ bool ScrollViewComponentView::scrollToEnd(bool animate) noexcept {
   auto y = (m_contentSize.height - m_layoutMetrics.frame.size.height) * m_layoutMetrics.pointScaleFactor;
   // Ensure at least one scroll event will fire
   m_allowNextScrollNoMatterWhat = true;
-  m_scrollVisual.TryUpdatePosition({static_cast<float>(x), static_cast<float>(y), 0.0f}, animate);
+  m_scrollVisual->TryUpdatePosition({static_cast<float>(x), static_cast<float>(y), 0.0f}, animate);
   return true;
 }
 
@@ -1075,7 +950,7 @@ bool ScrollViewComponentView::scrollToStart(bool animate) noexcept {
     return false;
   }
 
-  m_scrollVisual.TryUpdatePosition({0.0f, 0.0f, 0.0f}, animate);
+  m_scrollVisual->TryUpdatePosition({0.0f, 0.0f, 0.0f}, animate);
   return true;
 }
 
@@ -1115,12 +990,12 @@ bool ScrollViewComponentView::scrollDown(float delta, bool animate) noexcept {
   }
 
   if (((m_contentSize.height - m_layoutMetrics.frame.size.height) * m_layoutMetrics.pointScaleFactor) -
-          m_scrollVisual.ScrollPosition().y <
+          m_scrollVisual->ScrollPosition().y <
       1.0f) {
     return false;
   }
 
-  m_scrollVisual.ScrollBy({0, delta, 0}, animate);
+  m_scrollVisual->ScrollBy({0, delta, 0}, animate);
   return true;
 }
 
@@ -1129,11 +1004,11 @@ bool ScrollViewComponentView::scrollUp(float delta, bool animate) noexcept {
     return false;
   }
 
-  if (m_scrollVisual.ScrollPosition().y <= 0.0f) {
+  if (m_scrollVisual->ScrollPosition().y <= 0.0f) {
     return false;
   }
 
-  m_scrollVisual.ScrollBy({0, -delta, 0}, animate);
+  m_scrollVisual->ScrollBy({0, -delta, 0}, animate);
   return true;
 }
 
@@ -1142,11 +1017,11 @@ bool ScrollViewComponentView::scrollLeft(float delta, bool animate) noexcept {
     return false;
   }
 
-  if (m_scrollVisual.ScrollPosition().x <= 0.0f) {
+  if (m_scrollVisual->ScrollPosition().x <= 0.0f) {
     return false;
   }
 
-  m_scrollVisual.ScrollBy({-delta, 0, 0}, animate);
+  m_scrollVisual->ScrollBy({-delta, 0, 0}, animate);
   return true;
 }
 
@@ -1156,12 +1031,12 @@ bool ScrollViewComponentView::scrollRight(float delta, bool animate) noexcept {
   }
 
   if (((m_contentSize.width - m_layoutMetrics.frame.size.width) * m_layoutMetrics.pointScaleFactor) -
-          m_scrollVisual.ScrollPosition().x <
+          m_scrollVisual->ScrollPosition().x <
       1.0f) {
     return false;
   }
 
-  m_scrollVisual.ScrollBy({delta, 0, 0}, animate);
+  m_scrollVisual->ScrollBy({delta, 0, 0}, animate);
   return true;
 }
 
@@ -1197,10 +1072,10 @@ void ScrollViewComponentView::scrollTo(winrt::Windows::Foundation::Numerics::flo
   // scrolling is disabled. Programmatic scrolls - the scrollTo command, and
   // scrollToIndex / scrollToOffset which route through it - previously hit a
   // scrollEnabled early-return here and were silently dropped. User-gesture
-  // input is gated separately (m_scrollVisual.ScrollEnabled, set from
+  // input is gated separately (m_scrollVisual->ScrollEnabled, set from
   // scrollEnabled in updateProps), so it is safe to always honor a
   // programmatic scroll here.
-  m_scrollVisual.TryUpdatePosition(offset, animate);
+  m_scrollVisual->TryUpdatePosition(offset, animate);
 }
 
 void ScrollViewComponentView::StartBringIntoView(
@@ -1213,8 +1088,8 @@ void ScrollViewComponentView::StartBringIntoView(
   }
 
   bool needsScroll = false;
-  float scrollToVertical = m_scrollVisual.ScrollPosition().y;
-  float scrollToHorizontal = m_scrollVisual.ScrollPosition().x;
+  float scrollToVertical = m_scrollVisual->ScrollPosition().y;
+  float scrollToHorizontal = m_scrollVisual->ScrollPosition().x;
   float viewerHeight = m_layoutMetrics.frame.size.height * m_layoutMetrics.pointScaleFactor;
   float viewerWidth = m_layoutMetrics.frame.size.width * m_layoutMetrics.pointScaleFactor;
   float targetBottom = options.TargetRect->origin.y + options.TargetRect->size.height;
@@ -1222,8 +1097,8 @@ void ScrollViewComponentView::StartBringIntoView(
 
   if (isnan(options.VerticalAlignmentRatio)) {
     // Scroll Down
-    if (targetBottom > (m_scrollVisual.ScrollPosition().y + viewerHeight) &&
-        options.TargetRect->origin.y > m_scrollVisual.ScrollPosition().y) {
+    if (targetBottom > (m_scrollVisual->ScrollPosition().y + viewerHeight) &&
+        options.TargetRect->origin.y > m_scrollVisual->ScrollPosition().y) {
       needsScroll = true;
       if (options.TargetRect->size.height > viewerHeight) {
         scrollToVertical = options.TargetRect->origin.y + options.VerticalOffset * m_layoutMetrics.pointScaleFactor;
@@ -1232,8 +1107,8 @@ void ScrollViewComponentView::StartBringIntoView(
       }
       // Scroll Up
     } else if (
-        options.TargetRect->origin.y < m_scrollVisual.ScrollPosition().y &&
-        targetBottom < (m_scrollVisual.ScrollPosition().y + viewerHeight)) {
+        options.TargetRect->origin.y < m_scrollVisual->ScrollPosition().y &&
+        targetBottom < (m_scrollVisual->ScrollPosition().y + viewerHeight)) {
       needsScroll = true;
       if (options.TargetRect->size.height > viewerHeight) {
         scrollToVertical = targetBottom - viewerHeight - options.VerticalOffset * m_layoutMetrics.pointScaleFactor;
@@ -1248,8 +1123,8 @@ void ScrollViewComponentView::StartBringIntoView(
 
   if (isnan(options.HorizontalAlignmentRatio)) {
     // Scroll Right
-    if (targetRight > (m_scrollVisual.ScrollPosition().x + viewerWidth) &&
-        options.TargetRect->origin.x > m_scrollVisual.ScrollPosition().x) {
+    if (targetRight > (m_scrollVisual->ScrollPosition().x + viewerWidth) &&
+        options.TargetRect->origin.x > m_scrollVisual->ScrollPosition().x) {
       needsScroll = true;
       if (options.TargetRect->size.width > viewerWidth) {
         scrollToHorizontal = options.TargetRect->origin.x + options.HorizontalOffset * m_layoutMetrics.pointScaleFactor;
@@ -1258,8 +1133,8 @@ void ScrollViewComponentView::StartBringIntoView(
       }
       // Scroll Left
     } else if (
-        options.TargetRect->origin.x < m_scrollVisual.ScrollPosition().x &&
-        targetRight < (m_scrollVisual.ScrollPosition().x + viewerWidth)) {
+        options.TargetRect->origin.x < m_scrollVisual->ScrollPosition().x &&
+        targetRight < (m_scrollVisual->ScrollPosition().x + viewerWidth)) {
       needsScroll = true;
       if (options.TargetRect->size.width > viewerWidth) {
         scrollToHorizontal = targetRight - viewerWidth - options.HorizontalOffset * m_layoutMetrics.pointScaleFactor;
@@ -1273,7 +1148,7 @@ void ScrollViewComponentView::StartBringIntoView(
   }
 
   if (needsScroll && std::static_pointer_cast<const facebook::react::ScrollViewProps>(viewProps())->scrollEnabled) {
-    m_scrollVisual.TryUpdatePosition(
+    m_scrollVisual->TryUpdatePosition(
         {static_cast<float>(scrollToHorizontal), static_cast<float>(scrollToVertical), 0.0f}, options.AnimationDesired);
   }
 
@@ -1281,8 +1156,8 @@ void ScrollViewComponentView::StartBringIntoView(
     options.TargetRect->origin.y += m_layoutMetrics.frame.origin.y * m_layoutMetrics.pointScaleFactor;
     options.TargetRect->origin.x += m_layoutMetrics.frame.origin.x * m_layoutMetrics.pointScaleFactor;
 
-    options.TargetRect->origin.y -= m_scrollVisual.ScrollPosition().y;
-    options.TargetRect->origin.x -= m_scrollVisual.ScrollPosition().x;
+    options.TargetRect->origin.y -= m_scrollVisual->ScrollPosition().y;
+    options.TargetRect->origin.x -= m_scrollVisual->ScrollPosition().x;
 
     facebook::react::Rect viewerRect = {
         {m_layoutMetrics.frame.origin.x * m_layoutMetrics.pointScaleFactor,
@@ -1299,13 +1174,13 @@ void ScrollViewComponentView::StartBringIntoView(
 
 facebook::react::ScrollViewEventEmitter::Metrics ScrollViewComponentView::getScrollMetrics(
     facebook::react::SharedViewEventEmitter const &eventEmitter,
-    winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs const &args) noexcept {
+    winrt::Windows::Foundation::Numerics::float2 position) noexcept {
   facebook::react::ScrollViewEventEmitter::Metrics scrollMetrics{};
   if (eventEmitter) {
     scrollMetrics.containerSize.height = m_layoutMetrics.frame.size.height;
     scrollMetrics.containerSize.width = m_layoutMetrics.frame.size.width;
-    scrollMetrics.contentOffset.x = args.Position().x / m_layoutMetrics.pointScaleFactor;
-    scrollMetrics.contentOffset.y = args.Position().y / m_layoutMetrics.pointScaleFactor;
+    scrollMetrics.contentOffset.x = position.x / m_layoutMetrics.pointScaleFactor;
+    scrollMetrics.contentOffset.y = position.y / m_layoutMetrics.pointScaleFactor;
     scrollMetrics.zoomScale = 1.0;
     scrollMetrics.contentSize.height = std::max(m_contentSize.height, m_layoutMetrics.frame.size.height);
     scrollMetrics.contentSize.width = std::max(m_contentSize.width, m_layoutMetrics.frame.size.width);
@@ -1314,116 +1189,107 @@ facebook::react::ScrollViewEventEmitter::Metrics ScrollViewComponentView::getScr
   return scrollMetrics;
 }
 
-winrt::Microsoft::ReactNative::Composition::Experimental::IVisual ScrollViewComponentView::createVisual() noexcept {
-  auto visual = m_compContext.CreateSpriteVisual();
-  m_scrollVisual = m_compContext.CreateScrollerVisual();
-  m_verticalScrollbarComponent = std::make_shared<ScrollBarComponent>(*this, m_compContext, m_reactContext, true);
-  m_horizontalScrollbarComponent = std::make_shared<ScrollBarComponent>(*this, m_compContext, m_reactContext, false);
-  visual.InsertAt(m_scrollVisual, 0);
-  visual.InsertAt(m_verticalScrollbarComponent->Visual(), 1);
-  visual.InsertAt(m_horizontalScrollbarComponent->Visual(), 2);
-  m_scrollPositionChangedRevoker = m_scrollVisual.ScrollPositionChanged(
-      winrt::auto_revoke,
-      [this](
-          winrt::IInspectable const & /*sender*/,
-          winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs const &args) {
-        auto now = std::chrono::steady_clock::now();
-        auto elapsed = std::chrono::duration_cast<std::chrono::duration<double>>(now - m_lastScrollEventTime).count();
-
-        // Dismiss keyboard if mode is "on-drag"
-        auto keyboardDismissMode =
-            std::static_pointer_cast<const facebook::react::ScrollViewProps>(viewProps())->keyboardDismissMode;
-        if (keyboardDismissMode == facebook::react::ScrollViewKeyboardDismissMode::OnDrag) {
-          auto coreInputView = winrt::Windows::UI::ViewManagement::Core::CoreInputView::GetForCurrentView();
-          if (coreInputView) {
-            coreInputView.TryHide();
-          }
-        }
-
-        if (m_allowNextScrollNoMatterWhat ||
-            (m_scrollEventThrottle < std::max(std::chrono::duration<double>(0.017).count(), elapsed))) {
-          updateStateWithContentOffset();
-          auto eventEmitter = GetEventEmitter();
-          if (eventEmitter) {
-            auto scrollMetrics = getScrollMetrics(eventEmitter, args);
-            std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(eventEmitter)
-                ->onScroll(scrollMetrics);
-            m_lastScrollEventTime = now;
-            m_allowNextScrollNoMatterWhat = false;
-          }
-        }
-
-        // Issue #15557: Notify listeners that scroll position has changed,
-        // so ContentIslandComponentView can update LocalToParentTransformMatrix
-        FireViewChanged();
+comp::Visual ScrollViewComponentView::createVisual() noexcept {
+  auto visual = m_compositor.CreateSpriteVisual();
+  m_scrollVisual =
+      controls::CreateScrollVisual(m_compositor, [weak = get_weak()](controls::ScrollEvent event, auto position) {
+        if (auto self = weak.get())
+          self->OnScroll(event, position);
       });
-
-  m_scrollBeginDragRevoker = m_scrollVisual.ScrollBeginDrag(
-      winrt::auto_revoke,
-      [this](
-          winrt::IInspectable const & /*sender*/,
-          winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs const &args) {
-        // Issue #15557: Notify listeners that scroll position has changed
-        FireViewChanged();
-
-        m_allowNextScrollNoMatterWhat = true; // Ensure next scroll event is recorded, regardless of throttle
-        updateStateWithContentOffset();
-        auto eventEmitter = GetEventEmitter();
-        if (eventEmitter) {
-          auto scrollMetrics = getScrollMetrics(eventEmitter, args);
-          std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(eventEmitter)
-              ->onScrollBeginDrag(scrollMetrics);
-        }
-      });
-
-  m_scrollEndDragRevoker = m_scrollVisual.ScrollEndDrag(
-      winrt::auto_revoke,
-      [this](
-          winrt::IInspectable const & /*sender*/,
-          winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs const &args) {
-        updateStateWithContentOffset();
-        auto eventEmitter = GetEventEmitter();
-        if (eventEmitter) {
-          auto scrollMetrics = getScrollMetrics(eventEmitter, args);
-          std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(eventEmitter)
-              ->onScrollEndDrag(scrollMetrics);
-        }
-      });
-
-  m_scrollMomentumBeginRevoker = m_scrollVisual.ScrollMomentumBegin(
-      winrt::auto_revoke,
-      [this](
-          winrt::IInspectable const & /*sender*/,
-          winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs const &args) {
-        auto eventEmitter = GetEventEmitter();
-        if (eventEmitter) {
-          auto scrollMetrics = getScrollMetrics(eventEmitter, args);
-          std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(eventEmitter)
-              ->onMomentumScrollBegin(scrollMetrics);
-        }
-      });
-
-  m_scrollMomentumEndRevoker = m_scrollVisual.ScrollMomentumEnd(
-      winrt::auto_revoke,
-      [this](
-          winrt::IInspectable const & /*sender*/,
-          winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs const &args) {
-        // Issue #16047: push the FINAL settled scroll position into Fabric's
-        // shadow tree before notifying JS. The per-frame ScrollPositionChanged
-        // updates can drop the last inertia delta, leaving contentOffset stale
-        // and JS UIManager.measure() returning pre-settle-relative bounds.
-        // ScrollEndDrag / ScrollBeginDrag already call this; momentum-end was
-        // the missing completion path.
-        updateStateWithContentOffset();
-        auto eventEmitter = GetEventEmitter();
-        if (eventEmitter) {
-          auto scrollMetrics = getScrollMetrics(eventEmitter, args);
-          std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(eventEmitter)
-              ->onMomentumScrollEnd(scrollMetrics);
-        }
-      });
-
+  m_verticalScrollbarComponent = std::make_shared<ScrollBarComponent>(*this, m_compositor, m_reactContext, true);
+  m_horizontalScrollbarComponent = std::make_shared<ScrollBarComponent>(*this, m_compositor, m_reactContext, false);
+  visual.Children().InsertAtTop(m_scrollVisual->Visual());
+  visual.Children().InsertAtTop(m_verticalScrollbarComponent->Visual());
+  visual.Children().InsertAtTop(m_horizontalScrollbarComponent->Visual());
   return visual;
+}
+
+void ScrollViewComponentView::OnScroll(
+    controls::ScrollEvent event,
+    winrt::Windows::Foundation::Numerics::float2 position) noexcept {
+  switch (event) {
+    case controls::ScrollEvent::PositionChanged: {
+      auto now = std::chrono::steady_clock::now();
+      auto elapsed = std::chrono::duration_cast<std::chrono::duration<double>>(now - m_lastScrollEventTime).count();
+
+      // Dismiss keyboard if mode is "on-drag"
+      auto keyboardDismissMode =
+          std::static_pointer_cast<const facebook::react::ScrollViewProps>(viewProps())->keyboardDismissMode;
+      if (keyboardDismissMode == facebook::react::ScrollViewKeyboardDismissMode::OnDrag) {
+        auto coreInputView = winrt::Windows::UI::ViewManagement::Core::CoreInputView::GetForCurrentView();
+        if (coreInputView) {
+          coreInputView.TryHide();
+        }
+      }
+
+      if (m_allowNextScrollNoMatterWhat ||
+          (m_scrollEventThrottle < std::max(std::chrono::duration<double>(0.017).count(), elapsed))) {
+        updateStateWithContentOffset();
+        auto eventEmitter = GetEventEmitter();
+        if (eventEmitter) {
+          auto scrollMetrics = getScrollMetrics(eventEmitter, position);
+          std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(eventEmitter)
+              ->onScroll(scrollMetrics);
+          m_lastScrollEventTime = now;
+          m_allowNextScrollNoMatterWhat = false;
+        }
+      }
+
+      // Issue #15557: Notify listeners that scroll position has changed,
+      // so ContentIslandComponentView can update LocalToParentTransformMatrix
+      FireViewChanged();
+      break;
+    }
+    case controls::ScrollEvent::BeginDrag: {
+      // Issue #15557: Notify listeners that scroll position has changed
+      FireViewChanged();
+
+      m_allowNextScrollNoMatterWhat = true; // Ensure next scroll event is recorded, regardless of throttle
+      updateStateWithContentOffset();
+      auto eventEmitter = GetEventEmitter();
+      if (eventEmitter) {
+        auto scrollMetrics = getScrollMetrics(eventEmitter, position);
+        std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(eventEmitter)
+            ->onScrollBeginDrag(scrollMetrics);
+      }
+      break;
+    }
+    case controls::ScrollEvent::EndDrag: {
+      updateStateWithContentOffset();
+      auto eventEmitter = GetEventEmitter();
+      if (eventEmitter) {
+        auto scrollMetrics = getScrollMetrics(eventEmitter, position);
+        std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(eventEmitter)
+            ->onScrollEndDrag(scrollMetrics);
+      }
+      break;
+    }
+    case controls::ScrollEvent::MomentumBegin: {
+      auto eventEmitter = GetEventEmitter();
+      if (eventEmitter) {
+        auto scrollMetrics = getScrollMetrics(eventEmitter, position);
+        std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(eventEmitter)
+            ->onMomentumScrollBegin(scrollMetrics);
+      }
+      break;
+    }
+    case controls::ScrollEvent::MomentumEnd: {
+      // Issue #16047: push the FINAL settled scroll position into Fabric's
+      // shadow tree before notifying JS. The per-frame ScrollPositionChanged
+      // updates can drop the last inertia delta, leaving contentOffset stale
+      // and JS UIManager.measure() returning pre-settle-relative bounds.
+      // ScrollEndDrag / ScrollBeginDrag already call this; momentum-end was
+      // the missing completion path.
+      updateStateWithContentOffset();
+      auto eventEmitter = GetEventEmitter();
+      if (eventEmitter) {
+        auto scrollMetrics = getScrollMetrics(eventEmitter, position);
+        std::static_pointer_cast<facebook::react::ScrollViewEventEmitter const>(eventEmitter)
+            ->onMomentumScrollEnd(scrollMetrics);
+      }
+      break;
+    }
+  }
 }
 
 facebook::react::Tag ScrollViewComponentView::hitTest(
@@ -1433,8 +1299,8 @@ facebook::react::Tag ScrollViewComponentView::hitTest(
   facebook::react::Point ptViewport{pt.x - m_layoutMetrics.frame.origin.x, pt.y - m_layoutMetrics.frame.origin.y};
 
   facebook::react::Point ptContent{
-      ptViewport.x + m_scrollVisual.ScrollPosition().x / m_layoutMetrics.pointScaleFactor,
-      ptViewport.y + m_scrollVisual.ScrollPosition().y / m_layoutMetrics.pointScaleFactor};
+      ptViewport.x + m_scrollVisual->ScrollPosition().x / m_layoutMetrics.pointScaleFactor,
+      ptViewport.y + m_scrollVisual->ScrollPosition().y / m_layoutMetrics.pointScaleFactor};
 
   facebook::react::Tag targetTag = -1;
 
@@ -1464,9 +1330,9 @@ facebook::react::Point ScrollViewComponentView::getClientOffset() const noexcept
   }
 
   return {
-      m_layoutMetrics.frame.origin.x * m_layoutMetrics.pointScaleFactor - m_scrollVisual.ScrollPosition().x +
+      m_layoutMetrics.frame.origin.x * m_layoutMetrics.pointScaleFactor - m_scrollVisual->ScrollPosition().x +
           parentOffset.x,
-      m_layoutMetrics.frame.origin.y * m_layoutMetrics.pointScaleFactor - m_scrollVisual.ScrollPosition().y +
+      m_layoutMetrics.frame.origin.y * m_layoutMetrics.pointScaleFactor - m_scrollVisual->ScrollPosition().y +
           parentOffset.y};
 }
 
@@ -1479,17 +1345,16 @@ winrt::com_ptr<ComponentView> ScrollViewComponentView::focusVisualRoot(
   return get_strong();
 }
 
-winrt::Microsoft::ReactNative::Composition::Experimental::IVisual
-ScrollViewComponentView::visualToHostFocus() noexcept {
-  return m_scrollVisual;
+comp::Visual ScrollViewComponentView::visualToHostFocus() noexcept {
+  return m_scrollVisual->ContentVisual();
 }
 
 int ScrollViewComponentView::getScrollPositionX() noexcept {
-  return int((m_scrollVisual.ScrollPosition().x / m_horizontalScrollbarComponent->getScrollRange()) * 100);
+  return int((m_scrollVisual->ScrollPosition().x / m_horizontalScrollbarComponent->getScrollRange()) * 100);
 }
 
 int ScrollViewComponentView::getScrollPositionY() noexcept {
-  return int((m_scrollVisual.ScrollPosition().y / m_verticalScrollbarComponent->getScrollRange()) * 100);
+  return int((m_scrollVisual->ScrollPosition().y / m_verticalScrollbarComponent->getScrollRange()) * 100);
 }
 
 double ScrollViewComponentView::getVerticalSize() noexcept {
@@ -1517,7 +1382,7 @@ void ScrollViewComponentView::updateShowsVerticalScrollIndicator(bool value) noe
 }
 
 void ScrollViewComponentView::updateDecelerationRate(float value) noexcept {
-  m_scrollVisual.SetDecelerationRate({value, value, value});
+  m_scrollVisual->SetDecelerationRate({value, value, value});
 }
 
 // Issue #15557: Notify listeners that scroll position has changed.

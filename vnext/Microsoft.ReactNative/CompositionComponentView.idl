@@ -64,11 +64,9 @@ namespace Microsoft.ReactNative.Composition
 
     [webhosthidden]
     [experimental]
-    DOC_STRING("Custom ViewComponents need to implement this interface to be able to provide a custom"
-    " visual using the composition context that allows custom compositors. This is only required for"
-    " custom components that need to support running in RNW instances with custom compositors. Most"
-  " custom components can just set CreateVisualHandler on ViewComponentView."
-    " This will be removed in a future version")
+    DOC_STRING("Compatibility interface for supplying a wrapped Microsoft.UI.Composition.Visual."
+    " New components should use IReactCompositionViewComponentBuilder.SetCreateVisualHandler instead."
+    " This interface will be removed in a future version.")
     interface IInternalCreateVisual
     {
       CreateInternalVisualDelegate CreateInternalVisualHandler;

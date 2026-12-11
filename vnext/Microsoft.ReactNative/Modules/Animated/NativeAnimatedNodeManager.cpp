@@ -26,7 +26,6 @@
 #include <Windows.Foundation.h>
 #include <queue>
 
-#include <Fabric/Composition/CompositionContextHelper.h>
 #include <Fabric/Composition/CompositionUIService.h>
 
 namespace Microsoft::ReactNative {
@@ -39,14 +38,8 @@ const winrt::Microsoft::ReactNative::ReactContext &NativeAnimatedNodeManager::Re
 }
 
 comp::Compositor NativeAnimatedNodeManager::Compositor() const noexcept {
-  auto compositionContext =
-      winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositionContext(
-          m_context.Properties().Handle());
-  if (compositionContext) {
-    return winrt::Microsoft::ReactNative::Composition::Experimental::CompositionContextHelper::InnerCompositor(
-        compositionContext);
-  }
-  return nullptr;
+  return winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositor(
+      m_context.Properties().Handle());
 }
 
 void NativeAnimatedNodeManager::CreateAnimatedNode(
