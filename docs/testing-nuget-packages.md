@@ -24,8 +24,7 @@ Today we support the following projects as a NuGet package:
    1. yarn
    1. yarn build
    1. pushd vnext
-   1. NuGet restore Microsoft.ReactNative.sln
-   1. msbuild Microsoft.ReactNative.sln /bl /m /p:Configuration=Debug /p:Platform=x64
+   1. msbuild Microsoft.ReactNative.sln /restore /bl /m /p:Configuration=Debug /p:Platform=x64
    1. Repeat the preivous msbuild step for any other slices you might want to include
 1. Publish the NuGet packages
    1. open terminal for your enlistment
