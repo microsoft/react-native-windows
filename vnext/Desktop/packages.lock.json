@@ -55,9 +55,9 @@
       },
       "ReactNative.V8Jsi.Windows": {
         "type": "Direct",
-        "requested": "[0.79.5, )",
-        "resolved": "0.79.5",
-        "contentHash": "vALvfthnspzQRibFCGk+MgaYroVt0VHFAajjFuBIrPrLjjUp/7qynU3sJPjBoYecQVZh9YG3w1PGQUwJlxJD8w=="
+        "requested": "[0.79.59, )",
+        "resolved": "0.79.59",
+        "contentHash": "hizyFFFLbTQlZbkyiC5iy7U1NMtQJ/0XvwPPayv/h7vyQ1yPcgOoF0FvfNGYTWbO2+KK6/CW2XikodPxkMplLA=="
       },
       "Microsoft.Build.Tasks.Git": {
         "type": "Transitive",
