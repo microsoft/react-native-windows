@@ -14,6 +14,12 @@
         "resolved": "2.0.230706.1",
         "contentHash": "l0D7oCw/5X+xIKHqZTi62TtV+1qeSz7KVluNFdrJ9hXsst4ghvqQ/Yhura7JqRdZWBXAuDS0G0KwALptdoxweQ=="
       },
+      "ReactNative.V8Jsi.Windows": {
+        "type": "Direct",
+        "requested": "[0.79.59, )",
+        "resolved": "0.79.59",
+        "contentHash": "hizyFFFLbTQlZbkyiC5iy7U1NMtQJ/0XvwPPayv/h7vyQ1yPcgOoF0FvfNGYTWbO2+KK6/CW2XikodPxkMplLA=="
+      },
       "boost": {
         "type": "Transitive",
         "resolved": "1.84.0",
@@ -153,11 +159,6 @@
           "Microsoft.WindowsAppSDK.InteractiveExperiences": "1.8.251104001"
         }
       },
-      "ReactNative.V8Jsi.Windows": {
-        "type": "Transitive",
-        "resolved": "0.79.5",
-        "contentHash": "vALvfthnspzQRibFCGk+MgaYroVt0VHFAajjFuBIrPrLjjUp/7qynU3sJPjBoYecQVZh9YG3w1PGQUwJlxJD8w=="
-      },
       "common.win32": {
         "type": "Project",
         "dependencies": {
@@ -172,7 +173,7 @@
           "Microsoft.SourceLink.GitHub": "[1.1.1, )",
           "Microsoft.WindowsAppSDK": "[1.8.251106002, )",
           "ReactCommon.win32": "[1.0.0, )",
-          "ReactNative.V8Jsi.Windows": "[0.79.5, )",
+          "ReactNative.V8Jsi.Windows": "[0.79.59, )",
           "boost": "[1.84.0, )"
         }
       },
@@ -182,7 +183,7 @@
           "Microsoft.JavaScript.Hermes": "[0.0.0-2608.12001-35d34796, )",
           "Microsoft.SourceLink.GitHub": "[1.1.1, )",
           "React.Windows.Desktop": "[1.0.0, )",
-          "ReactNative.V8Jsi.Windows": "[0.79.5, )",
+          "ReactNative.V8Jsi.Windows": "[0.79.59, )",
           "boost": "[1.84.0, )"
         }
       },
