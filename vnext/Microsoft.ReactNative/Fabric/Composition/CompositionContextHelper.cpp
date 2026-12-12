@@ -663,7 +663,7 @@ template <typename TTypeRedirects>
 struct Scroller : ScrollVisualT<typename TTypeRedirects::SpriteVisual> {
   struct ScrollInteractionTrackerOwner
       : public winrt::implements<ScrollInteractionTrackerOwner, typename TTypeRedirects::IInteractionTrackerOwner> {
-    ScrollInteractionTrackerOwner(std::weak_ptr<Scroller> outer) : m_outer(outer) {};
+    ScrollInteractionTrackerOwner(std::weak_ptr<Scroller> outer) : m_outer(outer){};
 
     void CustomAnimationStateEntered(
         typename TTypeRedirects::InteractionTracker sender,
@@ -932,9 +932,8 @@ struct Scroller : ScrollVisualT<typename TTypeRedirects::SpriteVisual> {
     auto positionAnimation = compositor.CreateVector3KeyFrameAnimation();
 
     positionAnimation.InsertKeyFrame(1.0f, {x, y, 0.0f});
-    positionAnimation.Duration(
-        std::chrono::milliseconds(
-            std::clamp(distance * s_offsetsChangeMsPerUnit, s_offsetsChangeMinMs, s_offsetsChangeMaxMs)));
+    positionAnimation.Duration(std::chrono::milliseconds(
+        std::clamp(distance * s_offsetsChangeMsPerUnit, s_offsetsChangeMinMs, s_offsetsChangeMaxMs)));
 
     return positionAnimation;
   }
