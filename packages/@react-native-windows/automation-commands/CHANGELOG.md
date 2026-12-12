@@ -1,8 +1,17 @@
 # Change Log - @react-native-windows/automation-commands
 
-<!-- This log was last generated on Thu, 19 Nov 2026 22:06:44 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 12 Dec 2026 02:54:20 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.0.0-canary.1068
+
+Sat, 12 Dec 2026 02:54:20 GMT
+
+### Changes
+
+- Update to TypeScript 6 (30809111+acoates-ms@users.noreply.github.com)
+- Bump @react-native-windows/automation-channel to v0.0.0-canary.1067
 
 ## 0.0.0-canary.1067
 
