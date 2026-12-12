@@ -1,8 +1,18 @@
 # Change Log - react-native-windows
 
-<!-- This log was last generated on Thu, 10 Dec 2026 05:31:16 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 12 Dec 2026 08:45:19 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.81.46
+
+Sat, 12 Dec 2026 08:45:19 GMT
+
+### Patches
+
+- Upgrade to ReactNative.V8Jsi.Windows 0.79.59 (julio.rocha@microsoft.com)
+- Remove C++ PackageReference workarounds in favor of native VS 18.7+ support (EnableNativePackageReferenceSupport) (julio.rocha@microsoft.com)
+- Bump @react-native-windows/cli to v0.81.13
 
 ## 0.81.45
 
