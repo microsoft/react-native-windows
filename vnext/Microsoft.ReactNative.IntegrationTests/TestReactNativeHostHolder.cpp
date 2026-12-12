@@ -6,7 +6,8 @@
 #include "..\codegen\NativeDeviceInfoSpec.g.h"
 #include <NativeModules.h>
 
-#include <winrt/Microsoft.ReactNative.Composition.Experimental.h>
+#include <winrt/Microsoft.ReactNative.Composition.h>
+#include <winrt/Microsoft.UI.Composition.h>
 
 namespace ReactNativeIntegrationTests {
 
@@ -70,15 +71,8 @@ TestReactNativeHostHolder::TestReactNativeHostHolder(
     m_host.InstanceSettings().EnableDeveloperMenu(false);
     m_host.PackageProviders().Append(winrt::make<TestReactPackageProvider>());
 
-    // To properly enable fabric you need to set a compositor.
-    // Since the UTs are ui-less we can force fabric by setting a CompositionContext with a null compositor
-    winrt::Microsoft::ReactNative::ReactPropertyBag(m_host.InstanceSettings().Properties())
-        .Set(
-            winrt::Microsoft::ReactNative::ReactPropertyId<
-                winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext>{
-                L"ReactNative.Composition", L"CompositionContext"},
-            winrt::Microsoft::ReactNative::Composition::Experimental::MicrosoftCompositionContextHelper::CreateContext(
-                nullptr));
+    winrt::Microsoft::ReactNative::Composition::CompositionUIService::SetCompositor(
+        m_host.InstanceSettings(), winrt::Microsoft::UI::Composition::Compositor{});
 
     hostInitializer(m_host);
 

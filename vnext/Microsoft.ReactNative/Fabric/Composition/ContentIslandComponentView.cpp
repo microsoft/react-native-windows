@@ -12,7 +12,6 @@
 #include <winrt/Microsoft.UI.Content.h>
 #include <winrt/Microsoft.UI.Input.h>
 #include <winrt/Windows.UI.Composition.h>
-#include "CompositionContextHelper.h"
 #include "RootComponentView.h"
 #include "ScrollViewComponentView.h"
 
@@ -23,13 +22,13 @@
 namespace winrt::Microsoft::ReactNative::Composition::implementation {
 
 ContentIslandComponentView::ContentIslandComponentView(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext,
     ReactCompositionViewComponentBuilder *builder)
     : base_type(
           ViewComponentView::defaultProps(),
-          compContext,
+          compositor,
           tag,
           reactContext,
           ComponentViewFeatures::Default,
@@ -55,9 +54,7 @@ winrt::Microsoft::UI::Content::ChildSiteLink ContentIslandComponentView::ChildSi
     return nullptr;
   if (!m_childSiteLink) {
     m_childSiteLink = winrt::Microsoft::UI::Content::ChildSiteLink::Create(
-        m_parentContentIsland,
-        winrt::Microsoft::ReactNative::Composition::Experimental::CompositionContextHelper::InnerVisual(Visual())
-            .as<winrt::Microsoft::UI::Composition::ContainerVisual>());
+        m_parentContentIsland, Visual().as<comp::ContainerVisual>());
   }
   return m_childSiteLink;
 }

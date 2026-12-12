@@ -8,11 +8,8 @@
 #include <ComponentView.Experimental.interop.h>
 #include <Fabric/AbiTextInputShadowNode.h>
 #include <ReactContext.h>
-#include <Windows.Graphics.DirectX.Direct3D11.interop.h>
 #include <richedit.h>
 #include <textserv.h>
-#include <windows.ui.composition.interop.h>
-#include <winrt/Windows.UI.Composition.h>
 #include <unordered_map>
 #include "../ComponentView.h"
 #include "../CompositionHelpers.h"
@@ -35,7 +32,7 @@ struct WindowsTextInputComponentView
       ViewComponentView,
       ::Microsoft::ReactNative::Composition::Experimental::ITextInputComponentInterop>;
   [[nodiscard]] static winrt::Microsoft::ReactNative::ComponentView Create(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept;
 
@@ -89,13 +86,13 @@ struct WindowsTextInputComponentView
   bool IsDoubleClick(uint32_t pointerId);
 
   WindowsTextInputComponentView(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext,
       winrt::Microsoft::ReactNative::Composition::ReactCompositionViewComponentBuilder *builder = nullptr);
   ~WindowsTextInputComponentView();
 
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual createVisual() noexcept;
+  comp::Visual createVisual() noexcept;
 
   std::pair<facebook::react::Cursor, HCURSOR> cursor() const noexcept override;
 
@@ -126,6 +123,7 @@ struct WindowsTextInputComponentView
   void ensureDrawingSurface() noexcept;
   void DrawText() noexcept;
   void ShowCaret(bool show) noexcept;
+  void SetCaretVisible(bool visible) noexcept;
   winrt::com_ptr<::IDWriteTextLayout> CreatePlaceholderLayout();
   void UpdateCharFormat() noexcept;
   CHARFORMAT2W GetCharFormat(const facebook::react::TextAttributes &textAttributes) noexcept;
@@ -156,9 +154,9 @@ struct WindowsTextInputComponentView
 
   void ensureTextHost() noexcept;
 
-  winrt::Windows::UI::Composition::CompositionSurfaceBrush m_brush{nullptr};
-  winrt::Microsoft::ReactNative::Composition::Experimental::ICaretVisual m_caretVisual{nullptr};
-  winrt::Microsoft::ReactNative::Composition::Experimental::IDrawingSurfaceBrush m_drawingSurface{nullptr};
+  comp::SpriteVisual m_caretVisual{nullptr};
+  comp::ScalarKeyFrameAnimation m_caretBlink{nullptr};
+  comp::CompositionSurfaceBrush m_drawingSurface{nullptr};
 
   // Used by ITextHost impl
   CHARFORMAT2W m_cf;

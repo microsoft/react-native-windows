@@ -12,13 +12,12 @@
 
 #include <react/renderer/components/image/ImageEventEmitter.h>
 
-#include <AutoDraw.h>
 #include <Fabric/AbiViewProps.h>
+#include <Fabric/Composition/NativeDrawing.h>
 #include <Fabric/FabricUIManagerModule.h>
 #include <Utils/ImageUtils.h>
 #include <shcore.h>
 #include <winrt/Windows.Graphics.Effects.h>
-#include <winrt/Windows.UI.Composition.h>
 #include <winrt/Windows.Web.Http.Headers.h>
 #include <winrt/Windows.Web.Http.h>
 #include "CompositionHelpers.h"
@@ -67,12 +66,12 @@ facebook::react::SharedViewProps ImageComponentView::defaultProps() noexcept {
 }
 
 ImageComponentView::ImageComponentView(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext)
     : Super(
           ImageComponentView::defaultProps(),
-          compContext,
+          compositor,
           tag,
           reactContext,
           ComponentViewFeatures::Default & ~ComponentViewFeatures::Background) {}
@@ -238,8 +237,7 @@ void ImageComponentView::onThemeChanged() noexcept {
   Super::onThemeChanged();
 }
 
-winrt::Microsoft::ReactNative::Composition::Experimental::IVisual ImageComponentView::VisualToApplyBackgroundClipTo()
-    const noexcept {
+comp::Visual ImageComponentView::VisualToApplyBackgroundClipTo() const noexcept {
   return Visual();
 }
 
@@ -247,7 +245,7 @@ void ImageComponentView::ensureDrawingSurface() noexcept {
   assert(m_reactContext.UIDispatcher().HasThreadAccess());
 
   if (!m_imageResponseImage) {
-    Visual().as<Experimental::ISpriteVisual>().Brush(nullptr);
+    Visual().as<comp::SpriteVisual>().Brush(nullptr);
     return;
   }
 
@@ -274,7 +272,8 @@ void ImageComponentView::ensureDrawingSurface() noexcept {
       drawingSurfaceSize = {drawingSurfaceSize.Width + bmpGrowth, drawingSurfaceSize.Height + bmpGrowth};
     }
 
-    m_drawingSurface = m_compContext.CreateDrawingSurfaceBrush(
+    m_drawingSurface = ::Microsoft::ReactNative::Composition::CreateDrawingSurfaceBrush(
+        m_compositor,
         drawingSurfaceSize,
         winrt::Windows::Graphics::DirectX::DirectXPixelFormat::B8G8R8A8UIntNormalized,
         winrt::Windows::Graphics::DirectX::DirectXAlphaMode::Premultiplied);
@@ -283,14 +282,13 @@ void ImageComponentView::ensureDrawingSurface() noexcept {
 
     switch (imgProps.resizeMode) {
       case facebook::react::ImageResizeMode::Stretch:
-        m_drawingSurface.Stretch(winrt::Microsoft::ReactNative::Composition::Experimental::CompositionStretch::Fill);
+        m_drawingSurface.Stretch(comp::CompositionStretch::Fill);
         break;
       case facebook::react::ImageResizeMode::Cover:
-        m_drawingSurface.Stretch(
-            winrt::Microsoft::ReactNative::Composition::Experimental::CompositionStretch::UniformToFill);
+        m_drawingSurface.Stretch(comp::CompositionStretch::UniformToFill);
         break;
       case facebook::react::ImageResizeMode::Contain:
-        m_drawingSurface.Stretch(winrt::Microsoft::ReactNative::Composition::Experimental::CompositionStretch::Uniform);
+        m_drawingSurface.Stretch(comp::CompositionStretch::Uniform);
         break;
       case facebook::react::ImageResizeMode::Repeat:
         // TODO - set AlignmentRatio back to 0.5f when switching between resizeModes once we no longer recreate the
@@ -301,22 +299,21 @@ void ImageComponentView::ensureDrawingSurface() noexcept {
         [[fallthrough]];
       case facebook::react::ImageResizeMode::Center: {
         m_drawingSurface.Stretch(
-            (height < frame.height && width < frame.width)
-                ? winrt::Microsoft::ReactNative::Composition::Experimental::CompositionStretch::None
-                : winrt::Microsoft::ReactNative::Composition::Experimental::CompositionStretch::Uniform);
+            (height < frame.height && width < frame.width) ? comp::CompositionStretch::None
+                                                           : comp::CompositionStretch::Uniform);
         break;
       }
       case facebook::react::ImageResizeMode::None:
-        m_drawingSurface.Stretch(winrt::Microsoft::ReactNative::Composition::Experimental::CompositionStretch::None);
+        m_drawingSurface.Stretch(comp::CompositionStretch::None);
         break;
       default:
         assert(false);
     }
 
-    Visual().as<Experimental::ISpriteVisual>().Brush(m_drawingSurface);
+    Visual().as<comp::SpriteVisual>().Brush(m_drawingSurface);
   } else if (m_imageResponseImage->m_brushFactory) {
-    Visual().as<Experimental::ISpriteVisual>().Brush(
-        m_imageResponseImage->m_brushFactory(m_reactContext.Handle(), m_compContext));
+    Visual().as<comp::SpriteVisual>().Brush(
+        m_imageResponseImage->m_brushFactory(m_reactContext.Handle(), m_compositor));
   } else if (m_requiresImageRedraw) {
     m_requiresImageRedraw = false;
     DrawImage();
@@ -339,7 +336,7 @@ void ImageComponentView::DrawImage() noexcept {
 
   assert(m_reactContext.UIDispatcher().HasThreadAccess());
 
-  ::Microsoft::ReactNative::Composition::AutoDrawDrawingSurface autoDraw(m_drawingSurface, 1.0f, &offset);
+  ::Microsoft::ReactNative::Composition::NativeSurfaceDraw autoDraw(m_drawingSurface, 1.0f, &offset);
   if (auto d2dDeviceContext = autoDraw.GetRenderTarget()) {
     winrt::com_ptr<ID2D1Bitmap1> bitmap;
     winrt::check_hresult(
@@ -427,10 +424,10 @@ std::string ImageComponentView::DefaultControlType() const noexcept {
 }
 
 winrt::Microsoft::ReactNative::ComponentView ImageComponentView::Create(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept {
-  return winrt::make<ImageComponentView>(compContext, tag, reactContext);
+  return winrt::make<ImageComponentView>(compositor, tag, reactContext);
 }
 
 } // namespace winrt::Microsoft::ReactNative::Composition::implementation

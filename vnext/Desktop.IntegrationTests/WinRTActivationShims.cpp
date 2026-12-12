@@ -15,6 +15,7 @@
 
 #include <activation.h>
 #include <windows.h>
+#include <winrt/Microsoft.ReactNative.Composition.h>
 #include <winrt/Microsoft.ReactNative.h>
 #include <winrt/Windows.Foundation.h>
 
@@ -66,3 +67,14 @@ ReactNativeHost::ReactNativeHost()
                           .ActivateInstance<ReactNativeHost>()) {}
 
 } // namespace winrt::Microsoft::ReactNative
+
+namespace winrt::Microsoft::ReactNative::Composition {
+
+void CompositionUIService::SetCompositor(
+    ReactInstanceSettings const &settings,
+    winrt::Microsoft::UI::Composition::Compositor const &compositor) {
+  static auto factory = GetFactory<ICompositionUIServiceStatics>(winrt::name_of<CompositionUIService>());
+  factory.SetCompositor(settings, compositor);
+}
+
+} // namespace winrt::Microsoft::ReactNative::Composition

@@ -7,6 +7,7 @@
 #include <Fabric/ComponentView.h>
 
 #include "CompositionViewComponentView.h"
+#include "SpecializedControlVisuals.h"
 
 #pragma warning(push)
 #pragma warning(disable : 4305)
@@ -14,47 +15,16 @@
 #include <react/renderer/components/scrollview/ScrollViewShadowNode.h>
 #pragma warning(pop)
 #include "Composition.ScrollViewComponentView.g.h"
-#include <winrt/Windows.UI.Composition.interactions.h>
 
 namespace winrt::Microsoft::ReactNative::Composition::implementation {
 
 struct ScrollBarComponent;
 
 struct ScrollViewComponentView : ScrollViewComponentViewT<ScrollViewComponentView, ViewComponentView> {
-  /*
-struct ScrollInteractionTrackerOwner : public winrt::implements<
-                                           ScrollInteractionTrackerOwner,
-                                           winrt::Windows::UI::Composition::Interactions::IInteractionTrackerOwner> {
-  ScrollInteractionTrackerOwner(ScrollViewComponentView *outer);
-
-  void CustomAnimationStateEntered(
-      winrt::Windows::UI::Composition::Interactions::InteractionTracker sender,
-      winrt::Windows::UI::Composition::Interactions::InteractionTrackerCustomAnimationStateEnteredArgs args) noexcept;
-  void IdleStateEntered(
-      winrt::Windows::UI::Composition::Interactions::InteractionTracker sender,
-      winrt::Windows::UI::Composition::Interactions::InteractionTrackerIdleStateEnteredArgs args) noexcept;
-  void InertiaStateEntered(
-      winrt::Windows::UI::Composition::Interactions::InteractionTracker sender,
-      winrt::Windows::UI::Composition::Interactions::InteractionTrackerInertiaStateEnteredArgs args) noexcept;
-  void InteractingStateEntered(
-      winrt::Windows::UI::Composition::Interactions::InteractionTracker sender,
-      winrt::Windows::UI::Composition::Interactions::InteractionTrackerInteractingStateEnteredArgs args) noexcept;
-  void RequestIgnored(
-      winrt::Windows::UI::Composition::Interactions::InteractionTracker sender,
-      winrt::Windows::UI::Composition::Interactions::InteractionTrackerRequestIgnoredArgs args) noexcept;
-  void ValuesChanged(
-      winrt::Windows::UI::Composition::Interactions::InteractionTracker sender,
-      winrt::Windows::UI::Composition::Interactions::InteractionTrackerValuesChangedArgs args) noexcept;
-
- private:
-  ScrollViewComponentView *m_outer;
-};
-
-*/
   using Super = ScrollViewComponentViewT<ScrollViewComponentView, ViewComponentView>;
 
   [[nodiscard]] static winrt::Microsoft::ReactNative::ComponentView Create(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept;
 
@@ -98,7 +68,7 @@ struct ScrollInteractionTrackerOwner : public winrt::implements<
   static facebook::react::SharedViewProps defaultProps() noexcept;
 
   ScrollViewComponentView(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext);
 
@@ -108,9 +78,9 @@ struct ScrollInteractionTrackerOwner : public winrt::implements<
   bool lineDown(bool animate) noexcept;
   bool lineLeft(bool animate) noexcept;
   bool lineRight(bool animate) noexcept;
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual createVisual() noexcept override;
+  comp::Visual createVisual() noexcept override;
 
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual visualToHostFocus() noexcept override;
+  comp::Visual visualToHostFocus() noexcept override;
   winrt::com_ptr<ComponentView> focusVisualRoot(const facebook::react::Rect &focusRect) noexcept override;
 
   int getScrollPositionX() noexcept;
@@ -145,24 +115,17 @@ struct ScrollInteractionTrackerOwner : public winrt::implements<
   void FireViewChanged() noexcept;
   facebook::react::ScrollViewEventEmitter::Metrics getScrollMetrics(
       facebook::react::SharedViewEventEmitter const &eventEmitter,
-      winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs const &args) noexcept;
+      winrt::Windows::Foundation::Numerics::float2 position) noexcept;
   void updateShowsHorizontalScrollIndicator(bool value) noexcept;
   void updateShowsVerticalScrollIndicator(bool value) noexcept;
 
   facebook::react::Size m_contentSize;
-  winrt::Microsoft::ReactNative::Composition::Experimental::IScrollVisual m_scrollVisual{nullptr};
+  std::shared_ptr<::Microsoft::ReactNative::Composition::ScrollVisual> m_scrollVisual;
   std::shared_ptr<ScrollBarComponent> m_horizontalScrollbarComponent{nullptr};
   std::shared_ptr<ScrollBarComponent> m_verticalScrollbarComponent{nullptr};
-  winrt::Microsoft::ReactNative::Composition::Experimental::IScrollVisual::ScrollPositionChanged_revoker
-      m_scrollPositionChangedRevoker{};
-  winrt::Microsoft::ReactNative::Composition::Experimental::IScrollVisual::ScrollBeginDrag_revoker
-      m_scrollBeginDragRevoker{};
-  winrt::Microsoft::ReactNative::Composition::Experimental::IScrollVisual::ScrollEndDrag_revoker
-      m_scrollEndDragRevoker{};
-  winrt::Microsoft::ReactNative::Composition::Experimental::IScrollVisual::ScrollMomentumBegin_revoker
-      m_scrollMomentumBeginRevoker{};
-  winrt::Microsoft::ReactNative::Composition::Experimental::IScrollVisual::ScrollMomentumEnd_revoker
-      m_scrollMomentumEndRevoker{};
+  void OnScroll(
+      ::Microsoft::ReactNative::Composition::ScrollEvent event,
+      winrt::Windows::Foundation::Numerics::float2 position) noexcept;
 
   float m_zoomFactor{1.0f};
   bool m_isScrollingFromInertia = false;

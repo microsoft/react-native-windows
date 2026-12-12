@@ -7,6 +7,7 @@
 #include <Microsoft.ReactNative.Cxx/ReactContext.h>
 
 #include "CompositionViewComponentView.h"
+#include "SpecializedControlVisuals.h"
 
 #include "Composition.ActivityIndicatorComponentView.g.h"
 #include <react/components/rnwcore/ShadowNodes.h>
@@ -18,7 +19,7 @@ struct ActivityIndicatorComponentView
   using Super = ActivityIndicatorComponentViewT<ActivityIndicatorComponentView, ViewComponentView>;
 
   [[nodiscard]] static winrt::Microsoft::ReactNative::ComponentView Create(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept;
 
@@ -41,13 +42,13 @@ struct ActivityIndicatorComponentView
   virtual std::string DefaultControlType() const noexcept;
 
   ActivityIndicatorComponentView(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext);
 
   static facebook::react::SharedViewProps defaultProps() noexcept;
   const facebook::react::ActivityIndicatorViewProps &activityIndicatorViewProps() const noexcept;
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual createVisual() noexcept override;
+  comp::Visual createVisual() noexcept override;
 
  private:
   void updateVisualSize() noexcept;
@@ -55,7 +56,7 @@ struct ActivityIndicatorComponentView
 
   bool m_animationStopped{false};
 
-  winrt::Microsoft::ReactNative::Composition::Experimental::IActivityVisual m_ActivityIndicatorVisual{nullptr};
+  std::shared_ptr<::Microsoft::ReactNative::Composition::ActivityVisual> m_activityVisual;
 };
 
 } // namespace winrt::Microsoft::ReactNative::Composition::implementation

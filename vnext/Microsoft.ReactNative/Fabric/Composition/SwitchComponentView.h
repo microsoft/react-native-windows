@@ -8,6 +8,7 @@
 
 #include "Composition.SwitchComponentView.g.h"
 #include "CompositionViewComponentView.h"
+#include "SpecializedControlVisuals.h"
 
 #include <react/components/rnwcore/ShadowNodes.h>
 
@@ -17,7 +18,7 @@ struct SwitchComponentView : SwitchComponentViewT<SwitchComponentView, ViewCompo
   using Super = SwitchComponentViewT<SwitchComponentView, ViewComponentView>;
 
   [[nodiscard]] static winrt::Microsoft::ReactNative::ComponentView Create(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept;
 
@@ -50,7 +51,7 @@ struct SwitchComponentView : SwitchComponentViewT<SwitchComponentView, ViewCompo
   std::string DefaultControlType() const noexcept override;
 
   SwitchComponentView(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext);
 
@@ -58,7 +59,7 @@ struct SwitchComponentView : SwitchComponentViewT<SwitchComponentView, ViewCompo
   const facebook::react::SwitchProps &switchProps() const noexcept;
   ToggleState getToggleState() noexcept override;
   void Toggle() noexcept override;
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual createVisual() noexcept override;
+  comp::Visual createVisual() noexcept override;
 
  private:
   void ensureVisual() noexcept;
@@ -71,8 +72,8 @@ struct SwitchComponentView : SwitchComponentViewT<SwitchComponentView, ViewCompo
   bool m_supressAnimationForNextFrame{false};
   bool m_visualUpdateRequired{true};
   facebook::react::Size m_contentSize;
-  winrt::Microsoft::ReactNative::Composition::Experimental::IRoundedRectangleVisual m_trackVisual{nullptr};
-  winrt::Microsoft::ReactNative::Composition::Experimental::IRoundedRectangleVisual m_thumbVisual{nullptr};
+  ::Microsoft::ReactNative::Composition::RoundedRectangleVisual m_trackVisual;
+  ::Microsoft::ReactNative::Composition::RoundedRectangleVisual m_thumbVisual;
 };
 
 } // namespace winrt::Microsoft::ReactNative::Composition::implementation

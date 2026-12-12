@@ -47,8 +47,8 @@ bool Is19H1OrHigher() {
 }
 
 bool IsFabricEnabled(winrt::Microsoft::ReactNative::IReactPropertyBag const &properties) {
-  return winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositionContext(
-             properties) != nullptr;
+  return winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositor(properties) !=
+      nullptr;
 }
 
 } // namespace Microsoft::ReactNative
