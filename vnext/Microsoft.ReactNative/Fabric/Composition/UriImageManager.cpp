@@ -93,7 +93,8 @@ struct SvgDataImageHandler
       co_return winrt::Microsoft::ReactNative::Composition::UriBrushFactoryImageResponse(
           [memoryStream, size](
               const winrt::Microsoft::ReactNative::IReactContext &,
-              const comp::Compositor &compositor) -> comp::CompositionBrush {
+              const winrt::Microsoft::UI::Composition::Compositor &compositor)
+              -> winrt::Microsoft::UI::Composition::CompositionBrush {
             auto drawingBrush = ::Microsoft::ReactNative::Composition::CreateDrawingSurfaceBrush(
                 compositor,
                 size,

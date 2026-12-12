@@ -343,7 +343,7 @@ UriBrushFactoryImageResponse::ResolveImage() {
   if (m_factory) {
     imageOrError.image->m_brushFactory = [factory = m_factory](
                                              const winrt::Microsoft::ReactNative::IReactContext &context,
-                                             const comp::Compositor &compositor) {
+                                             const winrt::Microsoft::UI::Composition::Compositor &compositor) {
       auto legacyContext = MicrosoftCompositionContextHelper::CreateContext(compositor);
       return MicrosoftCompositionContextHelper::InnerBrush(factory(context, legacyContext));
     };

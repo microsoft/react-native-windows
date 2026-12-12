@@ -2229,14 +2229,16 @@ using MicrosoftCompContext = CompContext<MicrosoftTypeRedirects>;
 } // namespace Microsoft::ReactNative::Composition::Experimental
 
 namespace Microsoft::ReactNative::Composition {
-void SetControlAnimation(const comp::Visual &visual, ControlAnimation animation) {
+void SetControlAnimation(const winrt::Microsoft::UI::Composition::Visual &visual, ControlAnimation animation) {
   Experimental::SetAnimationClass<Experimental::MicrosoftTypeRedirects>(animation, visual);
 }
-std::shared_ptr<ActivityVisual> CreateActivityVisual(const comp::Compositor &compositor) {
+std::shared_ptr<ActivityVisual> CreateActivityVisual(const winrt::Microsoft::UI::Composition::Compositor &compositor) {
   return std::make_shared<Experimental::ActivityIndicator<Experimental::MicrosoftTypeRedirects>>(
       compositor.CreateSpriteVisual());
 }
-std::shared_ptr<ScrollVisual> CreateScrollVisual(const comp::Compositor &compositor, ScrollCallback callback) {
+std::shared_ptr<ScrollVisual> CreateScrollVisual(
+    const winrt::Microsoft::UI::Composition::Compositor &compositor,
+    ScrollCallback callback) {
   return Experimental::Scroller<Experimental::MicrosoftTypeRedirects>::Create(
       compositor.CreateSpriteVisual(), std::move(callback));
 }
