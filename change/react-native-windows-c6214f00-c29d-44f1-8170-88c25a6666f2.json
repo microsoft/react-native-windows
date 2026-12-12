@@ -1,7 +1,0 @@
-{
-  "type": "prerelease",
-  "comment": "Keep aborts silent when the timeout expires during client replacement",
-  "packageName": "react-native-windows",
-  "email": "julio.rocha@microsoft.com",
-  "dependentChangeType": "patch"
-}

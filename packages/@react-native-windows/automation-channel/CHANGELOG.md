@@ -1,8 +1,20 @@
 # Change Log - @react-native-windows/automation-channel
 
-<!-- This log was last generated on Thu, 19 Nov 2026 22:06:43 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 12 Dec 2026 02:54:20 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.0.0-canary.1067
+
+Sat, 12 Dec 2026 02:54:20 GMT
+
+### Changes
+
+- Integrate React Native November 23, 2026 nightly (0.90.0-nightly-20261123-3f00329b5). (anuagra@microsoft.com)
+- Integrate React Native November 30, 2026 nightly (0.90.0-nightly-20261130-868828f0d). (anuagra@microsoft.com)
+- Update to TypeScript 6 (30809111+acoates-ms@users.noreply.github.com)
+- Update minimatch to ^11.0.9 (vmorozov@microsoft.com)
+- Bump react-native-windows to v0.0.0-canary.1067
 
 ## 0.0.0-canary.1066
 

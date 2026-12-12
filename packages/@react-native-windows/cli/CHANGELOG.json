@@ -2,6 +2,63 @@
   "name": "@react-native-windows/cli",
   "entries": [
     {
+      "date": "Sat, 12 Dec 2026 02:54:20 GMT",
+      "version": "0.0.0-canary.298",
+      "tag": "@react-native-windows/cli_v0.0.0-canary.298",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "@react-native-windows/cli",
+            "commit": "ddc7c72e303288cc79c2d3f08ef4fb0e84ea0c68",
+            "comment": "Integrate React Native November 23, 2026 nightly (0.90.0-nightly-20261123-3f00329b5)."
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "@react-native-windows/cli",
+            "commit": "ddc7c72e303288cc79c2d3f08ef4fb0e84ea0c68",
+            "comment": "Remove C++ PackageReference workarounds in favor of native VS 18.7+ support (EnableNativePackageReferenceSupport)"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "@react-native-windows/cli",
+            "commit": "ddc7c72e303288cc79c2d3f08ef4fb0e84ea0c68",
+            "comment": "Integrate React Native November 30, 2026 nightly (0.90.0-nightly-20261130-868828f0d)."
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "@react-native-windows/cli",
+            "commit": "ddc7c72e303288cc79c2d3f08ef4fb0e84ea0c68",
+            "comment": "Update to TypeScript 6"
+          },
+          {
+            "author": "beachball",
+            "package": "@react-native-windows/cli",
+            "comment": "Bump @react-native-windows/codegen to v0.0.0-canary.136",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@react-native-windows/cli",
+            "comment": "Bump @react-native-windows/find-dotnet-tools to v0.0.0-canary.5",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@react-native-windows/cli",
+            "comment": "Bump @react-native-windows/package-utils to v0.0.0-canary.101",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "@react-native-windows/cli",
+            "comment": "Bump @react-native-windows/telemetry to v0.0.0-canary.137",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
       "date": "Thu, 19 Nov 2026 22:06:43 GMT",
       "version": "0.0.0-canary.297",
       "tag": "@react-native-windows/cli_v0.0.0-canary.297",

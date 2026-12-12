@@ -1,7 +1,0 @@
-{
-  "type": "prerelease",
-  "comment": "Remove C++ PackageReference workarounds in favor of native VS 18.7+ support (EnableNativePackageReferenceSupport)",
-  "packageName": "@react-native-windows/cli",
-  "email": "julio.rocha@microsoft.com",
-  "dependentChangeType": "patch"
-}

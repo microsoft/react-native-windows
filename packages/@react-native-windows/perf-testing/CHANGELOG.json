@@ -2,6 +2,33 @@
   "name": "@react-native-windows/perf-testing",
   "entries": [
     {
+      "date": "Sat, 12 Dec 2026 02:54:20 GMT",
+      "version": "0.0.0-canary.1044",
+      "tag": "@react-native-windows/perf-testing_v0.0.0-canary.1044",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "@react-native-windows/perf-testing",
+            "commit": "ddc7c72e303288cc79c2d3f08ef4fb0e84ea0c68",
+            "comment": "Update to TypeScript 6"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "@react-native-windows/perf-testing",
+            "commit": "ddc7c72e303288cc79c2d3f08ef4fb0e84ea0c68",
+            "comment": "Integrate React Native November 30, 2026 nightly (0.90.0-nightly-20261130-868828f0d)."
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "@react-native-windows/perf-testing",
+            "commit": "ddc7c72e303288cc79c2d3f08ef4fb0e84ea0c68",
+            "comment": "Integrate React Native November 23, 2026 nightly (0.90.0-nightly-20261123-3f00329b5)."
+          }
+        ]
+      }
+    },
+    {
       "date": "Thu, 19 Nov 2026 22:06:43 GMT",
       "version": "0.0.0-canary.1043",
       "tag": "@react-native-windows/perf-testing_v0.0.0-canary.1043",

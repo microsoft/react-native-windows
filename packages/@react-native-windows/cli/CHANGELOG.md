@@ -1,8 +1,23 @@
 # Change Log - @react-native-windows/cli
 
-<!-- This log was last generated on Thu, 19 Nov 2026 22:06:43 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 12 Dec 2026 02:54:20 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.0.0-canary.298
+
+Sat, 12 Dec 2026 02:54:20 GMT
+
+### Changes
+
+- Integrate React Native November 23, 2026 nightly (0.90.0-nightly-20261123-3f00329b5). (anuagra@microsoft.com)
+- Remove C++ PackageReference workarounds in favor of native VS 18.7+ support (EnableNativePackageReferenceSupport) (julio.rocha@microsoft.com)
+- Integrate React Native November 30, 2026 nightly (0.90.0-nightly-20261130-868828f0d). (anuagra@microsoft.com)
+- Update to TypeScript 6 (30809111+acoates-ms@users.noreply.github.com)
+- Bump @react-native-windows/codegen to v0.0.0-canary.136
+- Bump @react-native-windows/find-dotnet-tools to v0.0.0-canary.5
+- Bump @react-native-windows/package-utils to v0.0.0-canary.101
+- Bump @react-native-windows/telemetry to v0.0.0-canary.137
 
 ## 0.0.0-canary.297
 
