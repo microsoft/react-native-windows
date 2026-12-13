@@ -24,7 +24,7 @@ exports[`LegacySelectableTextTest DoubleClickWhenNotSelectable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -55,7 +55,7 @@ exports[`LegacySelectableTextTest DoubleClickWhenSelectable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -86,7 +86,7 @@ exports[`LegacySelectableTextTest PressableWhenNotSelectable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -117,7 +117,7 @@ exports[`LegacySelectableTextTest PressableWhenSelectable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },

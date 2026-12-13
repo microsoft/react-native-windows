@@ -74,7 +74,7 @@ exports[`View Tests View box sizing 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -179,7 +179,7 @@ exports[`View Tests View box sizing 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -360,7 +360,7 @@ exports[`View Tests Views can have a nativeid 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -506,7 +506,7 @@ exports[`View Tests Views can have a z-index 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -529,7 +529,7 @@ exports[`View Tests Views can have a z-index 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -567,7 +567,7 @@ exports[`View Tests Views can have a z-index 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -609,7 +609,7 @@ exports[`View Tests Views can have a z-index 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -651,7 +651,7 @@ exports[`View Tests Views can have a z-index 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -724,7 +724,7 @@ exports[`View Tests Views can have aria-labels 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -857,7 +857,7 @@ exports[`View Tests Views can have backface visibility 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -899,7 +899,7 @@ exports[`View Tests Views can have backface visibility 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -937,7 +937,7 @@ exports[`View Tests Views can have backface visibility 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -960,7 +960,7 @@ exports[`View Tests Views can have backface visibility 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1002,7 +1002,7 @@ exports[`View Tests Views can have backface visibility 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1044,7 +1044,7 @@ exports[`View Tests Views can have backface visibility 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1113,7 +1113,7 @@ exports[`View Tests Views can have background color 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1245,7 +1245,7 @@ exports[`View Tests Views can have border styles 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1318,7 +1318,7 @@ exports[`View Tests Views can have border styles 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1418,7 +1418,7 @@ exports[`View Tests Views can have borders 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1531,7 +1531,7 @@ exports[`View Tests Views can have customized accessibility 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1550,7 +1550,7 @@ exports[`View Tests Views can have customized accessibility 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1579,7 +1579,7 @@ exports[`View Tests Views can have customized accessibility 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -1612,7 +1612,7 @@ exports[`View Tests Views can have customized accessibility 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -1801,7 +1801,7 @@ exports[`View Tests Views can have customized opacity 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -1835,7 +1835,7 @@ exports[`View Tests Views can have customized opacity 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -1869,7 +1869,7 @@ exports[`View Tests Views can have customized opacity 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -1903,7 +1903,7 @@ exports[`View Tests Views can have customized opacity 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -1937,7 +1937,7 @@ exports[`View Tests Views can have customized opacity 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -1971,7 +1971,7 @@ exports[`View Tests Views can have customized opacity 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -1994,7 +1994,7 @@ exports[`View Tests Views can have customized opacity 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -2202,7 +2202,7 @@ exports[`View Tests Views can have customized pasdding and margins 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -2284,7 +2284,7 @@ exports[`View Tests Views can have customized pasdding and margins 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -2366,7 +2366,7 @@ exports[`View Tests Views can have customized pasdding and margins 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -2385,7 +2385,7 @@ exports[`View Tests Views can have customized pasdding and margins 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -2444,7 +2444,7 @@ exports[`View Tests Views can have display: none 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -3066,7 +3066,7 @@ exports[`View Tests Views can have insets 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -3162,7 +3162,7 @@ exports[`View Tests Views can have insets 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -3258,7 +3258,7 @@ exports[`View Tests Views can have insets 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -3354,7 +3354,7 @@ exports[`View Tests Views can have insets 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -3450,7 +3450,7 @@ exports[`View Tests Views can have insets 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -3546,7 +3546,7 @@ exports[`View Tests Views can have insets 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -3642,7 +3642,7 @@ exports[`View Tests Views can have insets 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -3848,7 +3848,7 @@ exports[`View Tests Views can have logical border colors 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -3975,7 +3975,7 @@ exports[`View Tests Views can have logical border colors 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -3994,7 +3994,7 @@ exports[`View Tests Views can have logical border colors 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -4099,7 +4099,7 @@ exports[`View Tests Views can have offscreen alpha compositing 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -4164,7 +4164,7 @@ exports[`View Tests Views can have offscreen alpha compositing 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -4183,7 +4183,7 @@ exports[`View Tests Views can have offscreen alpha compositing 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -5612,7 +5612,7 @@ exports[`View Tests Views can have outlines 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -5701,7 +5701,7 @@ exports[`View Tests Views can have outlines 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -5790,7 +5790,7 @@ exports[`View Tests Views can have outlines 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -5911,7 +5911,7 @@ exports[`View Tests Views can have outlines 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -6000,7 +6000,7 @@ exports[`View Tests Views can have outlines 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -6089,7 +6089,7 @@ exports[`View Tests Views can have outlines 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -6243,7 +6243,7 @@ exports[`View Tests Views can have overflow 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -6316,7 +6316,7 @@ exports[`View Tests Views can have overflow 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "0, 0, 0",
@@ -6331,7 +6331,7 @@ exports[`View Tests Views can have overflow 1`] = `
                           {
                             "Offset": "0, 0, 0",
                             "Size": "0, 0",
-                            "Visual Type": "SpriteVisual",
+                            "Visual Type": "Container Visual",
                           },
                         ],
                       },
@@ -6410,7 +6410,7 @@ exports[`View Tests Views can have overflow 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -7284,7 +7284,7 @@ exports[`View Tests Views can have tooltips 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -7313,7 +7313,7 @@ exports[`View Tests Views can have tooltips 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -7346,7 +7346,7 @@ exports[`View Tests Views can have tooltips 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
