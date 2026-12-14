@@ -150,7 +150,7 @@ exports[`Button Tests Buttons can be disabled 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -310,7 +310,7 @@ exports[`Button Tests Buttons can have accessibility labels 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -453,7 +453,7 @@ exports[`Button Tests Buttons can have accessibility props 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -614,7 +614,7 @@ exports[`Button Tests Buttons can have accessibility states 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -774,7 +774,7 @@ exports[`Button Tests Buttons can have custom colors 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -901,7 +901,7 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 1`]
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1043,7 +1043,7 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 2`]
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1170,7 +1170,7 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 3`]
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1389,7 +1389,7 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -1518,7 +1518,7 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -1774,7 +1774,7 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -1903,7 +1903,7 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -2032,7 +2032,7 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -2178,7 +2178,7 @@ exports[`Button Tests Buttons have default styling 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },

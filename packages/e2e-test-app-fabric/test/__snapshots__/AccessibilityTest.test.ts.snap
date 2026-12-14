@@ -181,7 +181,7 @@ exports[`Accessibility Tests Components can store range data by setting the min,
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -250,7 +250,7 @@ exports[`Accessibility Tests Components can store value data by setting the text
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -320,7 +320,7 @@ exports[`Accessibility Tests Elements can set accessibilityState:selected to fal
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -391,7 +391,7 @@ exports[`Accessibility Tests Elements can set accessibilityState:selected to tru
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -609,7 +609,7 @@ exports[`Accessibility Tests Selectable items must have a Selection Container. E
                                               {
                                                 "Offset": "0, 0, 0",
                                                 "Size": "0, 0",
-                                                "Visual Type": "SpriteVisual",
+                                                "Visual Type": "Container Visual",
                                               },
                                             ],
                                           },
@@ -652,7 +652,7 @@ exports[`Accessibility Tests Selectable items must have a Selection Container. E
                                               {
                                                 "Offset": "0, 0, 0",
                                                 "Size": "0, 0",
-                                                "Visual Type": "SpriteVisual",
+                                                "Visual Type": "Container Visual",
                                               },
                                             ],
                                           },
@@ -695,7 +695,7 @@ exports[`Accessibility Tests Selectable items must have a Selection Container. E
                                               {
                                                 "Offset": "0, 0, 0",
                                                 "Size": "0, 0",
-                                                "Visual Type": "SpriteVisual",
+                                                "Visual Type": "Container Visual",
                                               },
                                             ],
                                           },
@@ -722,7 +722,7 @@ exports[`Accessibility Tests Selectable items must have a Selection Container. E
                     "Offset": "-12, 3, 0",
                     "Opacity": 0,
                     "Size": "12, 144",
-                    "Visual Type": "Visual",
+                    "Visual Type": "Container Visual",
                   },
                   {
                     "Offset": "0, 4, 0",
@@ -739,7 +739,7 @@ exports[`Accessibility Tests Selectable items must have a Selection Container. E
                   {
                     "Offset": "-5, 16, 0",
                     "Size": "6, 118",
-                    "Visual Type": "Visual",
+                    "Visual Type": "Container Visual",
                   },
                 ],
               },
@@ -752,7 +752,7 @@ exports[`Accessibility Tests Selectable items must have a Selection Container. E
                     "Offset": "3, -12, 0",
                     "Opacity": 0,
                     "Size": "512, 12",
-                    "Visual Type": "Visual",
+                    "Visual Type": "Container Visual",
                   },
                   {
                     "Offset": "4, 0, 0",
@@ -769,7 +769,7 @@ exports[`Accessibility Tests Selectable items must have a Selection Container. E
                   {
                     "Offset": "16, -5, 0",
                     "Size": "486, 6",
-                    "Visual Type": "Visual",
+                    "Visual Type": "Container Visual",
                   },
                 ],
               },

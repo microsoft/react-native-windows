@@ -129,7 +129,7 @@ exports[`Pressable Tests Pressables can be defined as a set using accessibilityP
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -162,7 +162,7 @@ exports[`Pressable Tests Pressables can be defined as a set using accessibilityP
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -195,7 +195,7 @@ exports[`Pressable Tests Pressables can be defined as a set using accessibilityP
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -258,7 +258,7 @@ exports[`Pressable Tests Pressables can be disabled, disabled = {false} 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -321,7 +321,7 @@ exports[`Pressable Tests Pressables can be disabled, disabled = {true} 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -389,7 +389,7 @@ exports[`Pressable Tests Pressables can change style when pressed 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -424,7 +424,7 @@ exports[`Pressable Tests Pressables can change text on press/rest, state rest 1`
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -455,7 +455,7 @@ exports[`Pressable Tests Pressables can change text on press/rest, state rest 2`
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -519,7 +519,7 @@ exports[`Pressable Tests Pressables can have advanced borders 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -578,7 +578,7 @@ exports[`Pressable Tests Pressables can have delayed event handlers 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -696,7 +696,7 @@ exports[`Pressable Tests Pressables can have delayed event handlers 2`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -715,7 +715,7 @@ exports[`Pressable Tests Pressables can have delayed event handlers 2`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -777,7 +777,7 @@ exports[`Pressable Tests Pressables can have event handlers, hover 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -884,7 +884,7 @@ exports[`Pressable Tests Pressables can have event handlers, hover 2`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -946,7 +946,7 @@ exports[`Pressable Tests Pressables can have event handlers, hover and click 1`]
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1097,7 +1097,7 @@ exports[`Pressable Tests Pressables can have event handlers, hover and click 2`]
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1116,7 +1116,7 @@ exports[`Pressable Tests Pressables can have event handlers, hover and click 2`]
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1135,7 +1135,7 @@ exports[`Pressable Tests Pressables can have event handlers, hover and click 2`]
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1154,7 +1154,7 @@ exports[`Pressable Tests Pressables can have event handlers, hover and click 2`]
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1173,7 +1173,7 @@ exports[`Pressable Tests Pressables can have event handlers, hover and click 2`]
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1241,7 +1241,7 @@ exports[`Pressable Tests Pressables can have hit slop functionality 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1802,7 +1802,7 @@ exports[`Pressable Tests Pressables can have their accessibility and keyboard fo
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -1835,7 +1835,7 @@ exports[`Pressable Tests Pressables can have their accessibility and keyboard fo
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -1868,7 +1868,7 @@ exports[`Pressable Tests Pressables can have their accessibility and keyboard fo
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -1901,7 +1901,7 @@ exports[`Pressable Tests Pressables can have their accessibility and keyboard fo
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -1964,7 +1964,7 @@ exports[`Pressable Tests Pressables can have tooltips 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -2133,7 +2133,7 @@ exports[`Pressable Tests Pressables can hide their backface 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -2171,7 +2171,7 @@ exports[`Pressable Tests Pressables can hide their backface 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -2213,7 +2213,7 @@ exports[`Pressable Tests Pressables can hide their backface 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -2236,7 +2236,7 @@ exports[`Pressable Tests Pressables can hide their backface 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -2274,7 +2274,7 @@ exports[`Pressable Tests Pressables can hide their backface 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -2316,7 +2316,7 @@ exports[`Pressable Tests Pressables can hide their backface 1`] = `
                       {
                         "Offset": "0, 0, 0",
                         "Size": "0, 0",
-                        "Visual Type": "SpriteVisual",
+                        "Visual Type": "Container Visual",
                       },
                     ],
                   },
@@ -2355,7 +2355,7 @@ exports[`Pressable Tests Text can have pressable behavior 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -2386,7 +2386,7 @@ exports[`Pressable Tests Text can have pressable behavior 2`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },

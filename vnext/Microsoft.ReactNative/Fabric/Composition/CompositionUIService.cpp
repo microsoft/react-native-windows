@@ -4,40 +4,39 @@
 #include "pch.h"
 #include "CompositionUIService.h"
 #include "Composition.CompositionUIService.g.cpp"
-#include <CompositionSwitcher.Experimental.interop.h>
 #include <Fabric/FabricUIManagerModule.h>
-#include <QuirkSettings.h>
-#include "CompositionContextHelper.h"
+#include "NativeDrawing.h"
 
 #include <ReactPropertyBag.h>
 
 namespace winrt::Microsoft::ReactNative::Composition::implementation {
 
-static const ReactPropertyId<Experimental::ICompositionContext> &CompositionContextPropertyId() noexcept {
-  static const ReactPropertyId<Experimental::ICompositionContext> prop{
-      L"ReactNative.Composition", L"CompositionContext"};
+namespace {
+using DrawingResources = std::shared_ptr<::Microsoft::ReactNative::Composition::NativeDrawingResources>;
+
+const ReactPropertyId<ReactNonAbiValue<DrawingResources>> &DrawingResourcesPropertyId() noexcept {
+  static const ReactPropertyId<ReactNonAbiValue<DrawingResources>> prop{
+      L"ReactNative.Composition", L"DrawingResources"};
   return prop;
 }
+} // namespace
 
 void CompositionUIService::SetCompositor(
     const winrt::Microsoft::ReactNative::ReactInstanceSettings &settings,
     const winrt::Microsoft::UI::Composition::Compositor &compositor) noexcept {
   ReactPropertyBag properties(settings.Properties());
-  properties.Set(
-      CompositionContextPropertyId(),
-      winrt::Microsoft::ReactNative::Composition::Experimental::MicrosoftCompositionContextHelper::CreateContext(
-          compositor));
+  if (compositor) {
+    properties.Set(
+        DrawingResourcesPropertyId(), ::Microsoft::ReactNative::Composition::GetDrawingResources(compositor));
+  } else {
+    properties.Remove(DrawingResourcesPropertyId());
+  }
 }
 
 winrt::Microsoft::UI::Composition::Compositor CompositionUIService::GetCompositor(
     const IReactPropertyBag &properties) noexcept {
-  return winrt::Microsoft::ReactNative::Composition::Experimental::MicrosoftCompositionContextHelper::InnerCompositor(
-      GetCompositionContext(properties));
-}
-
-Experimental::ICompositionContext CompositionUIService::GetCompositionContext(
-    const IReactPropertyBag &properties) noexcept {
-  return ReactPropertyBag(properties).Get(CompositionContextPropertyId());
+  auto resources = ReactPropertyBag(properties).Get(DrawingResourcesPropertyId());
+  return resources ? resources.Value()->Compositor() : nullptr;
 }
 
 winrt::Microsoft::ReactNative::ComponentView CompositionUIService::ComponentFromReactTag(
@@ -53,15 +52,14 @@ winrt::Microsoft::ReactNative::ComponentView CompositionUIService::ComponentFrom
 
 winrt::Microsoft::UI::Composition::CompositionGraphicsDevice CompositionUIService::GetCompositionGraphicsDevice(
     const IReactPropertyBag &properties) noexcept {
-  auto context = GetCompositionContext(properties);
-  auto compositor = context.try_as<::Microsoft::ReactNative::Composition::IMicrosoftCompositionCompositor>();
-  return compositor ? compositor->CompositionGraphicsDevice() : nullptr;
+  auto resources = ReactPropertyBag(properties).Get(DrawingResourcesPropertyId());
+  return resources ? resources.Value()->GraphicsDevice() : nullptr;
 }
 
 winrt::Windows::Foundation::IInspectable CompositionUIService::GetGraphicsInterop(
     winrt::Microsoft::ReactNative::IReactPropertyBag const &properties) noexcept {
-  return winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositionContext(
-      properties);
+  auto resources = ReactPropertyBag(properties).Get(DrawingResourcesPropertyId());
+  return resources ? resources.Value()->GraphicsInterop() : nullptr;
 }
 
 } // namespace winrt::Microsoft::ReactNative::Composition::implementation

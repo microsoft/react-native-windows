@@ -6,11 +6,20 @@
 
 #include <CompositionSwitcher.Experimental.interop.h>
 #include <guid/msoGuid.h>
+#include <winrt/Microsoft.UI.Composition.h>
+#include <winrt/Windows.Graphics.h>
 #include <winrt/Windows.UI.Composition.h>
 
 namespace Microsoft::ReactNative {
 
 namespace Composition {
+
+void InsertVisualAt(
+    const winrt::Microsoft::UI::Composition::Visual &parent,
+    const winrt::Microsoft::UI::Composition::Visual &child,
+    uint32_t index) noexcept;
+winrt::Windows::Graphics::IGeometrySource2D CreateGeometrySource(ID2D1Geometry *geometry) noexcept;
+void SetClippingPath(const winrt::Microsoft::UI::Composition::Visual &visual, ID2D1Geometry *path) noexcept;
 
 // Windows composition specific interface to extract the inner compositor object
 MSO_STRUCT_GUID(IWindowsCompositionCompositor, "4FA84446-B662-440F-AE53-43A223D2068E")

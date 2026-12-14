@@ -757,7 +757,8 @@ winrt::Windows::Data::Json::JsonObject PrintVisualTree(winrt::Microsoft::UI::Com
       }
     }
   } else {
-    result.Insert(L"Visual Type", winrt::Windows::Data::Json::JsonValue::CreateStringValue(L"Visual"));
+    auto containerVisual = node.try_as<winrt::Microsoft::UI::Composition::ContainerVisual>();
+    result.Insert(L"Visual Type", winrt::Windows::Data::Json::JsonValue::CreateStringValue(L"Container Visual"));
   }
   return result;
 }

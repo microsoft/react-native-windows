@@ -18,13 +18,13 @@
 namespace winrt::Microsoft::ReactNative::Composition::implementation {
 
 RootComponentView::RootComponentView(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext,
     ReactCompositionViewComponentBuilder *builder)
     : base_type(
           {}, // default viewProps
-          compContext,
+          compositor,
           tag,
           reactContext,
           ComponentViewFeatures::Default &
@@ -33,12 +33,12 @@ RootComponentView::RootComponentView(
           builder) {}
 
 RootComponentView::RootComponentView(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     const winrt::Microsoft::ReactNative::Composition::PortalComponentView &portal,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext)
     : base_type(
           {}, // default viewProps
-          compContext,
+          compositor,
           -1,
           reactContext,
           ComponentViewFeatures::Default &
@@ -53,10 +53,10 @@ RootComponentView::~RootComponentView() {
 }
 
 winrt::Microsoft::ReactNative::ComponentView RootComponentView::Create(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept {
-  return winrt::make<RootComponentView>(compContext, tag, reactContext, nullptr);
+  return winrt::make<RootComponentView>(compositor, tag, reactContext, nullptr);
 }
 
 RootComponentView *RootComponentView::rootComponentView() const noexcept {

@@ -10,16 +10,12 @@
 
 #include "Composition.PortalComponentView.g.h"
 
-namespace Microsoft::ReactNative {
-struct CompContext;
-} // namespace Microsoft::ReactNative
-
 namespace winrt::Microsoft::ReactNative::Composition::implementation {
 
 struct PortalComponentView
     : public PortalComponentViewT<PortalComponentView, winrt::Microsoft::ReactNative::implementation::ComponentView> {
   PortalComponentView(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext,
       winrt::Microsoft::ReactNative::Composition::ReactCompositionViewComponentBuilder *builder);

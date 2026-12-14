@@ -16,18 +16,7 @@
     <Node Id="AppState" Label="AppState" Category="ReactModule" />
     <Node Id="TestModule" Label="TestModule" Category="ReactModule" />
 
-    <!-- Composition test types -->
-    <Node Id="TestCompositionContext" Label="TestCompositionContext" Category="Composition" />
-    <Node Id="TestVisualBase" Label="TestVisualBase&lt;D, I...&gt;" Category="Composition" />
-    <Node Id="TestSpriteVisual" Label="TestSpriteVisual" Category="Composition" />
-    <Node Id="TestRoundedRectangleVisual" Label="TestRoundedRectangleVisual" Category="Composition" />
-    <Node Id="TestScrollVisual" Label="TestScrollVisual" Category="Composition" />
-    <Node Id="TestActivityVisual" Label="TestActivityVisual" Category="Composition" />
-    <Node Id="TestCaretVisual" Label="TestCaretVisual" Category="Composition" />
-    <Node Id="TestFocusVisual" Label="TestFocusVisual" Category="Composition" />
-    <Node Id="TestBrush" Label="TestBrush" Category="Composition" />
-    <Node Id="TestDrawingSurfaceBrush" Label="TestDrawingSurfaceBrush" Category="Composition" />
-    <Node Id="TestDropShadow" Label="TestDropShadow" Category="Composition" />
+    <Node Id="Compositor" Label="Microsoft.UI.Composition.Compositor" Category="Composition" />
   </Nodes>
 
   <!-- Links -->
@@ -39,33 +28,13 @@
     <!-- TestReactNativeHostHolder dependencies -->
     <Link Source="TestReactNativeHostHolder" Target="TestUIDispatcher" Category="Creates" />
     <Link Source="TestReactNativeHostHolder" Target="TestReactPackageProvider" Category="Creates" />
-    <Link Source="TestReactNativeHostHolder" Target="TestCompositionContext" Category="Creates" />
+    <Link Source="TestReactNativeHostHolder" Target="Compositor" Category="Creates" />
 
     <!-- TestReactPackageProvider registers modules -->
     <Link Source="TestReactPackageProvider" Target="DeviceInfo" Category="Registers" />
     <Link Source="TestReactPackageProvider" Target="AppState" Category="Registers" />
     <Link Source="TestReactPackageProvider" Target="TestModule" Category="Registers" />
 
-    <!-- TestVisualBase inheritance -->
-    <Link Source="TestSpriteVisual" Target="TestVisualBase" Category="Inherits" />
-    <Link Source="TestRoundedRectangleVisual" Target="TestVisualBase" Category="Inherits" />
-    <Link Source="TestScrollVisual" Target="TestVisualBase" Category="Inherits" />
-    <Link Source="TestActivityVisual" Target="TestVisualBase" Category="Inherits" />
-
-    <!-- TestCompositionContext creates visuals -->
-    <Link Source="TestCompositionContext" Target="TestSpriteVisual" Category="Creates" />
-    <Link Source="TestCompositionContext" Target="TestRoundedRectangleVisual" Category="Creates" />
-    <Link Source="TestCompositionContext" Target="TestScrollVisual" Category="Creates" />
-    <Link Source="TestCompositionContext" Target="TestActivityVisual" Category="Creates" />
-    <Link Source="TestCompositionContext" Target="TestCaretVisual" Category="Creates" />
-    <Link Source="TestCompositionContext" Target="TestFocusVisual" Category="Creates" />
-    <Link Source="TestCompositionContext" Target="TestDropShadow" Category="Creates" />
-    <Link Source="TestCompositionContext" Target="TestBrush" Category="Creates" />
-    <Link Source="TestCompositionContext" Target="TestDrawingSurfaceBrush" Category="Creates" />
-
-    <!-- Caret/Focus visuals create inner SpriteVisual -->
-    <Link Source="TestCaretVisual" Target="TestSpriteVisual" Category="Creates" />
-    <Link Source="TestFocusVisual" Target="TestSpriteVisual" Category="Creates" />
   </Links>
 
   <!-- Categories -->

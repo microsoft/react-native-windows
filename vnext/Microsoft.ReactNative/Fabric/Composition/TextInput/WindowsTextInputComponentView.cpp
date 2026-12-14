@@ -5,8 +5,8 @@
 
 #include "WindowsTextInputComponentView.h"
 
-#include <AutoDraw.h>
 #include <Fabric/AbiTextInputProps.h>
+#include <Fabric/Composition/NativeDrawing.h>
 #include <Fabric/Composition/UiaHelpers.h>
 #include <Fabric/platform/react/renderer/graphics/PlatformColorUtils.h>
 #include <Utils/ThemeUtils.h>
@@ -200,7 +200,7 @@ struct CompTextHost : public winrt::implements<CompTextHost, ITextHost> {
     }
 
     auto pt = m_outer->getClientOffset();
-    m_outer->m_caretVisual.Position({x - pt.x, y - pt.y});
+    m_outer->m_caretVisual.Offset({static_cast<float>(x - pt.x), static_cast<float>(y - pt.y), 0.0f});
     m_outer->m_caretPosition = {x, y};
     return true;
   }
@@ -664,13 +664,13 @@ facebook::react::AttributedString WindowsTextInputComponentView::getAttributedSt
 }
 
 WindowsTextInputComponentView::WindowsTextInputComponentView(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext,
     winrt::Microsoft::ReactNative::Composition::ReactCompositionViewComponentBuilder *builder)
     : Super(
           WindowsTextInputComponentView::defaultProps(),
-          compContext,
+          compositor,
           tag,
           reactContext,
           ComponentViewFeatures::Default & ~ComponentViewFeatures::Background,
@@ -1234,7 +1234,7 @@ void WindowsTextInputComponentView::onLostFocus(
       m_textServices->TxSendMessage(EM_SETSEL, static_cast<WPARAM>(-1), static_cast<WPARAM>(-1), &res);
     }
   }
-  m_caretVisual.IsVisible(false);
+  SetCaretVisible(false);
 
   // Call onEndEditing when focus is lost
   if (m_eventEmitter && !m_comingFromJS) {
@@ -2014,7 +2014,8 @@ void WindowsTextInputComponentView::ensureDrawingSurface() noexcept {
   assert(m_reactContext.UIDispatcher().HasThreadAccess());
 
   if (!m_drawingSurface) {
-    m_drawingSurface = m_compContext.CreateDrawingSurfaceBrush(
+    m_drawingSurface = ::Microsoft::ReactNative::Composition::CreateDrawingSurfaceBrush(
+        m_compositor,
         {static_cast<float>(m_imgWidth), static_cast<float>(m_imgHeight)},
         winrt::Windows::Graphics::DirectX::DirectXPixelFormat::B8G8R8A8UIntNormalized,
         winrt::Windows::Graphics::DirectX::DirectXAlphaMode::Premultiplied);
@@ -2030,8 +2031,21 @@ void WindowsTextInputComponentView::ensureDrawingSurface() noexcept {
 
     m_drawingSurface.HorizontalAlignmentRatio(0.f);
     m_drawingSurface.VerticalAlignmentRatio(0.f);
-    m_drawingSurface.Stretch(winrt::Microsoft::ReactNative::Composition::Experimental::CompositionStretch::None);
-    Visual().as<Experimental::ISpriteVisual>().Brush(m_drawingSurface);
+    m_drawingSurface.Stretch(comp::CompositionStretch::None);
+    Visual().as<comp::SpriteVisual>().Brush(m_drawingSurface);
+  }
+}
+
+void WindowsTextInputComponentView::SetCaretVisible(bool visible) noexcept {
+  if (m_caretVisual.IsVisible() == visible) {
+    return;
+  }
+  m_caretVisual.IsVisible(visible);
+  if (visible) {
+    m_caretVisual.StartAnimation(L"Opacity", m_caretBlink);
+  } else {
+    m_caretVisual.StopAnimation(L"Opacity");
+    m_caretVisual.Opacity(0.0f);
   }
 }
 
@@ -2039,7 +2053,7 @@ void WindowsTextInputComponentView::ShowCaret(bool show) noexcept {
   ensureVisual();
   const auto &props = windowsTextInputProps();
   updateCursorColor(props.cursorColor, props.textAttributes.foregroundColor);
-  m_caretVisual.IsVisible(show);
+  SetCaretVisible(show);
 }
 
 winrt::com_ptr<::IDWriteTextLayout> WindowsTextInputComponentView::CreatePlaceholderLayout() {
@@ -2109,7 +2123,7 @@ void WindowsTextInputComponentView::DrawText() noexcept {
 
   m_drawing = true;
   {
-    ::Microsoft::ReactNative::Composition::AutoDrawDrawingSurface autoDraw(
+    ::Microsoft::ReactNative::Composition::NativeSurfaceDraw autoDraw(
         m_drawingSurface, m_layoutMetrics.pointScaleFactor, &offset);
     if (auto d2dDeviceContext = autoDraw.GetRenderTarget()) {
       d2dDeviceContext->Clear(D2D1::ColorF(D2D1::ColorF::Black, 0.0f));
@@ -2232,14 +2246,28 @@ HRESULT WindowsTextInputComponentView::GetTextHost(ITextHost **textHost) noexcep
   return S_OK;
 }
 
-winrt::Microsoft::ReactNative::Composition::Experimental::IVisual
-WindowsTextInputComponentView::createVisual() noexcept {
-  auto visual = m_compContext.CreateSpriteVisual();
+comp::Visual WindowsTextInputComponentView::createVisual() noexcept {
+  auto visual = m_compositor.CreateSpriteVisual();
   ensureTextHost();
 
-  m_caretVisual = m_compContext.CreateCaretVisual();
-  visual.InsertAt(m_caretVisual.InnerVisual(), 0);
-  m_caretVisual.IsVisible(false);
+  m_caretVisual = m_compositor.CreateSpriteVisual();
+  m_caretVisual.Brush(m_compositor.CreateColorBrush({255, 0, 0, 0}));
+  visual.Children().InsertAtBottom(m_caretVisual);
+
+  constexpr float fadeFraction = 0.2385714285714f;
+  constexpr float stayVisible = (1.0f - fadeFraction) / 2.0f;
+  constexpr float fade = fadeFraction / 2.0f;
+  auto linear = m_compositor.CreateLinearEasingFunction();
+  m_caretBlink = m_compositor.CreateScalarKeyFrameAnimation();
+  m_caretBlink.InsertKeyFrame(0.0f, 1.0f);
+  m_caretBlink.InsertKeyFrame(stayVisible, 1.0f);
+  m_caretBlink.InsertKeyFrame(stayVisible + fade, 0.0f, linear);
+  m_caretBlink.InsertKeyFrame(stayVisible + fade + stayVisible, 0.0f);
+  m_caretBlink.InsertKeyFrame(1.0f, 1.0f, linear);
+  m_caretBlink.Duration(std::chrono::milliseconds{1000});
+  m_caretBlink.IterationBehavior(comp::AnimationIterationBehavior::Count);
+  m_caretBlink.IterationCount(500);
+  SetCaretVisible(false);
 
   return visual;
 }
@@ -2256,10 +2284,10 @@ void WindowsTextInputComponentView::onThemeChanged() noexcept {
 }
 
 winrt::Microsoft::ReactNative::ComponentView WindowsTextInputComponentView::Create(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept {
-  return winrt::make<WindowsTextInputComponentView>(compContext, tag, reactContext);
+  return winrt::make<WindowsTextInputComponentView>(compositor, tag, reactContext);
 }
 
 // This function assumes that previous and new capitalization types are different.

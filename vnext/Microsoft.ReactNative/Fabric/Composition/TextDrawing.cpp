@@ -6,7 +6,6 @@
 
 #include "TextDrawing.h"
 
-#include <AutoDraw.h>
 #include <Utils/ValueUtils.h>
 #include <unicode.h>
 #include <windows.ui.composition.interop.h>

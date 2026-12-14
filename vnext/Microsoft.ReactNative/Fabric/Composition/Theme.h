@@ -5,6 +5,7 @@
 #pragma once
 
 #include "Composition.Theme.g.h"
+#include <CppWinRTIncludes.h>
 #include <Microsoft.ReactNative.Cxx/ReactContext.h>
 #include <react/renderer/graphics/Color.h>
 #include <winrt/Microsoft.ReactNative.Composition.Experimental.h>
@@ -34,9 +35,8 @@ struct Theme : ThemeT<Theme, Experimental::IInternalTheme> {
       winrt::hstring platformColor) noexcept;
 
   winrt::Windows::UI::Color PlatformColor(const std::string &platformColor) noexcept;
-  winrt::Microsoft::ReactNative::Composition::Experimental::IBrush PlatformBrush(
-      const std::string &platformColor) noexcept;
-  winrt::Microsoft::ReactNative::Composition::Experimental::IBrush Brush(const facebook::react::Color &color) noexcept;
+  comp::CompositionBrush PlatformBrush(const std::string &platformColor) noexcept;
+  comp::CompositionBrush Brush(const facebook::react::Color &color) noexcept;
   winrt::Windows::UI::Color Color(const facebook::react::Color &color) noexcept;
 
   D2D1::ColorF D2DColor(const facebook::react::Color &color) noexcept;
@@ -65,10 +65,9 @@ struct Theme : ThemeT<Theme, Experimental::IInternalTheme> {
   std::unordered_map<std::string, std::pair<bool, winrt::Windows::UI::Color>> m_colorCache;
   winrt::Windows::UI::ViewManagement::UISettings m_uisettings;
   winrt::Windows::UI::ViewManagement::UISettings::ColorValuesChanged_revoker m_colorValuesChangedRevoker;
-  std::unordered_map<std::string, winrt::Microsoft::ReactNative::Composition::Experimental::IBrush>
-      m_platformColorBrushCache;
-  std::unordered_map<DWORD, winrt::Microsoft::ReactNative::Composition::Experimental::IBrush> m_colorBrushCache;
-  winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext m_compositionContext;
+  std::unordered_map<std::string, comp::CompositionBrush> m_platformColorBrushCache;
+  std::unordered_map<DWORD, comp::CompositionBrush> m_colorBrushCache;
+  comp::Compositor m_compositor{nullptr};
   winrt::Microsoft::ReactNative::Composition::ICustomResourceLoader m_customResourceLoader;
   winrt::Microsoft::ReactNative::Composition::ICustomResourceLoader::ResourcesChanged_revoker m_resourceChangedRevoker;
 };
