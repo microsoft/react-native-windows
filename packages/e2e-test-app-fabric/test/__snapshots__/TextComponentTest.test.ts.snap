@@ -959,7 +959,7 @@ exports[`Text Tests Text can have inline views/images 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "Container Visual",
+        "Visual Type": "SpriteVisual",
         "__Children": [
           {
             "Offset": "0, 0, 0",
@@ -992,7 +992,7 @@ exports[`Text Tests Text can have inline views/images 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1079,7 +1079,7 @@ exports[`Text Tests Text can have nested views 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "Container Visual",
+                "Visual Type": "SpriteVisual",
                 "__Children": [
                   {
                     "Offset": "0, 0, 0",
