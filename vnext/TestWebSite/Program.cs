@@ -90,6 +90,10 @@ app.MapGet(
    Microsoft.Office.Test.OfficeJsTests.Issue4144)
   .RequireCors(originPolicyName);
 
+app.MapGet(
+  "/officedev/office-js/issues/4972/{id}",
+   Microsoft.Office.Test.OfficeJsTests.Issue4972);
+
 #endregion Request Mappings
 
 await app.RunAsync();

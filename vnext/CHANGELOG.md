@@ -1,8 +1,18 @@
 # Change Log - react-native-windows
 
-<!-- This log was last generated on Sat, 05 Dec 2026 01:36:47 GMT and should not be manually modified. -->
+<!-- This log was last generated on Thu, 10 Dec 2026 05:31:16 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.81.45
+
+Thu, 10 Dec 2026 05:31:16 GMT
+
+### Patches
+
+- Expose access to RNWs CompositionGraphicsDevice (30809111+acoates-ms@users.noreply.github.com)
+- Keep aborts silent when the timeout expires during client replacement (julio.rocha@microsoft.com)
+- Add opt-in HTTP client recovery for transient network errors (julio.rocha@microsoft.com)
 
 ## 0.81.44
 

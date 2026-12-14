@@ -620,6 +620,31 @@ TEST_CLASS (OriginPolicyHttpFilterTest) {
     m_sentRequests.clear();
   }
 
+  // Regression test for a Copilot PR review comment on #16662: with a non-None origin policy, every client
+  // replacement during HTTP recovery builds a new OriginPolicyHttpFilter + RedirectHttpFilter pair, mirroring
+  // MakeMockedClient()/IHttpResource::Make(). Prior to the fix, RedirectHttpFilter held a strong
+  // winrt::com_ptr<IRedirectEventSource> back to OriginPolicyHttpFilter, which in turn strongly owns the
+  // RedirectHttpFilter as its inner filter. That reference cycle kept every discarded filter chain alive forever.
+  // The back-reference must be weak so the pair is destroyed once every external strong reference is released.
+  TEST_METHOD(OriginPolicyRedirectFilterCycleIsBroken) {
+    auto innerMock = winrt::make<MockHttpBaseFilter>();
+
+    auto redirFilter = winrt::make<RedirectHttpFilter>(IHttpFilter{innerMock}, IHttpFilter{innerMock}, m_userAgent);
+    auto opFilter = winrt::make<OriginPolicyHttpFilter>(string{s_crossOriginUrl}, redirFilter);
+    redirFilter.as<RedirectHttpFilter>()->SetRedirectSource(
+        opFilter.as<Microsoft::React::Networking::IRedirectEventSource>());
+
+    winrt::weak_ref<IHttpFilter> weakOpFilter{opFilter};
+    winrt::weak_ref<IHttpFilter> weakRedirFilter{redirFilter};
+
+    // Drop every strong reference the test holds, mirroring a client replacement discarding the old filter chain.
+    redirFilter = nullptr;
+    opFilter = nullptr;
+
+    Assert::IsFalse(static_cast<bool>(weakOpFilter.get()));
+    Assert::IsFalse(static_cast<bool>(weakRedirFilter.get()));
+  }
+
   BEGIN_TEST_METHOD_ATTRIBUTE(NoCorsForbiddenMethodSucceeds)
   // CONNECT, TRACE, and TRACK methods not supported by Windows.Web.Http
   // https://docs.microsoft.com/en-us/uwp/api/windows.web.http.httpmethod?view=winrt-22621#properties

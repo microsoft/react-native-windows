@@ -2,6 +2,33 @@
   "name": "react-native-windows",
   "entries": [
     {
+      "date": "Thu, 10 Dec 2026 05:31:16 GMT",
+      "version": "0.81.45",
+      "tag": "react-native-windows_v0.81.45",
+      "comments": {
+        "patch": [
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "a3c9e7ce060c1f2d371db84b01ce789aa919b306",
+            "comment": "Expose access to RNWs CompositionGraphicsDevice"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "a3c9e7ce060c1f2d371db84b01ce789aa919b306",
+            "comment": "Keep aborts silent when the timeout expires during client replacement"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "a3c9e7ce060c1f2d371db84b01ce789aa919b306",
+            "comment": "Add opt-in HTTP client recovery for transient network errors"
+          }
+        ]
+      }
+    },
+    {
       "date": "Sat, 05 Dec 2026 01:36:47 GMT",
       "version": "0.81.44",
       "tag": "react-native-windows_v0.81.44",

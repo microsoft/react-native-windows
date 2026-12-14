@@ -78,6 +78,7 @@
       </PreprocessorDefinitions>
       <AdditionalIncludeDirectories>
         $(VCInstallDir)UnitTest\include;
+        "$(IntDir)\..\React.Windows.Desktop\Generated Files";
         %(AdditionalIncludeDirectories)
       </AdditionalIncludeDirectories>
     </ClCompile>
@@ -114,6 +115,7 @@
     <ClCompile Include="UtilsTest.cpp" />
     <ClCompile Include="WebSocketJSExecutorTest.cpp" />
     <ClCompile Include="WebSocketMocks.cpp" />
+    <ClCompile Include="WinRTHttpResourceUnitTest.cpp" />
     <ClCompile Include="WinRTNetworkingMocks.cpp" />
     <ClCompile Include="WinRTWebSocketResourceUnitTest.cpp" />
   </ItemGroup>

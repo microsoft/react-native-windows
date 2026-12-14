@@ -115,7 +115,6 @@
     <Manifest Include="Application.manifest" />
     <None Include="AutolinkedNativeModules.g.props" />
     <None Include="AutolinkedNativeModules.g.targets" />
-    <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
     <!-- Disabling autolinking until we have a 3rd party story for custom components -->
