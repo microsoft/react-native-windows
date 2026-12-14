@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cassert>
 #include <exception>
+#include <unordered_map>
 #include <vector>
 #if __has_include("Composition.Experimental.SystemCompositionContextHelper.g.cpp")
 #include "Composition.Experimental.SystemCompositionContextHelper.g.cpp"
@@ -19,6 +20,8 @@
 #include <winrt/Windows.UI.Composition.h>
 #include <winrt/Windows.UI.Composition.interactions.h>
 #include "CompositionHelpers.h"
+#include "NativeDrawing.h"
+#include "SpecializedControlVisuals.h"
 
 #include <winrt/Microsoft.UI.Composition.h>
 #include <winrt/Microsoft.UI.Composition.interactions.h>
@@ -177,27 +180,6 @@ struct CompositionTypeTraits<MicrosoftTypeTag> {
 };
 using MicrosoftTypeRedirects = CompositionTypeTraits<MicrosoftTypeTag>;
 
-struct GeometrySource : public winrt::implements<
-                            GeometrySource,
-                            winrt::Windows::Graphics::IGeometrySource2D,
-                            ABI::Windows::Graphics::IGeometrySource2DInterop> {
-  GeometrySource(ID2D1Geometry *pGeometry) noexcept {
-    m_geometry.copy_from(pGeometry);
-  }
-
-  IFACEMETHODIMP GetGeometry(ID2D1Geometry **value) noexcept override {
-    m_geometry.copy_to(value);
-    return S_OK;
-  }
-
-  IFACEMETHODIMP TryGetGeometryUsingFactory(ID2D1Factory *, ID2D1Geometry **) noexcept override {
-    return E_NOTIMPL;
-  }
-
- private:
-  winrt::com_ptr<ID2D1Geometry> m_geometry;
-};
-
 template <typename TTypeRedirects>
 struct CompDropShadow : public winrt::implements<
                             CompDropShadow<TTypeRedirects>,
@@ -341,20 +323,18 @@ using WindowsCompDrawingSurfaceBrush = CompDrawingSurfaceBrush<WindowsTypeRedire
 using MicrosoftCompDrawingSurfaceBrush = CompDrawingSurfaceBrush<MicrosoftTypeRedirects>;
 
 template <typename TTypeRedirects>
-void SetAnimationClass(
-    winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass value,
-    typename const TTypeRedirects::Visual &visual) {
+void SetAnimationClass(ControlAnimation value, const typename TTypeRedirects::Visual &visual) {
   constexpr int64_t ScrollBarExpandBeginTime = 400; // ms
   constexpr int64_t ScrollBarExpandDuration = 167; // ms
   constexpr int64_t SwitchDuration = 167; // ms
 
   switch (value) {
-    case winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::None: {
+    case ControlAnimation::None: {
       visual.ImplicitAnimations(nullptr);
       break;
     }
 
-    case winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::SwitchThumb: {
+    case ControlAnimation::SwitchThumb: {
       auto compositor = visual.Compositor();
       auto offsetAnimation = compositor.CreateVector3KeyFrameAnimation();
       offsetAnimation.InsertExpressionKeyFrame(
@@ -370,7 +350,7 @@ void SetAnimationClass(
       break;
     }
 
-    case winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::ScrollBar: {
+    case ControlAnimation::ScrollBar: {
       auto compositor = visual.Compositor();
 
       auto opacityAnimation = compositor.CreateScalarKeyFrameAnimation();
@@ -386,15 +366,15 @@ void SetAnimationClass(
       break;
     }
 
-    case winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::ScrollBarThumbVertical:
-    case winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::ScrollBarThumbHorizontal: {
+    case ControlAnimation::ScrollBarThumbVertical:
+    case ControlAnimation::ScrollBarThumbHorizontal: {
       auto compositor = visual.Compositor();
       auto offsetAnimation = compositor.CreateVector3KeyFrameAnimation();
       // We cannot just use a DelayTime, since we want changes to the offset in the scrolling dirction to happen
       // immediately, and only delay the offset changes used when hiding/showing the scrollbar
       float delayStartFrameOffset =
           static_cast<float>(ScrollBarExpandBeginTime) / (ScrollBarExpandBeginTime + ScrollBarExpandDuration);
-      if (value == winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::ScrollBarThumbVertical) {
+      if (value == ControlAnimation::ScrollBarThumbVertical) {
         offsetAnimation.InsertExpressionKeyFrame(
             0.0f, L"vector3(this.CurrentValue.X, this.FinalValue.Y, this.FinalValue.Z)");
         offsetAnimation.InsertExpressionKeyFrame(
@@ -433,54 +413,63 @@ struct CompVisualImpl {
     return m_visual;
   }
 
-  void InsertAt(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::IVisual &visual,
-      uint32_t index) noexcept {
-    if (index > m_childrenCache.size()) {
+  using WrappedVisual = winrt::Microsoft::ReactNative::Composition::Experimental::IVisual;
+
+  void InsertAt(const WrappedVisual &visual, uint32_t index) noexcept {
+    InsertChild(InnerVisual().template as<typename TTypeRedirects::ContainerVisual>(), visual, index);
+  }
+  void Remove(const WrappedVisual &visual) noexcept {
+    RemoveChild(InnerVisual().template as<typename TTypeRedirects::ContainerVisual>(), visual);
+  }
+  WrappedVisual GetAt(uint32_t index) noexcept {
+    return GetChild(InnerVisual().template as<typename TTypeRedirects::ContainerVisual>(), index);
+  }
+
+ protected:
+  void
+  InsertChild(const typename TTypeRedirects::ContainerVisual &parent, const WrappedVisual &visual, uint32_t index) {
+    auto children = parent.Children();
+    if (index > static_cast<uint32_t>(children.Count()))
       std::terminate();
-    }
-    auto containerChildren = InnerVisual().as<typename TTypeRedirects::ContainerVisual>().Children();
-    auto compVisual = TTypeRedirects::CompositionContextHelper::InnerVisual(visual);
+    auto child = TTypeRedirects::CompositionContextHelper::InnerVisual(visual);
     if (index == 0) {
-      containerChildren.InsertAtBottom(compVisual);
+      children.InsertAtBottom(child);
     } else {
-      auto insertAfter = containerChildren.First();
-      for (uint32_t i = 1; i < index; i++)
-        insertAfter.MoveNext();
-      containerChildren.InsertAbove(compVisual, insertAfter.Current());
+      auto after = children.First();
+      for (uint32_t i = 1; i < index; ++i)
+        after.MoveNext();
+      children.InsertAbove(child, after.Current());
     }
-    if (index >= m_childrenCache.size()) {
-      m_childrenCache.push_back(visual);
-    } else {
-      m_childrenCache.insert(m_childrenCache.begin() + index, visual);
+    // Native callers can also mutate this collection. Cache only the wrapper's
+    // identity (e.g. IRoundedRectangleVisual), never its position.
+    m_childrenCache[winrt::get_abi(child)] = visual;
+  }
+  void RemoveChild(const typename TTypeRedirects::ContainerVisual &parent, const WrappedVisual &visual) {
+    auto child = TTypeRedirects::CompositionContextHelper::InnerVisual(visual);
+    parent.Children().Remove(child);
+    m_childrenCache.erase(winrt::get_abi(child));
+  }
+  WrappedVisual GetChild(const typename TTypeRedirects::ContainerVisual &parent, uint32_t index) {
+    auto it = parent.Children().First();
+    for (uint32_t i = 0; i < index && it.HasCurrent(); ++i)
+      it.MoveNext();
+    if (!it.HasCurrent()) {
+      assert(false && "GetAt called with out-of-range index");
+      return nullptr;
     }
+    auto child = it.Current();
+    auto cached = m_childrenCache.find(winrt::get_abi(child));
+    return cached != m_childrenCache.end() ? cached->second
+                                           : TTypeRedirects::CompositionContextHelper::CreateVisual(child);
   }
 
-  void Remove(const winrt::Microsoft::ReactNative::Composition::Experimental::IVisual &visual) noexcept {
-    auto compVisual = TTypeRedirects::CompositionContextHelper::InnerVisual(visual);
-    auto containerChildren = InnerVisual().as<typename TTypeRedirects::ContainerVisual>().Children();
-    containerChildren.Remove(compVisual);
-    auto it = std::find_if(
-        m_childrenCache.begin(), m_childrenCache.end(), [&visual](const auto &cached) { return cached == visual; });
-    if (it != m_childrenCache.end()) {
-      m_childrenCache.erase(it);
-    }
-  }
-
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual GetAt(uint32_t index) noexcept {
-    if (index < m_childrenCache.size()) {
-      return m_childrenCache[index];
-    }
-    assert(false && "GetAt called with out-of-range index");
-    return nullptr;
-  }
-
+ public:
   void SetClippingPath(ID2D1Geometry *clippingPath) noexcept {
     if (!clippingPath) {
       m_visual.Clip(nullptr);
       return;
     }
-    auto geometry = winrt::make<GeometrySource>(clippingPath);
+    auto geometry = ::Microsoft::ReactNative::Composition::CreateGeometrySource(clippingPath);
     auto path = typename TTypeRedirects::CompositionPath(geometry);
     auto pathgeo = m_visual.Compositor().CreatePathGeometry(path);
     auto clip = m_visual.Compositor().CreateGeometricClip(pathgeo);
@@ -547,12 +536,12 @@ struct CompVisualImpl {
   }
 
   void AnimationClass(winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass value) noexcept {
-    SetAnimationClass<TTypeRedirects>(value, m_visual);
+    SetAnimationClass<TTypeRedirects>(static_cast<ControlAnimation>(value), m_visual);
   }
 
  protected:
   TVisual m_visual;
-  std::vector<winrt::Microsoft::ReactNative::Composition::Experimental::IVisual> m_childrenCache;
+  std::unordered_map<void *, WrappedVisual> m_childrenCache;
 };
 
 template <typename TTypeRedirects>
@@ -620,13 +609,7 @@ struct CompRoundedRectangleVisual
           IVisualInterop>,
       CompVisualImpl<TTypeRedirects> {
   using Super = CompVisualImpl<TTypeRedirects>;
-  CompRoundedRectangleVisual(typename TTypeRedirects::ShapeVisual const &visual) : Super(visual) {
-    auto compositor = visual.Compositor();
-    m_geometry = compositor.CreateRoundedRectangleGeometry();
-    m_spriteShape = compositor.CreateSpriteShape();
-    m_spriteShape.Geometry(m_geometry);
-    visual.Shapes().Append(m_spriteShape);
-  }
+  CompRoundedRectangleVisual(typename TTypeRedirects::ShapeVisual const &visual) : Super(visual), m_rect(visual) {}
 
   // IInnerCompositionVisual
   typename TTypeRedirects::Visual InnerVisual() const noexcept override {
@@ -637,56 +620,29 @@ struct CompRoundedRectangleVisual
   void SetClippingPath(ID2D1Geometry *clippingPath) noexcept override {
     Super::SetClippingPath(clippingPath);
   }
-
-  void Size(winrt::Windows::Foundation::Numerics::float2 const &size) noexcept {
-    m_size = size;
-    Super::m_visual.Size(size);
-    updateGeometry();
+  void Size(num::float2 const &size) noexcept {
+    m_rect.Size(size);
   }
-
-  void updateGeometry() {
-    m_geometry.Size({m_size.x - (m_strokeThickness * 2), m_size.y - (m_strokeThickness * 2)});
-    m_geometry.CornerRadius({m_cornerRadius.x - m_strokeThickness, m_cornerRadius.y - m_strokeThickness});
-    m_geometry.Offset({m_strokeThickness, m_strokeThickness});
+  void RelativeSizeWithOffset(num::float2 size, num::float2 adjustment) noexcept {
+    assert(false); // Geometry doesn't support RelativeSizeAdjustment.
+    Size(size);
+    Super::m_visual.RelativeSizeAdjustment(adjustment);
   }
-
-  void RelativeSizeWithOffset(
-      winrt::Windows::Foundation::Numerics::float2 size,
-      winrt::Windows::Foundation::Numerics::float2 relativeSizeAdjustment) noexcept {
-    assert(false); // Does not correctly handle relativeSizeAdjustment - since geometry does not support
-                   // RelativeSizeAdjustment
-    m_size = size;
-    Super::m_visual.Size(size);
-    updateGeometry();
-
-    Super::m_visual.RelativeSizeAdjustment(relativeSizeAdjustment);
-  }
-
   void Brush(const winrt::Microsoft::ReactNative::Composition::Experimental::IBrush &brush) noexcept {
-    m_spriteShape.FillBrush(TTypeRedirects::CompositionContextHelper::InnerBrush(brush));
+    m_rect.Brush(TTypeRedirects::CompositionContextHelper::InnerBrush(brush));
   }
-
-  void CornerRadius(winrt::Windows::Foundation::Numerics::float2 value) noexcept {
-    m_cornerRadius = value;
-    updateGeometry();
+  void CornerRadius(num::float2 radius) noexcept {
+    m_rect.CornerRadius(radius);
   }
-
   void StrokeBrush(const winrt::Microsoft::ReactNative::Composition::Experimental::IBrush &brush) noexcept {
-    m_spriteShape.StrokeBrush(TTypeRedirects::CompositionContextHelper::InnerBrush(brush));
+    m_rect.StrokeBrush(TTypeRedirects::CompositionContextHelper::InnerBrush(brush));
   }
-
-  void StrokeThickness(float value) noexcept {
-    m_strokeThickness = value;
-    m_spriteShape.StrokeThickness(value);
-    updateGeometry();
+  void StrokeThickness(float thickness) noexcept {
+    m_rect.StrokeThickness(thickness);
   }
 
  private:
-  float m_strokeThickness{0.0f};
-  winrt::Windows::Foundation::Numerics::float2 m_cornerRadius{0};
-  winrt::Windows::Foundation::Numerics::float2 m_size{0};
-  typename TTypeRedirects::CompositionSpriteShape m_spriteShape{nullptr};
-  typename TTypeRedirects::CompositionRoundedRectangleGeometry m_geometry{nullptr};
+  RoundedRectangle<typename TTypeRedirects::ShapeVisual> m_rect;
 };
 using WindowsCompRoundedRectangleVisual = CompRoundedRectangleVisual<WindowsTypeRedirects>;
 using MicrosoftCompRoundedRectangleVisual = CompRoundedRectangleVisual<MicrosoftTypeRedirects>;
@@ -706,71 +662,78 @@ struct CompScrollPositionChangedArgs
 };
 
 template <typename TTypeRedirects>
-struct CompScrollerVisual : winrt::implements<
-                                CompScrollerVisual<TTypeRedirects>,
-                                winrt::Microsoft::ReactNative::Composition::Experimental::IScrollVisual,
-                                winrt::Microsoft::ReactNative::Composition::Experimental::IVisual,
-                                typename TTypeRedirects::IInnerCompositionVisual,
-                                IVisualInterop> {
+struct Scroller : ScrollVisualT<typename TTypeRedirects::SpriteVisual> {
   struct ScrollInteractionTrackerOwner
       : public winrt::implements<ScrollInteractionTrackerOwner, typename TTypeRedirects::IInteractionTrackerOwner> {
-    ScrollInteractionTrackerOwner(CompScrollerVisual *outer) : m_outer(outer){};
+    ScrollInteractionTrackerOwner(std::weak_ptr<Scroller> outer) : m_outer(outer){};
 
     void CustomAnimationStateEntered(
         typename TTypeRedirects::InteractionTracker sender,
         typename TTypeRedirects::InteractionTrackerCustomAnimationStateEnteredArgs args) noexcept {
-      m_outer->m_custom = true;
-      m_outer->m_inertia = false;
+      auto outer = m_outer.lock();
+      if (!outer)
+        return;
+      outer->m_custom = true;
+      outer->m_inertia = false;
     }
     void IdleStateEntered(
         typename TTypeRedirects::InteractionTracker sender,
         typename TTypeRedirects::InteractionTrackerIdleStateEnteredArgs args) noexcept {
+      auto outer = m_outer.lock();
+      if (!outer)
+        return;
       // If we were in inertia and are now idle, momentum has ended
-      if (m_outer->m_inertia) {
-        m_outer->FireScrollMomentumEnd({sender.Position().x, sender.Position().y});
+      if (outer->m_inertia) {
+        outer->m_callback(ScrollEvent::MomentumEnd, {sender.Position().x, sender.Position().y});
       }
 
       // If we were interacting but never entered inertia (Interacting -> Idle),
       // and the interaction was user-driven (requestId == 0), fire end-drag here.
       // Note: if the interactionRequestId was non-zero it was caused by a Try* call
       // (programmatic), so we should not fire onScrollEndDrag.
-      if (m_outer->m_interacting && args.RequestId() == 0) {
-        m_outer->FireScrollEndDrag({sender.Position().x, sender.Position().y});
+      if (outer->m_interacting && args.RequestId() == 0) {
+        outer->m_callback(ScrollEvent::EndDrag, {sender.Position().x, sender.Position().y});
       }
 
       // Clear state flags
-      m_outer->m_custom = false;
-      m_outer->m_inertia = false;
-      m_outer->m_interacting = false;
+      outer->m_custom = false;
+      outer->m_inertia = false;
+      outer->m_interacting = false;
     }
     void InertiaStateEntered(
         typename TTypeRedirects::InteractionTracker sender,
         typename TTypeRedirects::InteractionTrackerInertiaStateEnteredArgs args) noexcept {
-      m_outer->m_custom = false;
-      m_outer->m_inertia = true;
-      m_outer->m_currentPosition = args.NaturalRestingPosition();
+      auto outer = m_outer.lock();
+      if (!outer)
+        return;
+      outer->m_custom = false;
+      outer->m_inertia = true;
+      outer->m_currentPosition = args.NaturalRestingPosition();
 
-      if (!m_outer->m_interacting && args.RequestId() == 0) {
-        m_outer->FireScrollBeginDrag({args.NaturalRestingPosition().x, args.NaturalRestingPosition().y});
+      if (!outer->m_interacting && args.RequestId() == 0) {
+        outer->m_callback(ScrollEvent::BeginDrag, {args.NaturalRestingPosition().x, args.NaturalRestingPosition().y});
       }
 
       // If interaction was user-driven (requestId == 0),
       // fire ScrollEndDrag here (Interacting -> Inertia caused by user lift).
-      if (m_outer->m_interacting && args.RequestId() == 0) {
-        m_outer->FireScrollEndDrag({args.NaturalRestingPosition().x, args.NaturalRestingPosition().y});
+      if (outer->m_interacting && args.RequestId() == 0) {
+        outer->m_callback(ScrollEvent::EndDrag, {args.NaturalRestingPosition().x, args.NaturalRestingPosition().y});
       }
 
       // Fire momentum scroll begin when we enter inertia (user or programmatic)
-      m_outer->FireScrollMomentumBegin({args.NaturalRestingPosition().x, args.NaturalRestingPosition().y});
+      outer->m_callback(ScrollEvent::MomentumBegin, {args.NaturalRestingPosition().x, args.NaturalRestingPosition().y});
     }
     void InteractingStateEntered(
         typename TTypeRedirects::InteractionTracker sender,
         typename TTypeRedirects::InteractionTrackerInteractingStateEnteredArgs args) noexcept {
+      auto outer = m_outer.lock();
+      if (!outer)
+        return;
       // Mark that we're now interacting and remember the requestId (user manipulations => 0)
-      m_outer->m_interacting = true;
+      outer->m_interacting = true;
 
       // Fire when the user starts dragging the object
-      m_outer->FireScrollBeginDrag({sender.Position().x, sender.Position().y});
+      outer->m_callback(ScrollEvent::BeginDrag, {sender.Position().x, sender.Position().y});
     }
     void RequestIgnored(
         typename TTypeRedirects::InteractionTracker sender,
@@ -778,19 +741,32 @@ struct CompScrollerVisual : winrt::implements<
     void ValuesChanged(
         typename TTypeRedirects::InteractionTracker sender,
         typename TTypeRedirects::InteractionTrackerValuesChangedArgs args) noexcept {
-      if (!m_outer->m_interacting && args.RequestId() == 0) {
-        m_outer->FireScrollBeginDrag({args.Position().x, args.Position().y});
+      auto outer = m_outer.lock();
+      if (!outer)
+        return;
+      if (!outer->m_interacting && args.RequestId() == 0) {
+        outer->m_callback(ScrollEvent::BeginDrag, {args.Position().x, args.Position().y});
       }
-      m_outer->m_interacting = true;
-      m_outer->m_currentPosition = args.Position();
-      m_outer->FireScrollPositionChanged({args.Position().x, args.Position().y});
+      outer->m_interacting = true;
+      outer->m_currentPosition = args.Position();
+      outer->m_callback(ScrollEvent::PositionChanged, {args.Position().x, args.Position().y});
     }
 
    private:
-    CompScrollerVisual *m_outer;
+    std::weak_ptr<Scroller> m_outer;
   };
 
-  CompScrollerVisual(typename TTypeRedirects::SpriteVisual const &visual) : m_visual(visual) {
+  static std::shared_ptr<Scroller> Create(
+      const typename TTypeRedirects::SpriteVisual &visual,
+      ScrollCallback callback) {
+    auto scroller = std::make_shared<Scroller>();
+    scroller->m_visual = visual;
+    scroller->m_callback = std::move(callback);
+    scroller->Initialize(scroller);
+    return scroller;
+  }
+
+  void Initialize(const std::shared_ptr<Scroller> &self) {
     auto compositor = m_visual.Compositor();
     m_contentVisual = compositor.CreateSpriteVisual();
 
@@ -803,7 +779,7 @@ struct CompScrollerVisual : winrt::implements<
     m_visual.Clip(compositor.CreateInsetClip(0, 0, 0, 0));
 
     m_interactionTracker = TTypeRedirects::InteractionTracker::CreateWithOwner(
-        compositor, winrt::make<ScrollInteractionTrackerOwner>(this));
+        compositor, winrt::make<ScrollInteractionTrackerOwner>(self));
 
     m_interactionTracker.MinScale(1.0);
     m_interactionTracker.MaxScale(1.0);
@@ -818,12 +794,14 @@ struct CompScrollerVisual : winrt::implements<
     m_contentVisual.StartAnimation(L"Offset", positionExpression);
   }
 
-  typename TTypeRedirects::Visual InnerVisual() const noexcept {
+  typename TTypeRedirects::SpriteVisual Visual() const noexcept override {
     return m_visual;
   }
-
+  typename TTypeRedirects::SpriteVisual ContentVisual() const noexcept override {
+    return m_contentVisual;
+  }
   void OnPointerPressed(
-      const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs &args) noexcept {
+      const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs &args) noexcept override {
     if constexpr (std::is_same_v<TTypeRedirects, MicrosoftTypeRedirects>) {
       auto pointerDeviceType = args.Pointer().PointerDeviceType();
       if (pointerDeviceType == winrt::Microsoft::ReactNative::Composition::Input::PointerDeviceType::Touch) {
@@ -862,52 +840,6 @@ struct CompScrollerVisual : winrt::implements<
       m_visualInteractionSource.ManipulationRedirectionMode(
           TTypeRedirects::VisualInteractionSourceRedirectionMode::Off);
     }
-  }
-
-  void InsertAt(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::IVisual &visual,
-      uint32_t index) noexcept {
-    if (index > m_childrenCache.size()) {
-      std::terminate();
-    }
-    auto containerChildren = m_contentVisual.Children();
-    auto compVisual = TTypeRedirects::CompositionContextHelper::InnerVisual(visual);
-    if (index == 0) {
-      containerChildren.InsertAtBottom(compVisual);
-    } else {
-      auto insertAfter = containerChildren.First();
-      for (uint32_t i = 1; i < index; i++)
-        insertAfter.MoveNext();
-      containerChildren.InsertAbove(compVisual, insertAfter.Current());
-    }
-    if (index >= m_childrenCache.size()) {
-      m_childrenCache.push_back(visual);
-    } else {
-      m_childrenCache.insert(m_childrenCache.begin() + index, visual);
-    }
-  }
-
-  void Remove(const winrt::Microsoft::ReactNative::Composition::Experimental::IVisual &visual) noexcept {
-    auto compVisual = TTypeRedirects::CompositionContextHelper::InnerVisual(visual);
-    auto containerChildren = m_contentVisual.Children();
-    containerChildren.Remove(compVisual);
-    auto it = std::find_if(
-        m_childrenCache.begin(), m_childrenCache.end(), [&visual](const auto &cached) { return cached == visual; });
-    if (it != m_childrenCache.end()) {
-      m_childrenCache.erase(it);
-    }
-  }
-
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual GetAt(uint32_t index) noexcept {
-    if (index < m_childrenCache.size()) {
-      return m_childrenCache[index];
-    }
-    assert(false && "GetAt called with out-of-range index");
-    return nullptr;
-  }
-
-  void Brush(const winrt::Microsoft::ReactNative::Composition::Experimental::IBrush &brush) noexcept {
-    m_visual.Brush(TTypeRedirects::CompositionContextHelper::InnerBrush(brush));
   }
 
   void ScrollEnabled(bool isScrollEnabled) noexcept {
@@ -961,30 +893,9 @@ struct CompScrollerVisual : winrt::implements<
     ConfigureSnapInertiaModifiers();
   }
 
-  void SnapToAlignment(
-      winrt::Microsoft::ReactNative::Composition::Experimental::SnapPointsAlignment alignment) noexcept {
+  void SnapToAlignment(SnapAlignment alignment) noexcept {
     m_snapToAlignment = alignment;
     ConfigureSnapInertiaModifiers();
-  }
-
-  void Opacity(float opacity) noexcept {
-    m_visual.Opacity(opacity);
-  }
-
-  void Scale(winrt::Windows::Foundation::Numerics::float3 const &scale) noexcept {
-    m_visual.Scale(scale);
-  }
-
-  void TransformMatrix(winrt::Windows::Foundation::Numerics::float4x4 const &transform) noexcept {
-    m_visual.TransformMatrix(transform);
-  }
-
-  void RotationAngle(float rotation) noexcept {
-    m_visual.RotationAngle(rotation);
-  }
-
-  void IsVisible(bool isVisible) noexcept {
-    m_visual.IsVisible(isVisible);
   }
 
   void Size(winrt::Windows::Foundation::Numerics::float2 const &size) noexcept {
@@ -995,112 +906,6 @@ struct CompScrollerVisual : winrt::implements<
     if (sizeChanged && m_pagingEnabled) {
       ConfigureSnapInertiaModifiers();
     }
-  }
-
-  void Offset(winrt::Windows::Foundation::Numerics::float3 const &offset) noexcept {
-    m_visual.Offset(offset);
-  }
-
-  void Offset(
-      winrt::Windows::Foundation::Numerics::float3 offset,
-      winrt::Windows::Foundation::Numerics::float3 relativeAdjustment) noexcept {
-    m_visual.Offset(offset);
-    m_visual.RelativeOffsetAdjustment(relativeAdjustment);
-  }
-
-  void RelativeSizeWithOffset(
-      winrt::Windows::Foundation::Numerics::float2 size,
-      winrt::Windows::Foundation::Numerics::float2 relativeSizeAdjustment) noexcept {
-    m_visual.Size(size);
-    m_visual.RelativeSizeAdjustment(relativeSizeAdjustment);
-  }
-
-  winrt::Microsoft::ReactNative::Composition::Experimental::BackfaceVisibility BackfaceVisibility() {
-    return static_cast<winrt::Microsoft::ReactNative::Composition::Experimental::BackfaceVisibility>(
-        m_visual.BackfaceVisibility());
-  }
-
-  void BackfaceVisibility(winrt::Microsoft::ReactNative::Composition::Experimental::BackfaceVisibility value) {
-    m_visual.BackfaceVisibility(static_cast<typename TTypeRedirects::CompositionBackfaceVisibility>(value));
-  }
-
-  winrt::hstring Comment() const noexcept {
-    return m_visual.Comment();
-  }
-
-  void Comment(winrt::hstring value) noexcept {
-    m_visual.Comment(value);
-  }
-
-  void SetClippingPath(ID2D1Geometry *clippingPath) noexcept {
-    if (!clippingPath) {
-      m_visual.Clip(nullptr);
-      return;
-    }
-    auto geometry = winrt::make<GeometrySource>(clippingPath);
-    auto path = TTypeRedirects::CompositionPath(geometry);
-    auto pathgeo = m_visual.Compositor().CreatePathGeometry(path);
-    auto clip = m_visual.Compositor().CreateGeometricClip(pathgeo);
-    m_visual.Clip(clip);
-  }
-
-  void Shadow(const winrt::Microsoft::ReactNative::Composition::Experimental::IDropShadow &shadow) noexcept {
-    m_visual.Shadow(TTypeRedirects::CompositionContextHelper::InnerDropShadow(shadow));
-  }
-
-  winrt::event_token ScrollPositionChanged(
-      winrt::Windows::Foundation::EventHandler<
-          winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs> const
-          &handler) noexcept {
-    return m_scrollPositionChangedEvent.add(handler);
-  }
-
-  winrt::event_token ScrollBeginDrag(
-      winrt::Windows::Foundation::EventHandler<
-          winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs> const
-          &handler) noexcept {
-    return m_scrollBeginDragEvent.add(handler);
-  }
-
-  winrt::event_token ScrollEndDrag(
-      winrt::Windows::Foundation::EventHandler<
-          winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs> const
-          &handler) noexcept {
-    return m_scrollEndDragEvent.add(handler);
-  }
-
-  winrt::event_token ScrollMomentumBegin(
-      winrt::Windows::Foundation::EventHandler<
-          winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs> const
-          &handler) noexcept {
-    return m_scrollMomentumBeginEvent.add(handler);
-  }
-
-  winrt::event_token ScrollMomentumEnd(
-      winrt::Windows::Foundation::EventHandler<
-          winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs> const
-          &handler) noexcept {
-    return m_scrollMomentumEndEvent.add(handler);
-  }
-
-  void ScrollPositionChanged(winrt::event_token const &token) noexcept {
-    m_scrollPositionChangedEvent.remove(token);
-  }
-
-  void ScrollBeginDrag(winrt::event_token const &token) noexcept {
-    m_scrollBeginDragEvent.remove(token);
-  }
-
-  void ScrollEndDrag(winrt::event_token const &token) noexcept {
-    m_scrollEndDragEvent.remove(token);
-  }
-
-  void ScrollMomentumBegin(winrt::event_token const &token) noexcept {
-    m_scrollMomentumBeginEvent.remove(token);
-  }
-
-  void ScrollMomentumEnd(winrt::event_token const &token) noexcept {
-    m_scrollMomentumEndEvent.remove(token);
   }
 
   void ContentSize(winrt::Windows::Foundation::Numerics::float2 const &size) noexcept {
@@ -1168,31 +973,7 @@ struct CompScrollerVisual : winrt::implements<
     }
   }
 
-  void AnimationClass(winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass value) noexcept {
-    SetAnimationClass<TTypeRedirects>(value, m_visual);
-  }
-
  private:
-  void FireScrollPositionChanged(winrt::Windows::Foundation::Numerics::float2 position) noexcept {
-    m_scrollPositionChangedEvent(*this, winrt::make<CompScrollPositionChangedArgs>(position));
-  }
-
-  void FireScrollBeginDrag(winrt::Windows::Foundation::Numerics::float2 position) noexcept {
-    m_scrollBeginDragEvent(*this, winrt::make<CompScrollPositionChangedArgs>(position));
-  }
-
-  void FireScrollEndDrag(winrt::Windows::Foundation::Numerics::float2 position) noexcept {
-    m_scrollEndDragEvent(*this, winrt::make<CompScrollPositionChangedArgs>(position));
-  }
-
-  void FireScrollMomentumBegin(winrt::Windows::Foundation::Numerics::float2 position) noexcept {
-    m_scrollMomentumBeginEvent(*this, winrt::make<CompScrollPositionChangedArgs>(position));
-  }
-
-  void FireScrollMomentumEnd(winrt::Windows::Foundation::Numerics::float2 position) noexcept {
-    m_scrollMomentumEndEvent(*this, winrt::make<CompScrollPositionChangedArgs>(position));
-  }
-
   void UpdateMaxPosition() noexcept {
     m_interactionTracker.MaxPosition(
         {std::max<float>(m_contentSize.x - m_visualSize.x, 0),
@@ -1232,10 +1013,9 @@ struct CompScrollerVisual : winrt::implements<
 
       // Calculate alignment offset based on snapToAlignment
       float alignmentOffset = 0.0f;
-      using SnapPointsAlignment = winrt::Microsoft::ReactNative::Composition::Experimental::SnapPointsAlignment;
-      if (m_snapToAlignment == SnapPointsAlignment::Center) {
+      if (m_snapToAlignment == SnapAlignment::Center) {
         alignmentOffset = -viewportSize / 2.0f;
-      } else if (m_snapToAlignment == SnapPointsAlignment::Far) {
+      } else if (m_snapToAlignment == SnapAlignment::Far) {
         alignmentOffset = -viewportSize;
       }
       // Near (start) alignment has no offset (alignmentOffset = 0)
@@ -1392,7 +1172,7 @@ struct CompScrollerVisual : winrt::implements<
     if (!restingValues.empty()) {
       auto modifiers = winrt::single_threaded_vector<typename TTypeRedirects::InteractionTrackerInertiaModifier>();
       for (auto &v : restingValues) {
-        auto modifier = v.as<typename TTypeRedirects::InteractionTrackerInertiaModifier>();
+        auto modifier = v.template as<typename TTypeRedirects::InteractionTrackerInertiaModifier>();
         if (modifier) {
           modifiers.Append(modifier);
         }
@@ -1419,8 +1199,7 @@ struct CompScrollerVisual : winrt::implements<
   bool m_snapToEnd{true};
   bool m_pagingEnabled{false};
   float m_snapToInterval{0.0f};
-  winrt::Microsoft::ReactNative::Composition::Experimental::SnapPointsAlignment m_snapToAlignment{
-      winrt::Microsoft::ReactNative::Composition::Experimental::SnapPointsAlignment::Near};
+  SnapAlignment m_snapToAlignment{SnapAlignment::Near};
   std::vector<float> m_snapToOffsets;
   std::vector<float> m_previousSnapPositions;
   bool m_inertia{false};
@@ -1430,6 +1209,185 @@ struct CompScrollerVisual : winrt::implements<
   winrt::Windows::Foundation::Numerics::float3 m_currentPosition;
   winrt::Windows::Foundation::Numerics::float2 m_contentSize{0};
   winrt::Windows::Foundation::Numerics::float2 m_visualSize{0};
+  typename TTypeRedirects::SpriteVisual m_visual{nullptr};
+  typename TTypeRedirects::SpriteVisual m_contentVisual{nullptr};
+  typename TTypeRedirects::InteractionTracker m_interactionTracker{nullptr};
+  typename TTypeRedirects::VisualInteractionSource m_visualInteractionSource{nullptr};
+  ScrollCallback m_callback;
+};
+
+template <typename TTypeRedirects>
+struct CompScrollerVisual : winrt::implements<
+                                CompScrollerVisual<TTypeRedirects>,
+                                winrt::Microsoft::ReactNative::Composition::Experimental::IScrollVisual,
+                                winrt::Microsoft::ReactNative::Composition::Experimental::IVisual,
+                                typename TTypeRedirects::IInnerCompositionVisual,
+                                IVisualInterop>,
+                            CompVisualImpl<TTypeRedirects, typename TTypeRedirects::SpriteVisual> {
+  using Super = CompVisualImpl<TTypeRedirects, typename TTypeRedirects::SpriteVisual>;
+  using Super::m_visual;
+  CompScrollerVisual(const typename TTypeRedirects::SpriteVisual &visual) : Super(visual) {
+    m_scroller =
+        Scroller<TTypeRedirects>::Create(visual, [weak = this->get_weak()](ScrollEvent event, num::float2 pos) {
+          if (auto self = weak.get())
+            self->OnScroll(event, pos);
+        });
+  }
+  void OnScroll(ScrollEvent event, num::float2 pos) {
+    auto args = winrt::make<CompScrollPositionChangedArgs>(pos);
+    switch (event) {
+      case ScrollEvent::PositionChanged:
+        m_scrollPositionChangedEvent(*this, args);
+        break;
+      case ScrollEvent::BeginDrag:
+        m_scrollBeginDragEvent(*this, args);
+        break;
+      case ScrollEvent::EndDrag:
+        m_scrollEndDragEvent(*this, args);
+        break;
+      case ScrollEvent::MomentumBegin:
+        m_scrollMomentumBeginEvent(*this, args);
+        break;
+      case ScrollEvent::MomentumEnd:
+        m_scrollMomentumEndEvent(*this, args);
+        break;
+    }
+  }
+  typename TTypeRedirects::Visual InnerVisual() const noexcept override {
+    return m_visual;
+  }
+  void SetClippingPath(ID2D1Geometry *path) noexcept override {
+    Super::SetClippingPath(path);
+  }
+  void InsertAt(const typename Super::WrappedVisual &visual, uint32_t index) noexcept {
+    Super::InsertChild(m_scroller->ContentVisual(), visual, index);
+  }
+  void Remove(const typename Super::WrappedVisual &visual) noexcept {
+    Super::RemoveChild(m_scroller->ContentVisual(), visual);
+  }
+  typename Super::WrappedVisual GetAt(uint32_t index) noexcept {
+    return Super::GetChild(m_scroller->ContentVisual(), index);
+  }
+
+  void Brush(const winrt::Microsoft::ReactNative::Composition::Experimental::IBrush &brush) noexcept {
+    m_visual.Brush(TTypeRedirects::CompositionContextHelper::InnerBrush(brush));
+  }
+
+  void Shadow(const winrt::Microsoft::ReactNative::Composition::Experimental::IDropShadow &shadow) noexcept {
+    m_visual.Shadow(TTypeRedirects::CompositionContextHelper::InnerDropShadow(shadow));
+  }
+
+  winrt::event_token ScrollPositionChanged(
+      winrt::Windows::Foundation::EventHandler<
+          winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs> const
+          &handler) noexcept {
+    return m_scrollPositionChangedEvent.add(handler);
+  }
+
+  winrt::event_token ScrollBeginDrag(
+      winrt::Windows::Foundation::EventHandler<
+          winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs> const
+          &handler) noexcept {
+    return m_scrollBeginDragEvent.add(handler);
+  }
+
+  winrt::event_token ScrollEndDrag(
+      winrt::Windows::Foundation::EventHandler<
+          winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs> const
+          &handler) noexcept {
+    return m_scrollEndDragEvent.add(handler);
+  }
+
+  winrt::event_token ScrollMomentumBegin(
+      winrt::Windows::Foundation::EventHandler<
+          winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs> const
+          &handler) noexcept {
+    return m_scrollMomentumBeginEvent.add(handler);
+  }
+
+  winrt::event_token ScrollMomentumEnd(
+      winrt::Windows::Foundation::EventHandler<
+          winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs> const
+          &handler) noexcept {
+    return m_scrollMomentumEndEvent.add(handler);
+  }
+
+  void ScrollPositionChanged(winrt::event_token const &token) noexcept {
+    m_scrollPositionChangedEvent.remove(token);
+  }
+
+  void ScrollBeginDrag(winrt::event_token const &token) noexcept {
+    m_scrollBeginDragEvent.remove(token);
+  }
+
+  void ScrollEndDrag(winrt::event_token const &token) noexcept {
+    m_scrollEndDragEvent.remove(token);
+  }
+
+  void ScrollMomentumBegin(winrt::event_token const &token) noexcept {
+    m_scrollMomentumBeginEvent.remove(token);
+  }
+
+  void ScrollMomentumEnd(winrt::event_token const &token) noexcept {
+    m_scrollMomentumEndEvent.remove(token);
+  }
+
+  void OnPointerPressed(
+      const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs &args) noexcept {
+    m_scroller->OnPointerPressed(args);
+  }
+  bool Horizontal() const noexcept {
+    return m_scroller->Horizontal();
+  }
+  void Horizontal(bool value) noexcept {
+    m_scroller->Horizontal(value);
+  }
+  void ScrollEnabled(bool value) noexcept {
+    m_scroller->ScrollEnabled(value);
+  }
+  void SetDecelerationRate(const num::float3 &rate) noexcept {
+    m_scroller->SetDecelerationRate(rate);
+  }
+  void SetMaximumZoomScale(float scale) const noexcept {
+    m_scroller->SetMaximumZoomScale(scale);
+  }
+  void SetMinimumZoomScale(float scale) noexcept {
+    m_scroller->SetMinimumZoomScale(scale);
+  }
+  void SetSnapPoints(
+      bool start,
+      bool end,
+      const winrt::Windows::Foundation::Collections::IVectorView<float> &offsets) noexcept {
+    m_scroller->SetSnapPoints(start, end, offsets);
+  }
+  void PagingEnabled(bool enabled) noexcept {
+    m_scroller->PagingEnabled(enabled);
+  }
+  void SnapToInterval(float interval) noexcept {
+    m_scroller->SnapToInterval(interval);
+  }
+  void SnapToAlignment(
+      winrt::Microsoft::ReactNative::Composition::Experimental::SnapPointsAlignment alignment) noexcept {
+    m_scroller->SnapToAlignment(static_cast<SnapAlignment>(alignment));
+  }
+  void ContentSize(const num::float2 &size) noexcept {
+    m_scroller->ContentSize(size);
+  }
+  void Size(const num::float2 &size) noexcept {
+    m_scroller->Size(size);
+  }
+  num::float3 ScrollPosition() const noexcept {
+    return m_scroller->ScrollPosition();
+  }
+  void ScrollBy(const num::float3 &offset, bool animate) noexcept {
+    m_scroller->ScrollBy(offset, animate);
+  }
+  void TryUpdatePosition(const num::float3 &position, bool animate) noexcept {
+    m_scroller->TryUpdatePosition(position, animate);
+  }
+
+ private:
+  std::shared_ptr<Scroller<TTypeRedirects>> m_scroller;
   winrt::event<winrt::Windows::Foundation::EventHandler<
       winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs>>
       m_scrollPositionChangedEvent;
@@ -1445,22 +1403,13 @@ struct CompScrollerVisual : winrt::implements<
   winrt::event<winrt::Windows::Foundation::EventHandler<
       winrt::Microsoft::ReactNative::Composition::Experimental::IScrollPositionChangedArgs>>
       m_scrollMomentumEndEvent;
-  typename TTypeRedirects::SpriteVisual m_visual{nullptr};
-  typename TTypeRedirects::SpriteVisual m_contentVisual{nullptr};
-  typename TTypeRedirects::InteractionTracker m_interactionTracker{nullptr};
-  typename TTypeRedirects::VisualInteractionSource m_visualInteractionSource{nullptr};
-  std::vector<winrt::Microsoft::ReactNative::Composition::Experimental::IVisual> m_childrenCache;
 };
 using WindowsCompScrollerVisual = CompScrollerVisual<WindowsTypeRedirects>;
 using MicrosoftCompScrollerVisual = CompScrollerVisual<MicrosoftTypeRedirects>;
 
 template <typename TTypeRedirects>
-struct CompActivityVisual : winrt::implements<
-                                CompActivityVisual<TTypeRedirects>,
-                                winrt::Microsoft::ReactNative::Composition::Experimental::IActivityVisual,
-                                winrt::Microsoft::ReactNative::Composition::Experimental::IVisual,
-                                typename TTypeRedirects::IInnerCompositionVisual,
-                                IVisualInterop> {
+struct ActivityIndicator
+    : ActivityVisualT<typename TTypeRedirects::SpriteVisual, typename TTypeRedirects::CompositionBrush> {
   /************************************************************************************
    * Begin of copy from ProgressRingIndeterminate.cpp which is autogen'd from lottie
    * Changes were made to the namespaces, but otherwise code should be untouched
@@ -1781,7 +1730,7 @@ struct CompActivityVisual : winrt::implements<
         static_cast<float>(color.A)};
   }
 
-  CompActivityVisual(typename TTypeRedirects::SpriteVisual const &visual)
+  ActivityIndicator(typename TTypeRedirects::SpriteVisual const &visual)
       : m_visual(visual),
         _c(visual.Compositor()),
         _reusableExpressionAnimation(_c.CreateExpressionAnimation()),
@@ -1794,11 +1743,10 @@ struct CompActivityVisual : winrt::implements<
     StartAnimation();
   }
 
-  void Brush(winrt::Microsoft::ReactNative::Composition::Experimental::IBrush brush) noexcept {
-    auto innerBrush = TTypeRedirects::CompositionContextHelper::InnerBrush(brush);
+  void Brush(const typename TTypeRedirects::CompositionBrush &brush) noexcept {
     if (brush) {
       _themeProperties.InsertVector4(
-          L"Foreground", ColorAsVector4(innerBrush.template as<TTypeRedirects::CompositionColorBrush>().Color()));
+          L"Foreground", ColorAsVector4(brush.template as<typename TTypeRedirects::CompositionColorBrush>().Color()));
     } else {
       _themeProperties.InsertVector4(L"Foreground", ColorAsVector4({0, 0, 0, 0}));
     }
@@ -1809,114 +1757,9 @@ struct CompActivityVisual : winrt::implements<
     _root.Scale({scale, scale, 1.0f});
   }
 
-  typename TTypeRedirects::Visual InnerVisual() const noexcept {
+  typename TTypeRedirects::SpriteVisual Visual() const noexcept override {
     return m_visual;
   }
-
-  void InsertAt(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::IVisual &visual,
-      uint32_t index) noexcept {
-    auto containerChildren = m_contentVisual.Children();
-    auto compVisual = typename TTypeRedirects::CompositionContextHelper::InnerVisual(visual);
-    if (index == 0) {
-      containerChildren.InsertAtBottom(compVisual);
-      return;
-    }
-    auto insertAfter = containerChildren.First();
-    for (uint32_t i = 1; i < index; i++)
-      insertAfter.MoveNext();
-    containerChildren.InsertAbove(compVisual, insertAfter.Current());
-  }
-
-  void Remove(const winrt::Microsoft::ReactNative::Composition::Experimental::IVisual &visual) noexcept {
-    auto compVisual = typename TTypeRedirects::CompositionContextHelper::InnerVisual(visual);
-    auto containerChildren = m_contentVisual.Children();
-    containerChildren.Remove(compVisual);
-  }
-
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual GetAt(uint32_t index) noexcept {
-    auto containerChildren = m_visual.as<typename TTypeRedirects::ContainerVisual>().Children();
-    auto it = containerChildren.First();
-    for (uint32_t i = 0; i < index; i++)
-      it.MoveNext();
-    return typename TTypeRedirects::CompositionContextHelper::CreateVisual(it.Current());
-  }
-
-  void Opacity(float opacity) noexcept {
-    m_visual.Opacity(opacity);
-  }
-
-  void Scale(winrt::Windows::Foundation::Numerics::float3 const &scale) noexcept {
-    m_visual.Scale(scale);
-  }
-
-  void TransformMatrix(winrt::Windows::Foundation::Numerics::float4x4 const &transform) noexcept {
-    m_visual.TransformMatrix(transform);
-  }
-
-  void RotationAngle(float rotation) noexcept {
-    m_visual.RotationAngle(rotation);
-  }
-
-  void IsVisible(bool isVisible) noexcept {
-    m_visual.IsVisible(isVisible);
-  }
-
-  void Size(winrt::Windows::Foundation::Numerics::float2 const &size) noexcept {
-    m_visual.Size(size);
-  }
-
-  void Offset(winrt::Windows::Foundation::Numerics::float3 const &offset) noexcept {
-    m_visual.Offset(offset);
-  }
-
-  void Offset(
-      winrt::Windows::Foundation::Numerics::float3 offset,
-      winrt::Windows::Foundation::Numerics::float3 relativeAdjustment) noexcept {
-    m_visual.Offset(offset);
-    m_visual.RelativeOffsetAdjustment(relativeAdjustment);
-  }
-
-  void RelativeSizeWithOffset(
-      winrt::Windows::Foundation::Numerics::float2 size,
-      winrt::Windows::Foundation::Numerics::float2 relativeSizeAdjustment) noexcept {
-    m_visual.Size(size);
-    m_visual.RelativeSizeAdjustment(relativeSizeAdjustment);
-  }
-
-  winrt::Microsoft::ReactNative::Composition::Experimental::BackfaceVisibility BackfaceVisibility() const noexcept {
-    return static_cast<winrt::Microsoft::ReactNative::Composition::Experimental::BackfaceVisibility>(
-        m_visual.BackfaceVisibility());
-  }
-
-  void BackfaceVisibility(winrt::Microsoft::ReactNative::Composition::Experimental::BackfaceVisibility value) noexcept {
-    m_visual.BackfaceVisibility(static_cast<typename TTypeRedirects::CompositionBackfaceVisibility>(value));
-  }
-
-  winrt::hstring Comment() const noexcept {
-    return m_visual.Comment();
-  }
-
-  void Comment(winrt::hstring value) noexcept {
-    m_visual.Comment(value);
-  }
-
-  void SetClippingPath(ID2D1Geometry *clippingPath) noexcept {
-    if (!clippingPath) {
-      m_visual.Clip(nullptr);
-      return;
-    }
-    auto geometry = winrt::make<GeometrySource>(clippingPath);
-    auto path = typename TTypeRedirects::CompositionPath(geometry);
-    auto pathgeo = m_visual.Compositor().CreatePathGeometry(path);
-    auto clip = m_visual.Compositor().CreateGeometricClip(pathgeo);
-    m_visual.Clip(clip);
-  }
-
-  void AnimationClass(winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass value) noexcept {
-    SetAnimationClass<TTypeRedirects>(value, m_visual);
-  }
-
   void StartAnimation() noexcept {
     auto easing = _c.CreateLinearEasingFunction();
     const auto progressAnimation = _c.CreateScalarKeyFrameAnimation();
@@ -1937,7 +1780,40 @@ struct CompActivityVisual : winrt::implements<
 
  private:
   typename TTypeRedirects::SpriteVisual m_visual{nullptr};
-  typename TTypeRedirects::SpriteVisual m_contentVisual{nullptr};
+};
+
+template <typename TTypeRedirects>
+struct CompActivityVisual : winrt::implements<
+                                CompActivityVisual<TTypeRedirects>,
+                                winrt::Microsoft::ReactNative::Composition::Experimental::IActivityVisual,
+                                winrt::Microsoft::ReactNative::Composition::Experimental::IVisual,
+                                typename TTypeRedirects::IInnerCompositionVisual,
+                                IVisualInterop>,
+                            CompVisualImpl<TTypeRedirects> {
+  using Super = CompVisualImpl<TTypeRedirects>;
+  CompActivityVisual(const typename TTypeRedirects::SpriteVisual &visual) : Super(visual), m_activity(visual) {}
+  typename TTypeRedirects::Visual InnerVisual() const noexcept override {
+    return Super::m_visual;
+  }
+  void SetClippingPath(ID2D1Geometry *path) noexcept override {
+    Super::SetClippingPath(path);
+  }
+  void Brush(const winrt::Microsoft::ReactNative::Composition::Experimental::IBrush &brush) noexcept {
+    m_activity.Brush(TTypeRedirects::CompositionContextHelper::InnerBrush(brush));
+  }
+  using Super::Size;
+  void Size(float radius) noexcept {
+    m_activity.Size(radius);
+  }
+  void StartAnimation() noexcept {
+    m_activity.StartAnimation();
+  }
+  void StopAnimation() noexcept {
+    m_activity.StopAnimation();
+  }
+
+ private:
+  ActivityIndicator<TTypeRedirects> m_activity;
 };
 using WindowsCompActivityVisual = CompActivityVisual<WindowsTypeRedirects>;
 using MicrosoftCompActivityVisual = CompActivityVisual<MicrosoftTypeRedirects>;
@@ -2103,10 +1979,17 @@ struct CompContext : winrt::implements<
                          CompContext<TTypeRedirects>,
                          winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext,
                          typename TTypeRedirects::IInnerCompositionCompositor,
-                         ICompositionContextInterop> {
-  CompContext(typename TTypeRedirects::Compositor const &compositor) : m_compositor(compositor) {}
+                         IGraphicsInterop> {
+  CompContext(typename TTypeRedirects::Compositor const &compositor) : m_compositor(compositor) {
+    if constexpr (std::is_same_v<TTypeRedirects, MicrosoftTypeRedirects>) {
+      m_nativeDrawingResources = GetDrawingResources(compositor);
+    }
+  }
 
   winrt::com_ptr<ID2D1Factory1> D2DFactory() noexcept {
+    if constexpr (std::is_same_v<TTypeRedirects, MicrosoftTypeRedirects>) {
+      return m_nativeDrawingResources->D2DFactory();
+    }
     if (!m_d2dFactory) {
       // Initialize Direct2D resources.
       // #if defined(_DEBUG)
@@ -2245,8 +2128,8 @@ struct CompContext : winrt::implements<
 
   winrt::Microsoft::ReactNative::Composition::Experimental::IFocusVisual CreateFocusVisual() noexcept;
 
-  // Throws when the graphics device can't be created. Only call where the exception is caught.
-  typename TTypeRedirects::CompositionGraphicsDevice CompositionGraphicsDevice();
+  // Null when the graphics device can't be created (lost or being reset).
+  typename TTypeRedirects::CompositionGraphicsDevice CompositionGraphicsDevice() noexcept;
 
   typename TTypeRedirects::Compositor InnerCompositor() const noexcept {
     return m_compositor;
@@ -2254,6 +2137,7 @@ struct CompContext : winrt::implements<
 
  private:
   typename TTypeRedirects::Compositor m_compositor{nullptr};
+  std::shared_ptr<NativeDrawingResources> m_nativeDrawingResources;
   winrt::com_ptr<ID2D1Factory1> m_d2dFactory;
   winrt::com_ptr<ID3D11Device> m_d3dDevice;
   winrt::com_ptr<ID2D1Device> m_d2dDevice;
@@ -2301,13 +2185,15 @@ CompContext<WindowsTypeRedirects>::CreateDrawingSurfaceBrush(
   // layout or redraw creates the surface again.
   // If the failure was a removed device, replace it and try once more on the new one.
   for (int attempt = 0; attempt < 2; ++attempt) {
-    try {
-      return winrt::make<Composition::Experimental::WindowsCompDrawingSurfaceBrush>(
-          m_compositor, CompositionGraphicsDevice().CreateDrawingSurface(surfaceSize, pixelFormat, alphaMode));
-    } catch (winrt::hresult_error const &) {
-      if (attempt > 0 || !ReplaceRemovedDevice()) {
-        break;
+    if (auto device = CompositionGraphicsDevice()) {
+      try {
+        return winrt::make<Composition::Experimental::WindowsCompDrawingSurfaceBrush>(
+            m_compositor, device.CreateDrawingSurface(surfaceSize, pixelFormat, alphaMode));
+      } catch (winrt::hresult_error const &) {
       }
+    }
+    if (attempt > 0 || !ReplaceRemovedDevice()) {
+      break;
     }
   }
   return nullptr;
@@ -2325,19 +2211,24 @@ CompContext<WindowsTypeRedirects>::CreateFocusVisual() noexcept {
 
 template <>
 winrt::Windows::UI::Composition::CompositionGraphicsDevice
-CompContext<WindowsTypeRedirects>::CompositionGraphicsDevice() {
+CompContext<WindowsTypeRedirects>::CompositionGraphicsDevice() noexcept {
   if (!m_compositionGraphicsDevice) {
-    // To create a composition graphics device, we need to QI for another interface
+    try {
+      // To create a composition graphics device, we need to QI for another interface
 
-    winrt::com_ptr<ABI::Windows::UI::Composition::ICompositorInterop> compositorInterop{
-        m_compositor.as<ABI::Windows::UI::Composition::ICompositorInterop>()};
+      winrt::com_ptr<ABI::Windows::UI::Composition::ICompositorInterop> compositorInterop{
+          m_compositor.as<ABI::Windows::UI::Composition::ICompositorInterop>()};
 
-    // Create a graphics device backed by our D3D device
-    winrt::com_ptr<ABI::Windows::UI::Composition::ICompositionGraphicsDevice> compositionGraphicsDeviceIface;
-    winrt::check_hresult(
-        compositorInterop->CreateGraphicsDevice(D2DDevice().get(), compositionGraphicsDeviceIface.put()));
+      // Create a graphics device backed by our D3D device
+      winrt::com_ptr<ABI::Windows::UI::Composition::ICompositionGraphicsDevice> compositionGraphicsDeviceIface;
+      winrt::check_hresult(
+          compositorInterop->CreateGraphicsDevice(D2DDevice().get(), compositionGraphicsDeviceIface.put()));
 
-    compositionGraphicsDeviceIface.as(m_compositionGraphicsDevice);
+      compositionGraphicsDeviceIface.as(m_compositionGraphicsDevice);
+    } catch (winrt::hresult_error const &) {
+      // The graphics device is lost or being reset; the next call tries again.
+      return nullptr;
+    }
   }
   return m_compositionGraphicsDevice;
 }
@@ -2379,23 +2270,13 @@ CompContext<MicrosoftTypeRedirects>::CreateDrawingSurfaceBrush(
     winrt::Windows::Foundation::Size surfaceSize,
     winrt::Windows::Graphics::DirectX::DirectXPixelFormat pixelFormat,
     winrt::Windows::Graphics::DirectX::DirectXAlphaMode alphaMode) noexcept {
-  // See the WindowsTypeRedirects overload above: a lost or resetting graphics device makes
-  // CreateDrawingSurface throw, which would terminate the process from this noexcept function.
-  for (int attempt = 0; attempt < 2; ++attempt) {
-    try {
-      return winrt::make<Composition::Experimental::MicrosoftCompDrawingSurfaceBrush>(
-          m_compositor,
-          CompositionGraphicsDevice().CreateDrawingSurface(
-              surfaceSize,
-              static_cast<winrt::Microsoft::Graphics::DirectX::DirectXPixelFormat>(pixelFormat),
-              static_cast<winrt::Microsoft::Graphics::DirectX::DirectXAlphaMode>(alphaMode)));
-    } catch (winrt::hresult_error const &) {
-      if (attempt > 0 || !ReplaceRemovedDevice()) {
-        break;
-      }
-    }
+  // See the WindowsTypeRedirects overload above. The device is shared with the rest of the instance through
+  // NativeDrawingResources, which returns null (after replacing a removed device) instead of throwing.
+  auto drawingSurface = m_nativeDrawingResources->TryCreateDrawingSurface(surfaceSize, pixelFormat, alphaMode);
+  if (!drawingSurface) {
+    return nullptr;
   }
-  return nullptr;
+  return winrt::make<Composition::Experimental::MicrosoftCompDrawingSurfaceBrush>(m_compositor, drawingSurface);
 }
 
 winrt::Microsoft::ReactNative::Composition::Experimental::ICaretVisual
@@ -2410,17 +2291,29 @@ CompContext<MicrosoftTypeRedirects>::CreateFocusVisual() noexcept {
 
 template <>
 winrt::Microsoft::UI::Composition::CompositionGraphicsDevice
-CompContext<MicrosoftTypeRedirects>::CompositionGraphicsDevice() {
-  if (!m_compositionGraphicsDevice) {
-    winrt::check_hresult(m_compositor.as<winrt::Microsoft::UI::Composition::ICompositorInterop>()->CreateGraphicsDevice(
-        D2DDevice().get(), &m_compositionGraphicsDevice));
-  }
-  return m_compositionGraphicsDevice;
+CompContext<MicrosoftTypeRedirects>::CompositionGraphicsDevice() noexcept {
+  return m_nativeDrawingResources->TryGraphicsDevice();
 }
 
 using MicrosoftCompContext = CompContext<MicrosoftTypeRedirects>;
 
 } // namespace Microsoft::ReactNative::Composition::Experimental
+
+namespace Microsoft::ReactNative::Composition {
+void SetControlAnimation(const winrt::Microsoft::UI::Composition::Visual &visual, ControlAnimation animation) {
+  Experimental::SetAnimationClass<Experimental::MicrosoftTypeRedirects>(animation, visual);
+}
+std::shared_ptr<ActivityVisual> CreateActivityVisual(const winrt::Microsoft::UI::Composition::Compositor &compositor) {
+  return std::make_shared<Experimental::ActivityIndicator<Experimental::MicrosoftTypeRedirects>>(
+      compositor.CreateSpriteVisual());
+}
+std::shared_ptr<ScrollVisual> CreateScrollVisual(
+    const winrt::Microsoft::UI::Composition::Compositor &compositor,
+    ScrollCallback callback) {
+  return Experimental::Scroller<Experimental::MicrosoftTypeRedirects>::Create(
+      compositor.CreateSpriteVisual(), std::move(callback));
+}
+} // namespace Microsoft::ReactNative::Composition
 
 namespace winrt::Microsoft::ReactNative::Composition::Experimental::implementation {
 

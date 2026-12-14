@@ -24,7 +24,7 @@ exports[`Text Tests Padding can be added to Text 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -55,7 +55,7 @@ exports[`Text Tests Text can adjust its fontsize according to its limitations, c
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -86,7 +86,7 @@ exports[`Text Tests Text can adjust its fontsize according to its limitations, c
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -117,7 +117,7 @@ exports[`Text Tests Text can adjust its fontsize according to its limitations, c
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -148,7 +148,7 @@ exports[`Text Tests Text can adjust its fontsize according to its limitations, c
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -179,7 +179,7 @@ exports[`Text Tests Text can adjust its fontsize according to its limitations, c
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -210,7 +210,7 @@ exports[`Text Tests Text can adjust its fontsize according to its limitations, c
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -241,7 +241,7 @@ exports[`Text Tests Text can adjust its fontsize according to its limitations, d
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -272,7 +272,7 @@ exports[`Text Tests Text can adjust its fontsize according to its limitations, d
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -303,7 +303,7 @@ exports[`Text Tests Text can be restricted to one line 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -334,7 +334,7 @@ exports[`Text Tests Text can be selectable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -365,7 +365,7 @@ exports[`Text Tests Text can have a color 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -396,7 +396,7 @@ exports[`Text Tests Text can have a customized selection color 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -427,7 +427,7 @@ exports[`Text Tests Text can have a size 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -494,97 +494,6 @@ exports[`Text Tests Text can have advanced borders 1`] = `
     "__Children": [
       {
         "Offset": "0, 0, 0",
-        "Size": "518, 40",
-        "Visual Type": "SpriteVisual",
-        "__Children": [
-          {
-            "Offset": "0, 0, 0",
-            "Size": "518, 40",
-            "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Brush": {
-                  "Brush Type": "ColorBrush",
-                  "Color": "rgba(255, 0, 0, 255)",
-                },
-                "Offset": "0, 0, 0",
-                "Size": "27, 22",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Brush": {
-                  "Brush Type": "ColorBrush",
-                  "Color": "rgba(255, 0, 0, 255)",
-                },
-                "Offset": "27, 0, 0",
-                "Size": "476, 15",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Brush": {
-                  "Brush Type": "ColorBrush",
-                  "Color": "rgba(255, 0, 0, 255)",
-                },
-                "Offset": "-15, 0, 0",
-                "Size": "15, 20",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Brush": {
-                  "Brush Type": "ColorBrush",
-                  "Color": "rgba(255, 0, 0, 255)",
-                },
-                "Offset": "-10, 20, 0",
-                "Size": "10, 14",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Brush": {
-                  "Brush Type": "ColorBrush",
-                  "Color": "rgba(255, 0, 0, 255)",
-                },
-                "Offset": "-11, -6, 0",
-                "Size": "11, 6",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Brush": {
-                  "Brush Type": "ColorBrush",
-                  "Color": "rgba(255, 0, 0, 255)",
-                },
-                "Offset": "23, -5, 0",
-                "Size": "484, 5",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Brush": {
-                  "Brush Type": "ColorBrush",
-                  "Color": "rgba(255, 0, 0, 255)",
-                },
-                "Offset": "0, -8, 0",
-                "Size": "23, 8",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Brush": {
-                  "Brush Type": "ColorBrush",
-                  "Color": "rgba(255, 0, 0, 255)",
-                },
-                "Offset": "0, 22, 0",
-                "Size": "20, 10",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
-          },
-        ],
-      },
-      {
-        "Offset": "0, 38, 0",
         "Size": "518, 39",
         "Visual Type": "SpriteVisual",
         "__Children": [
@@ -596,6 +505,97 @@ exports[`Text Tests Text can have advanced borders 1`] = `
               {
                 "Brush": {
                   "Brush Type": "ColorBrush",
+                  "Color": "rgba(255, 0, 0, 255)",
+                },
+                "Offset": "0, 0, 0",
+                "Size": "27, 22",
+                "Visual Type": "SpriteVisual",
+              },
+              {
+                "Brush": {
+                  "Brush Type": "ColorBrush",
+                  "Color": "rgba(255, 0, 0, 255)",
+                },
+                "Offset": "27, 0, 0",
+                "Size": "476, 15",
+                "Visual Type": "SpriteVisual",
+              },
+              {
+                "Brush": {
+                  "Brush Type": "ColorBrush",
+                  "Color": "rgba(255, 0, 0, 255)",
+                },
+                "Offset": "-15, 0, 0",
+                "Size": "15, 20",
+                "Visual Type": "SpriteVisual",
+              },
+              {
+                "Brush": {
+                  "Brush Type": "ColorBrush",
+                  "Color": "rgba(255, 0, 0, 255)",
+                },
+                "Offset": "-10, 20, 0",
+                "Size": "10, 13",
+                "Visual Type": "SpriteVisual",
+              },
+              {
+                "Brush": {
+                  "Brush Type": "ColorBrush",
+                  "Color": "rgba(255, 0, 0, 255)",
+                },
+                "Offset": "-11, -6, 0",
+                "Size": "11, 6",
+                "Visual Type": "SpriteVisual",
+              },
+              {
+                "Brush": {
+                  "Brush Type": "ColorBrush",
+                  "Color": "rgba(255, 0, 0, 255)",
+                },
+                "Offset": "23, -5, 0",
+                "Size": "484, 5",
+                "Visual Type": "SpriteVisual",
+              },
+              {
+                "Brush": {
+                  "Brush Type": "ColorBrush",
+                  "Color": "rgba(255, 0, 0, 255)",
+                },
+                "Offset": "0, -8, 0",
+                "Size": "23, 8",
+                "Visual Type": "SpriteVisual",
+              },
+              {
+                "Brush": {
+                  "Brush Type": "ColorBrush",
+                  "Color": "rgba(255, 0, 0, 255)",
+                },
+                "Offset": "0, 22, 0",
+                "Size": "20, 9",
+                "Visual Type": "SpriteVisual",
+              },
+              {
+                "Offset": "0, 0, 0",
+                "Size": "0, 0",
+                "Visual Type": "Container Visual",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        "Offset": "0, 38, 0",
+        "Size": "518, 40",
+        "Visual Type": "SpriteVisual",
+        "__Children": [
+          {
+            "Offset": "0, 0, 0",
+            "Size": "518, 40",
+            "Visual Type": "SpriteVisual",
+            "__Children": [
+              {
+                "Brush": {
+                  "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
                 "Offset": "0, 0, 0",
@@ -626,7 +626,7 @@ exports[`Text Tests Text can have advanced borders 1`] = `
                   "Color": "rgba(0, 0, 255, 255)",
                 },
                 "Offset": "-10, 20, 0",
-                "Size": "10, 13",
+                "Size": "10, 14",
                 "Visual Type": "SpriteVisual",
               },
               {
@@ -662,13 +662,13 @@ exports[`Text Tests Text can have advanced borders 1`] = `
                   "Color": "rgba(0, 0, 255, 255)",
                 },
                 "Offset": "0, 22, 0",
-                "Size": "20, 9",
+                "Size": "20, 10",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -759,7 +759,7 @@ exports[`Text Tests Text can have advanced borders 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -794,7 +794,7 @@ exports[`Text Tests Text can have an outer color 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -860,7 +860,7 @@ exports[`Text Tests Text can have borders 1`] = `
   "Visual Tree": {
     "Comment": "text-border",
     "Offset": "0, 0, 0",
-    "Size": "518, 450",
+    "Size": "518, 451",
     "Visual Type": "SpriteVisual",
     "__Children": [
       {
@@ -916,7 +916,7 @@ exports[`Text Tests Text can have borders 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -975,7 +975,7 @@ exports[`Text Tests Text can have borders 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -994,7 +994,7 @@ exports[`Text Tests Text can have borders 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1029,7 +1029,7 @@ exports[`Text Tests Text can have decoration lines: Solid Line Through 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -1054,13 +1054,13 @@ exports[`Text Tests Text can have decoration lines: Underline 1`] = `
   "Visual Tree": {
     "Comment": "text-decoration-underline",
     "Offset": "0, 0, 0",
-    "Size": "518, 19",
+    "Size": "518, 20",
     "Visual Type": "SpriteVisual",
     "__Children": [
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -1110,7 +1110,7 @@ exports[`Text Tests Text can have inline views/images 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
         "__Children": [
           {
             "Offset": "0, 0, 0",
@@ -1148,7 +1148,7 @@ exports[`Text Tests Text can have inline views/images 1`] = `
                   {
                     "Offset": "0, 0, 0",
                     "Size": "0, 0",
-                    "Visual Type": "SpriteVisual",
+                    "Visual Type": "Container Visual",
                   },
                 ],
               },
@@ -1214,18 +1214,18 @@ exports[`Text Tests Text can have nested views 1`] = `
     "__Children": [
       {
         "Offset": "0, 0, 0",
-        "Size": "518, 20",
+        "Size": "518, 19",
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
             "Offset": "0, 0, 0",
-            "Size": "518, 20",
+            "Size": "518, 19",
             "Visual Type": "SpriteVisual",
             "__Children": [
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1233,18 +1233,18 @@ exports[`Text Tests Text can have nested views 1`] = `
       },
       {
         "Offset": "0, 18, 0",
-        "Size": "518, 23",
+        "Size": "518, 24",
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
             "Offset": "0, 0, 0",
-            "Size": "518, 23",
+            "Size": "518, 24",
             "Visual Type": "SpriteVisual",
             "__Children": [
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "0, 0, 0",
@@ -1304,7 +1304,7 @@ exports[`Text Tests Text can have shadows 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -1335,7 +1335,7 @@ exports[`Text Tests Text can wrap 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -1446,7 +1446,7 @@ exports[`Text Tests Texts can clip inline View/Images 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1465,7 +1465,7 @@ exports[`Text Tests Texts can clip inline View/Images 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "0, 0, 0",
@@ -1532,7 +1532,7 @@ exports[`Text Tests Texts can clip inline View/Images 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
               },
             ],
           },
@@ -1551,7 +1551,7 @@ exports[`Text Tests Texts can clip inline View/Images 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "0, 0, 0",
@@ -1566,7 +1566,7 @@ exports[`Text Tests Texts can clip inline View/Images 1`] = `
                           {
                             "Offset": "0, 0, 0",
                             "Size": "0, 0",
-                            "Visual Type": "SpriteVisual",
+                            "Visual Type": "Container Visual",
                           },
                         ],
                       },

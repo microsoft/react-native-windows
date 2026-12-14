@@ -11,10 +11,8 @@
 #include <dispatchQueue/dispatchQueue.h>
 #include <windowsx.h>
 #include <winrt/Windows.UI.Core.h>
-#include "CompositionContextHelper.h"
 #include "ReactNativeHost.h"
 
-#include <winrt/Microsoft.ReactNative.Composition.Experimental.h>
 #include "CompositionRootAutomationProvider.h"
 #include "ReactNativeIsland.h"
 

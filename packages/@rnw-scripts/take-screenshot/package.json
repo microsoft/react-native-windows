@@ -19,7 +19,7 @@
   "dependencies": {
     "@typescript-eslint/eslint-plugin": "^8.36.0",
     "@typescript-eslint/parser": "^8.36.0",
-    "minimatch": "^10.0.3",
+    "minimatch": "^11.0.9",
     "screenshot-desktop": "^1.12.2",
     "source-map-support": "^0.5.19",
     "yargs": "^16.2.0"

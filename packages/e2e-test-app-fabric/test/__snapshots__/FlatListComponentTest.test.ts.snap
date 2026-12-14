@@ -223,12 +223,12 @@ exports[`FlatList Tests A FlatList can be filtered by a key word 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "Visual",
+                                        "Visual Type": "Container Visual",
                                         "__Children": [
                                           {
                                             "Offset": "0, 0, 0",
                                             "Size": "80, 80",
-                                            "Visual Type": "Visual",
+                                            "Visual Type": "Container Visual",
                                           },
                                         ],
                                       },
@@ -296,7 +296,7 @@ exports[`FlatList Tests A FlatList can be filtered by a key word 1`] = `
                                               {
                                                 "Offset": "0, 0, 0",
                                                 "Size": "0, 0",
-                                                "Visual Type": "SpriteVisual",
+                                                "Visual Type": "Container Visual",
                                               },
                                             ],
                                           },
@@ -315,7 +315,7 @@ exports[`FlatList Tests A FlatList can be filtered by a key word 1`] = `
                                               {
                                                 "Offset": "0, 0, 0",
                                                 "Size": "0, 0",
-                                                "Visual Type": "SpriteVisual",
+                                                "Visual Type": "Container Visual",
                                               },
                                             ],
                                           },
@@ -411,12 +411,12 @@ exports[`FlatList Tests A FlatList can be filtered by a key word 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "Visual",
+                                        "Visual Type": "Container Visual",
                                         "__Children": [
                                           {
                                             "Offset": "0, 0, 0",
                                             "Size": "80, 80",
-                                            "Visual Type": "Visual",
+                                            "Visual Type": "Container Visual",
                                           },
                                         ],
                                       },
@@ -445,7 +445,7 @@ exports[`FlatList Tests A FlatList can be filtered by a key word 1`] = `
             "Offset": "-12, 3, 0",
             "Opacity": 0,
             "Size": "12, 416",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "0, 4, 0",
@@ -462,7 +462,7 @@ exports[`FlatList Tests A FlatList can be filtered by a key word 1`] = `
           {
             "Offset": "-5, 16, 0",
             "Size": "6, 390",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -475,7 +475,7 @@ exports[`FlatList Tests A FlatList can be filtered by a key word 1`] = `
             "Offset": "3, -12, 0",
             "Opacity": 0,
             "Size": "992, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "4, 0, 0",
@@ -492,7 +492,7 @@ exports[`FlatList Tests A FlatList can be filtered by a key word 1`] = `
           {
             "Offset": "16, -5, 0",
             "Size": "966, 6",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -888,7 +888,7 @@ exports[`FlatList Tests A FlatList can be inverted 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -931,7 +931,7 @@ exports[`FlatList Tests A FlatList can be inverted 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -974,7 +974,7 @@ exports[`FlatList Tests A FlatList can be inverted 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -1017,7 +1017,7 @@ exports[`FlatList Tests A FlatList can be inverted 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -1060,7 +1060,7 @@ exports[`FlatList Tests A FlatList can be inverted 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -1103,7 +1103,7 @@ exports[`FlatList Tests A FlatList can be inverted 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -1146,7 +1146,7 @@ exports[`FlatList Tests A FlatList can be inverted 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -1189,7 +1189,7 @@ exports[`FlatList Tests A FlatList can be inverted 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -1232,7 +1232,7 @@ exports[`FlatList Tests A FlatList can be inverted 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -1275,7 +1275,7 @@ exports[`FlatList Tests A FlatList can be inverted 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -1318,7 +1318,7 @@ exports[`FlatList Tests A FlatList can be inverted 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -1345,7 +1345,7 @@ exports[`FlatList Tests A FlatList can be inverted 1`] = `
             "Offset": "-12, 3, 0",
             "Opacity": 0,
             "Size": "12, 582",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "0, 4, 0",
@@ -1362,7 +1362,7 @@ exports[`FlatList Tests A FlatList can be inverted 1`] = `
           {
             "Offset": "-5, 16, 0",
             "Size": "6, 346",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -1375,7 +1375,7 @@ exports[`FlatList Tests A FlatList can be inverted 1`] = `
             "Offset": "3, -12, 0",
             "Opacity": 0,
             "Size": "992, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "4, 0, 0",
@@ -1392,7 +1392,7 @@ exports[`FlatList Tests A FlatList can be inverted 1`] = `
           {
             "Offset": "16, -5, 0",
             "Size": "966, 6",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -1788,7 +1788,7 @@ exports[`FlatList Tests A FlatList can have a content inset 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -1831,7 +1831,7 @@ exports[`FlatList Tests A FlatList can have a content inset 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -1874,7 +1874,7 @@ exports[`FlatList Tests A FlatList can have a content inset 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -1917,7 +1917,7 @@ exports[`FlatList Tests A FlatList can have a content inset 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -1960,7 +1960,7 @@ exports[`FlatList Tests A FlatList can have a content inset 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -2003,7 +2003,7 @@ exports[`FlatList Tests A FlatList can have a content inset 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -2046,7 +2046,7 @@ exports[`FlatList Tests A FlatList can have a content inset 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -2089,7 +2089,7 @@ exports[`FlatList Tests A FlatList can have a content inset 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -2132,7 +2132,7 @@ exports[`FlatList Tests A FlatList can have a content inset 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -2175,7 +2175,7 @@ exports[`FlatList Tests A FlatList can have a content inset 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -2218,7 +2218,7 @@ exports[`FlatList Tests A FlatList can have a content inset 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -2245,7 +2245,7 @@ exports[`FlatList Tests A FlatList can have a content inset 1`] = `
             "Offset": "-12, 3, 0",
             "Opacity": 0,
             "Size": "12, 582",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "0, 4, 0",
@@ -2262,7 +2262,7 @@ exports[`FlatList Tests A FlatList can have a content inset 1`] = `
           {
             "Offset": "-5, 16, 0",
             "Size": "6, 346",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -2275,7 +2275,7 @@ exports[`FlatList Tests A FlatList can have a content inset 1`] = `
             "Offset": "3, -12, 0",
             "Opacity": 0,
             "Size": "992, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "4, 0, 0",
@@ -2292,7 +2292,7 @@ exports[`FlatList Tests A FlatList can have a content inset 1`] = `
           {
             "Offset": "16, -5, 0",
             "Size": "966, 6",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -2858,7 +2858,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -2905,7 +2905,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -2944,7 +2944,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -2991,7 +2991,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -3030,7 +3030,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -3077,7 +3077,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -3116,7 +3116,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -3163,7 +3163,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -3202,7 +3202,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -3249,7 +3249,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -3288,7 +3288,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -3335,7 +3335,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -3374,7 +3374,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -3421,7 +3421,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -3460,7 +3460,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -3507,7 +3507,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -3546,7 +3546,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -3593,7 +3593,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -3632,7 +3632,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -3679,7 +3679,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -3718,7 +3718,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -3745,7 +3745,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
             "Offset": "-12, 3, 0",
             "Opacity": 0,
             "Size": "12, 622",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "0, 4, 0",
@@ -3762,7 +3762,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
           {
             "Offset": "-5, 16, 0",
             "Size": "6, 351",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -3775,7 +3775,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
             "Offset": "3, -12, 0",
             "Opacity": 0,
             "Size": "992, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "4, 0, 0",
@@ -3792,7 +3792,7 @@ exports[`FlatList Tests A FlatList can have separators 1`] = `
           {
             "Offset": "16, -5, 0",
             "Size": "966, 6",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -4077,7 +4077,7 @@ exports[`FlatList Tests A FlatList can have sticky headers 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -4119,7 +4119,7 @@ exports[`FlatList Tests A FlatList can have sticky headers 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -4161,7 +4161,7 @@ exports[`FlatList Tests A FlatList can have sticky headers 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -4203,7 +4203,7 @@ exports[`FlatList Tests A FlatList can have sticky headers 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -4245,7 +4245,7 @@ exports[`FlatList Tests A FlatList can have sticky headers 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -4287,7 +4287,7 @@ exports[`FlatList Tests A FlatList can have sticky headers 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -4329,7 +4329,7 @@ exports[`FlatList Tests A FlatList can have sticky headers 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -4371,7 +4371,7 @@ exports[`FlatList Tests A FlatList can have sticky headers 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -4423,7 +4423,7 @@ exports[`FlatList Tests A FlatList can have sticky headers 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -4479,7 +4479,7 @@ exports[`FlatList Tests A FlatList can have sticky headers 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -4535,7 +4535,7 @@ exports[`FlatList Tests A FlatList can have sticky headers 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -4562,7 +4562,7 @@ exports[`FlatList Tests A FlatList can have sticky headers 1`] = `
             "Offset": "-12, 3, 0",
             "Opacity": 0,
             "Size": "12, 622",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "0, 4, 0",
@@ -4579,7 +4579,7 @@ exports[`FlatList Tests A FlatList can have sticky headers 1`] = `
           {
             "Offset": "-5, 16, 0",
             "Size": "6, 387",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -4592,7 +4592,7 @@ exports[`FlatList Tests A FlatList can have sticky headers 1`] = `
             "Offset": "3, -12, 0",
             "Opacity": 0,
             "Size": "992, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "4, 0, 0",
@@ -4609,7 +4609,7 @@ exports[`FlatList Tests A FlatList can have sticky headers 1`] = `
           {
             "Offset": "16, -5, 0",
             "Size": "966, 6",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -5027,7 +5027,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -5132,7 +5132,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -5214,7 +5214,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -5296,7 +5296,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -5378,7 +5378,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -5460,7 +5460,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -5565,7 +5565,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -5647,7 +5647,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -5729,7 +5729,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -5811,7 +5811,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -5893,7 +5893,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                               {
                                 "Offset": "0, 0, 0",
                                 "Size": "0, 0",
-                                "Visual Type": "SpriteVisual",
+                                "Visual Type": "Container Visual",
                               },
                             ],
                           },
@@ -6036,7 +6036,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                                                       {
                                                         "Offset": "0, 0, 0",
                                                         "Size": "0, 0",
-                                                        "Visual Type": "SpriteVisual",
+                                                        "Visual Type": "Container Visual",
                                                       },
                                                     ],
                                                   },
@@ -6118,7 +6118,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                                                       {
                                                         "Offset": "0, 0, 0",
                                                         "Size": "0, 0",
-                                                        "Visual Type": "SpriteVisual",
+                                                        "Visual Type": "Container Visual",
                                                       },
                                                     ],
                                                   },
@@ -6200,7 +6200,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                                                       {
                                                         "Offset": "0, 0, 0",
                                                         "Size": "0, 0",
-                                                        "Visual Type": "SpriteVisual",
+                                                        "Visual Type": "Container Visual",
                                                       },
                                                     ],
                                                   },
@@ -6282,7 +6282,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                                                       {
                                                         "Offset": "0, 0, 0",
                                                         "Size": "0, 0",
-                                                        "Visual Type": "SpriteVisual",
+                                                        "Visual Type": "Container Visual",
                                                       },
                                                     ],
                                                   },
@@ -6364,7 +6364,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                                                       {
                                                         "Offset": "0, 0, 0",
                                                         "Size": "0, 0",
-                                                        "Visual Type": "SpriteVisual",
+                                                        "Visual Type": "Container Visual",
                                                       },
                                                     ],
                                                   },
@@ -6387,7 +6387,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                                     "Offset": "-12, 3, 0",
                                     "Opacity": 0,
                                     "Size": "12, 86",
-                                    "Visual Type": "Visual",
+                                    "Visual Type": "Container Visual",
                                   },
                                   {
                                     "Offset": "0, 4, 0",
@@ -6404,7 +6404,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                                   {
                                     "Offset": "-5, 16, 0",
                                     "Size": "6, 60",
-                                    "Visual Type": "Visual",
+                                    "Visual Type": "Container Visual",
                                   },
                                 ],
                               },
@@ -6417,7 +6417,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                                     "Offset": "3, -12, 0",
                                     "Opacity": 0,
                                     "Size": "990, 12",
-                                    "Visual Type": "Visual",
+                                    "Visual Type": "Container Visual",
                                   },
                                   {
                                     "Offset": "4, 0, 0",
@@ -6434,7 +6434,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
                                   {
                                     "Offset": "16, -5, 0",
                                     "Size": "964, 6",
-                                    "Visual Type": "Visual",
+                                    "Visual Type": "Container Visual",
                                   },
                                 ],
                               },
@@ -6482,7 +6482,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
             "Offset": "-12, 3, 0",
             "Opacity": 0,
             "Size": "12, 366",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "0, 4, 0",
@@ -6499,7 +6499,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
           {
             "Offset": "-5, 16, 0",
             "Size": "6, 146",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -6512,7 +6512,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
             "Offset": "3, -12, 0",
             "Opacity": 0,
             "Size": "992, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "4, 0, 0",
@@ -6529,7 +6529,7 @@ exports[`FlatList Tests A FlatList can nest other Flatlists 1`] = `
           {
             "Offset": "16, -5, 0",
             "Size": "966, 6",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -6925,7 +6925,7 @@ exports[`FlatList Tests A FlatList has an onEndReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -6968,7 +6968,7 @@ exports[`FlatList Tests A FlatList has an onEndReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -7011,7 +7011,7 @@ exports[`FlatList Tests A FlatList has an onEndReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -7054,7 +7054,7 @@ exports[`FlatList Tests A FlatList has an onEndReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -7097,7 +7097,7 @@ exports[`FlatList Tests A FlatList has an onEndReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -7140,7 +7140,7 @@ exports[`FlatList Tests A FlatList has an onEndReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -7183,7 +7183,7 @@ exports[`FlatList Tests A FlatList has an onEndReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -7226,7 +7226,7 @@ exports[`FlatList Tests A FlatList has an onEndReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -7269,7 +7269,7 @@ exports[`FlatList Tests A FlatList has an onEndReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -7312,7 +7312,7 @@ exports[`FlatList Tests A FlatList has an onEndReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -7355,7 +7355,7 @@ exports[`FlatList Tests A FlatList has an onEndReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -7382,7 +7382,7 @@ exports[`FlatList Tests A FlatList has an onEndReached event 1`] = `
             "Offset": "-12, 3, 0",
             "Opacity": 0,
             "Size": "12, 582",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "0, 4, 0",
@@ -7399,7 +7399,7 @@ exports[`FlatList Tests A FlatList has an onEndReached event 1`] = `
           {
             "Offset": "-5, 16, 0",
             "Size": "6, 346",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -7412,7 +7412,7 @@ exports[`FlatList Tests A FlatList has an onEndReached event 1`] = `
             "Offset": "3, -12, 0",
             "Opacity": 0,
             "Size": "992, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "4, 0, 0",
@@ -7429,7 +7429,7 @@ exports[`FlatList Tests A FlatList has an onEndReached event 1`] = `
           {
             "Offset": "16, -5, 0",
             "Size": "966, 6",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -7825,7 +7825,7 @@ exports[`FlatList Tests A FlatList has an onStartReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -7868,7 +7868,7 @@ exports[`FlatList Tests A FlatList has an onStartReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -7911,7 +7911,7 @@ exports[`FlatList Tests A FlatList has an onStartReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -7954,7 +7954,7 @@ exports[`FlatList Tests A FlatList has an onStartReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -7997,7 +7997,7 @@ exports[`FlatList Tests A FlatList has an onStartReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -8040,7 +8040,7 @@ exports[`FlatList Tests A FlatList has an onStartReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -8083,7 +8083,7 @@ exports[`FlatList Tests A FlatList has an onStartReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -8126,7 +8126,7 @@ exports[`FlatList Tests A FlatList has an onStartReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -8169,7 +8169,7 @@ exports[`FlatList Tests A FlatList has an onStartReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -8212,7 +8212,7 @@ exports[`FlatList Tests A FlatList has an onStartReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -8255,7 +8255,7 @@ exports[`FlatList Tests A FlatList has an onStartReached event 1`] = `
                                       {
                                         "Offset": "0, 0, 0",
                                         "Size": "0, 0",
-                                        "Visual Type": "SpriteVisual",
+                                        "Visual Type": "Container Visual",
                                       },
                                     ],
                                   },
@@ -8282,7 +8282,7 @@ exports[`FlatList Tests A FlatList has an onStartReached event 1`] = `
             "Offset": "-12, 3, 0",
             "Opacity": 0,
             "Size": "12, 582",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "0, 4, 0",
@@ -8299,7 +8299,7 @@ exports[`FlatList Tests A FlatList has an onStartReached event 1`] = `
           {
             "Offset": "-5, 226, 0",
             "Size": "6, 346",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -8312,7 +8312,7 @@ exports[`FlatList Tests A FlatList has an onStartReached event 1`] = `
             "Offset": "3, -12, 0",
             "Opacity": 0,
             "Size": "992, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "4, 0, 0",
@@ -8329,7 +8329,7 @@ exports[`FlatList Tests A FlatList has an onStartReached event 1`] = `
           {
             "Offset": "16, -5, 0",
             "Size": "966, 6",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },

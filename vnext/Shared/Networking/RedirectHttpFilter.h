@@ -28,7 +28,9 @@ class RedirectHttpFilter : public winrt::implements<
   winrt::Windows::Web::Http::Filters::IHttpFilter m_innerFilterWithNoCredentials;
 
   std::weak_ptr<IWinRTHttpRequestFactory> m_requestFactory;
-  winrt::com_ptr<Microsoft::React::Networking::IRedirectEventSource> m_redirEventSrc;
+  // Weak, to avoid a strong-reference cycle with OriginPolicyHttpFilter, which owns this filter as its
+  // m_innerFilter and may register itself here as the redirect event source.
+  winrt::weak_ref<Microsoft::React::Networking::IRedirectEventSource> m_redirEventSrc;
   bool m_allowAutoRedirect{true};
   size_t m_maximumRedirects;
   winrt::hstring m_defaultUserAgent;

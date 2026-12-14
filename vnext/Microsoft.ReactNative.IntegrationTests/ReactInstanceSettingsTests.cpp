@@ -3,8 +3,11 @@
 
 #include "pch.h"
 
+#include <winrt/Microsoft.ReactNative.Composition.Experimental.h>
+#include <winrt/Microsoft.ReactNative.Composition.h>
 #include <winrt/Microsoft.ReactNative.h>
 
+#include <winrt/Microsoft.UI.Composition.h>
 #include <winrt/Microsoft.UI.Dispatching.h>
 
 using namespace winrt;
@@ -15,6 +18,25 @@ using namespace Microsoft::UI::Dispatching;
 namespace ReactNativeIntegrationTests {
 
 TEST_CLASS (ReactInstanceSettingsTests) {
+  TEST_METHOD(CompositionVisual_SeesChildrenMountedByEitherApi) {
+    auto queue = DispatcherQueueController::CreateOnDedicatedThread();
+    TestCheck(queue.DispatcherQueue().TryEnqueue([] {
+      using Helper = winrt::Microsoft::ReactNative::Composition::Experimental::MicrosoftCompositionContextHelper;
+      winrt::Microsoft::UI::Composition::Compositor compositor;
+      auto parent = compositor.CreateContainerVisual();
+      auto wrappedParent = Helper::CreateVisual(parent);
+      auto first = compositor.CreateSpriteVisual();
+      parent.Children().InsertAtBottom(first);
+      auto second = Helper::CreateContext(compositor).CreateSpriteVisual();
+      wrappedParent.InsertAt(second, 1);
+      TestCheck(Helper::InnerVisual(wrappedParent.GetAt(0)) == first);
+      TestCheck(wrappedParent.GetAt(1) == second);
+      parent.Children().Remove(first);
+      TestCheck(wrappedParent.GetAt(0) == second);
+    }));
+    queue.ShutdownQueueAsync().get();
+  }
+
   TEST_METHOD(DefaultUIDispatcher_NonUIThread) {
     // In case if current thread has no ThreadDispatcher, then the
     // ReactInstanceSettings::UIDispatcher is not initialized.

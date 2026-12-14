@@ -24,7 +24,7 @@ exports[`LegacyTextHitTestTest BidirectionalTextPressable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -55,7 +55,7 @@ exports[`LegacyTextHitTestTest BidirectionalTextPressableEdgeCaseNotPressable 1`
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -86,7 +86,7 @@ exports[`LegacyTextHitTestTest BidirectionalTextSeparateRunsEdgeCasePressable 1`
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -117,7 +117,7 @@ exports[`LegacyTextHitTestTest BidirectionalTextSeparateRunsPressable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -148,7 +148,7 @@ exports[`LegacyTextHitTestTest InsertedVirtualTextPressable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -179,7 +179,7 @@ exports[`LegacyTextHitTestTest LTRTextInRTLFlowPressable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -210,7 +210,7 @@ exports[`LegacyTextHitTestTest MultilineRTLTextEdgeCaseNotPressable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -241,7 +241,7 @@ exports[`LegacyTextHitTestTest MultilineRTLTextPressable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -272,7 +272,7 @@ exports[`LegacyTextHitTestTest MultilineTextPressable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -303,7 +303,7 @@ exports[`LegacyTextHitTestTest RTLTextInRTLFlowPressable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -334,7 +334,7 @@ exports[`LegacyTextHitTestTest RTLTextPressable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -365,7 +365,7 @@ exports[`LegacyTextHitTestTest TextPressableWithVirtualText 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -396,7 +396,7 @@ exports[`LegacyTextHitTestTest ToggleVirtualTextPressable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -427,7 +427,7 @@ exports[`LegacyTextHitTestTest VirtualTextPressable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },
@@ -458,7 +458,7 @@ exports[`LegacyTextHitTestTest WrappedLTRInRTLFlowEdgeCaseNotPressable 1`] = `
       {
         "Offset": "0, 0, 0",
         "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
+        "Visual Type": "Container Visual",
       },
     ],
   },

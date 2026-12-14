@@ -1,7 +1,3 @@
-param(
-    [switch] $SkipLockDeletion
-)
-
 [string] $RepoRoot = Resolve-Path "$PSScriptRoot\..\.."
 
 $StartingLocation = Get-Location
@@ -34,13 +30,11 @@ try {
             Write-Host "Removed nuget.org feed from $configPath"
         }
 
-    if (-not $SkipLockDeletion) {
-        # Delete existing lock files
-        $existingLockFiles = (Get-ChildItem -File -Recurse -Path $RepoRoot -Filter *.lock.json)
-        $existingLockFiles | Foreach-Object {
-            Write-Host Deleting $_.FullName
-            Remove-Item $_.FullName
-        }
+    # Delete existing lock files
+    $existingLockFiles = (Get-ChildItem -File -Recurse -Path $RepoRoot -Filter *.lock.json)
+    $existingLockFiles | Foreach-Object {
+        Write-Host Deleting $_.FullName
+        Remove-Item $_.FullName
     }
 
     $packagesSolutions = (Get-ChildItem -File -Recurse -Path $RepoRoot\packages -Filter *.sln ) | Where-Object { !$_.FullName.Contains('node_modules') -and !$_.FullName.Contains('e2etest') }

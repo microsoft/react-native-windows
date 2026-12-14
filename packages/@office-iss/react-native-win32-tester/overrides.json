@@ -5,7 +5,7 @@
   "excludePatterns": [
     "src/js/examples-win32/**"
   ],
-  "baseVersion": "0.90.0-nightly-20261123-3f00329b5",
+  "baseVersion": "0.90.0-nightly-20261130-868828f0d",
   "overrides": [
     {
       "type": "patch",
@@ -17,7 +17,7 @@
       "type": "patch",
       "file": "src/js/components/RNTesterExampleFilter.win32.js",
       "baseFile": "packages/rn-tester/js/components/RNTesterExampleFilter.js",
-      "baseHash": "bd4da8572ea55f5caaf3dad70d4a894028e7c4d4"
+      "baseHash": "5d3bc6bd2f3a1cc6b922528aab4519199c720d8d"
     },
     {
       "type": "platform",

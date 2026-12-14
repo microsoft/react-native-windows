@@ -5,6 +5,7 @@
 
 #include "AbiViewProps.h"
 
+#include <Fabric/Composition/CompositionContextHelper.h>
 #include <Fabric/Composition/Theme.h>
 #include <JSValueReader.h>
 #include <react/renderer/components/image/ImageProps.h>
@@ -56,13 +57,14 @@ winrt::Windows::UI::Color Color::AsWindowsColor(
 
 winrt::Microsoft::UI::Composition::CompositionBrush Color::AsBrush(
     const winrt::Microsoft::ReactNative::Composition::Theme theme) noexcept {
-  return winrt::Microsoft::ReactNative::Composition::Experimental::MicrosoftCompositionContextHelper::InnerBrush(
-      winrt::get_self<winrt::Microsoft::ReactNative::Composition::implementation::Theme>(theme)->Brush(*m_color));
+  return winrt::get_self<winrt::Microsoft::ReactNative::Composition::implementation::Theme>(theme)->Brush(*m_color);
 }
 
 winrt::Microsoft::ReactNative::Composition::Experimental::IBrush Color::AsInternalBrush(
     const winrt::Microsoft::ReactNative::Composition::Theme theme) noexcept {
-  return winrt::get_self<winrt::Microsoft::ReactNative::Composition::implementation::Theme>(theme)->Brush(*m_color);
+  auto brush = AsBrush(theme);
+  return brush ? Composition::Experimental::implementation::MicrosoftCompositionContextHelper::WrapBrush(brush)
+               : nullptr;
 }
 
 bool Color::Equals(const winrt::Microsoft::ReactNative::Color &color) const noexcept {

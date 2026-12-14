@@ -126,6 +126,35 @@ struct LoadedCallbackGuard {
 };
 
 //=============================================================================================
+// InitTaskGuard fails the load if an initialization task is destroyed without running.
+// It reports the failure in the native queue. ReactHost's load action stays pending until then,
+// so ReactHost cannot be released while the instance reports the error to it.
+//=============================================================================================
+
+struct InitTaskGuard {
+  InitTaskGuard(ReactInstanceWin &reactInstance) noexcept : m_reactInstance{&reactInstance} {}
+
+  InitTaskGuard(const InitTaskGuard &other) = delete;
+  InitTaskGuard &operator=(const InitTaskGuard &other) = delete;
+
+  void Dismiss() noexcept {
+    m_reactInstance = nullptr;
+  }
+
+  ~InitTaskGuard() noexcept {
+    if (auto reactInstance = std::move(m_reactInstance)) {
+      Mso::DispatchQueue queue = reactInstance->Queue();
+      queue.InvokeElsePost([instance = std::move(reactInstance)]() noexcept {
+        instance->OnReactInstanceLoaded(Mso::CancellationErrorProvider().MakeErrorCode(true));
+      });
+    }
+  }
+
+ private:
+  Mso::CntPtr<ReactInstanceWin> m_reactInstance;
+};
+
+//=============================================================================================
 // ReactInstanceWin implementation
 //=============================================================================================
 
@@ -537,12 +566,19 @@ void ReactInstanceWin::InitializeBridgeless() noexcept {
   winrt::Microsoft::ReactNative::Composition::implementation::UriImageManager::Install(
       ReactPropertyBag(m_reactContext->Properties()), m_options.UriImageManager);
 
-  m_uiQueue->Post([this, weakThis = Mso::WeakPtr{this}]() noexcept {
+  // The app's UI queue, or the native queue, can destroy an initialization task without running it.
+  // Office, for example, cancels its UI queue when it starts to shut down. The load would then never
+  // complete, and ReactHost would never unload the instance, so the host could never close.
+  // The guard fails the load in that case. The native task dismisses it; the tasks that load the
+  // bundle carry their own guards.
+  auto loadGuard = std::make_shared<InitTaskGuard>(*this);
+  m_uiQueue->Post([this, weakThis = Mso::WeakPtr{this}, loadGuard]() noexcept {
     // Objects that must be created on the UI thread
     if (auto strongThis = weakThis.GetStrongPtr()) {
       InitUIDependentCalls();
 
-      strongThis->Queue().Post([this, weakThis]() noexcept {
+      strongThis->Queue().Post([this, weakThis, loadGuard]() noexcept {
+        loadGuard->Dismiss();
         if (auto strongThis = weakThis.GetStrongPtr()) {
           auto devSettings = strongThis->CreateDevSettings();
 
@@ -782,7 +818,9 @@ Mso::Future<void> ReactInstanceWin::Destroy() noexcept {
   m_state = ReactInstanceState::Unloaded;
   AbandonJSCallQueue();
 
+  bool completesOnJSQueue = false;
   if (m_bridgelessReactInstance) {
+    completesOnJSQueue = true;
     if (auto jsMessageThread = m_jsMessageThread.Exchange(nullptr)) {
       jsMessageThread->runOnQueueSync([&]() noexcept {
         // Unregister from inspector BEFORE shutting down JS thread
@@ -808,6 +846,12 @@ Mso::Future<void> ReactInstanceWin::Destroy() noexcept {
         m_whenDestroyed.SetValue();
       });
     }
+  }
+
+  if (!completesOnJSQueue) {
+    // Initialization never created the instance that runs on the JS queue, for example because a queue
+    // dropped its initialization task. No JS queue work item will complete m_whenDestroyed.
+    m_whenDestroyed.TrySetValue();
   }
 
   return m_whenDestroyedResult;

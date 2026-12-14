@@ -4,7 +4,7 @@
 
 #include "BorderPrimitive.h"
 
-#include <AutoDraw.h>
+#include <Fabric/Composition/NativeDrawing.h>
 #include "CompositionViewComponentView.h"
 
 namespace winrt::Microsoft::ReactNative::Composition::implementation {
@@ -99,13 +99,11 @@ struct RoundedPathParameters {
  * right, bottom right, bottom left). "rectPathGeometry" defines the bounding box of the generated shape.
  */
 static winrt::com_ptr<ID2D1PathGeometry> GenerateRoundedRectPathGeometry(
-    winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     const RoundedPathParameters &params,
     const facebook::react::RectangleEdges<float> &rectPathGeometry) noexcept {
   winrt::com_ptr<ID2D1PathGeometry> pathGeometry;
-  winrt::com_ptr<ID2D1Factory1> spD2dFactory;
-  compContext.as<::Microsoft::ReactNative::Composition::Experimental::ICompositionContextInterop>()->D2DFactory(
-      spD2dFactory.put());
+  auto spD2dFactory = ::Microsoft::ReactNative::Composition::GetDrawingResources(compositor)->D2DFactory();
 
   // Create a path geometry.
   HRESULT hr = spD2dFactory->CreatePathGeometry(pathGeometry.put());
@@ -269,7 +267,7 @@ RoundedPathParameters GenerateRoundedPathParameters(
 }
 
 winrt::com_ptr<ID2D1PathGeometry> BorderPrimitive::GenerateRoundedRectPathGeometry(
-    winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     const facebook::react::RectangleCorners<facebook::react::CornerRadii> &baseRadius,
     const facebook::react::RectangleEdges<float> &inset,
     const facebook::react::RectangleEdges<float> &rectPathGeometry) noexcept {
@@ -279,7 +277,7 @@ winrt::com_ptr<ID2D1PathGeometry> BorderPrimitive::GenerateRoundedRectPathGeomet
       {rectPathGeometry.right - rectPathGeometry.left, rectPathGeometry.bottom - rectPathGeometry.top});
 
   return winrt::Microsoft::ReactNative::Composition::implementation::GenerateRoundedRectPathGeometry(
-      compContext, params, rectPathGeometry);
+      compositor, params, rectPathGeometry);
 }
 
 void DrawShape(
@@ -309,11 +307,9 @@ template <typename TShape>
 // so the caller keeps the border marked for drawing. Nothing to draw (empty rect, no visible color) is success.
 bool SetBorderLayerPropertiesCommon(
     winrt::Microsoft::ReactNative::Composition::implementation::Theme *theme,
-    winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
-    winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual &layer,
+    const comp::Compositor &compositor,
+    comp::SpriteVisual &layer,
     TShape &shape,
-    winrt::com_ptr<::Microsoft::ReactNative::Composition::Experimental::ICompositionDrawingSurfaceInterop>
-        &borderTexture,
     const D2D1_RECT_F &textureRect,
     facebook::react::Point anchorPoint,
     facebook::react::Point anchorOffset,
@@ -322,14 +318,17 @@ bool SetBorderLayerPropertiesCommon(
     FLOAT strokeWidth,
     const facebook::react::SharedColor &borderColor,
     facebook::react::BorderStyle borderStyle) {
-  layer.Offset({anchorOffset.x, anchorOffset.y, 0}, {anchorPoint.x, anchorPoint.y, 0});
-  layer.RelativeSizeWithOffset(size, relativeSizeAdjustment);
-  layer.as<::Microsoft::ReactNative::Composition::Experimental::IVisualInterop>()->SetClippingPath(nullptr);
+  layer.Offset({anchorOffset.x, anchorOffset.y, 0});
+  layer.RelativeOffsetAdjustment({anchorPoint.x, anchorPoint.y, 0});
+  layer.Size(size);
+  layer.RelativeSizeAdjustment(relativeSizeAdjustment);
+  layer.Clip(nullptr);
 
   if ((textureRect.right - textureRect.left) <= 0 || (textureRect.bottom - textureRect.top) <= 0)
     return true;
 
-  auto surface = compContext.CreateDrawingSurfaceBrush(
+  auto surface = ::Microsoft::ReactNative::Composition::CreateDrawingSurfaceBrush(
+      compositor,
       {(textureRect.right - textureRect.left), (textureRect.bottom - textureRect.top)},
       winrt::Windows::Graphics::DirectX::DirectXPixelFormat::B8G8R8A8UIntNormalized,
       winrt::Windows::Graphics::DirectX::DirectXAlphaMode::Premultiplied);
@@ -337,12 +336,11 @@ bool SetBorderLayerPropertiesCommon(
     // The graphics device is lost: report it so finalize() keeps the border marked for drawing.
     return false;
   }
-  surface.as(borderTexture);
 
   layer.Brush(surface);
 
   POINT offset;
-  ::Microsoft::ReactNative::Composition::AutoDrawDrawingSurface autoDraw(
+  ::Microsoft::ReactNative::Composition::NativeSurfaceDraw autoDraw(
       surface, 1.0f /* We have already done the dpi scaling */, &offset);
   if (auto pRT = autoDraw.GetRenderTarget()) {
     // Clear with transparency
@@ -401,11 +399,9 @@ bool SetBorderLayerPropertiesCommon(
 template <typename TShape>
 bool SetBorderLayerProperties(
     winrt::Microsoft::ReactNative::Composition::implementation::Theme *theme,
-    winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
-    winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual &layer,
+    const comp::Compositor &compositor,
+    comp::SpriteVisual &layer,
     TShape &shape,
-    winrt::com_ptr<::Microsoft::ReactNative::Composition::Experimental::ICompositionDrawingSurfaceInterop>
-        &borderTexture,
     const D2D1_RECT_F &textureRect,
     facebook::react::Point anchorPoint,
     facebook::react::Point anchorOffset,
@@ -417,10 +413,9 @@ bool SetBorderLayerProperties(
   if constexpr (!std::is_base_of_v<ID2D1GeometryGroup, TShape>) {
     return SetBorderLayerPropertiesCommon(
         theme,
-        compContext,
+        compositor,
         layer,
         shape,
-        borderTexture,
         textureRect,
         anchorPoint,
         anchorOffset,
@@ -432,31 +427,22 @@ bool SetBorderLayerProperties(
   } else {
     // if (VisualVersion::IsUseWinCompClippingRegionEnabled())
     {
-      layer.Offset({anchorOffset.x, anchorOffset.y, 0}, {anchorPoint.x, anchorPoint.y, 0});
-      layer.RelativeSizeWithOffset(
-          {textureRect.right - textureRect.left, textureRect.bottom - textureRect.top}, {0.0f, 0.0f});
+      layer.Offset({anchorOffset.x, anchorOffset.y, 0});
+      layer.RelativeOffsetAdjustment({anchorPoint.x, anchorPoint.y, 0});
+      layer.Size({textureRect.right - textureRect.left, textureRect.bottom - textureRect.top});
+      layer.RelativeSizeAdjustment({0.0f, 0.0f});
 
       layer.Brush(theme->Brush(*borderColor));
 
-      winrt::com_ptr<ID2D1Factory1> spD2dFactory;
-      compContext.as<::Microsoft::ReactNative::Composition::Experimental::ICompositionContextInterop>()->D2DFactory(
-          spD2dFactory.put());
+      auto spD2dFactory = ::Microsoft::ReactNative::Composition::GetDrawingResources(compositor)->D2DFactory();
 
       winrt::com_ptr<ID2D1TransformedGeometry> transformedShape;
       D2D1::Matrix3x2F translationTransform = D2D1::Matrix3x2F::Translation(-textureRect.left, -textureRect.top);
       winrt::check_hresult(
           spD2dFactory->CreateTransformedGeometry(&shape, &translationTransform, transformedShape.put()));
 
-      layer.as<::Microsoft::ReactNative::Composition::Experimental::IVisualInterop>()->SetClippingPath(
-          transformedShape.get());
+      ::Microsoft::ReactNative::Composition::SetClippingPath(layer, transformedShape.get());
     }
-    /*
-                else
-                {
-      SetBorderLayerPropertiesCommon(theme, compContext, layer, shape, borderTexture, textureRect,
-            anchorPoint, anchorOffset, size, relativeSizeAdjustment, strokeWidth, borderColor, borderStyle);
-                }
-    */
   }
   return true;
 }
@@ -473,10 +459,8 @@ template <typename TShape>
 // Returns false if any layer could not get a drawing surface; see SetBorderLayerPropertiesCommon.
 bool DrawAllBorderLayers(
     winrt::Microsoft::ReactNative::Composition::implementation::Theme *theme,
-    winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
-    std::array<
-        winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual,
-        BorderPrimitive::SpecialBorderLayerCount> &spBorderLayers,
+    const comp::Compositor &compositor,
+    std::array<comp::SpriteVisual, BorderPrimitive::SpecialBorderLayerCount> &spBorderLayers,
     TShape &shape,
     const facebook::react::BorderWidths &borderWidths,
     const facebook::react::BorderRadii &borderRadii,
@@ -485,18 +469,13 @@ bool DrawAllBorderLayers(
     const facebook::react::BorderColors &borderColors,
     facebook::react::BorderStyle borderStyle) {
   bool drawn = true;
-  // Now that we've drawn our nice border in one layer, split it into its component layers
-  winrt::com_ptr<::Microsoft::ReactNative::Composition::Experimental::ICompositionDrawingSurfaceInterop>
-      spTextures[BorderPrimitive::SpecialBorderLayerCount];
-
   // Set component border properties
   // Top Left Corner
   drawn &= SetBorderLayerProperties(
       theme,
-      compContext,
+      compositor,
       spBorderLayers[0],
       shape,
-      spTextures[0], // Target Layer, Source Texture, Target Texture
       {0,
        0,
        borderRadii.topLeft.horizontal + borderWidths.left,
@@ -512,10 +491,9 @@ bool DrawAllBorderLayers(
   // Top Edge Border
   drawn &= SetBorderLayerProperties(
       theme,
-      compContext,
+      compositor,
       spBorderLayers[1],
       shape,
-      spTextures[1],
       {borderRadii.topLeft.horizontal + borderWidths.left,
        0,
        textureWidth - (borderRadii.topRight.horizontal + borderWidths.right),
@@ -532,10 +510,9 @@ bool DrawAllBorderLayers(
   // Top Right Corner Border
   drawn &= SetBorderLayerProperties(
       theme,
-      compContext,
+      compositor,
       spBorderLayers[2],
       shape,
-      spTextures[2],
       {textureWidth - (borderRadii.topRight.horizontal + borderWidths.right),
        0,
        textureWidth,
@@ -551,10 +528,9 @@ bool DrawAllBorderLayers(
   // Right Edge Border
   drawn &= SetBorderLayerProperties(
       theme,
-      compContext,
+      compositor,
       spBorderLayers[3],
       shape,
-      spTextures[3],
       {textureWidth - borderWidths.right,
        borderWidths.top + borderRadii.topRight.vertical,
        textureWidth,
@@ -572,10 +548,9 @@ bool DrawAllBorderLayers(
   // Bottom Right Corner Border
   drawn &= SetBorderLayerProperties(
       theme,
-      compContext,
+      compositor,
       spBorderLayers[4],
       shape,
-      spTextures[4],
       {textureWidth - (borderWidths.right + borderRadii.bottomRight.horizontal),
        textureHeight - (borderWidths.bottom + borderRadii.bottomRight.vertical),
        textureWidth,
@@ -592,10 +567,9 @@ bool DrawAllBorderLayers(
   // Bottom Edge Border
   drawn &= SetBorderLayerProperties(
       theme,
-      compContext,
+      compositor,
       spBorderLayers[5],
       shape,
-      spTextures[5],
       {borderWidths.left + borderRadii.bottomLeft.horizontal,
        textureHeight - borderWidths.bottom,
        textureWidth - (borderWidths.right + borderRadii.bottomRight.horizontal),
@@ -613,10 +587,9 @@ bool DrawAllBorderLayers(
   // Bottom Left Corner Border
   drawn &= SetBorderLayerProperties(
       theme,
-      compContext,
+      compositor,
       spBorderLayers[6],
       shape,
-      spTextures[6],
       {0,
        textureHeight - (borderWidths.bottom + borderRadii.bottomLeft.vertical),
        borderWidths.left + borderRadii.bottomLeft.horizontal,
@@ -632,10 +605,9 @@ bool DrawAllBorderLayers(
   // Left Edge Border
   drawn &= SetBorderLayerProperties(
       theme,
-      compContext,
+      compositor,
       spBorderLayers[7],
       shape,
-      spTextures[7],
       {0,
        borderWidths.top + borderRadii.topLeft.vertical,
        borderWidths.left,
@@ -652,13 +624,13 @@ bool DrawAllBorderLayers(
 }
 
 winrt::com_ptr<ID2D1GeometryGroup> GetGeometryForRoundedBorder(
-    winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     const facebook::react::RectangleCorners<facebook::react::CornerRadii> &radius,
     const facebook::react::RectangleEdges<float> &inset,
     const facebook::react::RectangleEdges<float> &thickness,
     const facebook::react::RectangleEdges<float> &rectPathGeometry) noexcept {
   winrt::com_ptr<ID2D1PathGeometry> outerPathGeometry =
-      BorderPrimitive::GenerateRoundedRectPathGeometry(compContext, radius, inset, rectPathGeometry);
+      BorderPrimitive::GenerateRoundedRectPathGeometry(compositor, radius, inset, rectPathGeometry);
 
   if (outerPathGeometry == nullptr) {
     assert(false);
@@ -696,7 +668,7 @@ winrt::com_ptr<ID2D1GeometryGroup> GetGeometryForRoundedBorder(
       inset.bottom + thickness.bottom};
 
   winrt::com_ptr<ID2D1PathGeometry> innerPathGeometry =
-      BorderPrimitive::GenerateRoundedRectPathGeometry(compContext, radius, innerInset, rectInnerPathGeometry);
+      BorderPrimitive::GenerateRoundedRectPathGeometry(compositor, radius, innerInset, rectInnerPathGeometry);
 
   if (innerPathGeometry == nullptr) {
     assert(false); // Failed to create inner pathGeometry for rounded border
@@ -704,9 +676,7 @@ winrt::com_ptr<ID2D1GeometryGroup> GetGeometryForRoundedBorder(
   }
 
   ID2D1Geometry *ppGeometries[] = {outerPathGeometry.get(), innerPathGeometry.get()};
-  winrt::com_ptr<ID2D1Factory1> spD2dFactory;
-  compContext.as<::Microsoft::ReactNative::Composition::Experimental::ICompositionContextInterop>()->D2DFactory(
-      spD2dFactory.put());
+  auto spD2dFactory = ::Microsoft::ReactNative::Composition::GetDrawingResources(compositor)->D2DFactory();
 
   winrt::com_ptr<ID2D1GeometryGroup> geometryGroup = nullptr;
   // Create a geometry group.
@@ -721,13 +691,13 @@ winrt::com_ptr<ID2D1GeometryGroup> GetGeometryForRoundedBorder(
 
 BorderPrimitive::BorderPrimitive(
     winrt::Microsoft::ReactNative::Composition::implementation::ComponentView &outer,
-    const winrt::Microsoft::ReactNative::Composition::Experimental::IVisual &rootVisual)
+    const comp::Visual &rootVisual)
     : m_outer(&outer), m_rootVisual(rootVisual), m_ownsRootVisual(false) {}
 
 BorderPrimitive::BorderPrimitive(winrt::Microsoft::ReactNative::Composition::implementation::ComponentView &outer)
-    : m_outer(&outer), m_rootVisual(outer.CompositionContext().CreateSpriteVisual()), m_ownsRootVisual(true) {}
+    : m_outer(&outer), m_rootVisual(outer.Compositor().CreateSpriteVisual()), m_ownsRootVisual(true) {}
 
-winrt::Microsoft::ReactNative::Composition::Experimental::IVisual BorderPrimitive::RootVisual() const noexcept {
+comp::Visual BorderPrimitive::RootVisual() const noexcept {
   return m_rootVisual;
 }
 
@@ -774,14 +744,13 @@ bool BorderPrimitive::finalize(
   }
 
   m_needsUpdate = false;
-  auto spBorderLayers = FindSpecialBorderLayers();
 
   bool drawingSurfaceFailed = false;
   if (!TryUpdateSpecialBorderLayers(
-          m_outer->theme(), spBorderLayers, layoutMetrics, borderMetrics, drawingSurfaceFailed)) {
-    for (auto &spBorderLayer : spBorderLayers) {
+          m_outer->theme(), m_borderLayers, layoutMetrics, borderMetrics, drawingSurfaceFailed)) {
+    for (auto &spBorderLayer : m_borderLayers) {
       if (spBorderLayer) {
-        spBorderLayer.as<winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual>().Brush(nullptr);
+        spBorderLayer.Brush(nullptr);
       }
     }
   }
@@ -801,25 +770,6 @@ bool BorderPrimitive::onThemeChanged(
   return finalize(layoutMetrics, borderMetrics);
 }
 
-std::array<
-    winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual,
-    BorderPrimitive::SpecialBorderLayerCount>
-BorderPrimitive::FindSpecialBorderLayers() const noexcept {
-  std::array<winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual, SpecialBorderLayerCount> layers{
-      nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr};
-
-  if (m_numBorderVisuals) {
-    auto borderInsertAtIndex = m_ownsRootVisual ? 0 : m_outer->borderInsertAtIndex();
-
-    for (uint8_t i = 0; i < m_numBorderVisuals; i++) {
-      auto visual = m_rootVisual.GetAt(i + borderInsertAtIndex);
-      layers[i] = visual.as<winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual>();
-    }
-  }
-
-  return layers;
-}
-
 uint8_t BorderPrimitive::numberOfVisuals() const noexcept {
   return m_numBorderVisuals;
 }
@@ -831,8 +781,7 @@ void BorderPrimitive::setOuter(
 
 bool BorderPrimitive::TryUpdateSpecialBorderLayers(
     winrt::Microsoft::ReactNative::Composition::implementation::Theme *theme,
-    std::array<winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual, SpecialBorderLayerCount>
-        &spBorderVisuals,
+    std::array<comp::SpriteVisual, SpecialBorderLayerCount> &spBorderVisuals,
     facebook::react::LayoutMetrics const &layoutMetrics,
     const facebook::react::BorderMetrics &borderMetrics,
     bool &drawingSurfaceFailed) noexcept {
@@ -851,8 +800,8 @@ bool BorderPrimitive::TryUpdateSpecialBorderLayers(
   if (!spBorderVisuals[0]) {
     auto borderInsertAtIndex = m_ownsRootVisual ? 0 : m_outer->borderInsertAtIndex();
     for (uint8_t i = 0; i < SpecialBorderLayerCount; i++) {
-      auto visual = m_outer->CompositionContext().CreateSpriteVisual();
-      m_rootVisual.InsertAt(visual, i + borderInsertAtIndex);
+      auto visual = m_outer->Compositor().CreateSpriteVisual();
+      ::Microsoft::ReactNative::Composition::InsertVisualAt(m_rootVisual, visual, i + borderInsertAtIndex);
       spBorderVisuals[i] = std::move(visual);
       m_numBorderVisuals++;
     }
@@ -865,7 +814,7 @@ bool BorderPrimitive::TryUpdateSpecialBorderLayers(
       borderMetrics.borderRadii.bottomLeft.horizontal != 0 || borderMetrics.borderRadii.bottomRight.horizontal != 0 ||
       borderMetrics.borderRadii.topLeft.vertical != 0 || borderMetrics.borderRadii.topRight.vertical != 0 ||
       borderMetrics.borderRadii.bottomLeft.vertical != 0 || borderMetrics.borderRadii.bottomRight.vertical != 0) {
-    auto compContext = m_outer->CompositionContext();
+    auto compositor = m_outer->Compositor();
     if (borderStyle == facebook::react::BorderStyle::Dotted || borderStyle == facebook::react::BorderStyle::Dashed) {
       // Because in DirectX geometry starts at the center of the stroke, we need to deflate
       // rectangle by half the stroke width to render correctly.
@@ -876,12 +825,12 @@ bool BorderPrimitive::TryUpdateSpecialBorderLayers(
           extentHeight - borderMetrics.borderWidths.bottom / 2.0f};
 
       winrt::com_ptr<ID2D1PathGeometry> pathGeometry =
-          GenerateRoundedRectPathGeometry(compContext, borderMetrics.borderRadii, {0, 0, 0, 0}, rectPathGeometry);
+          GenerateRoundedRectPathGeometry(compositor, borderMetrics.borderRadii, {0, 0, 0, 0}, rectPathGeometry);
 
       if (pathGeometry) {
         drawingSurfaceFailed |= !DrawAllBorderLayers(
             theme,
-            compContext,
+            compositor,
             spBorderVisuals,
             *pathGeometry,
             borderMetrics.borderWidths,
@@ -897,7 +846,7 @@ bool BorderPrimitive::TryUpdateSpecialBorderLayers(
       facebook::react::RectangleEdges<float> rectPathGeometry = {0, 0, extentWidth, extentHeight};
 
       winrt::com_ptr<ID2D1GeometryGroup> pathGeometry = GetGeometryForRoundedBorder(
-          compContext,
+          compositor,
           borderMetrics.borderRadii,
           {0, 0, 0, 0}, // inset
           borderMetrics.borderWidths,
@@ -905,7 +854,7 @@ bool BorderPrimitive::TryUpdateSpecialBorderLayers(
 
       drawingSurfaceFailed |= !DrawAllBorderLayers(
           theme,
-          compContext,
+          compositor,
           spBorderVisuals,
           *pathGeometry,
           borderMetrics.borderWidths,
@@ -916,7 +865,7 @@ bool BorderPrimitive::TryUpdateSpecialBorderLayers(
           borderStyle);
     }
   } else {
-    auto compContext = m_outer->CompositionContext();
+    auto compositor = m_outer->Compositor();
     // Because in DirectX geometry starts at the center of the stroke, we need to deflate rectangle by half the stroke
     // width / height to render correctly.
     D2D1_RECT_F rectShape{
@@ -926,7 +875,7 @@ bool BorderPrimitive::TryUpdateSpecialBorderLayers(
         extentHeight - (borderMetrics.borderWidths.bottom / 2.0f)};
     drawingSurfaceFailed |= !DrawAllBorderLayers(
         theme,
-        compContext,
+        compositor,
         spBorderVisuals,
         rectShape,
         borderMetrics.borderWidths,

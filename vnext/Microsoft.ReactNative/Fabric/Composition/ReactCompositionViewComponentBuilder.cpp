@@ -64,7 +64,7 @@ void ReactCompositionViewComponentBuilder::SetComponentViewInitializer(
   m_fnCreateView = [initializer](
                        const IReactContext &reactContext,
                        int32_t tag,
-                       const Experimental::ICompositionContext &context,
+                       const comp::Compositor &,
                        ComponentViewFeatures,
                        ReactCompositionViewComponentBuilder &builder) {
     auto view = winrt::make<winrt::Microsoft::ReactNative::implementation::ComponentView>(tag, reactContext, &builder);
@@ -81,11 +81,11 @@ void ReactCompositionViewComponentBuilder::SetViewComponentViewInitializer(
   m_fnCreateView = [initializer](
                        const IReactContext &reactContext,
                        int32_t tag,
-                       const Experimental::ICompositionContext &context,
+                       const comp::Compositor &compositor,
                        ComponentViewFeatures features,
                        ReactCompositionViewComponentBuilder &builder) {
     auto view = winrt::make<implementation::ViewComponentView>(
-        implementation::ViewComponentView::defaultProps(), context, tag, reactContext, features, &builder);
+        implementation::ViewComponentView::defaultProps(), compositor, tag, reactContext, features, &builder);
     initializer(view);
     return view;
   };
@@ -100,12 +100,12 @@ void ReactCompositionViewComponentBuilder::SetContentIslandComponentViewInitiali
   m_fnCreateView = [initializer](
                        const IReactContext &reactContext,
                        int32_t tag,
-                       const Experimental::ICompositionContext &context,
+                       const comp::Compositor &compositor,
                        ComponentViewFeatures /*features*/,
                        ReactCompositionViewComponentBuilder &builder)
       -> winrt::Microsoft::ReactNative::Composition::ContentIslandComponentView {
     auto view = winrt::make<winrt::Microsoft::ReactNative::Composition::implementation::ContentIslandComponentView>(
-        context, tag, reactContext, &builder);
+        compositor, tag, reactContext, &builder);
     initializer(view);
     return view;
   };
@@ -120,12 +120,12 @@ void ReactCompositionViewComponentBuilder::SetPortalComponentViewInitializer(
   m_fnCreateView = [initializer](
                        const IReactContext &reactContext,
                        int32_t tag,
-                       const Experimental::ICompositionContext &context,
+                       const comp::Compositor &compositor,
                        ComponentViewFeatures /*features*/,
                        ReactCompositionViewComponentBuilder &builder)
       -> winrt::Microsoft::ReactNative::Composition::PortalComponentView {
     auto view = winrt::make<winrt::Microsoft::ReactNative::Composition::implementation::PortalComponentView>(
-        context, tag, reactContext, &builder);
+        compositor, tag, reactContext, &builder);
     initializer(view);
     return view;
   };
@@ -140,12 +140,12 @@ void ReactCompositionViewComponentBuilder::SetTextInputComponentViewInitializer(
   m_fnCreateView = [initializer](
                        const IReactContext &reactContext,
                        int32_t tag,
-                       const Experimental::ICompositionContext &context,
+                       const comp::Compositor &compositor,
                        ComponentViewFeatures /*features*/,
                        ReactCompositionViewComponentBuilder &builder)
       -> winrt::Microsoft::ReactNative::Composition::WindowsTextInputComponentView {
     auto view = winrt::make<winrt::Microsoft::ReactNative::Composition::implementation::WindowsTextInputComponentView>(
-        context, tag, reactContext, &builder);
+        compositor, tag, reactContext, &builder);
     initializer(view);
     return view;
   };
@@ -284,19 +284,22 @@ void ReactCompositionViewComponentBuilder::SetViewFeatures(ComponentViewFeatures
 
 void ReactCompositionViewComponentBuilder::SetVisualToMountChildrenIntoHandler(
     VisualToMountChildrenIntoDelegate impl) noexcept {
-  m_visualToMountChildrenIntoHandler = [impl](const winrt::Microsoft::ReactNative::ComponentView &view) {
-    return winrt::Microsoft::ReactNative::Composition::Experimental::implementation::MicrosoftCompositionContextHelper::
-        CreateVisual(impl(view));
-  };
+  m_visualToMountChildrenIntoHandler = impl;
 }
 
 void ReactCompositionViewComponentBuilder::SetIVisualToMountChildrenIntoHandler(
     winrt::Microsoft::ReactNative::Composition::Experimental::IVisualToMountChildrenIntoDelegate impl) noexcept {
-  m_visualToMountChildrenIntoHandler = impl;
+  if (!impl) {
+    m_visualToMountChildrenIntoHandler = nullptr;
+    return;
+  }
+  m_visualToMountChildrenIntoHandler = [impl](const winrt::Microsoft::ReactNative::ComponentView &view) {
+    return Experimental::implementation::MicrosoftCompositionContextHelper::InnerVisual(impl(view));
+  };
 }
 
-const winrt::Microsoft::ReactNative::Composition::Experimental::IVisualToMountChildrenIntoDelegate &
-ReactCompositionViewComponentBuilder::VisualToMountChildrenIntoHandler() const noexcept {
+const VisualToMountChildrenIntoDelegate &ReactCompositionViewComponentBuilder::VisualToMountChildrenIntoHandler()
+    const noexcept {
   return m_visualToMountChildrenIntoHandler;
 }
 
@@ -311,9 +314,9 @@ const UpdateLayoutMetricsDelegate &ReactCompositionViewComponentBuilder::UpdateL
 winrt::Microsoft::ReactNative::ComponentView ReactCompositionViewComponentBuilder::CreateView(
     const IReactContext &reactContext,
     int32_t tag,
-    const Experimental::ICompositionContext &context) noexcept {
+    const comp::Compositor &compositor) noexcept {
   assert(m_fnCreateView);
-  auto view = m_fnCreateView(reactContext, tag, context, m_features, *this);
+  auto view = m_fnCreateView(reactContext, tag, compositor, m_features, *this);
   InitializeComponentView(view);
   return view;
 }

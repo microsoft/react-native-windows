@@ -5,8 +5,8 @@
 
 #include "WindowsTextInputComponentView.h"
 
-#include <AutoDraw.h>
 #include <Fabric/AbiTextInputProps.h>
+#include <Fabric/Composition/NativeDrawing.h>
 #include <Fabric/Composition/UiaHelpers.h>
 #include <Fabric/platform/react/renderer/graphics/PlatformColorUtils.h>
 #include <Utils/ThemeUtils.h>
@@ -173,7 +173,8 @@ struct CompTextHost : public winrt::implements<CompTextHost, ITextHost> {
   BOOL TxCreateCaret(HBITMAP hbmp, INT xWidth, INT yHeight) override {
     if (!m_outer)
       return false;
-    m_outer->m_caretVisual.Size({static_cast<float>(xWidth), static_cast<float>(yHeight)});
+    m_outer->m_caretSize = {static_cast<float>(xWidth), static_cast<float>(yHeight)};
+    m_outer->m_caretVisual.Size({m_outer->m_caretSize.Width, m_outer->m_caretSize.Height});
     return true;
   }
 
@@ -199,7 +200,7 @@ struct CompTextHost : public winrt::implements<CompTextHost, ITextHost> {
     }
 
     auto pt = m_outer->getClientOffset();
-    m_outer->m_caretVisual.Position({x - pt.x, y - pt.y});
+    m_outer->m_caretVisual.Offset({static_cast<float>(x - pt.x), static_cast<float>(y - pt.y), 0.0f});
     m_outer->m_caretPosition = {x, y};
     return true;
   }
@@ -663,13 +664,13 @@ facebook::react::AttributedString WindowsTextInputComponentView::getAttributedSt
 }
 
 WindowsTextInputComponentView::WindowsTextInputComponentView(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext,
     winrt::Microsoft::ReactNative::Composition::ReactCompositionViewComponentBuilder *builder)
     : Super(
           WindowsTextInputComponentView::defaultProps(),
-          compContext,
+          compositor,
           tag,
           reactContext,
           ComponentViewFeatures::Default & ~ComponentViewFeatures::Background,
@@ -1233,7 +1234,7 @@ void WindowsTextInputComponentView::onLostFocus(
       m_textServices->TxSendMessage(EM_SETSEL, static_cast<WPARAM>(-1), static_cast<WPARAM>(-1), &res);
     }
   }
-  m_caretVisual.IsVisible(false);
+  SetCaretVisible(false);
 
   // Call onEndEditing when focus is lost
   if (m_eventEmitter && !m_comingFromJS) {
@@ -1527,7 +1528,10 @@ void WindowsTextInputComponentView::UpdateText(const facebook::react::Attributed
 
   m_recalculateContentVerticalOffset = true;
   winrt::check_hresult(m_textServices->TxSendMessage(EM_SETEVENTMASK, 0, eventMask, &res));
-  if ((eventMask & ENM_CHANGE) && !m_comingFromState) {
+  if (m_comingFromState) {
+    // Notify native subscribers without writing the text back to state or notifying JS.
+    m_textChangedEvent(*this, winrt::IInspectable{});
+  } else if (eventMask & ENM_CHANGE) {
     OnTextUpdated();
   }
   if (eventMask & ENM_SELCHANGE) {
@@ -1624,6 +1628,35 @@ std::pair<float, float> WindowsTextInputComponentView::GetContentSize() const no
   return {contentWidth, contentHeight};
 }
 
+winrt::event_token WindowsTextInputComponentView::TextChanged(
+    winrt::Windows::Foundation::TypedEventHandler<
+        winrt::Microsoft::ReactNative::Composition::WindowsTextInputComponentView,
+        winrt::IInspectable> const &handler) noexcept {
+  return m_textChangedEvent.add(handler);
+}
+
+void WindowsTextInputComponentView::TextChanged(winrt::event_token const &token) noexcept {
+  m_textChangedEvent.remove(token);
+}
+
+winrt::event_token WindowsTextInputComponentView::SelectionChanged(
+    winrt::Windows::Foundation::TypedEventHandler<
+        winrt::Microsoft::ReactNative::Composition::WindowsTextInputComponentView,
+        winrt::IInspectable> const &handler) noexcept {
+  return m_selectionChangedEvent.add(handler);
+}
+void WindowsTextInputComponentView::SelectionChanged(winrt::event_token const &token) noexcept {
+  m_selectionChangedEvent.remove(token);
+}
+
+winrt::Windows::Foundation::Rect WindowsTextInputComponentView::CaretRect() const noexcept {
+  return {
+      static_cast<float>(m_caretPosition.x),
+      static_cast<float>(m_caretPosition.y),
+      m_caretSize.Width,
+      m_caretSize.Height};
+}
+
 // When we are notified by RichEdit that the text changed, we need to notify JS
 void WindowsTextInputComponentView::OnTextUpdated() noexcept {
   if (m_comingFromState) {
@@ -1649,6 +1682,8 @@ void WindowsTextInputComponentView::OnTextUpdated() noexcept {
     data.mostRecentEventCount = m_nativeEventCount;
     m_state->updateState(std::move(data));
   }
+
+  m_textChangedEvent(*this, winrt::IInspectable{});
 
   if (m_eventEmitter && !m_comingFromJS) {
     // call onChange event
@@ -1690,6 +1725,8 @@ void WindowsTextInputComponentView::EmitOnScrollEvent() noexcept {
 }
 
 void WindowsTextInputComponentView::OnSelectionChanged(LONG start, LONG end) noexcept {
+  m_selectionChangedEvent(*this, winrt::IInspectable{});
+
   if (m_eventEmitter && !m_comingFromState && !m_comingFromJS) {
     auto emitter = std::static_pointer_cast<const facebook::react::WindowsTextInputEventEmitter>(m_eventEmitter);
     facebook::react::WindowsTextInputEventEmitter::OnSelectionChange onSelectionChangeArgs;
@@ -1977,7 +2014,8 @@ void WindowsTextInputComponentView::ensureDrawingSurface() noexcept {
   assert(m_reactContext.UIDispatcher().HasThreadAccess());
 
   if (!m_drawingSurface) {
-    m_drawingSurface = m_compContext.CreateDrawingSurfaceBrush(
+    m_drawingSurface = ::Microsoft::ReactNative::Composition::CreateDrawingSurfaceBrush(
+        m_compositor,
         {static_cast<float>(m_imgWidth), static_cast<float>(m_imgHeight)},
         winrt::Windows::Graphics::DirectX::DirectXPixelFormat::B8G8R8A8UIntNormalized,
         winrt::Windows::Graphics::DirectX::DirectXAlphaMode::Premultiplied);
@@ -1997,8 +2035,21 @@ void WindowsTextInputComponentView::ensureDrawingSurface() noexcept {
 
     m_drawingSurface.HorizontalAlignmentRatio(0.f);
     m_drawingSurface.VerticalAlignmentRatio(0.f);
-    m_drawingSurface.Stretch(winrt::Microsoft::ReactNative::Composition::Experimental::CompositionStretch::None);
-    Visual().as<Experimental::ISpriteVisual>().Brush(m_drawingSurface);
+    m_drawingSurface.Stretch(comp::CompositionStretch::None);
+    Visual().as<comp::SpriteVisual>().Brush(m_drawingSurface);
+  }
+}
+
+void WindowsTextInputComponentView::SetCaretVisible(bool visible) noexcept {
+  if (m_caretVisual.IsVisible() == visible) {
+    return;
+  }
+  m_caretVisual.IsVisible(visible);
+  if (visible) {
+    m_caretVisual.StartAnimation(L"Opacity", m_caretBlink);
+  } else {
+    m_caretVisual.StopAnimation(L"Opacity");
+    m_caretVisual.Opacity(0.0f);
   }
 }
 
@@ -2006,7 +2057,7 @@ void WindowsTextInputComponentView::ShowCaret(bool show) noexcept {
   ensureVisual();
   const auto &props = windowsTextInputProps();
   updateCursorColor(props.cursorColor, props.textAttributes.foregroundColor);
-  m_caretVisual.IsVisible(show);
+  SetCaretVisible(show);
 }
 
 winrt::com_ptr<::IDWriteTextLayout> WindowsTextInputComponentView::CreatePlaceholderLayout() {
@@ -2076,7 +2127,7 @@ void WindowsTextInputComponentView::DrawText() noexcept {
 
   m_drawing = true;
   {
-    ::Microsoft::ReactNative::Composition::AutoDrawDrawingSurface autoDraw(
+    ::Microsoft::ReactNative::Composition::NativeSurfaceDraw autoDraw(
         m_drawingSurface, m_layoutMetrics.pointScaleFactor, &offset);
     if (auto d2dDeviceContext = autoDraw.GetRenderTarget()) {
       d2dDeviceContext->Clear(D2D1::ColorF(D2D1::ColorF::Black, 0.0f));
@@ -2199,14 +2250,28 @@ HRESULT WindowsTextInputComponentView::GetTextHost(ITextHost **textHost) noexcep
   return S_OK;
 }
 
-winrt::Microsoft::ReactNative::Composition::Experimental::IVisual
-WindowsTextInputComponentView::createVisual() noexcept {
-  auto visual = m_compContext.CreateSpriteVisual();
+comp::Visual WindowsTextInputComponentView::createVisual() noexcept {
+  auto visual = m_compositor.CreateSpriteVisual();
   ensureTextHost();
 
-  m_caretVisual = m_compContext.CreateCaretVisual();
-  visual.InsertAt(m_caretVisual.InnerVisual(), 0);
-  m_caretVisual.IsVisible(false);
+  m_caretVisual = m_compositor.CreateSpriteVisual();
+  m_caretVisual.Brush(m_compositor.CreateColorBrush({255, 0, 0, 0}));
+  visual.Children().InsertAtBottom(m_caretVisual);
+
+  constexpr float fadeFraction = 0.2385714285714f;
+  constexpr float stayVisible = (1.0f - fadeFraction) / 2.0f;
+  constexpr float fade = fadeFraction / 2.0f;
+  auto linear = m_compositor.CreateLinearEasingFunction();
+  m_caretBlink = m_compositor.CreateScalarKeyFrameAnimation();
+  m_caretBlink.InsertKeyFrame(0.0f, 1.0f);
+  m_caretBlink.InsertKeyFrame(stayVisible, 1.0f);
+  m_caretBlink.InsertKeyFrame(stayVisible + fade, 0.0f, linear);
+  m_caretBlink.InsertKeyFrame(stayVisible + fade + stayVisible, 0.0f);
+  m_caretBlink.InsertKeyFrame(1.0f, 1.0f, linear);
+  m_caretBlink.Duration(std::chrono::milliseconds{1000});
+  m_caretBlink.IterationBehavior(comp::AnimationIterationBehavior::Count);
+  m_caretBlink.IterationCount(500);
+  SetCaretVisible(false);
 
   return visual;
 }
@@ -2223,10 +2288,10 @@ void WindowsTextInputComponentView::onThemeChanged() noexcept {
 }
 
 winrt::Microsoft::ReactNative::ComponentView WindowsTextInputComponentView::Create(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept {
-  return winrt::make<WindowsTextInputComponentView>(compContext, tag, reactContext);
+  return winrt::make<WindowsTextInputComponentView>(compositor, tag, reactContext);
 }
 
 // This function assumes that previous and new capitalization types are different.
@@ -2321,12 +2386,10 @@ void WindowsTextInputComponentView::ShowContextMenu(const winrt::Windows::Founda
 
   if (cmd == 1) { // Cut
     m_textServices->TxSendMessage(WM_CUT, 0, 0, &res);
-    OnTextUpdated();
   } else if (cmd == 2) { // Copy
     m_textServices->TxSendMessage(WM_COPY, 0, 0, &res);
   } else if (cmd == 3) { // Paste
     m_textServices->TxSendMessage(WM_PASTE, 0, 0, &res);
-    OnTextUpdated();
   } else if (cmd == 4) { // Select All
     m_textServices->TxSendMessage(EM_SETSEL, 0, -1, &res);
   }

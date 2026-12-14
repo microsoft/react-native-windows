@@ -77,12 +77,12 @@ exports[`ActivityIndicator Tests An ActivityIndicator can have custom colors 1`]
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "Visual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "0, 0, 0",
                     "Size": "80, 80",
-                    "Visual Type": "Visual",
+                    "Visual Type": "Container Visual",
                   },
                 ],
               },
@@ -108,12 +108,12 @@ exports[`ActivityIndicator Tests An ActivityIndicator can have custom colors 1`]
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "Visual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "0, 0, 0",
                     "Size": "80, 80",
-                    "Visual Type": "Visual",
+                    "Visual Type": "Container Visual",
                   },
                 ],
               },
@@ -139,12 +139,12 @@ exports[`ActivityIndicator Tests An ActivityIndicator can have custom colors 1`]
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "Visual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "0, 0, 0",
                     "Size": "80, 80",
-                    "Visual Type": "Visual",
+                    "Visual Type": "Container Visual",
                   },
                 ],
               },
@@ -170,12 +170,12 @@ exports[`ActivityIndicator Tests An ActivityIndicator can have custom colors 1`]
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "Visual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "0, 0, 0",
                     "Size": "80, 80",
-                    "Visual Type": "Visual",
+                    "Visual Type": "Container Visual",
                   },
                 ],
               },
@@ -265,12 +265,12 @@ exports[`ActivityIndicator Tests An ActivityIndicator can have custom colors and
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "Visual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "0, 0, 0",
                     "Size": "80, 80",
-                    "Visual Type": "Visual",
+                    "Visual Type": "Container Visual",
                   },
                 ],
               },
@@ -296,12 +296,12 @@ exports[`ActivityIndicator Tests An ActivityIndicator can have custom colors and
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "Visual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "0, 0, 0",
                     "Size": "80, 80",
-                    "Visual Type": "Visual",
+                    "Visual Type": "Container Visual",
                   },
                 ],
               },
@@ -327,12 +327,12 @@ exports[`ActivityIndicator Tests An ActivityIndicator can have custom colors and
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "Visual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "0, 0, 0",
                     "Size": "80, 80",
-                    "Visual Type": "Visual",
+                    "Visual Type": "Container Visual",
                   },
                 ],
               },
@@ -358,12 +358,12 @@ exports[`ActivityIndicator Tests An ActivityIndicator can have custom colors and
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "Visual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "0, 0, 0",
                     "Size": "80, 80",
-                    "Visual Type": "Visual",
+                    "Visual Type": "Container Visual",
                   },
                 ],
               },

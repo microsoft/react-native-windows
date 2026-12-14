@@ -7,13 +7,13 @@
     "**/__snapshots__/**",
     "src-win/rntypes/**"
   ],
-  "baseVersion": "0.90.0-nightly-20261123-3f00329b5",
+  "baseVersion": "0.90.0-nightly-20261130-868828f0d",
   "overrides": [
     {
       "type": "derived",
       "file": ".flowconfig",
       "baseFile": ".flowconfig",
-      "baseHash": "e756f5dd5cecc523a9e0fb6865996416ec75b270"
+      "baseHash": "755effcc833492b69875eb86edf4ce9726212e56"
     },
     {
       "type": "derived",

@@ -2,6 +2,7 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+#include <CppWinRTIncludes.h>
 #include <Fabric/AbiViewProps.h>
 #include <react/renderer/componentregistry/ComponentDescriptorProvider.h>
 #include <react/renderer/core/ReactPrimitives.h>
@@ -66,10 +67,8 @@ struct ReactCompositionViewComponentBuilder
   LayoutHandler LayoutHandler() const noexcept;
   facebook::react::ComponentDescriptorConstructor *GetComponentDescriptorProvider() const noexcept;
 
-  winrt::Microsoft::ReactNative::ComponentView CreateView(
-      const IReactContext &reactContext,
-      facebook::react::Tag tag,
-      const Experimental::ICompositionContext &context) noexcept;
+  winrt::Microsoft::ReactNative::ComponentView
+  CreateView(const IReactContext &reactContext, facebook::react::Tag tag, const comp::Compositor &compositor) noexcept;
 
   const UpdateFinalizerDelegate &FinalizeUpdateHandler() const noexcept;
   const HandleCommandDelegate &CustomCommandHandler() const noexcept;
@@ -80,8 +79,7 @@ struct ReactCompositionViewComponentBuilder
   const UnmountChildComponentViewDelegate &UnmountChildComponentViewHandler() const noexcept;
   const UpdateLayoutMetricsDelegate &UpdateLayoutMetricsHandler() const noexcept;
   const CreateVisualDelegate &CreateVisualHandler() const noexcept;
-  const winrt::Microsoft::ReactNative::Composition::Experimental::IVisualToMountChildrenIntoDelegate &
-  VisualToMountChildrenIntoHandler() const noexcept;
+  const VisualToMountChildrenIntoDelegate &VisualToMountChildrenIntoHandler() const noexcept;
   const CreateAutomationPeerDelegate &CreateAutomationPeerHandler() const noexcept;
 
  private:
@@ -97,7 +95,7 @@ struct ReactCompositionViewComponentBuilder
   std::function<winrt::Microsoft::ReactNative::ComponentView(
       const IReactContext &reactContext,
       int32_t tag,
-      const Experimental::ICompositionContext &context,
+      const comp::Compositor &compositor,
       ComponentViewFeatures features,
       ReactCompositionViewComponentBuilder &builder)>
       m_fnCreateView;
@@ -112,8 +110,7 @@ struct ReactCompositionViewComponentBuilder
   winrt::Microsoft::ReactNative::CreateAutomationPeerDelegate m_createAutomationPeerHandler;
 
   winrt::Microsoft::ReactNative::Composition::CreateVisualDelegate m_createVisualHandler;
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisualToMountChildrenIntoDelegate
-      m_visualToMountChildrenIntoHandler;
+  VisualToMountChildrenIntoDelegate m_visualToMountChildrenIntoHandler;
   UpdateLayoutMetricsDelegate m_updateLayoutMetricsHandler;
   bool m_xamlSupport{false};
 };
