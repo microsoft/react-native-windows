@@ -27,7 +27,6 @@
 #include <queue>
 
 #ifdef USE_FABRIC
-#include <Fabric/Composition/CompositionContextHelper.h>
 #include <Fabric/Composition/CompositionUIService.h>
 #endif
 
@@ -42,15 +41,9 @@ const winrt::Microsoft::ReactNative::ReactContext &NativeAnimatedNodeManager::Re
 
 comp::Compositor NativeAnimatedNodeManager::Compositor() const noexcept {
 #ifdef USE_FABRIC
-  auto compositionContext =
-      winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositionContext(
-          m_context.Properties().Handle());
-  if (compositionContext) {
-    return winrt::Microsoft::ReactNative::Composition::Experimental::CompositionContextHelper::InnerCompositor(
-        compositionContext);
-  }
-#endif
-#if !defined(CORE_ABI) && !defined(USE_FABRIC)
+  return winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositor(
+      m_context.Properties().Handle());
+#elif !defined(CORE_ABI)
   // TODO: Islands - need to get the XamlView associated with this animation in order to
   // use the compositor Microsoft::ReactNative::GetCompositor(xamlView)
   return Microsoft::ReactNative::GetCompositor();

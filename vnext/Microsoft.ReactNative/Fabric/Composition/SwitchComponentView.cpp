@@ -5,12 +5,13 @@
 #pragma once
 
 #include "SwitchComponentView.h"
-#include <AutoDraw.h>
 #include <Fabric/AbiViewProps.h>
 #include "RootComponentView.h"
 #include "UiaHelpers.h"
 
 namespace winrt::Microsoft::ReactNative::Composition::implementation {
+
+namespace controls = ::Microsoft::ReactNative::Composition;
 
 namespace SwitchConstants {
 // https://github.com/microsoft/microsoft-ui-xaml/blob/winui3/release/1.5-experimental1/controls/dev/CommonStyles/ToggleSwitch_themeresources.xaml
@@ -25,21 +26,21 @@ constexpr float trackStrokeThickness = 1.0f;
 } // namespace SwitchConstants
 
 SwitchComponentView::SwitchComponentView(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext)
     : base_type(
           SwitchComponentView::defaultProps(),
-          compContext,
+          compositor,
           tag,
           reactContext,
           ComponentViewFeatures::Default & ~ComponentViewFeatures::Background) {}
 
 winrt::Microsoft::ReactNative::ComponentView SwitchComponentView::Create(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept {
-  return winrt::make<SwitchComponentView>(compContext, tag, reactContext);
+  return winrt::make<SwitchComponentView>(compositor, tag, reactContext);
 }
 
 void SwitchComponentView::MountChildComponentView(
@@ -107,7 +108,7 @@ void SwitchComponentView::updateLayoutMetrics(
   }
 
   auto frame{m_layoutMetrics.frame.size};
-  m_trackVisual.Offset(
+  m_trackVisual.visual.Offset(
       {(frame.width - SwitchConstants::trackWidth) * m_layoutMetrics.pointScaleFactor / 2.0f,
        (frame.height - SwitchConstants::trackHeight) * m_layoutMetrics.pointScaleFactor / 2.0f,
        0.0f});
@@ -128,9 +129,9 @@ void SwitchComponentView::handleScaleChange() noexcept {
 void SwitchComponentView::updateVisuals() noexcept {
   const auto &props = switchProps();
   auto &theme = *this->theme();
-  winrt::Microsoft::ReactNative::Composition::Experimental::IBrush defaultColor;
-  winrt::Microsoft::ReactNative::Composition::Experimental::IBrush fillColor;
-  winrt::Microsoft::ReactNative::Composition::Experimental::IBrush thumbFill;
+  comp::CompositionBrush defaultColor{nullptr};
+  comp::CompositionBrush fillColor{nullptr};
+  comp::CompositionBrush thumbFill{nullptr};
 
   auto thumbWidth = SwitchConstants::thumbWidth;
   auto thumbHeight = SwitchConstants::thumbWidth;
@@ -208,16 +209,16 @@ void SwitchComponentView::updateVisuals() noexcept {
   float offsetY = ((SwitchConstants::trackHeight - thumbHeight) * m_layoutMetrics.pointScaleFactor) / 2.0f;
 
   if (m_supressAnimationForNextFrame) {
-    m_thumbVisual.AnimationClass(winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::None);
+    controls::SetControlAnimation(m_thumbVisual.visual, controls::ControlAnimation::None);
   }
 
   if (props.value) {
-    m_thumbVisual.Offset(
+    m_thumbVisual.visual.Offset(
         {(SwitchConstants::trackWidth - (SwitchConstants::thumbMargin + thumbWidth)) * m_layoutMetrics.pointScaleFactor,
          offsetY,
          0.0f});
   } else {
-    m_thumbVisual.Offset({SwitchConstants::thumbMargin * m_layoutMetrics.pointScaleFactor, offsetY, 0.0f});
+    m_thumbVisual.visual.Offset({SwitchConstants::thumbMargin * m_layoutMetrics.pointScaleFactor, offsetY, 0.0f});
   }
   m_thumbVisual.Size({thumbWidth * m_layoutMetrics.pointScaleFactor, thumbHeight * m_layoutMetrics.pointScaleFactor});
   m_thumbVisual.CornerRadius(
@@ -226,7 +227,7 @@ void SwitchComponentView::updateVisuals() noexcept {
   m_thumbVisual.Brush(thumbFill);
 
   if (m_supressAnimationForNextFrame) {
-    m_thumbVisual.AnimationClass(winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::SwitchThumb);
+    controls::SetControlAnimation(m_thumbVisual.visual, controls::ControlAnimation::SwitchThumb);
     m_supressAnimationForNextFrame = false;
   }
 }
@@ -240,15 +241,15 @@ void SwitchComponentView::FinalizeUpdates(winrt::Microsoft::ReactNative::Compone
   base_type::FinalizeUpdates(updateMask);
 }
 
-winrt::Microsoft::ReactNative::Composition::Experimental::IVisual SwitchComponentView::createVisual() noexcept {
-  auto visual = m_compContext.CreateSpriteVisual();
+comp::Visual SwitchComponentView::createVisual() noexcept {
+  auto visual = m_compositor.CreateSpriteVisual();
 
-  m_trackVisual = m_compContext.CreateRoundedRectangleVisual();
-  visual.InsertAt(m_trackVisual, 0);
+  m_trackVisual = controls::RoundedRectangleVisual(m_compositor.CreateShapeVisual());
+  visual.Children().InsertAtBottom(m_trackVisual.visual);
 
-  m_thumbVisual = m_compContext.CreateRoundedRectangleVisual();
-  m_thumbVisual.AnimationClass(winrt::Microsoft::ReactNative::Composition::Experimental::AnimationClass::SwitchThumb);
-  m_trackVisual.InsertAt(m_thumbVisual, 0);
+  m_thumbVisual = controls::RoundedRectangleVisual(m_compositor.CreateShapeVisual());
+  controls::SetControlAnimation(m_thumbVisual.visual, controls::ControlAnimation::SwitchThumb);
+  m_trackVisual.visual.Children().InsertAtBottom(m_thumbVisual.visual);
 
   handleScaleChange();
   return visual;

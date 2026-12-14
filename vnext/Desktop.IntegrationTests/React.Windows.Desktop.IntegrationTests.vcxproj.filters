@@ -80,9 +80,6 @@
     <ClInclude Include="HttpServer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="TestCompositionContext.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="WebSocketServer.h">
       <Filter>Header Files</Filter>
     </ClInclude>

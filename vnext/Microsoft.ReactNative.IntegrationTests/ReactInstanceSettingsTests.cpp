@@ -3,6 +3,11 @@
 
 #include "pch.h"
 
+#ifdef USE_FABRIC
+#include <winrt/Microsoft.ReactNative.Composition.Experimental.h>
+#include <winrt/Microsoft.ReactNative.Composition.h>
+#include <winrt/Microsoft.UI.Composition.h>
+#endif
 #include <winrt/Microsoft.ReactNative.h>
 
 #ifdef USE_WINUI3
@@ -23,6 +28,27 @@ using namespace Windows::System;
 namespace ReactNativeIntegrationTests {
 
 TEST_CLASS (ReactInstanceSettingsTests) {
+#ifdef USE_FABRIC
+  TEST_METHOD(CompositionVisual_SeesChildrenMountedByEitherApi) {
+    auto queue = DispatcherQueueController::CreateOnDedicatedThread();
+    TestCheck(queue.DispatcherQueue().TryEnqueue([] {
+      using Helper = winrt::Microsoft::ReactNative::Composition::Experimental::MicrosoftCompositionContextHelper;
+      winrt::Microsoft::UI::Composition::Compositor compositor;
+      auto parent = compositor.CreateContainerVisual();
+      auto wrappedParent = Helper::CreateVisual(parent);
+      auto first = compositor.CreateSpriteVisual();
+      parent.Children().InsertAtBottom(first);
+      auto second = Helper::CreateContext(compositor).CreateSpriteVisual();
+      wrappedParent.InsertAt(second, 1);
+      TestCheck(Helper::InnerVisual(wrappedParent.GetAt(0)) == first);
+      TestCheck(wrappedParent.GetAt(1) == second);
+      parent.Children().Remove(first);
+      TestCheck(wrappedParent.GetAt(0) == second);
+    }));
+    queue.ShutdownQueueAsync().get();
+  }
+#endif
+
   TEST_METHOD(DefaultUIDispatcher_NonUIThread) {
     // In case if current thread has no ThreadDispatcher, then the
     // ReactInstanceSettings::UIDispatcher is not initialized.

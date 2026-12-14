@@ -8,10 +8,9 @@
 
 #include <Microsoft.ReactNative/IReactDispatcher.h>
 #include <ReactPropertyBag.h>
-#include <winrt/Microsoft.ReactNative.Composition.Experimental.h>
+#include <winrt/Microsoft.ReactNative.Composition.h>
+#include <winrt/Microsoft.UI.Composition.h>
 #include <winrt/Windows.Foundation.Collections.h>
-
-#include "TestCompositionContext.h"
 
 namespace Microsoft::React::Test {
 
@@ -52,15 +51,7 @@ TestReactNativeHostHolder::TestReactNativeHostHolder(
       }
     });
 
-    // Enable Fabric by setting a stub CompositionContext.
-    // In a headless test we have no real compositor, but this is sufficient
-    // for the runtime to choose the Fabric code path.
-    winrt::Microsoft::ReactNative::ReactPropertyBag(settings.Properties())
-        .Set(
-            winrt::Microsoft::ReactNative::ReactPropertyId<
-                winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext>{
-                L"ReactNative.Composition", L"CompositionContext"},
-            winrt::make<TestCompositionContext>());
+    msrn::Composition::CompositionUIService::SetCompositor(settings, winrt::Microsoft::UI::Composition::Compositor{});
 
     hostInitializer(m_host);
 

@@ -919,7 +919,7 @@ exports[`ScrollView Tests ScrollViews can scroll an item list horizontally 1`] =
             "Offset": "-12, 3, 0",
             "Opacity": 0,
             "Size": "12, 100",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "0, 4, 0",
@@ -936,7 +936,7 @@ exports[`ScrollView Tests ScrollViews can scroll an item list horizontally 1`] =
           {
             "Offset": "-5, 16, 0",
             "Size": "6, 74",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -949,7 +949,7 @@ exports[`ScrollView Tests ScrollViews can scroll an item list horizontally 1`] =
             "Offset": "3, -12, 0",
             "Opacity": 0,
             "Size": "910, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
           {
             "Offset": "4, 0, 0",
@@ -966,7 +966,7 @@ exports[`ScrollView Tests ScrollViews can scroll an item list horizontally 1`] =
           {
             "Offset": "16, -5, 0",
             "Size": "637, 6",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },

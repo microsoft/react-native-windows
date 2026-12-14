@@ -69,7 +69,7 @@ struct FabricUIManager final : public std::enable_shared_from_this<FabricUIManag
       const std::function<void(const facebook::react::SurfaceHandler &surfaceHandler)> &callback) const noexcept;
 
   winrt::Microsoft::ReactNative::ReactContext m_context;
-  winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext m_compContext;
+  comp::Compositor m_compositor{nullptr};
   std::shared_ptr<facebook::react::Scheduler> m_scheduler;
   std::mutex m_schedulerMutex; // Protect m_scheduler
   bool m_transactionInFlight{false};
