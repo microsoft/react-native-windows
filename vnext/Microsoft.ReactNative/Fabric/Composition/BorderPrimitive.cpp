@@ -303,7 +303,9 @@ void DrawShape(
 }
 
 template <typename TShape>
-void SetBorderLayerPropertiesCommon(
+// Returns false only when the drawing surface could not be created or drawn to (graphics device lost),
+// so the caller keeps the border marked for drawing. Nothing to draw (empty rect, no visible color) is success.
+bool SetBorderLayerPropertiesCommon(
     winrt::Microsoft::ReactNative::Composition::implementation::Theme *theme,
     const comp::Compositor &compositor,
     comp::SpriteVisual &layer,
@@ -323,13 +325,17 @@ void SetBorderLayerPropertiesCommon(
   layer.Clip(nullptr);
 
   if ((textureRect.right - textureRect.left) <= 0 || (textureRect.bottom - textureRect.top) <= 0)
-    return;
+    return true;
 
   auto surface = ::Microsoft::ReactNative::Composition::CreateDrawingSurfaceBrush(
       compositor,
       {(textureRect.right - textureRect.left), (textureRect.bottom - textureRect.top)},
       winrt::Windows::Graphics::DirectX::DirectXPixelFormat::B8G8R8A8UIntNormalized,
       winrt::Windows::Graphics::DirectX::DirectXAlphaMode::Premultiplied);
+  if (!surface) {
+    // The graphics device is lost: report it so finalize() keeps the border marked for drawing.
+    return false;
+  }
 
   layer.Brush(surface);
 
@@ -341,20 +347,20 @@ void SetBorderLayerPropertiesCommon(
     pRT->Clear();
 
     if (!facebook::react::isColorMeaningful(borderColor)) {
-      return;
+      return true;
     }
 
     winrt::com_ptr<ID2D1Factory> spFactory;
     pRT->GetFactory(spFactory.put());
     assert(spFactory);
     if (spFactory == nullptr)
-      return;
+      return false;
 
     winrt::com_ptr<ID2D1SolidColorBrush> spBorderBrush;
     pRT->CreateSolidColorBrush(theme->D2DColor(*borderColor), spBorderBrush.put());
     assert(spBorderBrush);
     if (spBorderBrush == nullptr)
-      return;
+      return false;
 
     winrt::com_ptr<ID2D1StrokeStyle> spStrokeStyle;
 
@@ -386,10 +392,12 @@ void SetBorderLayerPropertiesCommon(
 
     pRT->SetTransform(originalTransform);
   }
+  // BeginDraw can fail on a surface that was created fine (device lost in between): nothing was drawn.
+  return autoDraw.IsValid();
 }
 
 template <typename TShape>
-void SetBorderLayerProperties(
+bool SetBorderLayerProperties(
     winrt::Microsoft::ReactNative::Composition::implementation::Theme *theme,
     const comp::Compositor &compositor,
     comp::SpriteVisual &layer,
@@ -403,7 +411,7 @@ void SetBorderLayerProperties(
     const facebook::react::SharedColor &borderColor,
     facebook::react::BorderStyle borderStyle) {
   if constexpr (!std::is_base_of_v<ID2D1GeometryGroup, TShape>) {
-    SetBorderLayerPropertiesCommon(
+    return SetBorderLayerPropertiesCommon(
         theme,
         compositor,
         layer,
@@ -436,6 +444,7 @@ void SetBorderLayerProperties(
       ::Microsoft::ReactNative::Composition::SetClippingPath(layer, transformedShape.get());
     }
   }
+  return true;
 }
 
 namespace AnchorPosition {
@@ -447,7 +456,8 @@ const float Bottom = 1.0;
 } // namespace AnchorPosition
 
 template <typename TShape>
-void DrawAllBorderLayers(
+// Returns false if any layer could not get a drawing surface; see SetBorderLayerPropertiesCommon.
+bool DrawAllBorderLayers(
     winrt::Microsoft::ReactNative::Composition::implementation::Theme *theme,
     const comp::Compositor &compositor,
     std::array<comp::SpriteVisual, BorderPrimitive::SpecialBorderLayerCount> &spBorderLayers,
@@ -458,9 +468,10 @@ void DrawAllBorderLayers(
     float textureHeight,
     const facebook::react::BorderColors &borderColors,
     facebook::react::BorderStyle borderStyle) {
+  bool drawn = true;
   // Set component border properties
   // Top Left Corner
-  SetBorderLayerProperties(
+  drawn &= SetBorderLayerProperties(
       theme,
       compositor,
       spBorderLayers[0],
@@ -478,7 +489,7 @@ void DrawAllBorderLayers(
       borderStyle);
 
   // Top Edge Border
-  SetBorderLayerProperties(
+  drawn &= SetBorderLayerProperties(
       theme,
       compositor,
       spBorderLayers[1],
@@ -497,7 +508,7 @@ void DrawAllBorderLayers(
       borderStyle);
 
   // Top Right Corner Border
-  SetBorderLayerProperties(
+  drawn &= SetBorderLayerProperties(
       theme,
       compositor,
       spBorderLayers[2],
@@ -515,7 +526,7 @@ void DrawAllBorderLayers(
       borderStyle);
 
   // Right Edge Border
-  SetBorderLayerProperties(
+  drawn &= SetBorderLayerProperties(
       theme,
       compositor,
       spBorderLayers[3],
@@ -535,7 +546,7 @@ void DrawAllBorderLayers(
       borderStyle);
 
   // Bottom Right Corner Border
-  SetBorderLayerProperties(
+  drawn &= SetBorderLayerProperties(
       theme,
       compositor,
       spBorderLayers[4],
@@ -554,7 +565,7 @@ void DrawAllBorderLayers(
       borderStyle);
 
   // Bottom Edge Border
-  SetBorderLayerProperties(
+  drawn &= SetBorderLayerProperties(
       theme,
       compositor,
       spBorderLayers[5],
@@ -574,7 +585,7 @@ void DrawAllBorderLayers(
       borderStyle);
 
   // Bottom Left Corner Border
-  SetBorderLayerProperties(
+  drawn &= SetBorderLayerProperties(
       theme,
       compositor,
       spBorderLayers[6],
@@ -592,7 +603,7 @@ void DrawAllBorderLayers(
       borderStyle);
 
   // Left Edge Border
-  SetBorderLayerProperties(
+  drawn &= SetBorderLayerProperties(
       theme,
       compositor,
       spBorderLayers[7],
@@ -609,6 +620,7 @@ void DrawAllBorderLayers(
       borderWidths.left,
       borderColors.left,
       borderStyle);
+  return drawn;
 }
 
 winrt::com_ptr<ID2D1GeometryGroup> GetGeometryForRoundedBorder(
@@ -719,34 +731,43 @@ void BorderPrimitive::markNeedsUpdate() noexcept {
   m_needsUpdate = true;
 }
 
-void BorderPrimitive::finalize(
+bool BorderPrimitive::finalize(
     facebook::react::LayoutMetrics const &layoutMetrics,
     const facebook::react::BorderMetrics &borderMetrics) noexcept {
   if (!m_needsUpdate) {
-    return;
+    return true;
   }
 
   auto theme = m_outer->theme();
   if (!theme || theme->IsEmpty()) {
-    return;
+    return true;
   }
 
   m_needsUpdate = false;
 
-  if (!TryUpdateSpecialBorderLayers(m_outer->theme(), m_borderLayers, layoutMetrics, borderMetrics)) {
+  bool drawingSurfaceFailed = false;
+  if (!TryUpdateSpecialBorderLayers(
+          m_outer->theme(), m_borderLayers, layoutMetrics, borderMetrics, drawingSurfaceFailed)) {
     for (auto &spBorderLayer : m_borderLayers) {
       if (spBorderLayer) {
         spBorderLayer.Brush(nullptr);
       }
     }
   }
+  if (drawingSurfaceFailed) {
+    // A layer got no drawing surface (graphics device lost). Keep the border marked so the next
+    // finalize draws it again.
+    m_needsUpdate = true;
+    return false;
+  }
+  return true;
 }
 
-void BorderPrimitive::onThemeChanged(
+bool BorderPrimitive::onThemeChanged(
     facebook::react::LayoutMetrics const &layoutMetrics,
     const facebook::react::BorderMetrics &borderMetrics) noexcept {
   m_needsUpdate = true;
-  finalize(layoutMetrics, borderMetrics);
+  return finalize(layoutMetrics, borderMetrics);
 }
 
 uint8_t BorderPrimitive::numberOfVisuals() const noexcept {
@@ -762,7 +783,9 @@ bool BorderPrimitive::TryUpdateSpecialBorderLayers(
     winrt::Microsoft::ReactNative::Composition::implementation::Theme *theme,
     std::array<comp::SpriteVisual, SpecialBorderLayerCount> &spBorderVisuals,
     facebook::react::LayoutMetrics const &layoutMetrics,
-    const facebook::react::BorderMetrics &borderMetrics) noexcept {
+    const facebook::react::BorderMetrics &borderMetrics,
+    bool &drawingSurfaceFailed) noexcept {
+  drawingSurfaceFailed = false;
   // We only handle a single borderStyle for now
   auto borderStyle = borderMetrics.borderStyles.left;
 
@@ -805,7 +828,7 @@ bool BorderPrimitive::TryUpdateSpecialBorderLayers(
           GenerateRoundedRectPathGeometry(compositor, borderMetrics.borderRadii, {0, 0, 0, 0}, rectPathGeometry);
 
       if (pathGeometry) {
-        DrawAllBorderLayers(
+        drawingSurfaceFailed |= !DrawAllBorderLayers(
             theme,
             compositor,
             spBorderVisuals,
@@ -829,7 +852,7 @@ bool BorderPrimitive::TryUpdateSpecialBorderLayers(
           borderMetrics.borderWidths,
           rectPathGeometry);
 
-      DrawAllBorderLayers(
+      drawingSurfaceFailed |= !DrawAllBorderLayers(
           theme,
           compositor,
           spBorderVisuals,
@@ -850,7 +873,7 @@ bool BorderPrimitive::TryUpdateSpecialBorderLayers(
         borderMetrics.borderWidths.top / 2.0f,
         extentWidth - (borderMetrics.borderWidths.right / 2.0f),
         extentHeight - (borderMetrics.borderWidths.bottom / 2.0f)};
-    DrawAllBorderLayers(
+    drawingSurfaceFailed |= !DrawAllBorderLayers(
         theme,
         compositor,
         spBorderVisuals,
