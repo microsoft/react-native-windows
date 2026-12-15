@@ -72,6 +72,12 @@ struct AndroidProgressBarEventEmitter {
   winrt::Microsoft::ReactNative::EventEmitter m_eventEmitter{nullptr};
 };
 
+// Defer WinRT UserData lookup until a generated handler is instantiated.
+template<typename TUserData, typename TView>
+winrt::com_ptr<TUserData> GetAndroidProgressBarUserData(const TView &view) noexcept {
+  return view.UserData().template as<TUserData>();
+}
+
 template<typename TUserData>
 struct BaseAndroidProgressBar {
 
@@ -155,27 +161,27 @@ void RegisterAndroidProgressBarNativeComponent(
         builder.SetUpdatePropsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::IComponentProps &newProps,
                                      const winrt::Microsoft::ReactNative::IComponentProps &oldProps) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetAndroidProgressBarUserData<TUserData>(view);
             userData->UpdateProps(view, newProps ? newProps.as<AndroidProgressBarProps>() : nullptr, oldProps ? oldProps.as<AndroidProgressBarProps>() : nullptr);
         });
 
         compBuilder.SetUpdateLayoutMetricsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                       const winrt::Microsoft::ReactNative::LayoutMetrics &newLayoutMetrics,
                                       const winrt::Microsoft::ReactNative::LayoutMetrics &oldLayoutMetrics) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetAndroidProgressBarUserData<TUserData>(view);
             userData->UpdateLayoutMetrics(view, newLayoutMetrics, oldLayoutMetrics);
         });
 
         builder.SetUpdateEventEmitterHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::EventEmitter &eventEmitter) noexcept {
-          auto userData = view.UserData().as<TUserData>();
+          auto userData = GetAndroidProgressBarUserData<TUserData>(view);
           userData->UpdateEventEmitter(std::make_shared<AndroidProgressBarEventEmitter>(eventEmitter));
         });
 
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::FinalizeUpdate != &BaseAndroidProgressBar<TUserData>::FinalizeUpdate) {
             builder.SetFinalizeUpdateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      winrt::Microsoft::ReactNative::ComponentViewUpdateMask mask) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetAndroidProgressBarUserData<TUserData>(view);
             userData->FinalizeUpdate(view, mask);
           });
         } 
@@ -183,7 +189,7 @@ void RegisterAndroidProgressBarNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UpdateState != &BaseAndroidProgressBar<TUserData>::UpdateState) {
           builder.SetUpdateStateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::IComponentState &newState) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetAndroidProgressBarUserData<TUserData>(view);
             userData->UpdateState(view, newState);
           });
         }
@@ -191,7 +197,7 @@ void RegisterAndroidProgressBarNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::MountChildComponentView != &BaseAndroidProgressBar<TUserData>::MountChildComponentView) {
           builder.SetMountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                       const winrt::Microsoft::ReactNative::MountChildComponentViewArgs &args) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetAndroidProgressBarUserData<TUserData>(view);
             return userData->MountChildComponentView(view, args);
           });
         }
@@ -199,7 +205,7 @@ void RegisterAndroidProgressBarNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UnmountChildComponentView != &BaseAndroidProgressBar<TUserData>::UnmountChildComponentView) {
           builder.SetUnmountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                       const winrt::Microsoft::ReactNative::UnmountChildComponentViewArgs &args) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetAndroidProgressBarUserData<TUserData>(view);
             return userData->UnmountChildComponentView(view, args);
           });
         }
@@ -207,7 +213,7 @@ void RegisterAndroidProgressBarNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::CreateAutomationPeer != &BaseAndroidProgressBar<TUserData>::CreateAutomationPeer) {
             builder.SetCreateAutomationPeerHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::CreateAutomationPeerArgs& args) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetAndroidProgressBarUserData<TUserData>(view);
             return userData->CreateAutomationPeer(view, args);
           });
         } 
@@ -222,7 +228,7 @@ void RegisterAndroidProgressBarNativeComponent(
 
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::CreateVisual != &BaseAndroidProgressBar<TUserData>::CreateVisual) {
           compBuilder.SetCreateVisualHandler([](const winrt::Microsoft::ReactNative::ComponentView &view) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetAndroidProgressBarUserData<TUserData>(view);
             return userData->CreateVisual(view);
           });
         }

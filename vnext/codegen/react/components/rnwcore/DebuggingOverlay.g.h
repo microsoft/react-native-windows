@@ -45,6 +45,12 @@ struct DebuggingOverlayEventEmitter {
   winrt::Microsoft::ReactNative::EventEmitter m_eventEmitter{nullptr};
 };
 
+// Defer WinRT UserData lookup until a generated handler is instantiated.
+template<typename TUserData, typename TView>
+winrt::com_ptr<TUserData> GetDebuggingOverlayUserData(const TView &view) noexcept {
+  return view.UserData().template as<TUserData>();
+}
+
 template<typename TUserData>
 struct BaseDebuggingOverlay {
 
@@ -112,7 +118,7 @@ struct BaseDebuggingOverlay {
   virtual void HandleClearElementsHighlightsCommand() noexcept = 0;
 
   void HandleCommand(const winrt::Microsoft::ReactNative::ComponentView &view, const winrt::Microsoft::ReactNative::HandleCommandArgs& args) noexcept {
-    auto userData = view.UserData().as<TUserData>();
+    auto userData = GetDebuggingOverlayUserData<TUserData>(view);
     auto commandName = args.CommandName();
     if (commandName == L"highlightTraceUpdates") {
       std::vector<winrt::Microsoft::ReactNative::JSValue> updates;
@@ -159,27 +165,27 @@ void RegisterDebuggingOverlayNativeComponent(
         builder.SetUpdatePropsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::IComponentProps &newProps,
                                      const winrt::Microsoft::ReactNative::IComponentProps &oldProps) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetDebuggingOverlayUserData<TUserData>(view);
             userData->UpdateProps(view, newProps ? newProps.as<DebuggingOverlayProps>() : nullptr, oldProps ? oldProps.as<DebuggingOverlayProps>() : nullptr);
         });
 
         compBuilder.SetUpdateLayoutMetricsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                       const winrt::Microsoft::ReactNative::LayoutMetrics &newLayoutMetrics,
                                       const winrt::Microsoft::ReactNative::LayoutMetrics &oldLayoutMetrics) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetDebuggingOverlayUserData<TUserData>(view);
             userData->UpdateLayoutMetrics(view, newLayoutMetrics, oldLayoutMetrics);
         });
 
         builder.SetUpdateEventEmitterHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::EventEmitter &eventEmitter) noexcept {
-          auto userData = view.UserData().as<TUserData>();
+          auto userData = GetDebuggingOverlayUserData<TUserData>(view);
           userData->UpdateEventEmitter(std::make_shared<DebuggingOverlayEventEmitter>(eventEmitter));
         });
 
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::FinalizeUpdate != &BaseDebuggingOverlay<TUserData>::FinalizeUpdate) {
             builder.SetFinalizeUpdateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      winrt::Microsoft::ReactNative::ComponentViewUpdateMask mask) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetDebuggingOverlayUserData<TUserData>(view);
             userData->FinalizeUpdate(view, mask);
           });
         } 
@@ -187,21 +193,21 @@ void RegisterDebuggingOverlayNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UpdateState != &BaseDebuggingOverlay<TUserData>::UpdateState) {
           builder.SetUpdateStateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::IComponentState &newState) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetDebuggingOverlayUserData<TUserData>(view);
             userData->UpdateState(view, newState);
           });
         }
 
         builder.SetCustomCommandHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                           const winrt::Microsoft::ReactNative::HandleCommandArgs& args) noexcept {
-          auto userData = view.UserData().as<TUserData>();
+          auto userData = GetDebuggingOverlayUserData<TUserData>(view);
           userData->HandleCommand(view, args);
         });
 
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::MountChildComponentView != &BaseDebuggingOverlay<TUserData>::MountChildComponentView) {
           builder.SetMountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                       const winrt::Microsoft::ReactNative::MountChildComponentViewArgs &args) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetDebuggingOverlayUserData<TUserData>(view);
             return userData->MountChildComponentView(view, args);
           });
         }
@@ -209,7 +215,7 @@ void RegisterDebuggingOverlayNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UnmountChildComponentView != &BaseDebuggingOverlay<TUserData>::UnmountChildComponentView) {
           builder.SetUnmountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                       const winrt::Microsoft::ReactNative::UnmountChildComponentViewArgs &args) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetDebuggingOverlayUserData<TUserData>(view);
             return userData->UnmountChildComponentView(view, args);
           });
         }
@@ -217,7 +223,7 @@ void RegisterDebuggingOverlayNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::CreateAutomationPeer != &BaseDebuggingOverlay<TUserData>::CreateAutomationPeer) {
             builder.SetCreateAutomationPeerHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::CreateAutomationPeerArgs& args) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetDebuggingOverlayUserData<TUserData>(view);
             return userData->CreateAutomationPeer(view, args);
           });
         } 
@@ -232,7 +238,7 @@ void RegisterDebuggingOverlayNativeComponent(
 
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::CreateVisual != &BaseDebuggingOverlay<TUserData>::CreateVisual) {
           compBuilder.SetCreateVisualHandler([](const winrt::Microsoft::ReactNative::ComponentView &view) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetDebuggingOverlayUserData<TUserData>(view);
             return userData->CreateVisual(view);
           });
         }
