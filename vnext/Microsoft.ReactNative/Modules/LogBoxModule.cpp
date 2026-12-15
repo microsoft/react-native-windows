@@ -10,7 +10,6 @@
 #include "Utils/Helpers.h"
 
 #ifdef USE_FABRIC
-#include <Fabric/Composition/CompositionContextHelper.h>
 #include <Fabric/Composition/CompositionUIService.h>
 #include <winrt/Microsoft.UI.Windowing.h>
 #include <winrt/Windows.UI.Composition.h>

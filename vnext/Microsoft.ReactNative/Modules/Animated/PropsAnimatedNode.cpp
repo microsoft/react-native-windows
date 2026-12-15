@@ -16,7 +16,6 @@
 #include "StyleAnimatedNode.h"
 
 #ifdef USE_FABRIC
-#include <Fabric/Composition/CompositionContextHelper.h>
 #include <Fabric/Composition/CompositionUIService.h>
 #include <Fabric/FabricUIManagerModule.h>
 #endif
@@ -190,10 +189,8 @@ void PropsAnimatedNode::StartAnimations() {
 #else
           if (view.m_componentView) {
             auto visual =
-                winrt::Microsoft::ReactNative::Composition::Experimental::CompositionContextHelper::InnerVisual(
-                    view.m_componentView
-                        .as<winrt::Microsoft::ReactNative::Composition::implementation::ComponentView>()
-                        ->Visual());
+                view.m_componentView.as<winrt::Microsoft::ReactNative::Composition::implementation::ComponentView>()
+                    ->Visual();
             visual.RotationAxis(m_rotationAxis);
           }
 #endif
@@ -395,8 +392,7 @@ void PropsAnimatedNode::StartAnimation(
   if (view.m_componentView) {
     auto baseComponentView =
         view.m_componentView.as<winrt::Microsoft::ReactNative::Composition::implementation::ComponentView>();
-    auto visual = winrt::Microsoft::ReactNative::Composition::Experimental::CompositionContextHelper::InnerVisual(
-        baseComponentView->Visual());
+    auto visual = baseComponentView->Visual();
     if (visual) {
       auto targetProp = animation.Target();
       if (targetProp == L"Rotation") {

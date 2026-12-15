@@ -5,27 +5,27 @@
 
 #include "ActivityIndicatorComponentView.h"
 
-#include <Windows.UI.Composition.h>
 #include <Windows.h>
-#include "CompositionContextHelper.h"
 #include "RootComponentView.h"
 
 namespace winrt::Microsoft::ReactNative::Composition::implementation {
 
+namespace controls = ::Microsoft::ReactNative::Composition;
+
 winrt::Microsoft::ReactNative::ComponentView ActivityIndicatorComponentView::Create(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept {
-  return winrt::make<ActivityIndicatorComponentView>(compContext, tag, reactContext);
+  return winrt::make<ActivityIndicatorComponentView>(compositor, tag, reactContext);
 }
 
 ActivityIndicatorComponentView::ActivityIndicatorComponentView(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext)
     : Super(
           ActivityIndicatorComponentView::defaultProps(),
-          compContext,
+          compositor,
           tag,
           reactContext,
           ComponentViewFeatures::Default) {}
@@ -46,9 +46,9 @@ void ActivityIndicatorComponentView::UnmountChildComponentView(
 
 void ActivityIndicatorComponentView::updateProgressColor(const facebook::react::SharedColor &color) noexcept {
   if (color) {
-    m_ActivityIndicatorVisual.Brush(theme()->Brush(*color));
+    m_activityVisual->Brush(theme()->Brush(*color));
   } else {
-    m_ActivityIndicatorVisual.Brush(theme()->PlatformBrush("ProgressRingForegroundTheme"));
+    m_activityVisual->Brush(theme()->PlatformBrush("ProgressRingForegroundTheme"));
   }
 }
 
@@ -69,13 +69,13 @@ void ActivityIndicatorComponentView::updateProps(
   if (newViewProps->animating != oldViewProps->animating ||
       newViewProps->hidesWhenStopped != oldViewProps->hidesWhenStopped) {
     bool setHidden = (newViewProps->hidesWhenStopped && !newViewProps->animating);
-    m_ActivityIndicatorVisual.IsVisible(!setHidden);
+    m_activityVisual->Visual().IsVisible(!setHidden);
 
     if (!newViewProps->animating && !newViewProps->hidesWhenStopped) {
       m_animationStopped = true;
-      m_ActivityIndicatorVisual.StopAnimation();
+      m_activityVisual->StopAnimation();
     } else if (m_animationStopped) {
-      m_ActivityIndicatorVisual.StartAnimation();
+      m_activityVisual->StartAnimation();
       m_animationStopped = false;
     }
   }
@@ -87,9 +87,9 @@ void ActivityIndicatorComponentView::FinalizeUpdates(
   static constexpr float radiusLarge = 18.0f;
 
   if (activityIndicatorViewProps().size == facebook::react::ActivityIndicatorViewSize::Small) {
-    m_ActivityIndicatorVisual.Size(radiusSmall * m_layoutMetrics.pointScaleFactor);
+    m_activityVisual->Size(radiusSmall * m_layoutMetrics.pointScaleFactor);
   } else {
-    m_ActivityIndicatorVisual.Size(radiusLarge * m_layoutMetrics.pointScaleFactor);
+    m_activityVisual->Size(radiusLarge * m_layoutMetrics.pointScaleFactor);
   }
   base_type::FinalizeUpdates(updateMask);
 }
@@ -104,12 +104,11 @@ void ActivityIndicatorComponentView::updateLayoutMetrics(
   Super::updateLayoutMetrics(layoutMetrics, oldLayoutMetrics);
 }
 
-winrt::Microsoft::ReactNative::Composition::Experimental::IVisual
-ActivityIndicatorComponentView::createVisual() noexcept {
-  auto visual = m_compContext.CreateSpriteVisual();
-  m_ActivityIndicatorVisual = m_compContext.CreateActivityVisual();
+comp::Visual ActivityIndicatorComponentView::createVisual() noexcept {
+  auto visual = m_compositor.CreateSpriteVisual();
+  m_activityVisual = controls::CreateActivityVisual(m_compositor);
 
-  OuterVisual().InsertAt(m_ActivityIndicatorVisual, 0);
+  OuterVisual().as<comp::ContainerVisual>().Children().InsertAtBottom(m_activityVisual->Visual());
   return visual;
 }
 

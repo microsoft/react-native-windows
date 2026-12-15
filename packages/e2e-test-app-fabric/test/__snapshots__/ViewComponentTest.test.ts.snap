@@ -3866,7 +3866,7 @@ exports[`View Tests Views can have overflow 1`] = `
               {
                 "Offset": "0, 0, 0",
                 "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "0, 0, 0",

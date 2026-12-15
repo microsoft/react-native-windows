@@ -91,8 +91,8 @@ bool IsWinUI3Island() {
 
 bool IsFabricEnabled(winrt::Microsoft::ReactNative::IReactPropertyBag const &properties) {
 #ifdef USE_FABRIC
-  return winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositionContext(
-             properties) != nullptr;
+  return winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositor(properties) !=
+      nullptr;
 #else
   return false;
 #endif

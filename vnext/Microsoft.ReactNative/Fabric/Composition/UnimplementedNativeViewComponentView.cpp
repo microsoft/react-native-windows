@@ -6,33 +6,33 @@
 
 #include "UnimplementedNativeViewComponentView.h"
 
-#include <AutoDraw.h>
+#include <Fabric/Composition/NativeDrawing.h>
 #include <Fabric/DWriteHelpers.h>
 #include "Unicode.h"
 
 namespace winrt::Microsoft::ReactNative::Composition::implementation {
 
 UnimplementedNativeViewComponentView::UnimplementedNativeViewComponentView(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext)
     : base_type(
           {}, // default ViewProps
-          compContext,
+          compositor,
           tag,
           reactContext,
           ComponentViewFeatures::Default &
               ~(ComponentViewFeatures::Background | ComponentViewFeatures::ShadowProps |
                 ComponentViewFeatures::NativeBorder)) {
-  m_labelVisual = compContext.CreateSpriteVisual();
-  OuterVisual().InsertAt(m_labelVisual, 0);
+  m_labelVisual = compositor.CreateSpriteVisual();
+  OuterVisual().as<comp::ContainerVisual>().Children().InsertAtBottom(m_labelVisual);
 }
 
 winrt::Microsoft::ReactNative::ComponentView UnimplementedNativeViewComponentView::Create(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept {
-  return winrt::make<UnimplementedNativeViewComponentView>(compContext, tag, reactContext);
+  return winrt::make<UnimplementedNativeViewComponentView>(compositor, tag, reactContext);
 }
 
 void UnimplementedNativeViewComponentView::HandleCommand(
@@ -56,16 +56,17 @@ void UnimplementedNativeViewComponentView::updateLayoutMetrics(
 
     winrt::Windows::Foundation::Size surfaceSize = {
         width * m_layoutMetrics.pointScaleFactor, height * m_layoutMetrics.pointScaleFactor};
-    auto drawingSurface = m_compContext.CreateDrawingSurfaceBrush(
+    auto drawingSurface = ::Microsoft::ReactNative::Composition::CreateDrawingSurfaceBrush(
+        m_compositor,
         surfaceSize,
         winrt::Windows::Graphics::DirectX::DirectXPixelFormat::B8G8R8A8UIntNormalized,
         winrt::Windows::Graphics::DirectX::DirectXAlphaMode::Premultiplied);
 
     drawingSurface.HorizontalAlignmentRatio(0.f);
     drawingSurface.VerticalAlignmentRatio(0.f);
-    drawingSurface.Stretch(winrt::Microsoft::ReactNative::Composition::Experimental::CompositionStretch::None);
+    drawingSurface.Stretch(comp::CompositionStretch::None);
     m_labelVisual.Brush(drawingSurface);
-    m_labelVisual.Size(surfaceSize);
+    m_labelVisual.Size({surfaceSize.Width, surfaceSize.Height});
     m_labelVisual.Offset({
         layoutMetrics.frame.origin.x * layoutMetrics.pointScaleFactor,
         layoutMetrics.frame.origin.y * layoutMetrics.pointScaleFactor,
@@ -74,7 +75,7 @@ void UnimplementedNativeViewComponentView::updateLayoutMetrics(
 
     POINT offset;
     {
-      ::Microsoft::ReactNative::Composition::AutoDrawDrawingSurface autoDraw(
+      ::Microsoft::ReactNative::Composition::NativeSurfaceDraw autoDraw(
           drawingSurface, m_layoutMetrics.pointScaleFactor, &offset);
       if (auto d2dDeviceContext = autoDraw.GetRenderTarget()) {
         d2dDeviceContext->Clear(D2D1::ColorF(D2D1::ColorF::Red, 0.3f));
