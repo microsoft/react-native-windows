@@ -1,8 +1,21 @@
 # Change Log - react-native-windows
 
-<!-- This log was last generated on Thu, 10 Dec 2026 05:31:16 GMT and should not be manually modified. -->
+<!-- This log was last generated on Tue, 15 Dec 2026 18:13:41 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.81.46
+
+Tue, 15 Dec 2026 18:13:41 GMT
+
+### Patches
+
+- Remove C++ PackageReference workarounds in favor of native VS 18.7+ support (EnableNativePackageReferenceSupport) (julio.rocha@microsoft.com)
+- Migrate internal composition usage off of the CompositionSwitcher APIs (30809111+acoates-ms@users.noreply.github.com)
+- Rerun codegen (30809111+acoates-ms@users.noreply.github.com)
+- Upgrade to ReactNative.V8Jsi.Windows 0.79.59 (julio.rocha@microsoft.com)
+- Bump @react-native-windows/cli to v0.81.13
+- Bump @react-native-windows/codegen to v0.81.9
 
 ## 0.81.45
 
