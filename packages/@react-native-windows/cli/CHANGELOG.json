@@ -2,6 +2,27 @@
   "name": "@react-native-windows/cli",
   "entries": [
     {
+      "date": "Tue, 15 Dec 2026 18:13:41 GMT",
+      "version": "0.81.13",
+      "tag": "@react-native-windows/cli_v0.81.13",
+      "comments": {
+        "patch": [
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "@react-native-windows/cli",
+            "commit": "8e8aaa9c71dc4e8a0b1cfe5fd1a92e94a9442922",
+            "comment": "Remove C++ PackageReference workarounds in favor of native VS 18.7+ support (EnableNativePackageReferenceSupport)"
+          },
+          {
+            "author": "beachball",
+            "package": "@react-native-windows/cli",
+            "comment": "Bump @react-native-windows/codegen to v0.81.9",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
       "date": "Thu, 12 Nov 2026 21:05:14 GMT",
       "version": "0.81.12",
       "tag": "@react-native-windows/cli_v0.81.12",

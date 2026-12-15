@@ -1,8 +1,17 @@
 # Change Log - @react-native-windows/cli
 
-<!-- This log was last generated on Thu, 12 Nov 2026 21:05:14 GMT and should not be manually modified. -->
+<!-- This log was last generated on Tue, 15 Dec 2026 18:13:41 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.81.13
+
+Tue, 15 Dec 2026 18:13:41 GMT
+
+### Patches
+
+- Remove C++ PackageReference workarounds in favor of native VS 18.7+ support (EnableNativePackageReferenceSupport) (julio.rocha@microsoft.com)
+- Bump @react-native-windows/codegen to v0.81.9
 
 ## 0.81.12
 
