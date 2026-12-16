@@ -69,7 +69,8 @@ struct ImageComponentView : ImageComponentViewT<ImageComponentView, ViewComponen
   winrt::Microsoft::ReactNative::ViewProps ViewPropsInner() noexcept override;
 
  private:
-  struct WindowsImageResponseObserver : facebook::react::ImageResponseObserver {
+  struct WindowsImageResponseObserver : facebook::react::ImageResponseObserver,
+                                        std::enable_shared_from_this<WindowsImageResponseObserver> {
    public:
     WindowsImageResponseObserver(
         winrt::Microsoft::ReactNative::ReactContext const &reactContext,
@@ -79,6 +80,18 @@ struct ImageComponentView : ImageComponentViewT<ImageComponentView, ViewComponen
     void didReceiveFailure(const facebook::react::ImageLoadError &error) const override;
 
    private:
+    template <typename Callback>
+    void PostToView(Callback callback) const {
+      m_reactContext.UIDispatcher().Post(
+          [observer = weak_from_this(), wkImage = m_wkImage, callback = std::move(callback)] {
+            if (auto current = observer.lock()) {
+              if (auto view = wkImage.get(); view && view->m_imageResponseObserver == current) {
+                callback(*view);
+              }
+            }
+          });
+    }
+
     winrt::weak_ref<winrt::Microsoft::ReactNative::Composition::implementation::ImageComponentView> m_wkImage;
     winrt::Microsoft::ReactNative::ReactContext m_reactContext;
   };

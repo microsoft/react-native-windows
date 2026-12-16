@@ -217,6 +217,7 @@ HRESULT __stdcall CompositionTextRangeProvider::GetAttributeValue(TEXTATTRIBUTEI
 HRESULT __stdcall CompositionTextRangeProvider::GetBoundingRectangles(SAFEARRAY **pRetVal) {
   if (pRetVal == nullptr)
     return E_POINTER;
+  *pRetVal = nullptr;
   UiaRect rect;
 
   auto strongView = m_view.view();
@@ -232,18 +233,15 @@ HRESULT __stdcall CompositionTextRangeProvider::GetBoundingRectangles(SAFEARRAY 
   auto hr = repf->get_BoundingRectangle(&rect);
   if (FAILED(hr))
     return hr;
-  *pRetVal = SafeArrayCreateVector(VT_R8, 0, 4);
-  double *pData = nullptr;
-  hr = SafeArrayAccessData(*pRetVal, reinterpret_cast<void **>(&pData));
-  if (FAILED(hr))
-    return hr;
+  auto bounds = SafeArrayCreateVector(VT_R8, 0, 4);
+  if (!bounds)
+    return E_OUTOFMEMORY;
+  auto pData = static_cast<double *>(bounds->pvData);
   pData[0] = rect.left;
   pData[1] = rect.top;
   pData[2] = rect.width;
   pData[3] = rect.height;
-  hr = SafeArrayUnaccessData(*pRetVal);
-  if (FAILED(hr))
-    return hr;
+  *pRetVal = bounds;
   return S_OK;
 }
 
