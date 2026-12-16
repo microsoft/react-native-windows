@@ -173,6 +173,7 @@ struct WindowsTextInputComponentView
   bool m_comingFromState{false};
   int m_cDrawBlock{0};
   bool m_needsRedraw{false};
+  bool m_redrawQueued{false};
   bool m_drawing{false};
   bool m_hasFocus{false};
   bool m_clearTextOnSubmit{false};
