@@ -103,7 +103,11 @@
     "browserslist@^4.28.1": "^4.28.7",
     "joi@^17.2.1": "^17.13.7",
     "smol-toml@^1.5.2": "^1.7.1",
+    "markdownlint-cli2/smol-toml@1.8.0": "1.9.1",
+    "micromark-extension-math/katex@^0.16.0": "0.18.2",
     "fast-xml-parser@^4.4.1": "^5.0.0",
+    "tar@^6.0.2": "8.1.5",
+    "tar@^6.1.9": "8.1.5",
     "tar@^7.5.4": "^7.5.14",
     "string_decoder": "portal:./packages/@rnw-scripts/shims/string_decoder",
     "extract-zip@npm:^2.0.0": "workspace:packages/@rnw-scripts/extract-zip"
