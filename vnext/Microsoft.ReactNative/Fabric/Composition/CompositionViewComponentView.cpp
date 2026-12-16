@@ -85,6 +85,20 @@ void ComponentView::onThemeChanged() noexcept {
   if (m_backgroundVisual)
     m_backgroundVisual.Brush(theme()->Brush(*viewProps()->backgroundColor));
 
+  redrawBorderPrimitives();
+
+  if ((m_flags & ComponentViewFeatures::ShadowProps) == ComponentViewFeatures::ShadowProps) {
+    applyShadowProps(*viewProps());
+  }
+
+  base_type::onThemeChanged();
+
+  if (m_themeChangedEvent) {
+    m_themeChangedEvent(*this, *this);
+  }
+}
+
+void ComponentView::redrawBorderPrimitives() noexcept {
   if (m_borderPrimitive) {
     m_borderPrimitive->onThemeChanged(
         m_layoutMetrics, BorderPrimitive::resolveAndAlignBorderMetrics(m_layoutMetrics, *viewProps()));
@@ -103,16 +117,6 @@ void ComponentView::onThemeChanged() noexcept {
       m_componentHostingFocusVisual->m_focusPrimitive->m_focusOuterPrimitive->onThemeChanged(
           outerFocusMetrics, focusBorderMetrics(false /*inner*/, outerFocusMetrics));
     }
-  }
-
-  if ((m_flags & ComponentViewFeatures::ShadowProps) == ComponentViewFeatures::ShadowProps) {
-    applyShadowProps(*viewProps());
-  }
-
-  base_type::onThemeChanged();
-
-  if (m_themeChangedEvent) {
-    m_themeChangedEvent(*this, *this);
   }
 }
 
@@ -1043,7 +1047,9 @@ void ComponentView::indexOffsetForBorder(uint32_t &index) const noexcept {
   }
 }
 
-void ComponentView::OnRenderingDeviceLost() noexcept {}
+void ComponentView::OnRenderingDeviceLost() noexcept {
+  redrawBorderPrimitives();
+}
 
 std::vector<facebook::react::ComponentDescriptorProvider>
 ComponentView::supplementalComponentDescriptorProviders() noexcept {

@@ -1,9 +1,11 @@
 
 #include "pch.h"
 #include "CompositionContextHelper.h"
+#include <d3d11_4.h>
 #include <algorithm>
 #include <cassert>
 #include <exception>
+#include <mutex>
 #include <vector>
 #if __has_include("Composition.Experimental.SystemCompositionContextHelper.g.cpp")
 #include "Composition.Experimental.SystemCompositionContextHelper.g.cpp"
@@ -23,6 +25,7 @@
 #include <winrt/Microsoft.UI.Composition.h>
 #include <winrt/Microsoft.UI.Composition.interactions.h>
 #include <winrt/Microsoft.UI.Composition.interop.h>
+#include <winrt/Microsoft.UI.Dispatching.h>
 
 namespace Microsoft::ReactNative::Composition::Experimental {
 
@@ -2104,6 +2107,13 @@ struct CompContext : winrt::implements<
                          ICompositionContextInterop> {
   CompContext(typename TTypeRedirects::Compositor const &compositor) : m_compositor(compositor) {}
 
+  ~CompContext() noexcept {
+    StopWatchingForDeviceRemoved();
+    if (m_deviceRemovedWait) {
+      CloseThreadpoolWait(m_deviceRemovedWait);
+    }
+  }
+
   winrt::com_ptr<ID2D1Factory1> D2DFactory() noexcept {
     if (!m_d2dFactory) {
       // Initialize Direct2D resources.
@@ -2203,11 +2213,151 @@ struct CompContext : winrt::implements<
   }
 
  private:
+  static winrt::com_ptr<ID3D11Device> CreateD3DDevice() {
+    constexpr D3D_FEATURE_LEVEL levels[] = {
+        D3D_FEATURE_LEVEL_11_1,
+        D3D_FEATURE_LEVEL_11_0,
+        D3D_FEATURE_LEVEL_10_1,
+        D3D_FEATURE_LEVEL_10_0,
+        D3D_FEATURE_LEVEL_9_3,
+        D3D_FEATURE_LEVEL_9_2,
+        D3D_FEATURE_LEVEL_9_1};
+    winrt::com_ptr<ID3D11Device> d3dDevice;
+    winrt::check_hresult(D3D11CreateDevice(
+        nullptr,
+        D3D_DRIVER_TYPE_HARDWARE,
+        nullptr,
+        D3D11_CREATE_DEVICE_BGRA_SUPPORT,
+        levels,
+        ARRAYSIZE(levels),
+        D3D11_SDK_VERSION,
+        d3dDevice.put(),
+        nullptr,
+        nullptr));
+    return d3dDevice;
+  }
+
+  winrt::com_ptr<ID2D1Device> CreateD2DDevice(const winrt::com_ptr<ID3D11Device> &d3dDevice) {
+    winrt::com_ptr<ID2D1Device> d2dDevice;
+    winrt::check_hresult(D2DFactory()->CreateDevice(d3dDevice.as<IDXGIDevice>().get(), d2dDevice.put()));
+    return d2dDevice;
+  }
+
+  // Recover as soon as the device is removed, rather than waiting for the next surface to be created,
+  // so that visible content gets redrawn. Best effort: if any of this fails, recovery still happens
+  // lazily in CompositionGraphicsDevice(). Must be called with m_deviceMutex held.
+  void WatchForDeviceRemoved() noexcept {
+    StopWatchingForDeviceRemoved();
+    if (!m_dispatcherQueue) {
+      try {
+        m_dispatcherQueue = m_compositor.DispatcherQueue();
+        m_weakThis = this->get_weak();
+      } catch (...) {
+      }
+      if (!m_dispatcherQueue) {
+        return;
+      }
+    }
+    auto device4 = m_d3dDevice.try_as<ID3D11Device4>();
+    if (!device4) {
+      return;
+    }
+    if (!m_deviceRemovedWait) {
+      m_deviceRemovedWait = CreateThreadpoolWait(&CompContext::OnDeviceRemoved, this, nullptr);
+      if (!m_deviceRemovedWait) {
+        return;
+      }
+    }
+    winrt::handle event{CreateEventW(nullptr, FALSE, FALSE, nullptr)};
+    if (!event) {
+      return;
+    }
+    DWORD cookie = 0;
+    if (FAILED(device4->RegisterDeviceRemovedEvent(event.get(), &cookie))) {
+      return;
+    }
+    m_deviceRemovedEvent = std::move(event);
+    m_deviceRemovedCookie = cookie;
+    m_watchedDevice = std::move(device4);
+    SetThreadpoolWait(m_deviceRemovedWait, m_deviceRemovedEvent.get(), nullptr);
+  }
+
+  void StopWatchingForDeviceRemoved() noexcept {
+    if (!m_watchedDevice) {
+      return;
+    }
+    SetThreadpoolWait(m_deviceRemovedWait, nullptr, nullptr);
+    // Waits for an in-flight OnDeviceRemoved; the callback never takes m_deviceMutex so this cannot deadlock.
+    WaitForThreadpoolWaitCallbacks(m_deviceRemovedWait, TRUE);
+    m_watchedDevice->UnregisterDeviceRemoved(m_deviceRemovedCookie);
+    m_watchedDevice = nullptr;
+    m_deviceRemovedEvent.close();
+    m_deviceRemovedCookie = 0;
+  }
+
+  static void CALLBACK OnDeviceRemoved(PTP_CALLBACK_INSTANCE, PVOID context, PTP_WAIT, TP_WAIT_RESULT) noexcept {
+    auto self = static_cast<CompContext *>(context);
+    // Recover on the compositor's thread; CompositionGraphicsDevice() does the actual work.
+    try {
+      self->m_dispatcherQueue.TryEnqueue([weakThis = self->m_weakThis]() noexcept {
+        if (auto strongThis = weakThis.get()) {
+          strongThis->RecoverFromDeviceRemoved(0);
+        }
+      });
+    } catch (...) {
+    }
+  }
+
+  // Runs on the compositor's thread. If the GPU is still resetting, device creation can fail, so retry a few
+  // times so that content is redrawn even if nothing else calls CompositionGraphicsDevice() in the meantime.
+  void RecoverFromDeviceRemoved(uint32_t attempt) noexcept {
+    constexpr uint32_t maxRetries = 10;
+    m_recoveryRetryTimer = nullptr;
+    CompositionGraphicsDevice();
+
+    bool stillRemoved = false;
+    {
+      std::scoped_lock lock(m_deviceMutex);
+      stillRemoved = !m_recovering && m_d3dDevice && FAILED(m_d3dDevice->GetDeviceRemovedReason());
+    }
+    if (!stillRemoved || attempt >= maxRetries) {
+      return;
+    }
+
+    try {
+      auto timer = m_dispatcherQueue.CreateTimer();
+      timer.Interval(std::chrono::milliseconds(500));
+      timer.IsRepeating(false);
+      timer.Tick([weakThis = m_weakThis, attempt](
+                     const winrt::Microsoft::UI::Dispatching::DispatcherQueueTimer &,
+                     const winrt::Windows::Foundation::IInspectable &) noexcept {
+        if (auto strongThis = weakThis.get()) {
+          strongThis->RecoverFromDeviceRemoved(attempt + 1);
+        }
+      });
+      timer.Start();
+      m_recoveryRetryTimer = std::move(timer);
+    } catch (...) {
+    }
+  }
+
   typename TTypeRedirects::Compositor m_compositor{nullptr};
   winrt::com_ptr<ID2D1Factory1> m_d2dFactory;
   winrt::com_ptr<ID3D11Device> m_d3dDevice;
   winrt::com_ptr<ID2D1Device> m_d2dDevice;
   typename TTypeRedirects::CompositionGraphicsDevice m_compositionGraphicsDevice{nullptr};
+
+  // GPU device-lost recovery. Only used with Microsoft (WinAppSDK) composition.
+  std::mutex m_deviceMutex;
+  bool m_recovering{false};
+  winrt::weak_ref<CompContext> m_weakThis;
+  winrt::Microsoft::UI::Dispatching::DispatcherQueue m_dispatcherQueue{nullptr};
+  PTP_WAIT m_deviceRemovedWait{nullptr};
+  winrt::handle m_deviceRemovedEvent;
+  winrt::com_ptr<ID3D11Device4> m_watchedDevice;
+  DWORD m_deviceRemovedCookie{0};
+  // Only accessed on the compositor's thread.
+  winrt::Microsoft::UI::Dispatching::DispatcherQueueTimer m_recoveryRetryTimer{nullptr};
 };
 
 winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual
@@ -2336,11 +2486,52 @@ CompContext<MicrosoftTypeRedirects>::CreateFocusVisual() noexcept {
 template <>
 winrt::Microsoft::UI::Composition::CompositionGraphicsDevice
 CompContext<MicrosoftTypeRedirects>::CompositionGraphicsDevice() noexcept {
-  if (!m_compositionGraphicsDevice) {
-    winrt::check_hresult(m_compositor.as<winrt::Microsoft::UI::Composition::ICompositorInterop>()->CreateGraphicsDevice(
-        D2DDevice().get(), &m_compositionGraphicsDevice));
+  winrt::Microsoft::UI::Composition::CompositionGraphicsDevice device{nullptr};
+  winrt::com_ptr<ID3D11Device> newD3DDevice;
+  winrt::com_ptr<ID2D1Device> newD2DDevice;
+  {
+    std::scoped_lock lock(m_deviceMutex);
+    if (!m_compositionGraphicsDevice) {
+      winrt::check_hresult(
+          m_compositor.as<winrt::Microsoft::UI::Composition::ICompositorInterop>()->CreateGraphicsDevice(
+              D2DDevice().get(), &m_compositionGraphicsDevice));
+      WatchForDeviceRemoved();
+    } else if (!m_recovering && m_d3dDevice && FAILED(m_d3dDevice->GetDeviceRemovedReason())) {
+      // The D3D device was lost (GPU reset/TDR, driver update, adapter change). Give the existing
+      // CompositionGraphicsDevice a new rendering device so it can keep creating surfaces, rather than
+      // throwing DXGI_ERROR_DEVICE_REMOVED from every CreateDrawingSurface call.
+      try {
+        newD3DDevice = CreateD3DDevice();
+        newD2DDevice = CreateD2DDevice(newD3DDevice);
+        m_recovering = true;
+      } catch (...) {
+        // The GPU may still be resetting; try again on the next call.
+      }
+    }
+    device = m_compositionGraphicsDevice;
   }
-  return m_compositionGraphicsDevice;
+
+  if (newD2DDevice) {
+    // SetRenderingDevice synchronously raises CompositionGraphicsDevice::RenderingDeviceReplaced, whose handlers
+    // may call back into CompositionGraphicsDevice(). So it is called without holding the lock; m_recovering makes
+    // any nested or concurrent call just return the device.
+    bool replaced = false;
+    try {
+      replaced = SUCCEEDED(
+          device.as<winrt::Microsoft::UI::Composition::ICompositionGraphicsDeviceInterop>()->SetRenderingDevice(
+              newD2DDevice.get()));
+    } catch (...) {
+    }
+
+    std::scoped_lock lock(m_deviceMutex);
+    if (replaced) {
+      m_d3dDevice = std::move(newD3DDevice);
+      m_d2dDevice = std::move(newD2DDevice);
+      WatchForDeviceRemoved();
+    }
+    m_recovering = false;
+  }
+  return device;
 }
 
 using MicrosoftCompContext = CompContext<MicrosoftTypeRedirects>;
