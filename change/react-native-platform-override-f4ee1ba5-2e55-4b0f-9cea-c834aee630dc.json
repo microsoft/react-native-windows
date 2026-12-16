@@ -1,0 +1,7 @@
+{
+  "type": "patch",
+  "comment": "Update matcher tooling dependencies",
+  "packageName": "react-native-platform-override",
+  "email": "vmorozov@microsoft.com",
+  "dependentChangeType": "patch"
+}
