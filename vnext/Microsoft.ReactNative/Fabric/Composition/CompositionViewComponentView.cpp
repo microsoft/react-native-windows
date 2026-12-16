@@ -6,6 +6,8 @@
 
 #include "CompositionViewComponentView.h"
 
+#include <cmath>
+#include <limits>
 #include <vector>
 
 #include <Fabric/AbiState.h>
@@ -1078,6 +1080,35 @@ facebook::react::SharedViewEventEmitter ComponentView::eventEmitterAtPoint(faceb
   return m_eventEmitter;
 }
 
+facebook::react::Point ComponentView::localPointFromParent(facebook::react::Point pt) const noexcept {
+  facebook::react::Point ptLocal{pt.x - m_layoutMetrics.frame.origin.x, pt.y - m_layoutMetrics.frame.origin.y};
+
+  const auto &props = *viewProps();
+  if (props.transform.operations.empty()) {
+    return ptLocal;
+  }
+
+  // resolveTransform pivots about the view's center. Invert its 2D part (row vectors: x' = x*m0 + y*m4 + m12).
+  const auto transform = props.resolveTransform(m_layoutMetrics);
+  const auto a = transform.matrix[0];
+  const auto b = transform.matrix[1];
+  const auto c = transform.matrix[4];
+  const auto d = transform.matrix[5];
+  const auto determinant = a * d - b * c;
+  if (std::abs(determinant) < 1e-6f) {
+    // Scaled to nothing, so nothing can be hit
+    return {
+        std::numeric_limits<facebook::react::Float>::infinity(),
+        std::numeric_limits<facebook::react::Float>::infinity()};
+  }
+
+  const auto halfWidth = m_layoutMetrics.frame.size.width / 2;
+  const auto halfHeight = m_layoutMetrics.frame.size.height / 2;
+  const auto x = ptLocal.x - halfWidth - transform.matrix[12];
+  const auto y = ptLocal.y - halfHeight - transform.matrix[13];
+  return {(x * d - y * c) / determinant + halfWidth, (y * a - x * b) / determinant + halfHeight};
+}
+
 bool ComponentView::anyHitTestHelper(
     facebook::react::Tag &targetTag,
     facebook::react::Point &ptContent,
@@ -1268,7 +1299,7 @@ facebook::react::Tag ViewComponentView::hitTest(
     facebook::react::Point pt,
     facebook::react::Point &localPt,
     bool ignorePointerEvents) const noexcept {
-  facebook::react::Point ptLocal{pt.x - m_layoutMetrics.frame.origin.x, pt.y - m_layoutMetrics.frame.origin.y};
+  facebook::react::Point ptLocal = localPointFromParent(pt);
 
   facebook::react::Tag targetTag = -1;
 

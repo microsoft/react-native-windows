@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Hit-test views where their transform draws them, not where they are laid out",
+  "packageName": "react-native-windows",
+  "email": "bron@brontech.com",
+  "dependentChangeType": "patch"
+}

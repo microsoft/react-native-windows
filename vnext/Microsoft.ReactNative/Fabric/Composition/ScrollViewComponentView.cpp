@@ -1294,7 +1294,7 @@ facebook::react::Tag ScrollViewComponentView::hitTest(
     facebook::react::Point pt,
     facebook::react::Point &localPt,
     bool ignorePointerEvents) const noexcept {
-  facebook::react::Point ptViewport{pt.x - m_layoutMetrics.frame.origin.x, pt.y - m_layoutMetrics.frame.origin.y};
+  facebook::react::Point ptViewport = localPointFromParent(pt);
 
   facebook::react::Point ptContent{
       ptViewport.x + m_scrollVisual->ScrollPosition().x / m_layoutMetrics.pointScaleFactor,

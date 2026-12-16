@@ -134,6 +134,8 @@ struct ComponentView : public ComponentViewT<
       facebook::react::Tag &targetTag,
       facebook::react::Point &ptContent,
       facebook::react::Point &localPt) const noexcept;
+  // Maps a point in the parent's coordinates into this view's own, undoing its frame offset and transform.
+  facebook::react::Point localPointFromParent(facebook::react::Point pt) const noexcept;
 
   // Most access should be through EnsureUIAProvider, instead of direct access to this.
   winrt::com_ptr<winrt::Microsoft::ReactNative::implementation::CompositionDynamicAutomationProvider>
