@@ -738,6 +738,9 @@ void ComponentView::hostFocusVisual(bool show, winrt::com_ptr<ComponentView> vie
 
       if (!m_focusPrimitive->m_focusVisual) {
         m_focusPrimitive->m_focusVisual = m_compositor.CreateContainerVisual();
+#if DEBUG
+        m_focusPrimitive->m_focusVisual.Comment(L"FocusVisual");
+#endif
         visualToHostFocus().as<comp::ContainerVisual>().Children().InsertAtTop(m_focusPrimitive->m_focusVisual);
       }
 
@@ -1448,11 +1451,14 @@ void ViewComponentView::updateChildrenClippingPath(
   const float viewWidth = layoutMetrics.frame.size.width * scale;
   const float viewHeight = layoutMetrics.frame.size.height * scale;
 
-  if (viewProps.getClipsContentToBounds()) {
+  if (viewProps.getClipsContentToBounds() && m_children.Size() != 0) {
     // Create m_childrenContainer on demand (like iOS _containerView pattern)
     // m_childrenContainer is a child of m_visual, placed after border visuals.
     if (!m_childrenContainer) {
       m_childrenContainer = m_compositor.CreateContainerVisual();
+#if DEBUG
+      m_childrenContainer.Comment(L"ChildrenContainer");
+#endif
 
       // Insert at the end of m_visual's children (after border visuals + existing children)
       // Then move existing children from m_visual into m_childrenContainer
