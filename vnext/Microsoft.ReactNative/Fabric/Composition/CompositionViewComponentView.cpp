@@ -1178,7 +1178,6 @@ comp::Visual ViewComponentView::VisualToMountChildrenInto() noexcept {
 void ViewComponentView::MountChildComponentView(
     const winrt::Microsoft::ReactNative::ComponentView &childComponentView,
     uint32_t index) noexcept {
-
   auto viewProps = this->viewProps();
   if (viewProps && viewProps->getClipsContentToBounds() && m_children.Size() == 0) {
     updateChildrenClippingPath(m_layoutMetrics, *viewProps, true);

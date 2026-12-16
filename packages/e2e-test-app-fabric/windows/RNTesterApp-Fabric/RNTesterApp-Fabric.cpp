@@ -402,7 +402,6 @@ void InsertFloat3ValueIfNotDefault(
   }
 }
 
-
 void InsertToggleStateValueIfNotDefault(
     const winrt::Windows::Data::Json::JsonObject &obj,
     winrt::hstring name,
