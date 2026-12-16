@@ -14,7 +14,7 @@
     "postinstall": "yarn build",
     "release-notes": "yarn workspace @rnw-scripts/generate-release-notes release-notes",
     "spellcheck": "npx cspell",
-    "test": "node --test .ado/tests/detect-release-build.test.cjs .ado/tests/verdaccio-pruning.test.cjs .ado/tests/extract-zip.test.cjs && lage test --verbose --passWithNoTests",
+    "test": "node --test .ado/tests/detect-release-build.test.cjs .ado/tests/verdaccio-pruning.test.cjs .ado/tests/extract-zip.test.cjs .ado/tests/dependency-compat.test.cjs && lage test --verbose --passWithNoTests",
     "validate-overrides": "react-native-platform-override validate",
     "fork-sync": "node packages/@rnw-scripts/fork-sync/lib-commonjs/sync.js",
     "fork-sync:status": "yarn fork-sync --dep fmt --status"
@@ -72,7 +72,7 @@
     "qs": "^6.15.0",
     "tmp": "^0.2.4",
     "@tootallnate/once": "^2.0.0",
-    "ip-address": "10.3.1",
+    "ip-address": "^10.7.4",
     "diff": "^8.0.3",
     "postcss": "^8.5.19",
     "esbuild": "^0.25.0",
@@ -122,11 +122,16 @@
     "brace-expansion@^2.0.2": "^2.1.0",
     "brace-expansion@^5.0.5": "^5.0.7",
     "fast-xml-parser@^4.4.1": "^5.0.0",
+    "markdown-it@14.1.0": "14.3.3",
+    "micromark-extension-math/katex": "0.18.11",
+    "cacache/tar": "8.1.5",
+    "just-scripts-utils/tar": "8.1.5",
     "string_decoder": "portal:./packages/@rnw-scripts/shims/string_decoder",
     "extract-zip@npm:^2.0.0": "patch:extract-zip@npm%3A2.0.1#~/.yarn/patches/extract-zip-npm-2.0.1-92a28e392b.patch",
     "extract-zip@npm:^2.0.1": "patch:extract-zip@npm%3A2.0.1#~/.yarn/patches/extract-zip-npm-2.0.1-92a28e392b.patch"
   },
   "resolutions.justification": {
+    "tooling": "Keep markdown-it and micromark's math renderer on the selected release lines. cacache 15 and just-scripts-utils 1.2 declare tar but do not import or call it.",
     "z-schema": "CVE-2021-3765 in validator. z-schema is used by rush which is a dependency of lage so should not be executed in this repo",
     "security": "Component Governance security bumps: pin transitive dependencies to their patched versions. uuid is bumped to 14.x because that is the only release line with the fix. extract-zip has no fixed release yet; its repository-local Yarn patch rejects writes through symbolic-link leaves. @types/puppeteer 5.4.7 matches webdriverio 6 and puppeteer-core 5; the 7.x stub pulls in puppeteer and vulnerable zod."
   },
