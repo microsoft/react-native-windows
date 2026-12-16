@@ -1964,6 +1964,7 @@ void WindowsTextInputComponentView::UpdateParaFormat() noexcept {
 
 void WindowsTextInputComponentView::OnRenderingDeviceLost() noexcept {
   DrawText();
+  base_type::OnRenderingDeviceLost();
 }
 
 void WindowsTextInputComponentView::ensureDrawingSurface() noexcept {

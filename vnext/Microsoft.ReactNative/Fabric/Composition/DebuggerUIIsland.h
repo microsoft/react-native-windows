@@ -19,9 +19,9 @@ struct DebuggerUIIsland : std::enable_shared_from_this<DebuggerUIIsland> {
       winrt::Windows::Foundation::EventHandler<winrt::Windows::Foundation::IInspectable> const &handler) noexcept;
   void Resumed(winrt::event_token const &token) noexcept;
 
- private:
   void Redraw() noexcept;
 
+ private:
   winrt::event_token m_islandStateChangedToken;
   winrt::event_token m_islandPointerUpToken;
 

@@ -1,0 +1,7 @@
+{
+  "type": "patch",
+  "comment": "[0.81] Recover from GPU device loss (TDR/driver reset) in Fabric instead of crashing on the next surface creation, and redraw existing content",
+  "packageName": "react-native-windows",
+  "email": "anuagra@microsoft.com",
+  "dependentChangeType": "patch"
+}

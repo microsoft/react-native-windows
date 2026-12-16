@@ -296,6 +296,7 @@ std::optional<int32_t> ParagraphComponentView::GetClampedTextPosition(facebook::
 
 void ParagraphComponentView::OnRenderingDeviceLost() noexcept {
   DrawText();
+  Super::OnRenderingDeviceLost();
 }
 
 void ParagraphComponentView::updateVisualBrush() noexcept {
