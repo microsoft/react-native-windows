@@ -738,8 +738,58 @@ winrt::Windows::Data::Json::JsonObject PrintVisualTree(winrt::Microsoft::UI::Com
   winrt::Windows::Data::Json::JsonObject result;
   InsertStringValueIfNotEmpty(result, L"Comment", node.Comment());
   InsertFloat2Value(result, L"Size", node.Size());
+  InsertFloat3Value(result, L"RelativeSizeAdjustment", node.RelativeSizeAdjustment());
   InsertFloat3Value(result, L"Offset", node.Offset());
+  InsertFloat3Value(result, L"RelativeOffsetAdjustment", node.RelativeOffsetAdjustment());
   InsertNumberValueIfNotDefault(result, L"Opacity", node.Opacity(), 1.0f);
+  InsertBooleanValueIfNotDefault(result, L"IsVisible", node.IsVisible(), true);
+
+  auto clip = node.Clip();
+  if (clip) {
+    winrt::Windows::Data::Json::JsonObject clipJson;
+    if (auto geoClip = clip.try_as<winrt::Microsoft::UI::Composition::CompositionGeometricClip>()) {
+      clipJson.Insert(L"Clip Type", winrt::Windows::Data::Json::JsonValue::CreateStringValue(L"GeometricClip"));
+    } else if (auto rectClip = clip.try_as<winrt::Microsoft::UI::Composition::CompositionRectangleClip>()) {
+      clipJson.Insert(L"Clip Type", winrt::Windows::Data::Json::JsonValue::CreateStringValue(L"RectangleClip"));
+      clipJson.Insert(
+          L"Left", winrt::Windows::Data::Json::JsonValue::CreateStringValue(std::to_wstring(rectClip.Left())));
+      clipJson.Insert(
+          L"Top", winrt::Windows::Data::Json::JsonValue::CreateStringValue(std::to_wstring(rectClip.Top())));
+      clipJson.Insert(
+          L"Right", winrt::Windows::Data::Json::JsonValue::CreateStringValue(std::to_wstring(rectClip.Right())));
+      clipJson.Insert(
+          L"Bottom", winrt::Windows::Data::Json::JsonValue::CreateStringValue(std::to_wstring(rectClip.Bottom())));
+      clipJson.Insert(
+          L"BottomLeftRadius",
+          winrt::Windows::Data::Json::JsonValue::CreateStringValue(std::to_wstring(rectClip.BottomLeftRadius())));
+      clipJson.Insert(
+          L"BottomRightRadius",
+          winrt::Windows::Data::Json::JsonValue::CreateStringValue(std::to_wstring(rectClip.BottomRightRadius())));
+      clipJson.Insert(
+          L"TopLeftRadius",
+          winrt::Windows::Data::Json::JsonValue::CreateStringValue(std::to_wstring(rectClip.TopLeftRadius())));
+      clipJson.Insert(
+          L"TopRightRadius",
+          winrt::Windows::Data::Json::JsonValue::CreateStringValue(std::to_wstring(rectClip.TopRightRadius())));
+    } else if (auto insetClip = clip.try_as<winrt::Microsoft::UI::Composition::CompositionInsetClip>()) {
+      clipJson.Insert(L"Clip Type", winrt::Windows::Data::Json::JsonValue::CreateStringValue(L"InsetClip"));
+      clipJson.Insert(
+          L"LeftInset",
+          winrt::Windows::Data::Json::JsonValue::CreateStringValue(std::to_wstring(insetClip.LeftInset())));
+      clipJson.Insert(
+          L"TopInset", winrt::Windows::Data::Json::JsonValue::CreateStringValue(std::to_wstring(insetClip.TopInset())));
+      clipJson.Insert(
+          L"RightInset",
+          winrt::Windows::Data::Json::JsonValue::CreateStringValue(std::to_wstring(insetClip.RightInset())));
+      clipJson.Insert(
+          L"BottomInset",
+          winrt::Windows::Data::Json::JsonValue::CreateStringValue(std::to_wstring(insetClip.BottomInset())));
+    } else {
+      clipJson.Insert(L"Clip Type", winrt::Windows::Data::Json::JsonValue::CreateStringValue(L"UnknownClip"));
+    }
+    result.Insert(L"Clip", clipJson);
+  }
+
   auto spriteVisual = node.try_as<winrt::Microsoft::UI::Composition::SpriteVisual>();
   if (spriteVisual) {
     result.Insert(L"Visual Type", winrt::Windows::Data::Json::JsonValue::CreateStringValue(L"SpriteVisual"));
