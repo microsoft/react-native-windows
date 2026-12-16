@@ -129,12 +129,14 @@
     "micromark-extension-math/katex": "0.18.11",
     "cacache/tar": "8.1.5",
     "just-scripts-utils/tar": "8.1.5",
+    "tar@^7.5.4": "8.1.5",
     "string_decoder": "portal:./packages/@rnw-scripts/shims/string_decoder",
     "extract-zip@npm:^2.0.0": "workspace:packages/@rnw-scripts/extract-zip",
-    "depcheck@npm:^1.4.1": "patch:depcheck@npm%3A1.4.7#~/.yarn/patches/depcheck-npm-1.4.7-d4cc813cc3.patch"
+    "depcheck@npm:^1.4.1": "patch:depcheck@npm%3A1.4.7#~/.yarn/patches/depcheck-npm-1.4.7-d4cc813cc3.patch",
+    "node-gyp": "patch:node-gyp@npm%3A13.0.1#~/.yarn/patches/node-gyp-npm-13.0.1-b64b93933d.patch"
   },
   "resolutions.justification": {
-    "tooling": "Keep markdown-it and micromark's math renderer on the selected release lines. cacache 15 and just-scripts-utils 1.2 declare tar but do not import or call it.",
+    "tooling": "Keep markdown-it and micromark's math renderer on the selected release lines. cacache 15 and just-scripts-utils 1.2 declare tar but do not import or call it. node-gyp 13.0.1 is patched to the tar 8 extract API from node-gyp 13.2.0, so tar 7 resolves to tar 8.",
     "z-schema": "CVE-2021-3765 in validator. z-schema is used by rush which is a dependency of lage so should not be executed in this repo",
     "security": "Component Governance security bumps: pin transitive dependencies to their patched versions. uuid is bumped to 14.x because that is the only release line with the fix. extract-zip is provided by the repository-local @rnw-scripts/extract-zip workspace. @types/puppeteer 5.4.7 matches webdriverio 6 and puppeteer-core 5; the 7.x stub pulls in puppeteer and vulnerable zod."
   },
