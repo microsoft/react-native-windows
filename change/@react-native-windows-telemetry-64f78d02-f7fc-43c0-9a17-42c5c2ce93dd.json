@@ -1,0 +1,7 @@
+{
+  "type": "patch",
+  "comment": "Update minimatch dependency",
+  "packageName": "@react-native-windows/telemetry",
+  "email": "vmorozov@microsoft.com",
+  "dependentChangeType": "patch"
+}
