@@ -391,6 +391,18 @@ void InsertFloat3Value(
   obj.Insert(name, winrt::Windows::Data::Json::JsonValue::CreateStringValue(str));
 }
 
+void InsertFloat3ValueIfNotDefault(
+    const winrt::Windows::Data::Json::JsonObject &obj,
+    winrt::hstring name,
+    winrt::Windows::Foundation::Numerics::float3 value,
+    winrt::Windows::Foundation::Numerics::float3 defaultValue = {0.0f, 0.0f, 0.0f}) {
+  if (value.x != defaultValue.x || value.y != defaultValue.y || value.z != defaultValue.z) {
+    auto str = winrt::to_hstring(value.x) + L", " + winrt::to_hstring(value.y) + L", " + winrt::to_hstring(value.z);
+    obj.Insert(name, winrt::Windows::Data::Json::JsonValue::CreateStringValue(str));
+  }
+}
+
+
 void InsertToggleStateValueIfNotDefault(
     const winrt::Windows::Data::Json::JsonObject &obj,
     winrt::hstring name,
@@ -738,9 +750,9 @@ winrt::Windows::Data::Json::JsonObject PrintVisualTree(winrt::Microsoft::UI::Com
   winrt::Windows::Data::Json::JsonObject result;
   InsertStringValueIfNotEmpty(result, L"Comment", node.Comment());
   InsertFloat2Value(result, L"Size", node.Size());
-  InsertFloat3Value(result, L"RelativeSizeAdjustment", node.RelativeSizeAdjustment());
+  InsertFloat3ValueIfNotDefault(result, L"RelativeSizeAdjustment", node.RelativeSizeAdjustment(), {});
   InsertFloat3Value(result, L"Offset", node.Offset());
-  InsertFloat3Value(result, L"RelativeOffsetAdjustment", node.RelativeOffsetAdjustment());
+  InsertFloat3ValueIfNotDefault(result, L"RelativeOffsetAdjustment", node.RelativeOffsetAdjustment(), {});
   InsertNumberValueIfNotDefault(result, L"Opacity", node.Opacity(), 1.0f);
   InsertBooleanValueIfNotDefault(result, L"IsVisible", node.IsVisible(), true);
 
