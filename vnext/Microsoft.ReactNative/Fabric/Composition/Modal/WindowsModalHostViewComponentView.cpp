@@ -520,9 +520,18 @@ struct ModalHostView : public winrt::implements<ModalHostView, winrt::Windows::F
 
     winrt::Microsoft::ReactNative::LayoutConstraints constraints;
     constraints.MinimumSize = {0, 0};
-    // Constrain the size of the modal to 90% of the screen size
-    constraints.MaximumSize = {
-        static_cast<float>((workArea.Width / scale) * 0.9), static_cast<float>((workArea.Height / scale) * 0.9)};
+    // Constrain the size of the modal to its parent window, so a modal that fills its space covers the app as it does
+    // on other platforms. Without a parent window, fall back to 90% of the screen size.
+    RECT parentClientRect;
+    if (m_parentHwnd && GetClientRect(m_parentHwnd, &parentClientRect) && parentClientRect.right > 0 &&
+        parentClientRect.bottom > 0) {
+      constraints.MaximumSize = {
+          std::min(static_cast<float>(parentClientRect.right), static_cast<float>(workArea.Width)) / scale,
+          std::min(static_cast<float>(parentClientRect.bottom), static_cast<float>(workArea.Height)) / scale};
+    } else {
+      constraints.MaximumSize = {
+          static_cast<float>((workArea.Width / scale) * 0.9), static_cast<float>((workArea.Height / scale) * 0.9)};
+    }
     constraints.LayoutDirection = winrt::Microsoft::ReactNative::LayoutDirection::Undefined;
 
     auto layoutDirection = m_rnWindow.ReactNativeIsland().Island().LayoutDirection();
