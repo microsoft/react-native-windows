@@ -281,6 +281,8 @@ class TouchableOpacity extends React.Component<
         tooltip={this.props.tooltip} // [Windows]
         onMouseEnter={this.props.onMouseEnter} // [Windows]
         onMouseLeave={this.props.onMouseLeave} // [Windows]
+        onPointerDown={this.props.onPointerDown} // [Windows]
+        onPointerUp={this.props.onPointerUp} // [Windows]
         {...eventHandlersWithoutBlurAndFocus}>
         {this.props.children}
         {__DEV__ ? (
