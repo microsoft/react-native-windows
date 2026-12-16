@@ -1178,12 +1178,13 @@ comp::Visual ViewComponentView::VisualToMountChildrenInto() noexcept {
 void ViewComponentView::MountChildComponentView(
     const winrt::Microsoft::ReactNative::ComponentView &childComponentView,
     uint32_t index) noexcept {
-  base_type::MountChildComponentView(childComponentView, index);
 
   auto viewProps = this->viewProps();
-  if (viewProps && viewProps.getClipsContentToBounds() && m_children.Size() == 1) {
-    updateChildrenClippingPath(m_layoutMetrics, *viewProps);
+  if (viewProps && viewProps->getClipsContentToBounds() && m_children.Size() == 0) {
+    updateChildrenClippingPath(m_layoutMetrics, *viewProps, true);
   }
+
+  base_type::MountChildComponentView(childComponentView, index);
 
   ensureVisual();
 
@@ -1442,17 +1443,18 @@ void ViewComponentView::updateLayoutMetrics(
        layoutMetrics.frame.size.height * layoutMetrics.pointScaleFactor});
 
   // Update children container clipping for overflow:hidden
-  updateChildrenClippingPath(layoutMetrics, *viewProps());
+  updateChildrenClippingPath(layoutMetrics, *viewProps(), false);
 }
 
 void ViewComponentView::updateChildrenClippingPath(
     facebook::react::LayoutMetrics const &layoutMetrics,
-    const facebook::react::ViewProps &viewProps) noexcept {
+    const facebook::react::ViewProps &viewProps,
+    bool addingChildren) noexcept {
   // Views with a custom visual to mount children into should to do their own handling of children clipping path
   if (m_builder && m_builder->VisualToMountChildrenIntoHandler())
     return;
 
-  if (viewProps.getClipsContentToBounds() && m_children.Size() != 0) {
+  if (viewProps.getClipsContentToBounds() && (addingChildren || m_children.Size() != 0)) {
     // Create m_childrenContainer on demand (like iOS _containerView pattern)
     // m_childrenContainer is a child of m_visual, placed after border visuals.
     if (!m_childrenContainer) {
