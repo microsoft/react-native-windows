@@ -93,6 +93,7 @@ struct ComponentView : public ComponentViewT<
       const facebook::react::ViewProps &newViewProps) noexcept;
 
   virtual void OnRenderingDeviceLost() noexcept;
+  void redrawBorderPrimitives() noexcept;
 
   void StartBringIntoView(winrt::Microsoft::ReactNative::implementation::BringIntoViewOptions &&args) noexcept override;
 

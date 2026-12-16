@@ -835,6 +835,12 @@ void ScrollViewComponentView::onThemeChanged() noexcept {
   Super::onThemeChanged();
 }
 
+void ScrollViewComponentView::OnRenderingDeviceLost() noexcept {
+  m_verticalScrollbarComponent->UpdateColorForScrollBarRegions();
+  m_horizontalScrollbarComponent->UpdateColorForScrollBarRegions();
+  Super::OnRenderingDeviceLost();
+}
+
 void ScrollViewComponentView::OnPointerWheelChanged(
     const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs &args) noexcept {
   auto ppp = args.GetCurrentPoint(-1).Properties();

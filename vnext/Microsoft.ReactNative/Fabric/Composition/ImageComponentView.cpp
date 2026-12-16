@@ -226,6 +226,7 @@ winrt::Microsoft::ReactNative::ViewProps ImageComponentView::ViewPropsInner() no
 void ImageComponentView::OnRenderingDeviceLost() noexcept {
   m_drawingSurface = nullptr;
   ensureDrawingSurface();
+  Super::OnRenderingDeviceLost();
 }
 
 bool ImageComponentView::themeEffectsImage() const noexcept {
