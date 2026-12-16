@@ -9006,7 +9006,7 @@ __metadata:
 
 "depcheck@patch:depcheck@npm%3A1.4.7#~/.yarn/patches/depcheck-npm-1.4.7-d4cc813cc3.patch":
   version: 1.4.7
-  resolution: "depcheck@patch:depcheck@npm%3A1.4.7#~/.yarn/patches/depcheck-npm-1.4.7-d4cc813cc3.patch::version=1.4.7&hash=a546e8"
+  resolution: "depcheck@patch:depcheck@npm%3A1.4.7#~/.yarn/patches/depcheck-npm-1.4.7-d4cc813cc3.patch::version=1.4.7&hash=0bd7ca"
   dependencies:
     "@babel/parser": "npm:^7.23.0"
     "@babel/traverse": "npm:^7.23.2"
@@ -9033,7 +9033,7 @@ __metadata:
     yargs: "npm:^16.2.0"
   bin:
     depcheck: bin/depcheck.js
-  checksum: 10c0/4b9f08dc7b9a49721537bc079b8542421076a773ea3305cd6e3408eb587bffd75cf686a12ad65be052b4177c14812f0b3cb5ef2d8f49e44f14884f1107f5bc65
+  checksum: 10c0/4431b452b0f69ab432c2e69c54489efceb3314ae610059c92758a3c1f3308f0136c8f50ce9f7218c31c092833afa4f23acaf79b9680c3e58c1bd3b0a35b5c6d9
   languageName: node
   linkType: hard
 

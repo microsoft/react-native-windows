@@ -209,20 +209,6 @@ test('does not follow a symlink leaf even when its target is inside the destinat
   assert.equal(await fs.readFile(target, 'utf8'), 'original');
 });
 
-test('extracts files through the replacement resolved by Puppeteer', async t => {
-  const automation = createRequire(
-    require.resolve('@react-native-windows/automation/package.json'),
-  );
-  const webdriver = createRequire(automation.resolve('webdriverio/package.json'));
-  const puppeteer = createRequire(webdriver.resolve('puppeteer-core/package.json'));
-  assert.equal(puppeteer('extract-zip/package.json').name, '@rnw-scripts/extract-zip');
-  const {dir, archive} = await fixture(t, [
-    {name: 'file.txt', text: 'consumer bytes'},
-  ]);
-  await puppeteer('extract-zip')(archive, {dir});
-  assert.equal(await fs.readFile(path.join(dir, 'file.txt'), 'utf8'), 'consumer bytes');
-});
-
 test('Puppeteer BrowserFetcher downloads and installs a ZIP archive', {timeout: 15000}, async t => {
   t.mock.property(process, 'env', {...process.env, NO_PROXY: '127.0.0.1,localhost'});
   const {root} = await fixture(t, []);
@@ -238,6 +224,8 @@ test('Puppeteer BrowserFetcher downloads and installs a ZIP archive', {timeout: 
   const host = `http://127.0.0.1:${server.address().port}`;
   const automation = createRequire(require.resolve('@react-native-windows/automation/package.json'));
   const webdriver = createRequire(automation.resolve('webdriverio/package.json'));
+  const puppeteer = createRequire(webdriver.resolve('puppeteer-core/package.json'));
+  assert.equal(puppeteer('extract-zip/package.json').name, '@rnw-scripts/extract-zip');
   const {BrowserFetcher} = webdriver('puppeteer-core/lib/cjs/puppeteer/node/BrowserFetcher.js');
   const fetcher = new BrowserFetcher(root, {
     path: path.join(root, 'downloads'), host, platform: 'win64',
