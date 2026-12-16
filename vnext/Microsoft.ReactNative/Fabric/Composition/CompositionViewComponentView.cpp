@@ -1180,6 +1180,11 @@ void ViewComponentView::MountChildComponentView(
     uint32_t index) noexcept {
   base_type::MountChildComponentView(childComponentView, index);
 
+  auto viewProps = this->viewProps();
+  if (viewProps && viewProps.getClipsContentToBounds() && m_children.Size() == 1) {
+    updateChildrenClippingPath(m_layoutMetrics, *viewProps);
+  }
+
   ensureVisual();
 
   // When children are in Visual() directly, offset past the background and border visuals.
@@ -1447,10 +1452,6 @@ void ViewComponentView::updateChildrenClippingPath(
   if (m_builder && m_builder->VisualToMountChildrenIntoHandler())
     return;
 
-  const float scale = layoutMetrics.pointScaleFactor;
-  const float viewWidth = layoutMetrics.frame.size.width * scale;
-  const float viewHeight = layoutMetrics.frame.size.height * scale;
-
   if (viewProps.getClipsContentToBounds() && m_children.Size() != 0) {
     // Create m_childrenContainer on demand (like iOS _containerView pattern)
     // m_childrenContainer is a child of m_visual, placed after border visuals.
@@ -1479,6 +1480,10 @@ void ViewComponentView::updateChildrenClippingPath(
       // Use relative sizing so container automatically tracks parent's size
       m_childrenContainer.RelativeSizeAdjustment({1, 1});
     }
+
+    const float scale = layoutMetrics.pointScaleFactor;
+    const float viewWidth = layoutMetrics.frame.size.width * scale;
+    const float viewHeight = layoutMetrics.frame.size.height * scale;
 
     // Clip children to view bounds using outer border radii (matches iOS default behavior)
     auto borderMetrics = BorderPrimitive::resolveAndAlignBorderMetrics(layoutMetrics, viewProps);
