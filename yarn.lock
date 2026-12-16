@@ -3644,12 +3644,12 @@ __metadata:
   linkType: hard
 
 "@react-native-picker/picker@npm:^2.5.1":
-  version: 2.13.1
-  resolution: "@react-native-picker/picker@npm:2.13.1"
+  version: 2.13.4
+  resolution: "@react-native-picker/picker@npm:2.13.4"
   peerDependencies:
     react: "*"
     react-native: "*"
-  checksum: 10c0/f5718031a58d8943b174abbc76cc2487e39165bca514f1ae2e5ef442a6758cdce82e0e68df6d5a0108a02cb627ddb7f22c524ed46ea9b1451ed3c712ad682467
+  checksum: 10c0/3e2a72226c6fa0bbfbecd16e1cbfd8aaa0b71939ebb8a885c70c3630314cf4de94844f2999dadcd899fc23b19ae8a5097bded0cf03286f17bc4a2c5cfb340dc8
   languageName: node
   linkType: hard
 
@@ -5481,12 +5481,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@simple-git/argv-parser@npm:3.0.0":
-  version: 3.0.0
-  resolution: "@simple-git/argv-parser@npm:3.0.0"
+"@simple-git/argv-parser@npm:3.1.2":
+  version: 3.1.2
+  resolution: "@simple-git/argv-parser@npm:3.1.2"
   dependencies:
     "@simple-git/args-pathspec": "npm:^1.0.4"
-  checksum: 10c0/eeb3896be64506a3fb5bbcddfc46a97bfdce12c96b4daf47bc8bc0e6c150c23512050a75a6732eeb2f7f4c4261e5e0fbb289ecdfadaa3daa5b8ea84de2fe116e
+  checksum: 10c0/c9948dec462cc205f17d1ed91992e0da92758d9f776751e323701d47b5cc10b5cb698a461ea3e4adc371f239b6cd1a04860f28d86f1c77a9e92238ea1807d30c
   languageName: node
   linkType: hard
 
@@ -15776,21 +15776,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"parse-path@npm:*, parse-path@npm:^7.1.0":
-  version: 7.1.0
-  resolution: "parse-path@npm:7.1.0"
+"parse-path@npm:*, parse-path@npm:^7.0.0, parse-path@npm:^7.1.0":
+  version: 7.1.2
+  resolution: "parse-path@npm:7.1.2"
   dependencies:
     protocols: "npm:^2.0.0"
-  checksum: 10c0/8c8c8b3019323d686e7b1cd6fd9653bc233404403ad68827836fbfe59dfe26aaef64ed4e0396d0e20c4a7e1469312ec969a679618960e79d5e7c652dc0da5a0f
-  languageName: node
-  linkType: hard
-
-"parse-path@npm:^7.0.0":
-  version: 7.0.0
-  resolution: "parse-path@npm:7.0.0"
-  dependencies:
-    protocols: "npm:^2.0.0"
-  checksum: 10c0/e7646f6b998b083bbd40102643d803557ce4ae18ae1704e6cc7ae2525ea7c5400f4a3635aca3244cfe65ce4dd0ff77db1142dde4d080e8a80c364c4b3e8fe8d2
+  checksum: 10c0/05cf2425dea60b38afc37ab67e15ea1b6f24e258571ebe10d32dfff5a1a2ef8b16ee6d45260e25aecae31fd733df95d25cba35ac7f9d78b3454511c40d241770
   languageName: node
   linkType: hard
 
@@ -17640,15 +17631,15 @@ __metadata:
   linkType: hard
 
 "simple-git@npm:^4.0.2":
-  version: 4.1.0
-  resolution: "simple-git@npm:4.1.0"
+  version: 4.2.2
+  resolution: "simple-git@npm:4.2.2"
   dependencies:
     "@kwsites/file-exists": "npm:^1.1.1"
     "@kwsites/promise-deferred": "npm:^1.1.1"
     "@simple-git/args-pathspec": "npm:1.0.4"
-    "@simple-git/argv-parser": "npm:3.0.0"
+    "@simple-git/argv-parser": "npm:3.1.2"
     debug: "npm:^4.4.0"
-  checksum: 10c0/7ec3938e8f668f0098a5a1a07dc6856e97564d4c570202a999b3de0d62a3619743b64c047bfadeb0440507ead7490d41f140938f72805bb4781ca4fdfd0f0719
+  checksum: 10c0/9334a71d471502715bd40fd34c4eef37a570cd1743ec4b8f3827098cb5c10ef1bac6bcbe6a4c8effe5deb6b19d59311f2305e206119f2a137f994dc641370cdb
   languageName: node
   linkType: hard
 
