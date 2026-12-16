@@ -59,6 +59,7 @@
   },
   "resolutions": {
     "react": "19.2.3",
+    "node-gyp": "patch:node-gyp@npm%3A12.2.0#./.yarn/patches/node-gyp-npm-12.2.0-11f8fe84f1.patch",
     "browserslist@^4.24.0": "^4.28.7",
     "browserslist@^4.28.1": "^4.28.7",
     "ip-address@^10.0.1": "^10.7.4",
@@ -71,6 +72,7 @@
     "micromark-extension-math/katex@^0.16.0": "0.18.2",
     "cacache/tar@^6.0.2": "8.1.5",
     "just-scripts-utils/tar@^6.1.9": "8.1.5",
+    "tar@^7.5.4": "8.1.5",
     "@microsoft/api-extractor/minimatch@10.2.3": "11.0.12",
     "@typescript-eslint/typescript-estree/minimatch@^9.0.4": "11.0.12",
     "@typescript-eslint/typescript-estree/minimatch@^10.2.2": "11.0.12",
