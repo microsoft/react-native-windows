@@ -2,6 +2,21 @@
   "name": "@react-native-windows/automation-channel",
   "entries": [
     {
+      "date": "Thu, 17 Dec 2026 04:02:15 GMT",
+      "version": "0.81.47",
+      "tag": "@react-native-windows/automation-channel_v0.81.47",
+      "comments": {
+        "patch": [
+          {
+            "author": "beachball",
+            "package": "@react-native-windows/automation-channel",
+            "comment": "Bump react-native-windows to v0.81.47",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
       "date": "Tue, 15 Dec 2026 18:13:42 GMT",
       "version": "0.81.46",
       "tag": "@react-native-windows/automation-channel_v0.81.46",

@@ -1,8 +1,18 @@
 # Change Log - react-native-windows
 
-<!-- This log was last generated on Tue, 15 Dec 2026 18:13:41 GMT and should not be manually modified. -->
+<!-- This log was last generated on Thu, 17 Dec 2026 04:02:15 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.81.47
+
+Thu, 17 Dec 2026 04:02:15 GMT
+
+### Patches
+
+- Build the managed codegen tool with .NET SDK 11.0.101 and runtime 10.0.16 (vmorozov@microsoft.com)
+- Fix crash in Fabric TextInput when typing with the Japanese IME over selected text (TxDrawD2D failure during composition no longer terminates the app) (anuagra@microsoft.com)
+- Bump react-native-platform-override to v0.81.5
 
 ## 0.81.46
 

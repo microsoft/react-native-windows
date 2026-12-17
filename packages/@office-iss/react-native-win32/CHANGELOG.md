@@ -1,8 +1,16 @@
 # Change Log - @office-iss/react-native-win32
 
-<!-- This log was last generated on Thu, 12 Nov 2026 21:05:14 GMT and should not be manually modified. -->
+<!-- This log was last generated on Thu, 17 Dec 2026 04:02:15 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.81.11
+
+Thu, 17 Dec 2026 04:02:15 GMT
+
+### Patches
+
+- Bump react-native-platform-override to v0.81.5
 
 ## 0.81.10
 
