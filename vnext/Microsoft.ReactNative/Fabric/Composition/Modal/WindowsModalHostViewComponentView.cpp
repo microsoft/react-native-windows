@@ -271,6 +271,16 @@ struct ModalHostView : public winrt::implements<ModalHostView, winrt::Windows::F
     // Size the client area directly
     m_rnWindow.AppWindow().ResizeClient({clientWidthPx, clientHeightPx});
 
+    // ResizeClient works out the frame from the window's styles, which keep the caption when the title bar is hidden,
+    // so correct the outer size by whatever difference is left in the client area
+    RECT clientRect{};
+    if (GetClientRect(GetWindowFromWindowId(m_rnWindow.AppWindow().Id()), &clientRect) &&
+        (clientRect.right != clientWidthPx || clientRect.bottom != clientHeightPx)) {
+      const auto size = m_rnWindow.AppWindow().Size();
+      m_rnWindow.AppWindow().Resize(
+          {size.Width + clientWidthPx - clientRect.right, size.Height + clientHeightPx - clientRect.bottom});
+    }
+
     // Center the window on its parent
     RECT parentRC;
     GetWindowRect(m_parentHwnd, &parentRC);
@@ -303,8 +313,22 @@ struct ModalHostView : public winrt::implements<ModalHostView, winrt::Windows::F
     RECT clientRect{};
     GetWindowRect(hwnd, &windowRect);
     GetClientRect(hwnd, &clientRect);
-    return {
-        windowRect.right - windowRect.left - clientRect.right, windowRect.bottom - windowRect.top - clientRect.bottom};
+    if (clientRect.right > 0 && clientRect.bottom > 0) {
+      return {
+          windowRect.right - windowRect.left - clientRect.right,
+          windowRect.bottom - windowRect.top - clientRect.bottom};
+    }
+
+    // Before the window is first sized there is nothing to measure, so derive it from the styles. With the title bar
+    // hidden this includes the caption, which only leaves the content a little less room.
+    RECT frame{};
+    AdjustWindowRectExForDpi(
+        &frame,
+        static_cast<DWORD>(GetWindowLongPtr(hwnd, GWL_STYLE)),
+        FALSE /*bMenu*/,
+        static_cast<DWORD>(GetWindowLongPtr(hwnd, GWL_EXSTYLE)),
+        GetDpiForWindow(hwnd));
+    return {frame.right - frame.left, frame.bottom - frame.top};
   }
 
   void ShowOnUIThread(const winrt::Microsoft::ReactNative::ComponentView &view) {
@@ -554,9 +578,9 @@ struct ModalHostView : public winrt::implements<ModalHostView, winrt::Windows::F
 
     winrt::Microsoft::ReactNative::LayoutConstraints constraints;
     constraints.MinimumSize = {0, 0};
-    // Constrain the size of the modal to its parent window, so a modal that fills its space covers the app as it does
-    // on other platforms, and to what fits in the work area along with the modal's own title bar and borders. Without a
-    // parent window, fall back to 90% of the screen size.
+    // Constrain the size of the modal to its parent window, so it never spills past the app, and to what fits in the
+    // work area along with the modal's own title bar and borders. Without a parent window, fall back to 90% of the
+    // screen size.
     RECT parentClientRect;
     if (m_parentHwnd && GetClientRect(m_parentHwnd, &parentClientRect) && parentClientRect.right > 0 &&
         parentClientRect.bottom > 0) {

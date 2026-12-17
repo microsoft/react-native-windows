@@ -1,6 +1,6 @@
 {
   "type": "prerelease",
-  "comment": "Size a Modal that fills its space to its parent window rather than 90% of the screen",
+  "comment": "Limit a Modal to its parent window's size rather than 90% of the screen",
   "packageName": "react-native-windows",
   "email": "bron@brontech.com",
   "dependentChangeType": "patch"
