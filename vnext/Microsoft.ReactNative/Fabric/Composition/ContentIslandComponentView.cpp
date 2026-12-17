@@ -192,7 +192,10 @@ facebook::react::Tag ContentIslandComponentView::hitTest(
     facebook::react::Point pt,
     facebook::react::Point &localPt,
     bool ignorePointerEvents) const noexcept {
-  facebook::react::Point ptLocal = localPointFromParent(pt);
+  const auto ptLocalOrNone = localPointFromParent(pt);
+  if (!ptLocalOrNone)
+    return -1;
+  const auto ptLocal = *ptLocalOrNone;
 
   // Check if the point is within the bounds of this ContentIslandComponentView.
   // This ensures that hit tests correctly return this view's tag for UIA purposes,

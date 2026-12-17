@@ -176,7 +176,10 @@ facebook::react::Tag ParagraphComponentView::hitTest(
     facebook::react::Point pt,
     facebook::react::Point &localPt,
     bool ignorePointerEvents) const noexcept {
-  facebook::react::Point ptLocal = localPointFromParent(pt);
+  const auto ptLocalOrNone = localPointFromParent(pt);
+  if (!ptLocalOrNone)
+    return -1;
+  const auto ptLocal = *ptLocalOrNone;
   const auto &props = paragraphProps();
   const auto &vProps = *viewProps();
 

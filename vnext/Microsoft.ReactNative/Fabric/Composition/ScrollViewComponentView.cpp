@@ -1294,7 +1294,10 @@ facebook::react::Tag ScrollViewComponentView::hitTest(
     facebook::react::Point pt,
     facebook::react::Point &localPt,
     bool ignorePointerEvents) const noexcept {
-  facebook::react::Point ptViewport = localPointFromParent(pt);
+  const auto ptViewportOrNone = localPointFromParent(pt);
+  if (!ptViewportOrNone)
+    return -1;
+  const auto ptViewport = *ptViewportOrNone;
 
   facebook::react::Point ptContent{
       ptViewport.x + m_scrollVisual->ScrollPosition().x / m_layoutMetrics.pointScaleFactor,
@@ -1332,6 +1335,13 @@ facebook::react::Point ScrollViewComponentView::getClientOffset() const noexcept
           parentOffset.x,
       m_layoutMetrics.frame.origin.y * m_layoutMetrics.pointScaleFactor - m_scrollVisual->ScrollPosition().y +
           parentOffset.y};
+}
+
+facebook::react::Point ScrollViewComponentView::contentPointFromRoot(facebook::react::Point pt) const noexcept {
+  const auto ptViewport = localPointFromRoot(pt);
+  return {
+      ptViewport.x + m_scrollVisual->ScrollPosition().x / m_layoutMetrics.pointScaleFactor,
+      ptViewport.y + m_scrollVisual->ScrollPosition().y / m_layoutMetrics.pointScaleFactor};
 }
 
 std::string ScrollViewComponentView::DefaultControlType() const noexcept {

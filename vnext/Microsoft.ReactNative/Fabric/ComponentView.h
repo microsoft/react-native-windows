@@ -116,6 +116,11 @@ struct ComponentView
   winrt::Windows::Foundation::Point LocalToScreen(winrt::Windows::Foundation::Point pt) noexcept;
   // The offset from this elements parent to its children (accounts for things like scroll position)
   virtual facebook::react::Point getClientOffset() const noexcept;
+  // Maps a point in the root view's coordinates (dips) into this view's own, undoing the transforms in between
+  virtual facebook::react::Point localPointFromRoot(facebook::react::Point pt) const noexcept;
+  // As localPointFromRoot, but into the coordinates this view's children are laid out in (accounts for things like
+  // scroll position)
+  virtual facebook::react::Point contentPointFromRoot(facebook::react::Point pt) const noexcept;
   virtual void onLosingFocus(const winrt::Microsoft::ReactNative::LosingFocusEventArgs &args) noexcept;
   virtual void onGettingFocus(const winrt::Microsoft::ReactNative::GettingFocusEventArgs &args) noexcept;
   virtual void onLostFocus(const winrt::Microsoft::ReactNative::Composition::Input::RoutedEventArgs &args) noexcept;

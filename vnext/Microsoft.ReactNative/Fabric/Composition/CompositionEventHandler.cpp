@@ -1102,12 +1102,8 @@ void CompositionEventHandler::getTargetPointerArgs(
     tag = m_pointerCapturingComponentTag;
 
     auto targetComponentView = fabricuiManager->GetViewRegistry().componentViewDescriptorWithTag(tag).view;
-    auto clientRect = winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(targetComponentView)
-                          ->getClientRect();
-    if (auto strongRootView = m_wkRootView.get()) {
-      ptLocal.x = ptScaled.x - (clientRect.left / strongRootView.ScaleFactor());
-      ptLocal.y = ptScaled.y - (clientRect.top / strongRootView.ScaleFactor());
-    }
+    ptLocal = winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(targetComponentView)
+                  ->localPointFromRoot({position.X, position.Y});
   } else {
     tag = rootView->hitTest(ptScaled, ptLocal);
   }

@@ -363,6 +363,15 @@ facebook::react::Point ComponentView::getClientOffset() const noexcept {
   return {};
 }
 
+facebook::react::Point ComponentView::localPointFromRoot(facebook::react::Point pt) const noexcept {
+  assert(false);
+  return pt;
+}
+
+facebook::react::Point ComponentView::contentPointFromRoot(facebook::react::Point pt) const noexcept {
+  return localPointFromRoot(pt);
+}
+
 void ComponentView::onLostFocus(
     const winrt::Microsoft::ReactNative::Composition::Input::RoutedEventArgs &args) noexcept {
   m_lostFocusEvent(*this, args);

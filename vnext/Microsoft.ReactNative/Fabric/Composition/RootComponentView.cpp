@@ -301,6 +301,10 @@ facebook::react::Point RootComponentView::getClientOffset() const noexcept {
   return {};
 }
 
+facebook::react::Point RootComponentView::localPointFromRoot(facebook::react::Point pt) const noexcept {
+  return pt;
+}
+
 winrt::IUnknown RootComponentView::UiaProviderFromPoint(const POINT &ptPixels, const POINT &ptScreen) noexcept {
   facebook::react::Point ptDips{
       static_cast<facebook::react::Float>(ptPixels.x) / m_layoutMetrics.pointScaleFactor,

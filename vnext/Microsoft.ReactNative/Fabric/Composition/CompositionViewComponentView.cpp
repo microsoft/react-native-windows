@@ -1080,33 +1080,53 @@ facebook::react::SharedViewEventEmitter ComponentView::eventEmitterAtPoint(faceb
   return m_eventEmitter;
 }
 
-facebook::react::Point ComponentView::localPointFromParent(facebook::react::Point pt) const noexcept {
-  facebook::react::Point ptLocal{pt.x - m_layoutMetrics.frame.origin.x, pt.y - m_layoutMetrics.frame.origin.y};
+std::optional<facebook::react::Point> ComponentView::localPointFromParent(facebook::react::Point pt) const noexcept {
+  const facebook::react::Point ptLocal{pt.x - m_layoutMetrics.frame.origin.x, pt.y - m_layoutMetrics.frame.origin.y};
 
-  const auto &props = *viewProps();
-  if (props.transform.operations.empty()) {
+  // Use the matrix the visual is drawn with (see FinalizeTransform), so that what is hit is what is on screen.
+  winrt::Windows::Foundation::Numerics::float4x4 transform;
+  if (!m_centerPropSet ||
+      m_centerPropSet.TryGetMatrix4x4(L"transform", transform) != comp::CompositionGetValueStatus::Succeeded ||
+      winrt::Windows::Foundation::Numerics::is_identity(transform)) {
     return ptLocal;
   }
 
-  // resolveTransform pivots about the view's center. Invert its 2D part (row vectors: x' = x*m0 + y*m4 + m12).
-  const auto transform = props.resolveTransform(m_layoutMetrics);
-  const auto a = transform.matrix[0];
-  const auto b = transform.matrix[1];
-  const auto c = transform.matrix[4];
-  const auto d = transform.matrix[5];
-  const auto determinant = a * d - b * c;
-  if (std::abs(determinant) < 1e-6f) {
-    // Scaled to nothing, so nothing can be hit
-    return {
-        std::numeric_limits<facebook::react::Float>::infinity(),
-        std::numeric_limits<facebook::react::Float>::infinity()};
+  // A point {x, y} of the view is drawn at {X / W, Y / W}, where
+  //                           | a b c |
+  //   {X, Y, W} = {x, y, 1} * | d e f |
+  //                           | g h i |
+  // is the transform of the view's own plane (z = 0). Invert that, including the perspective divide.
+  const double a = transform.m11, b = transform.m12, c = transform.m14;
+  const double d = transform.m21, e = transform.m22, f = transform.m24;
+  const double g = transform.m41, h = transform.m42, i = transform.m44;
+
+  const auto determinant = a * (e * i - f * h) + b * (f * g - d * i) + c * (d * h - e * g);
+  if (std::abs(determinant) < std::numeric_limits<float>::epsilon()) {
+    // Scaled to nothing, or turned edge-on
+    return std::nullopt;
   }
 
-  const auto halfWidth = m_layoutMetrics.frame.size.width / 2;
-  const auto halfHeight = m_layoutMetrics.frame.size.height / 2;
-  const auto x = ptLocal.x - halfWidth - transform.matrix[12];
-  const auto y = ptLocal.y - halfHeight - transform.matrix[13];
-  return {(x * d - y * c) / determinant + halfWidth, (y * a - x * b) / determinant + halfHeight};
+  const auto x = (ptLocal.x * (e * i - f * h) + ptLocal.y * (f * g - d * i) + (d * h - e * g)) / determinant;
+  const auto y = (ptLocal.x * (c * h - b * i) + ptLocal.y * (a * i - c * g) + (b * g - a * h)) / determinant;
+  const auto w = (ptLocal.x * (b * f - c * e) + ptLocal.y * (c * d - a * f) + (a * e - b * d)) / determinant;
+  if (w <= 0) {
+    // Only the part of the plane that is behind the viewer projects to this point
+    return std::nullopt;
+  }
+
+  return facebook::react::Point{static_cast<facebook::react::Float>(x / w), static_cast<facebook::react::Float>(y / w)};
+}
+
+facebook::react::Point ComponentView::localPointFromRoot(facebook::react::Point pt) const noexcept {
+  if (m_parent) {
+    pt = winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent)->contentPointFromRoot(
+        pt);
+  }
+
+  if (const auto ptLocal = localPointFromParent(pt)) {
+    return *ptLocal;
+  }
+  return {pt.x - m_layoutMetrics.frame.origin.x, pt.y - m_layoutMetrics.frame.origin.y};
 }
 
 bool ComponentView::anyHitTestHelper(
@@ -1299,7 +1319,10 @@ facebook::react::Tag ViewComponentView::hitTest(
     facebook::react::Point pt,
     facebook::react::Point &localPt,
     bool ignorePointerEvents) const noexcept {
-  facebook::react::Point ptLocal = localPointFromParent(pt);
+  const auto ptLocalOrNone = localPointFromParent(pt);
+  if (!ptLocalOrNone)
+    return -1;
+  const auto ptLocal = *ptLocalOrNone;
 
   facebook::react::Tag targetTag = -1;
 

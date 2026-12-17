@@ -48,6 +48,7 @@ struct ScrollViewComponentView : ScrollViewComponentViewT<ScrollViewComponentVie
   facebook::react::Tag hitTest(facebook::react::Point pt, facebook::react::Point &localPt, bool ignorePointerEvents)
       const noexcept override;
   facebook::react::Point getClientOffset() const noexcept override;
+  facebook::react::Point contentPointFromRoot(facebook::react::Point pt) const noexcept override;
 
   void onThemeChanged() noexcept override;
   void OnPointerReleased(
