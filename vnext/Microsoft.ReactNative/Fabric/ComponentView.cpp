@@ -372,6 +372,15 @@ facebook::react::Point ComponentView::contentPointFromRoot(facebook::react::Poin
   return localPointFromRoot(pt);
 }
 
+winrt::Windows::Foundation::Numerics::float4x4 ComponentView::contentToRootTransform() const noexcept {
+  assert(false);
+  return winrt::Windows::Foundation::Numerics::float4x4::identity();
+}
+
+bool ComponentView::mapsDepthForChildren() const noexcept {
+  return false;
+}
+
 void ComponentView::onLostFocus(
     const winrt::Microsoft::ReactNative::Composition::Input::RoutedEventArgs &args) noexcept {
   m_lostFocusEvent(*this, args);

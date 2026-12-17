@@ -75,6 +75,8 @@ struct ComponentView : public ComponentViewT<
   RECT getClientRect() const noexcept override;
   facebook::react::Point getClientOffset() const noexcept override;
   facebook::react::Point localPointFromRoot(facebook::react::Point pt) const noexcept override;
+  winrt::Windows::Foundation::Numerics::float4x4 contentToRootTransform() const noexcept override;
+  bool mapsDepthForChildren() const noexcept override;
   void updateProps(facebook::react::Props::Shared const &props, facebook::react::Props::Shared const &oldProps) noexcept
       override;
   void updateLayoutMetrics(
@@ -139,6 +141,10 @@ struct ComponentView : public ComponentViewT<
   // Maps a point in the parent's coordinates into this view's own, undoing its frame offset and transform.
   // Returns nullopt if the transform draws no part of the view's plane at that point.
   std::optional<facebook::react::Point> localPointFromParent(facebook::react::Point pt) const noexcept;
+  // The matrix the visual is drawn with (see FinalizeTransform), in dips
+  winrt::Windows::Foundation::Numerics::float4x4 drawnTransform() const noexcept;
+  winrt::Windows::Foundation::Numerics::float4x4 m_drawnTransform{
+      winrt::Windows::Foundation::Numerics::float4x4::identity()};
 
   // Most access should be through EnsureUIAProvider, instead of direct access to this.
   winrt::com_ptr<winrt::Microsoft::ReactNative::implementation::CompositionDynamicAutomationProvider>

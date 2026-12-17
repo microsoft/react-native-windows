@@ -310,6 +310,7 @@ void ComponentView::FinalizeTransform(
   if (centerPointPropSet) {
     centerPointPropSet.InsertMatrix4x4(L"transform", transformMatrix);
   }
+  m_drawnTransform = transformMatrix;
 
   EnsureTransformMatrixFacade();
   m_FinalizeTransform = false;
@@ -1080,22 +1081,17 @@ facebook::react::SharedViewEventEmitter ComponentView::eventEmitterAtPoint(faceb
   return m_eventEmitter;
 }
 
-std::optional<facebook::react::Point> ComponentView::localPointFromParent(facebook::react::Point pt) const noexcept {
-  const facebook::react::Point ptLocal{pt.x - m_layoutMetrics.frame.origin.x, pt.y - m_layoutMetrics.frame.origin.y};
+namespace {
 
-  // Use the matrix the visual is drawn with (see FinalizeTransform), so that what is hit is what is on screen.
-  winrt::Windows::Foundation::Numerics::float4x4 transform;
-  if (!m_centerPropSet ||
-      m_centerPropSet.TryGetMatrix4x4(L"transform", transform) != comp::CompositionGetValueStatus::Succeeded ||
-      winrt::Windows::Foundation::Numerics::is_identity(transform)) {
-    return ptLocal;
-  }
+using float4x4 = winrt::Windows::Foundation::Numerics::float4x4;
 
-  // A point {x, y} of the view is drawn at {X / W, Y / W}, where
+// The point of a transformed plane (z = 0) that is drawn at pt, or nullopt if no part of the plane is drawn there.
+std::optional<facebook::react::Point> pointOnPlane(const float4x4 &transform, facebook::react::Point pt) noexcept {
+  // A point {x, y} of the plane is drawn at {X / W, Y / W}, where
   //                           | a b c |
   //   {X, Y, W} = {x, y, 1} * | d e f |
   //                           | g h i |
-  // is the transform of the view's own plane (z = 0). Invert that, including the perspective divide.
+  // is the transform of the plane. Invert that, including the perspective divide.
   const double a = transform.m11, b = transform.m12, c = transform.m14;
   const double d = transform.m21, e = transform.m22, f = transform.m24;
   const double g = transform.m41, h = transform.m42, i = transform.m44;
@@ -1106,15 +1102,74 @@ std::optional<facebook::react::Point> ComponentView::localPointFromParent(facebo
     return std::nullopt;
   }
 
-  const auto x = (ptLocal.x * (e * i - f * h) + ptLocal.y * (f * g - d * i) + (d * h - e * g)) / determinant;
-  const auto y = (ptLocal.x * (c * h - b * i) + ptLocal.y * (a * i - c * g) + (b * g - a * h)) / determinant;
-  const auto w = (ptLocal.x * (b * f - c * e) + ptLocal.y * (c * d - a * f) + (a * e - b * d)) / determinant;
+  const auto x = (pt.x * (e * i - f * h) + pt.y * (f * g - d * i) + (d * h - e * g)) / determinant;
+  const auto y = (pt.x * (c * h - b * i) + pt.y * (a * i - c * g) + (b * g - a * h)) / determinant;
+  const auto w = (pt.x * (b * f - c * e) + pt.y * (c * d - a * f) + (a * e - b * d)) / determinant;
   if (w <= 0) {
     // Only the part of the plane that is behind the viewer projects to this point
     return std::nullopt;
   }
 
   return facebook::react::Point{static_cast<facebook::react::Float>(x / w), static_cast<facebook::react::Float>(y / w)};
+}
+
+// Where the point pt of a transformed plane (z = 0) is drawn
+facebook::react::Point drawnPoint(const float4x4 &transform, facebook::react::Point pt) noexcept {
+  const double w = pt.x * transform.m14 + pt.y * transform.m24 + transform.m44;
+  return {
+      static_cast<facebook::react::Float>((pt.x * transform.m11 + pt.y * transform.m21 + transform.m41) / w),
+      static_cast<facebook::react::Float>((pt.x * transform.m12 + pt.y * transform.m22 + transform.m42) / w)};
+}
+
+} // namespace
+
+float4x4 ComponentView::drawnTransform() const noexcept {
+  return m_drawnTransform;
+}
+
+std::optional<facebook::react::Point> ComponentView::localPointFromParent(facebook::react::Point pt) const noexcept {
+  if (m_parent) {
+    const auto parent = winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent);
+    if (parent->mapsDepthForChildren()) {
+      // This view may be drawn off its parent's plane, so mapping the point one view at a time would miss it. Map it
+      // from the root instead, through everything this view is drawn with.
+      const auto parentToRoot = parent->contentToRootTransform();
+      return pointOnPlane(
+          drawnTransform() *
+              winrt::Windows::Foundation::Numerics::make_float4x4_translation(
+                  m_layoutMetrics.frame.origin.x, m_layoutMetrics.frame.origin.y, 0) *
+              parentToRoot,
+          drawnPoint(parentToRoot, pt));
+    }
+  }
+
+  const facebook::react::Point ptLocal{pt.x - m_layoutMetrics.frame.origin.x, pt.y - m_layoutMetrics.frame.origin.y};
+
+  // Use the matrix the visual is drawn with, so that what is hit is what is on screen.
+  if (winrt::Windows::Foundation::Numerics::is_identity(m_drawnTransform)) {
+    return ptLocal;
+  }
+  return pointOnPlane(m_drawnTransform, ptLocal);
+}
+
+float4x4 ComponentView::contentToRootTransform() const noexcept {
+  const auto localToParent = drawnTransform() *
+      winrt::Windows::Foundation::Numerics::make_float4x4_translation(
+                                 m_layoutMetrics.frame.origin.x, m_layoutMetrics.frame.origin.y, 0);
+  if (!m_parent) {
+    return localToParent;
+  }
+  return localToParent *
+      winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent)->contentToRootTransform();
+}
+
+bool ComponentView::mapsDepthForChildren() const noexcept {
+  // Depth reaches X, Y or W of where a point is drawn through the third row
+  if (m_drawnTransform.m31 != 0 || m_drawnTransform.m32 != 0 || m_drawnTransform.m34 != 0) {
+    return true;
+  }
+  return m_parent &&
+      winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent)->mapsDepthForChildren();
 }
 
 facebook::react::Point ComponentView::localPointFromRoot(facebook::react::Point pt) const noexcept {

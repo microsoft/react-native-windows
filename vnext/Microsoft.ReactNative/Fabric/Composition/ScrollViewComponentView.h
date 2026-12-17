@@ -49,6 +49,7 @@ struct ScrollViewComponentView : ScrollViewComponentViewT<ScrollViewComponentVie
       const noexcept override;
   facebook::react::Point getClientOffset() const noexcept override;
   facebook::react::Point contentPointFromRoot(facebook::react::Point pt) const noexcept override;
+  winrt::Windows::Foundation::Numerics::float4x4 contentToRootTransform() const noexcept override;
 
   void onThemeChanged() noexcept override;
   void OnPointerReleased(

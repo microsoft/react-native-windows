@@ -1344,6 +1344,14 @@ facebook::react::Point ScrollViewComponentView::contentPointFromRoot(facebook::r
       ptViewport.y + m_scrollVisual->ScrollPosition().y / m_layoutMetrics.pointScaleFactor};
 }
 
+winrt::Windows::Foundation::Numerics::float4x4 ScrollViewComponentView::contentToRootTransform() const noexcept {
+  return winrt::Windows::Foundation::Numerics::make_float4x4_translation(
+             -m_scrollVisual->ScrollPosition().x / m_layoutMetrics.pointScaleFactor,
+             -m_scrollVisual->ScrollPosition().y / m_layoutMetrics.pointScaleFactor,
+             0) *
+      Super::contentToRootTransform();
+}
+
 std::string ScrollViewComponentView::DefaultControlType() const noexcept {
   return "pane";
 }

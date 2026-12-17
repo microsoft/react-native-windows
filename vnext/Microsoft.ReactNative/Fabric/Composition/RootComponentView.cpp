@@ -305,6 +305,14 @@ facebook::react::Point RootComponentView::localPointFromRoot(facebook::react::Po
   return pt;
 }
 
+winrt::Windows::Foundation::Numerics::float4x4 RootComponentView::contentToRootTransform() const noexcept {
+  return winrt::Windows::Foundation::Numerics::float4x4::identity();
+}
+
+bool RootComponentView::mapsDepthForChildren() const noexcept {
+  return false;
+}
+
 winrt::IUnknown RootComponentView::UiaProviderFromPoint(const POINT &ptPixels, const POINT &ptScreen) noexcept {
   facebook::react::Point ptDips{
       static_cast<facebook::react::Float>(ptPixels.x) / m_layoutMetrics.pointScaleFactor,
