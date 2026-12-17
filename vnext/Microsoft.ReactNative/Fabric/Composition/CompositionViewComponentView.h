@@ -145,6 +145,11 @@ struct ComponentView : public ComponentViewT<
   winrt::Windows::Foundation::Numerics::float4x4 drawnTransform() const noexcept;
   winrt::Windows::Foundation::Numerics::float4x4 m_drawnTransform{
       winrt::Windows::Foundation::Numerics::float4x4::identity()};
+  // Whether the transform moves where a point is drawn by its depth
+  static bool mapsByDepth(const winrt::Windows::Foundation::Numerics::float4x4 &transform) noexcept;
+  // mapsDepthForChildren, as of s_depthMappingGeneration
+  mutable bool m_mapsDepthForChildren{false};
+  mutable uint64_t m_depthMappingGeneration{0};
 
   // Most access should be through EnsureUIAProvider, instead of direct access to this.
   winrt::com_ptr<winrt::Microsoft::ReactNative::implementation::CompositionDynamicAutomationProvider>

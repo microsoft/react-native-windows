@@ -310,6 +310,9 @@ void ComponentView::FinalizeTransform(
   if (centerPointPropSet) {
     centerPointPropSet.InsertMatrix4x4(L"transform", transformMatrix);
   }
+  if (mapsByDepth(transformMatrix) != mapsByDepth(m_drawnTransform)) {
+    ++s_depthMappingGeneration;
+  }
   m_drawnTransform = transformMatrix;
 
   EnsureTransformMatrixFacade();
@@ -1163,13 +1166,22 @@ float4x4 ComponentView::contentToRootTransform() const noexcept {
       winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent)->contentToRootTransform();
 }
 
-bool ComponentView::mapsDepthForChildren() const noexcept {
+bool ComponentView::mapsByDepth(const float4x4 &transform) noexcept {
   // Depth reaches X, Y or W of where a point is drawn through the third row
-  if (m_drawnTransform.m31 != 0 || m_drawnTransform.m32 != 0 || m_drawnTransform.m34 != 0) {
-    return true;
+  return transform.m31 != 0 || transform.m32 != 0 || transform.m34 != 0;
+}
+
+bool ComponentView::mapsDepthForChildren() const noexcept {
+  // Hit testing asks this of every view it visits, so remember the answer until a transform or the tree changes
+  const auto generation = s_depthMappingGeneration.load();
+  if (m_depthMappingGeneration != generation) {
+    m_mapsDepthForChildren = mapsByDepth(m_drawnTransform) ||
+        (m_parent &&
+         winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent)
+             ->mapsDepthForChildren());
+    m_depthMappingGeneration = generation;
   }
-  return m_parent &&
-      winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent)->mapsDepthForChildren();
+  return m_mapsDepthForChildren;
 }
 
 facebook::react::Point ComponentView::localPointFromRoot(facebook::react::Point pt) const noexcept {

@@ -10,6 +10,7 @@
 #include <react/renderer/components/view/ViewEventEmitter.h>
 #include <react/renderer/components/view/ViewProps.h>
 #include <react/renderer/core/LayoutMetrics.h>
+#include <atomic>
 
 #include <ComponentView.Experimental.interop.h>
 #include <Fabric/Composition/ReactCompositionViewComponentBuilder.h>
@@ -127,6 +128,13 @@ struct ComponentView
   // Whether this view or one above it maps points by their depth. Composition doesn't flatten 3D transforms, so a child
   // that a 3D transform of its own lifts off this view's plane is then drawn through that depth.
   virtual bool mapsDepthForChildren() const noexcept;
+
+ protected:
+  // Bumped when a view's transform starts or stops mapping by depth, or a view gets a new parent, so that views work
+  // out again whether depth reaches them (see mapsDepthForChildren)
+  static std::atomic<uint64_t> s_depthMappingGeneration;
+
+ public:
   virtual void onLosingFocus(const winrt::Microsoft::ReactNative::LosingFocusEventArgs &args) noexcept;
   virtual void onGettingFocus(const winrt::Microsoft::ReactNative::GettingFocusEventArgs &args) noexcept;
   virtual void onLostFocus(const winrt::Microsoft::ReactNative::Composition::Input::RoutedEventArgs &args) noexcept;
