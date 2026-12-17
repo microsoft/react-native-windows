@@ -6,6 +6,7 @@
 #include <CppRuntimeOptions.h>
 #include <Networking/WinRTHttpResource.h>
 #include <Networking/WinRTTypes.h>
+#include <winrt/Windows.Storage.Streams.h>
 #include "WinRTNetworkingMocks.h"
 
 // Windows API
@@ -137,6 +138,46 @@ HttpClient MakeDelayedSuccessfulClient(std::shared_ptr<std::atomic<int>> attempt
 
   return HttpClient{filter};
 }
+
+HttpClient MakeBodyCapturingClient(std::shared_ptr<std::vector<uint8_t>> sentBody) {
+  auto filter = winrt::make<MockHttpBaseFilter>();
+  filter.as<MockHttpBaseFilter>()->Mocks.SendRequestAsync =
+      [sentBody](HttpRequestMessage const &request) -> ResponseOperation {
+    // Lambda captures and reference parameters do not outlive suspension. Copy them before suspending.
+    auto coRequest = request;
+    auto coSentBody = sentBody;
+    if (auto content = coRequest.Content()) {
+      auto buffer = co_await content.ReadAsBufferAsync();
+      auto reader = winrt::Windows::Storage::Streams::DataReader::FromBuffer(buffer);
+      coSentBody->resize(buffer.Length());
+      reader.ReadBytes(*coSentBody);
+    }
+    HttpResponseMessage response{HttpStatusCode::Ok};
+    response.RequestMessage(coRequest);
+    response.Content(HttpStringContent{L"ok"});
+    co_return response;
+  };
+
+  return HttpClient{filter};
+}
+
+// Stands in for BlobModuleRequestBodyHandler: claims every body and returns fixed bytes.
+struct FixedBytesRequestBodyHandler : public Microsoft::React::IRequestBodyHandler {
+  std::vector<uint8_t> Bytes;
+
+  bool Supports(winrt::Microsoft::ReactNative::JSValueObject &) override {
+    return true;
+  }
+
+  winrt::Microsoft::ReactNative::JSValueObject ToRequestBody(
+      winrt::Microsoft::ReactNative::JSValueObject &,
+      std::string &) override {
+    return {
+        {"type", "application/octet-stream"},
+        {"size", Bytes.size()},
+        {"bytes", winrt::Microsoft::ReactNative::JSValueArray(Bytes.cbegin(), Bytes.cend())}};
+  }
+};
 
 } // namespace
 
@@ -578,6 +619,53 @@ TEST_CLASS (WinRTHttpResourceUnitTest) {
     Assert::AreEqual(503, result.StatusCode);
     Assert::AreEqual("server error", result.Content.c_str());
     Assert::AreEqual("", result.Error.c_str());
+  }
+
+  TEST_METHOD(RequestBodyHandlerBytesAreSentUnchanged) {
+    auto sentBody = std::make_shared<std::vector<uint8_t>>();
+    auto bodyHandler = std::make_shared<FixedBytesRequestBodyHandler>();
+    bodyHandler->Bytes = {0x48, 0x69, 0x21};
+    auto error = std::make_shared<std::string>();
+    auto completionCount = std::make_shared<std::atomic<int>>(0);
+    auto completed = std::make_shared<std::promise<void>>();
+
+    WinRTHttpResource::HttpClientFactory clientFactory = [sentBody]() { return MakeBodyCapturingClient(sentBody); };
+    auto initialClient = clientFactory();
+    auto resource = std::make_shared<WinRTHttpResource>(std::move(initialClient), std::move(clientFactory));
+    resource->AddRequestBodyHandler(bodyHandler);
+    resource->SetOnResponse([](int64_t, Microsoft::React::Networking::IHttpResource::Response &&) {});
+    resource->SetOnData([](int64_t, std::string &&) {});
+    resource->SetOnResponseComplete([completionCount, completed](int64_t) {
+      if (++(*completionCount) == 1) {
+        completed->set_value();
+      }
+    });
+    resource->SetOnError([error, completionCount, completed](int64_t, std::string &&message, bool) {
+      *error = std::move(message);
+      if (++(*completionCount) == 1) {
+        completed->set_value();
+      }
+    });
+
+    winrt::Microsoft::ReactNative::JSValueObject data{
+        {"blob", winrt::Microsoft::ReactNative::JSValueObject{{"blobId", "mock"}}}};
+    resource->SendRequest(
+        "POST",
+        "http://mockserver.rnw/upload",
+        1, /*requestId*/
+        {}, /*headers*/
+        std::move(data),
+        "text",
+        false, /*useIncrementalUpdates*/
+        0, /*timeout*/
+        false, /*withCredentials*/
+        [](int64_t) {});
+
+    completed->get_future().wait();
+
+    Assert::AreEqual("", error->c_str());
+    Assert::AreEqual(size_t{3}, sentBody->size());
+    Assert::IsTrue(bodyHandler->Bytes == *sentBody);
   }
 };
 
