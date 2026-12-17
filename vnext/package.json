@@ -1,6 +1,6 @@
 {
   "name": "react-native-windows",
-  "version": "0.81.46",
+  "version": "0.81.47",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -85,7 +85,7 @@
     "prettier": "2.8.8",
     "react": "19.1.4",
     "react-native": "0.81.6",
-    "react-native-platform-override": "0.81.4",
+    "react-native-platform-override": "0.81.5",
     "react-refresh": "^0.14.0",
     "typescript": "5.0.4"
   },

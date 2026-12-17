@@ -2,6 +2,21 @@
   "name": "react-native-platform-override",
   "entries": [
     {
+      "date": "Thu, 17 Dec 2026 04:02:15 GMT",
+      "version": "0.81.5",
+      "tag": "react-native-platform-override_v0.81.5",
+      "comments": {
+        "patch": [
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "react-native-platform-override",
+            "commit": "da4fafb7888b0f5ae4758ec5baa9760350cc1d3f",
+            "comment": "Update matcher tooling dependencies"
+          }
+        ]
+      }
+    },
+    {
       "date": "Thu, 12 Nov 2026 21:05:14 GMT",
       "version": "0.81.4",
       "tag": "react-native-platform-override_v0.81.4",

@@ -1,8 +1,16 @@
 # Change Log - react-native-platform-override
 
-<!-- This log was last generated on Thu, 12 Nov 2026 21:05:14 GMT and should not be manually modified. -->
+<!-- This log was last generated on Thu, 17 Dec 2026 04:02:15 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.81.5
+
+Thu, 17 Dec 2026 04:02:15 GMT
+
+### Patches
+
+- Update matcher tooling dependencies (vmorozov@microsoft.com)
 
 ## 0.81.4
 
