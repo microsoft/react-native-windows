@@ -31,6 +31,7 @@ steps:
       platform: ${{ parameters.buildPlatform }}
       configuration: ${{ parameters.buildConfiguration }}
       buildEnvironment: ${{ parameters.buildEnvironment }}
+      installManagedCodeGenDotNet: ${{ not(parameters.useFabric) }}
 
   - template: ../templates/apply-published-version-vars.yml
 

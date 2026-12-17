@@ -75,6 +75,7 @@ jobs:
                 platform: ${{ matrix.BuildPlatform }}
                 configuration: Release
                 buildEnvironment: ${{ config.buildEnvironment }}
+                installManagedCodeGenDotNet: true
 
             - powershell: |
                 Write-Host "##vso[task.setvariable variable=BuildLogDirectory]$(Build.BinariesDirectory)\${{ matrix.BuildPlatform }}\BuildLogs"

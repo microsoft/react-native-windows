@@ -30,7 +30,44 @@ parameters:
     # Required for packaged/UWP apps where ProcDump-as-AeDebug is not reliably
     # invoked. Example: ['RNTesterApp-Fabric', 'Playground'].
 
+  - name: installManagedCodeGenDotNet
+    type: boolean
+    default: false
+
 steps:
+  - ${{ if eq(parameters.installManagedCodeGenDotNet, true) }}:
+    - task: UseDotNet@2
+      displayName: Install .NET SDK
+      inputs:
+        packageType: sdk
+        version: 11.0.101
+        installationPath: $(Agent.ToolsDirectory)/dotnet
+        performMultiLevelLookup: false
+
+    - task: UseDotNet@2
+      displayName: Install .NET runtime
+      inputs:
+        packageType: runtime
+        version: 10.0.16
+        installationPath: $(Agent.ToolsDirectory)/dotnet
+        performMultiLevelLookup: false
+
+    # VSBuild's SDK resolver must use the same installation as the dotnet CLI.
+    - pwsh: |
+        Write-Host "##vso[task.setvariable variable=DOTNET_MSBUILD_SDK_RESOLVER_CLI_DIR]$(Agent.ToolsDirectory)\dotnet"
+      displayName: Select .NET SDK installation for MSBuild
+
+    - pwsh: |
+        $sdk = dotnet --version
+        if ($LASTEXITCODE -ne 0 -or $sdk -ne '11.0.101') {
+          throw "Expected .NET SDK 11.0.101, got '$sdk'."
+        }
+        $runtimes = dotnet --list-runtimes
+        if ($LASTEXITCODE -ne 0 -or -not ($runtimes -match '^Microsoft\.NETCore\.App 10\.0\.16 \[')) {
+          throw 'Expected Microsoft.NETCore.App 10.0.16.'
+        }
+      displayName: Verify .NET SDK and runtime selection
+
   # The VS Installer's background auto-update service otherwise wakes up mid-build and
   # downloads VS updates from the MS CDN, which trips the network isolation policy.
   # Follow-up: bake this into the agent image so it doesn't have to run per job.
