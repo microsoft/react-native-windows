@@ -1322,7 +1322,7 @@ facebook::react::Tag ViewComponentView::hitTest(
   const auto ptLocalOrNone = localPointFromParent(pt);
   if (!ptLocalOrNone)
     return -1;
-  const auto ptLocal = *ptLocalOrNone;
+  facebook::react::Point ptLocal = *ptLocalOrNone;
 
   facebook::react::Tag targetTag = -1;
 
