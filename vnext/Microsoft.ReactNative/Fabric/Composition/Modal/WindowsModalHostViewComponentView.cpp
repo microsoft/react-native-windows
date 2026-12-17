@@ -137,6 +137,8 @@ struct ModalHostView : public winrt::implements<ModalHostView, winrt::Windows::F
         (newViewProps.hideTitleBar != oldViewProps.hideTitleBar ||
          newViewProps.hideBorder != oldViewProps.hideBorder)) {
       UpdateTitleBarAndBorder();
+      // The maximum size leaves room for the title bar and borders
+      UpdateConstraints();
     }
 
     ::Microsoft::ReactNativeSpecs::BaseModalHostView<ModalHostView>::UpdateProps(view, newProps, oldProps);
