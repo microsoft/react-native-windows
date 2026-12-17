@@ -201,7 +201,7 @@ void ImageComponentView::setStateAndResubscribeImageResponseObserver(
 void ImageComponentView::prepareForRecycle() noexcept {
   setStateAndResubscribeImageResponseObserver(nullptr);
   if (m_imageResponseImage) {
-    Visual().as<Experimental::ISpriteVisual>().Brush(nullptr);
+    Visual().as<comp::SpriteVisual>().Brush(nullptr);
     m_imageResponseImage.reset();
     m_drawingSurface = nullptr;
   }
