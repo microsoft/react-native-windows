@@ -1795,6 +1795,7 @@ void WindowsTextInputComponentView::DrawText() noexcept {
     return;
 
   POINT offset;
+  HRESULT hrDraw = S_OK;
 
   assert(m_reactContext.UIDispatcher().HasThreadAccess());
 
@@ -1837,12 +1838,11 @@ void WindowsTextInputComponentView::DrawText() noexcept {
       // TODO keep track of proper invalid rect
       // Prevent reentrancy: TxDrawD2D may call TxViewChange -> DrawText
       m_cDrawBlock++;
-      auto hrDraw = m_textServices->TxDrawD2D(d2dDeviceContext, &rc, nullptr, TXTVIEW_ACTIVE);
+      hrDraw = m_textServices->TxDrawD2D(d2dDeviceContext, &rc, nullptr, TXTVIEW_ACTIVE);
       m_cDrawBlock--;
-      winrt::check_hresult(hrDraw);
 
-      // draw placeholder text if needed
-      if (!props.placeholder.empty() && GetTextFromRichEdit().empty()) {
+      // draw placeholder text if needed (skip if RichEdit failed to draw; we will redraw later)
+      if (SUCCEEDED(hrDraw) && !props.placeholder.empty() && GetTextFromRichEdit().empty()) {
         // set brush color
         winrt::com_ptr<ID2D1SolidColorBrush> brush;
         if (props.placeholderTextColor) {
@@ -1880,6 +1880,23 @@ void WindowsTextInputComponentView::DrawText() noexcept {
     }
   }
   m_drawing = false;
+
+  if (FAILED(hrDraw)) {
+    // RichEdit can transiently fail TxDrawD2D (E_UNEXPECTED) while an IME composition is being updated
+    // (e.g. Japanese IME replacing selected text). Throwing here would terminate the app, so retry later.
+    if (!m_redrawQueued) {
+      m_redrawQueued = true;
+      m_reactContext.UIDispatcher().Post([wkThis = get_weak()]() {
+        if (auto strongThis = wkThis.get()) {
+          if (strongThis->m_needsRedraw) {
+            strongThis->DrawText();
+          }
+          strongThis->m_redrawQueued = false;
+        }
+      });
+    }
+    return;
+  }
   m_needsRedraw = false;
 }
 
