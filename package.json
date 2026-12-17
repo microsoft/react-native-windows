@@ -14,7 +14,7 @@
     "postinstall": "yarn build",
     "release-notes": "yarn workspace @rnw-scripts/generate-release-notes release-notes",
     "spellcheck": "npx cspell",
-    "test": "node --test .ado/tests/detect-release-build.test.cjs .ado/tests/verdaccio-pruning.test.cjs .ado/tests/extract-zip.test.cjs && lage test --verbose --passWithNoTests",
+    "test": "node --test .ado/tests/detect-release-build.test.cjs .ado/tests/verdaccio-pruning.test.cjs .ado/tests/extract-zip.test.cjs .ado/tests/dependency-compat.test.cjs && lage test --verbose --passWithNoTests",
     "validate-overrides": "react-native-platform-override validate",
     "fork-sync": "node packages/@rnw-scripts/fork-sync/lib-commonjs/sync.js",
     "fork-sync:status": "yarn fork-sync --dep fmt --status"
@@ -72,7 +72,7 @@
     "qs": "^6.15.0",
     "tmp": "^0.2.4",
     "@tootallnate/once": "^2.0.0",
-    "ip-address": "10.3.1",
+    "ip-address": "^10.7.4",
     "diff": "^8.0.3",
     "postcss": "^8.5.19",
     "esbuild": "^0.25.0",
@@ -88,15 +88,18 @@
     "@nevware21/ts-utils": "^0.14.0",
     "linkify-it": "^5.0.2",
     "nanoid": "^3.3.18",
-    "minimatch@10.0.3": "10.2.5",
-    "minimatch@9.0.3": "9.0.9",
+    "@microsoft/api-extractor/minimatch@10.2.3": "11.0.12",
+    "@typescript-eslint/typescript-estree/minimatch@9.0.3": "11.0.12",
+    "@typescript-eslint/typescript-estree/minimatch@^9.0.4": "11.0.12",
+    "@typescript-eslint/typescript-estree/minimatch@^10.2.2": "11.0.12",
+    "@types/shelljs/glob": "14.0.6",
     "minimatch@^3.0.2": "^3.1.4",
     "minimatch@^3.0.4": "^3.1.4",
     "minimatch@^3.0.5": "^3.1.4",
     "minimatch@^3.1.1": "^3.1.4",
     "minimatch@^3.1.2": "^3.1.4",
     "minimatch@^5.1.0": "^5.1.8",
-    "minimatch@^7.4.6": "^7.4.8",
+    "depcheck/minimatch@^7.4.6": "11.0.12",
     "ws@^6.2.2": "^6.2.4",
     "ws@^6.2.3": "^6.2.4",
     "ws@^7": "^7.5.11",
@@ -122,13 +125,20 @@
     "brace-expansion@^2.0.2": "^2.1.0",
     "brace-expansion@^5.0.5": "^5.0.7",
     "fast-xml-parser@^4.4.1": "^5.0.0",
+    "markdown-it@14.1.0": "14.3.3",
+    "micromark-extension-math/katex": "0.18.11",
+    "cacache/tar": "8.1.5",
+    "just-scripts-utils/tar": "8.1.5",
+    "tar@^7.5.4": "8.1.5",
     "string_decoder": "portal:./packages/@rnw-scripts/shims/string_decoder",
-    "extract-zip@npm:^2.0.0": "patch:extract-zip@npm%3A2.0.1#~/.yarn/patches/extract-zip-npm-2.0.1-92a28e392b.patch",
-    "extract-zip@npm:^2.0.1": "patch:extract-zip@npm%3A2.0.1#~/.yarn/patches/extract-zip-npm-2.0.1-92a28e392b.patch"
+    "extract-zip@npm:^2.0.0": "workspace:packages/@rnw-scripts/extract-zip",
+    "depcheck@npm:^1.4.1": "patch:depcheck@npm%3A1.4.7#~/.yarn/patches/depcheck-npm-1.4.7-d4cc813cc3.patch",
+    "node-gyp": "patch:node-gyp@npm%3A13.0.1#~/.yarn/patches/node-gyp-npm-13.0.1-b64b93933d.patch"
   },
   "resolutions.justification": {
+    "tooling": "Move markdown-it 14.1.0 to 14.3.3 and micromark's math renderer to KaTeX 0.18.11. cacache 15 and just-scripts-utils 1.2 declare tar but do not import or call it. node-gyp 13.0.1 is patched to the tar 8 extract API from node-gyp 13.2.0, so tar 7 resolves to tar 8.",
     "z-schema": "CVE-2021-3765 in validator. z-schema is used by rush which is a dependency of lage so should not be executed in this repo",
-    "security": "Component Governance security bumps: pin transitive dependencies to their patched versions. uuid is bumped to 14.x because that is the only release line with the fix. extract-zip has no fixed release yet; its repository-local Yarn patch rejects writes through symbolic-link leaves. @types/puppeteer 5.4.7 matches webdriverio 6 and puppeteer-core 5; the 7.x stub pulls in puppeteer and vulnerable zod."
+    "security": "Component Governance security bumps: pin transitive dependencies to their patched versions. uuid is bumped to 14.x because that is the only release line with the fix. extract-zip is provided by the repository-local @rnw-scripts/extract-zip workspace. @types/puppeteer 5.4.7 matches webdriverio 6 and puppeteer-core 5; the 7.x stub pulls in puppeteer and vulnerable zod."
   },
   "packageManager": "yarn@4.13.0"
 }

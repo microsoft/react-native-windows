@@ -90,26 +90,12 @@ npm/Yarn restores through PackageFeedProxy do not depend on that warm-up.
 Publishing and authenticated feed maintenance keep their existing endpoints;
 NuGet defaults shipped in generated apps/libraries are unchanged.
 
-## Temporary extract-zip mitigation
+## Repository-local extract-zip
 
-The root Yarn resolutions apply `.yarn/patches/extract-zip-npm-2.0.1-92a28e392b.patch`
-to the repository's `extract-zip` consumers for
-[CVE-2026-19693](https://github.com/advisories/GHSA-7pqw-9j4j-h8q3).
-It rejects a regular archive entry whose destination is already a symbolic link,
-including dangling links, before opening the write stream. Ordinary file overwrites
-and legitimate symbolic-link archive entries are preserved; writes through even
-an in-directory symbolic-link leaf are intentionally rejected.
-
-`yarn test` runs `.ado/tests/extract-zip.test.cjs` before the package suites.
-Real symlink tests require Windows Developer Mode or symlink privileges; the
-mocked leaf/error checks run regardless. macOS can run the real symlink cases
-without that Windows requirement.
-
-There is no patched upstream release as of October 28, 2026. This is a
-repository-local mitigation, not a version upgrade or an alert suppression.
-It does not propagate to consumers installing published RNW packages through npm.
-CG may continue reporting version 2.0.1; track scanner disposition separately.
-Replace the patch with an upstream release once available and validated.
+The root Yarn resolution provides `extract-zip` through the private
+`@rnw-scripts/extract-zip` workspace.
+See the [package README](../packages/@rnw-scripts/extract-zip/README.md) for its API
+and tests.
 
 ## SDL and Component Governance
 
