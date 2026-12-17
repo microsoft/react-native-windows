@@ -139,6 +139,8 @@ struct ModalHostView : public winrt::implements<ModalHostView, winrt::Windows::F
       UpdateTitleBarAndBorder();
       // The maximum size leaves room for the title bar and borders
       UpdateConstraints();
+      // The window keeps its outer size, so fit its client area to the content again
+      AdjustWindowSizeToContent(view);
     }
 
     ::Microsoft::ReactNativeSpecs::BaseModalHostView<ModalHostView>::UpdateProps(view, newProps, oldProps);
@@ -242,6 +244,13 @@ struct ModalHostView : public winrt::implements<ModalHostView, winrt::Windows::F
     ++m_themeSubscriptionGeneration;
   }
 
+  void AdjustWindowSizeToContent(const winrt::Microsoft::ReactNative::ComponentView &view) noexcept {
+    auto children = view.as<winrt::Microsoft::ReactNative::Composition::PortalComponentView>().ContentRoot().Children();
+    if (children.Size()) {
+      AdjustWindowSize(children.GetAt(0).LayoutMetrics());
+    }
+  }
+
   void AdjustWindowSize(const winrt::Microsoft::ReactNative::LayoutMetrics &layoutMetrics) noexcept {
     if (!m_rnWindow) {
       return;
@@ -286,17 +295,16 @@ struct ModalHostView : public winrt::implements<ModalHostView, winrt::Windows::F
     return monitorInfo.rcWork;
   }
 
-  // How much larger the modal's window is than its client area, in physical pixels
+  // How much larger the modal's window is than its client area, in physical pixels. Measured, as the window's styles
+  // are the same with and without a title bar.
   SIZE GetNonClientSize() const noexcept {
     const auto hwnd = GetWindowFromWindowId(m_rnWindow.AppWindow().Id());
-    RECT frame{};
-    AdjustWindowRectExForDpi(
-        &frame,
-        static_cast<DWORD>(GetWindowLongPtr(hwnd, GWL_STYLE)),
-        FALSE /*bMenu*/,
-        static_cast<DWORD>(GetWindowLongPtr(hwnd, GWL_EXSTYLE)),
-        GetDpiForWindow(hwnd));
-    return {frame.right - frame.left, frame.bottom - frame.top};
+    RECT windowRect{};
+    RECT clientRect{};
+    GetWindowRect(hwnd, &windowRect);
+    GetClientRect(hwnd, &clientRect);
+    return {
+        windowRect.right - windowRect.left - clientRect.right, windowRect.bottom - windowRect.top - clientRect.bottom};
   }
 
   void ShowOnUIThread(const winrt::Microsoft::ReactNative::ComponentView &view) {
@@ -534,9 +542,7 @@ struct ModalHostView : public winrt::implements<ModalHostView, winrt::Windows::F
 
     UpdateConstraints();
 
-    if (portal.ContentRoot().Children().Size()) {
-      AdjustWindowSize(portal.ContentRoot().Children().GetAt(0).LayoutMetrics());
-    }
+    AdjustWindowSizeToContent(view);
   }
 
   void UpdateConstraints() noexcept {
