@@ -346,6 +346,8 @@ class TouchableHighlightImpl extends React.Component<
         tooltip={this.props.tooltip} // [Windows]
         onMouseEnter={this.props.onMouseEnter} // [Windows]
         onMouseLeave={this.props.onMouseLeave} // [Windows]
+        onPointerDown={this.props.onPointerDown} // [Windows]
+        onPointerUp={this.props.onPointerUp} // [Windows]
         {...eventHandlersWithoutBlurAndFocus}>
         {child.type === React.Fragment
           ? child
