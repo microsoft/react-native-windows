@@ -120,6 +120,9 @@ attempts that green builds would otherwise hide:
 - **Verdaccio (CLI init tests):** `verdaccio/generate-config.js` emits the config at
   runtime, so the uplink uses the proxy for PRs and the ADO feed with the CI token while
   local packages still publish offline. The former static `config.yaml` was removed.
+  Verdaccio applies the same 8-day package age gate as `.yarnrc.yml`, exempting
+  first-party and React Native packages via the allow list in
+  `verdaccio/generate-config.js`.
   Before publishing, CLI init checks for existing versions through the same local
   Verdaccio registry, not the default proxy. This sees versions published directly
   to the authenticated CI feed and prevents duplicate-publish conflicts.
