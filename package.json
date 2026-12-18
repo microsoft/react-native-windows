@@ -63,6 +63,7 @@
   "resolutions": {
     "react": "19.3.0",
     "just-scripts": "patch:just-scripts@npm%3A1.8.2#./.yarn/patches/just-scripts-npm-1.8.2-dd55411cda.patch",
+    "node-gyp": "patch:node-gyp@npm%3A12.2.0#./.yarn/patches/node-gyp-npm-12.2.0-11f8fe84f1.patch",
     "convert-source-map": "^2.0.0",
     "kind-of": "6.0.3",
     "glob-parent": "^5.1.2",
@@ -103,8 +104,12 @@
     "browserslist@^4.28.1": "^4.28.7",
     "joi@^17.2.1": "^17.13.7",
     "smol-toml@^1.5.2": "^1.7.1",
+    "markdownlint-cli2/smol-toml@1.8.0": "1.9.1",
+    "micromark-extension-math/katex@^0.16.0": "0.18.2",
     "fast-xml-parser@^4.4.1": "^5.0.0",
-    "tar@^7.5.4": "^7.5.14",
+    "tar@^6.0.2": "8.1.5",
+    "tar@^6.1.9": "8.1.5",
+    "tar@^7.5.4": "8.1.5",
     "string_decoder": "portal:./packages/@rnw-scripts/shims/string_decoder",
     "extract-zip@npm:^2.0.0": "workspace:packages/@rnw-scripts/extract-zip"
   },
