@@ -1757,7 +1757,11 @@ winrt::com_ptr<::IDWriteTextLayout> WindowsTextInputComponentView::CreatePlaceho
   constraints.maximumSize.height = static_cast<FLOAT>(m_imgHeight);
 
   facebook::react::WindowsTextLayoutManager::GetTextLayout(
-      facebook::react::AttributedStringBox(attributedString), {} /*TODO*/, constraints, textLayout);
+      facebook::react::AttributedStringBox(attributedString),
+      {} /*TODO*/,
+      constraints,
+      textLayout,
+      m_layoutMetrics.pointScaleFactor);
 
   return textLayout;
 }
