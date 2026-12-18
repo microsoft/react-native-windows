@@ -79,7 +79,8 @@ void WindowsTextLayoutManager::GetTextLayout(
     Size size,
     winrt::com_ptr<IDWriteTextLayout> &spTextLayout,
     TextMeasurement::Attachments &attachments,
-    float pointScaleFactor) noexcept {
+    float pointScaleFactor,
+    float originRemainderPx) noexcept {
   const auto &attributedString = attributedStringBox.getValue();
   auto fragments = attributedString.getFragments();
 
@@ -304,7 +305,12 @@ void WindowsTextLayoutManager::GetTextLayout(
 
   if (hasLineHeight && !useAttachmentSpacing) {
     const auto baseline = Microsoft::ReactNative::GetLineBaseline(
-        *spTextLayout, static_cast<UINT32>(str.size()), fontFamily.c_str(), lineHeight, pointScaleFactor);
+        *spTextLayout,
+        static_cast<UINT32>(str.size()),
+        fontFamily.c_str(),
+        lineHeight,
+        pointScaleFactor,
+        originRemainderPx);
     winrt::check_hresult(spTextLayout->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, lineHeight, baseline));
   }
 }
@@ -314,7 +320,8 @@ void WindowsTextLayoutManager::GetTextLayout(
     const ParagraphAttributes &paragraphAttributes,
     LayoutConstraints layoutConstraints,
     winrt::com_ptr<IDWriteTextLayout> &spTextLayout,
-    float pointScaleFactor) noexcept {
+    float pointScaleFactor,
+    float originRemainderPx) noexcept {
   if (attributedStringBox.getValue().isEmpty())
     return;
 
@@ -333,7 +340,8 @@ void WindowsTextLayoutManager::GetTextLayout(
         spTextLayout,
         attachments,
         minimumFontScale,
-        pointScaleFactor);
+        pointScaleFactor,
+        originRemainderPx);
   } else {
     GetTextLayout(
         attributedStringBox,
@@ -341,7 +349,8 @@ void WindowsTextLayoutManager::GetTextLayout(
         layoutConstraints.maximumSize,
         spTextLayout,
         attachments,
-        pointScaleFactor);
+        pointScaleFactor,
+        originRemainderPx);
   }
 }
 
@@ -352,7 +361,8 @@ void WindowsTextLayoutManager::GetTextLayoutByAdjustingFontSizeToFit(
     winrt::com_ptr<IDWriteTextLayout> &spTextLayout,
     TextMeasurement::Attachments &attachments,
     float minimumFontScale,
-    float pointScaleFactor) noexcept {
+    float pointScaleFactor,
+    float originRemainderPx) noexcept {
   /* This function constructs a text layout from the given parameters.
   If the generated text layout doesn't fit within the given layout constraints,
   it will reduce the font size and construct a new text layout. This process will
@@ -381,7 +391,8 @@ void WindowsTextLayoutManager::GetTextLayoutByAdjustingFontSizeToFit(
       layoutConstraints.maximumSize,
       spTextLayout,
       attachments,
-      pointScaleFactor);
+      pointScaleFactor,
+      originRemainderPx);
   if (spTextLayout) {
     winrt::check_hresult(spTextLayout->GetMetrics(&metrics));
   } else {
@@ -413,7 +424,8 @@ void WindowsTextLayoutManager::GetTextLayoutByAdjustingFontSizeToFit(
         layoutConstraints.maximumSize,
         spTextLayout,
         attachments,
-        pointScaleFactor);
+        pointScaleFactor,
+        originRemainderPx);
     if (spTextLayout) {
       winrt::check_hresult(spTextLayout->GetMetrics(&metrics));
     } else {

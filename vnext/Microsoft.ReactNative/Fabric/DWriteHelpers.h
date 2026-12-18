@@ -12,12 +12,21 @@ namespace Microsoft::ReactNative {
 
 winrt::com_ptr<::IDWriteFactory> DWriteFactory() noexcept;
 
+inline float
+GetCenteredLineOriginRemainderPx(float centerY, float contentTop, float lineHeight, float pointScaleFactor) noexcept {
+  // Recover the fraction Yoga discarded only if the mounted line is at the centered origin.
+  const float centeredTopPx = (centerY - lineHeight / 2) * pointScaleFactor;
+  const float mountedTopPx = std::round(contentTop * pointScaleFactor);
+  return std::floor(centeredTopPx) == mountedTopPx ? centeredTopPx - mountedTopPx : 0;
+}
+
 inline float GetLineBaseline(
     IDWriteTextLayout &layout,
     UINT32 textLength,
     const wchar_t *familyName,
     float lineHeight,
-    float pointScaleFactor) noexcept {
+    float pointScaleFactor,
+    float originRemainderPx = 0) noexcept {
   const float fallback = lineHeight * 0.8f;
   // Uniform line spacing has one baseline for all runs. Don't let the first run move a larger one into the clip.
   DWRITE_TEXT_RANGE range{};
@@ -55,11 +64,11 @@ inline float GetLineBaseline(
     return fallback;
   }
 
-  // Yoga floors the node origin. Subtract the two floored origins relative to a pixel-aligned center
-  // instead of flooring their difference, which loses a pixel for odd or fractional line heights.
+  // Round the natural text origin only once, including the fraction lost at the top of the line.
+  const float halfLeading = (lineHeight - fontHeight) / 2;
   const float top = pointScaleFactor > 0
-      ? (std::ceil(lineHeight * pointScaleFactor / 2) - std::ceil(fontHeight * pointScaleFactor / 2)) / pointScaleFactor
-      : (lineHeight - fontHeight) / 2;
+      ? std::floor(halfLeading * pointScaleFactor + originRemainderPx) / pointScaleFactor
+      : halfLeading;
   return metrics.ascent * scale + top;
 }
 
