@@ -5477,8 +5477,8 @@ __metadata:
     beachball: "npm:^2.20.0"
     eslint: "npm:^8.19.0"
     fast-glob: "npm:^3.2.11"
-    flow-api-translator: "npm:0.336.0"
-    flow-transform: "npm:0.336.0"
+    flow-api-translator: "npm:0.340.0"
+    flow-transform: "npm:0.340.0"
     husky: "npm:^4.2.5"
     lage: "npm:^2.7.1"
     lodash: "npm:^4.17.15"
@@ -11043,25 +11043,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"flow-api-translator@npm:0.336.0":
-  version: 0.336.0
-  resolution: "flow-api-translator@npm:0.336.0"
-  dependencies:
-    "@babel/code-frame": "npm:^7.16.0"
-    "@typescript-eslint/parser": "npm:8.38.0"
-    "@typescript-eslint/visitor-keys": "npm:8.38.0"
-    flow-enums-runtime: "npm:^0.0.6"
-    flow-eslint: "npm:0.336.0"
-    flow-estree: "npm:0.336.0"
-    flow-parser: "npm:0.336.0"
-    flow-transform: "npm:0.336.0"
-    typescript: "npm:5.3.2"
-  peerDependencies:
-    prettier: ^3.0.0
-  checksum: 10c0/a31e91db1eb0ec451c7444a9c427caba3ff9993582fc6da448dce90c15135818a5053b2af2e03a4301a9a00296c28bfcb0f336cdd1110873f2abb94bd2d3a24f
-  languageName: node
-  linkType: hard
-
 "flow-api-translator@npm:0.340.0":
   version: 0.340.0
   resolution: "flow-api-translator@npm:0.340.0"
@@ -11094,17 +11075,6 @@ __metadata:
   version: 0.0.6
   resolution: "flow-enums-runtime@npm:0.0.6"
   checksum: 10c0/f0b9ca52dbf9cf30264ebf1af034ac7b80fb5e5ef009efc789b89a90aa17349a3ff5672b3b27c6eb89d5e02808fc0dfb7effbfc5a793451694d6cce48774d51e
-  languageName: node
-  linkType: hard
-
-"flow-eslint@npm:0.336.0":
-  version: 0.336.0
-  resolution: "flow-eslint@npm:0.336.0"
-  dependencies:
-    esrecurse: "npm:^4.3.0"
-    flow-estree: "npm:0.336.0"
-    flow-parser: "npm:0.336.0"
-  checksum: 10c0/ca10a800940dcb2a2085e1f36b9fd5a5fd18ef93e35a4fdec756d54ea224b5c3fd27ed7683f69fe2a2e04335087e64d5beed93d56b66230abdb2a62a8f2e3c71
   languageName: node
   linkType: hard
 
@@ -11155,23 +11125,6 @@ __metadata:
   dependencies:
     flow-estree: "npm:0.340.0"
   checksum: 10c0/b3bd76c1999dfb7e85a8fa9e961a6bf04247cd74d8eaf52e93801fdbf0be5a192892ed9d9e21ff9e9c41b113fb70ed47a9868905dc2711e3496d2dd81b7902d5
-  languageName: node
-  linkType: hard
-
-"flow-transform@npm:0.336.0":
-  version: 0.336.0
-  resolution: "flow-transform@npm:0.336.0"
-  dependencies:
-    "@babel/code-frame": "npm:^7.16.0"
-    esquery: "npm:^1.4.0"
-    flow-enums-runtime: "npm:^0.0.6"
-    flow-eslint: "npm:0.336.0"
-    flow-estree: "npm:0.336.0"
-    flow-parser: "npm:0.336.0"
-    string-width: "npm:4.2.3"
-  peerDependencies:
-    prettier: ^3.0.0
-  checksum: 10c0/bcadaf710fd9013b4db599710ae02864a24b5b678f390a8e99c1d0c6fe4c9debb48e9bc02df4c0426764f6995b2056a1ae6c5f52e46f5e0a6d8cc5f8729479f5
   languageName: node
   linkType: hard
 
