@@ -22,13 +22,6 @@ exports[`LegacyTextInputTest Click on TextInput to focus 1`] = `
     "Offset": "0, 0, 0",
     "Size": "998, 38",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "Container Visual",
-      },
-    ],
   },
 }
 `;
@@ -59,13 +52,6 @@ onFocus
     "Offset": "0, 0, 0",
     "Size": "998, 75",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "Container Visual",
-      },
-    ],
   },
 }
 `;
@@ -180,13 +166,6 @@ onFocus
     "Offset": "0, 0, 0",
     "Size": "998, 801",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "Container Visual",
-      },
-    ],
   },
 }
 `;
@@ -239,13 +218,6 @@ onFocus
     "Offset": "0, 0, 0",
     "Size": "998, 280",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "Container Visual",
-      },
-    ],
   },
 }
 `;
@@ -348,13 +320,6 @@ onFocus
     "Offset": "0, 0, 0",
     "Size": "998, 745",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "Container Visual",
-      },
-    ],
   },
 }
 `;
