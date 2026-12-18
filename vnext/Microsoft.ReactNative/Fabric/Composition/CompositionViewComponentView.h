@@ -9,6 +9,7 @@
 #include <Microsoft.ReactNative.Cxx/ReactContext.h>
 #include <react/renderer/components/view/ViewEventEmitter.h>
 #include <react/renderer/components/view/ViewProps.h>
+#include <optional>
 #include "BorderPrimitive.h"
 #include "CompositionHelpers.h"
 
@@ -73,6 +74,9 @@ struct ComponentView : public ComponentViewT<
 
   RECT getClientRect() const noexcept override;
   facebook::react::Point getClientOffset() const noexcept override;
+  facebook::react::Point localPointFromRoot(facebook::react::Point pt) const noexcept override;
+  winrt::Windows::Foundation::Numerics::float4x4 contentToRootTransform() const noexcept override;
+  bool mapsDepthForChildren() const noexcept override;
   void updateProps(facebook::react::Props::Shared const &props, facebook::react::Props::Shared const &oldProps) noexcept
       override;
   void updateLayoutMetrics(
@@ -134,6 +138,21 @@ struct ComponentView : public ComponentViewT<
       facebook::react::Tag &targetTag,
       facebook::react::Point &ptContent,
       facebook::react::Point &localPt) const noexcept;
+  // Maps a point in the parent's coordinates into this view's own, undoing its frame offset and transform.
+  // Returns nullopt if the transform draws no part of the view's plane at that point.
+  std::optional<facebook::react::Point> localPointFromParent(facebook::react::Point pt) const noexcept;
+  // The point to hit test children with, given pt from the parent and this view's content point. Under depth that's
+  // the root point, which localPointFromParent maps from directly.
+  facebook::react::Point pointForChildren(facebook::react::Point pt, facebook::react::Point ptContent) const noexcept;
+  // The matrix the visual is drawn with (see FinalizeTransform), in dips
+  winrt::Windows::Foundation::Numerics::float4x4 drawnTransform() const noexcept;
+  winrt::Windows::Foundation::Numerics::float4x4 m_drawnTransform{
+      winrt::Windows::Foundation::Numerics::float4x4::identity()};
+  // Whether the transform moves where a point is drawn by its depth
+  static bool mapsByDepth(const winrt::Windows::Foundation::Numerics::float4x4 &transform) noexcept;
+  // mapsDepthForChildren, as of s_depthMappingGeneration
+  mutable bool m_mapsDepthForChildren{false};
+  mutable uint64_t m_depthMappingGeneration{0};
 
   // Most access should be through EnsureUIAProvider, instead of direct access to this.
   winrt::com_ptr<winrt::Microsoft::ReactNative::implementation::CompositionDynamicAutomationProvider>

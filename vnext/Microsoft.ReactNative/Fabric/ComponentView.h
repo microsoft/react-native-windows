@@ -10,6 +10,7 @@
 #include <react/renderer/components/view/ViewEventEmitter.h>
 #include <react/renderer/components/view/ViewProps.h>
 #include <react/renderer/core/LayoutMetrics.h>
+#include <atomic>
 
 #include <ComponentView.Experimental.interop.h>
 #include <Fabric/Composition/ReactCompositionViewComponentBuilder.h>
@@ -116,6 +117,24 @@ struct ComponentView
   winrt::Windows::Foundation::Point LocalToScreen(winrt::Windows::Foundation::Point pt) noexcept;
   // The offset from this elements parent to its children (accounts for things like scroll position)
   virtual facebook::react::Point getClientOffset() const noexcept;
+  // Maps a point in the root view's coordinates (dips) into this view's own, undoing the transforms in between
+  virtual facebook::react::Point localPointFromRoot(facebook::react::Point pt) const noexcept;
+  // As localPointFromRoot, but into the coordinates this view's children are laid out in (accounts for things like
+  // scroll position)
+  virtual facebook::react::Point contentPointFromRoot(facebook::react::Point pt) const noexcept;
+  // The transform, as drawn, from the coordinates this view's children are laid out in to the root view's (dips, row
+  // vectors)
+  virtual winrt::Windows::Foundation::Numerics::float4x4 contentToRootTransform() const noexcept;
+  // Whether this view or one above it maps points by their depth. Composition doesn't flatten 3D transforms, so a child
+  // that a 3D transform of its own lifts off this view's plane is then drawn through that depth.
+  virtual bool mapsDepthForChildren() const noexcept;
+
+ protected:
+  // Bumped when a view's transform starts or stops mapping by depth, or a view gets a new parent, so that views work
+  // out again whether depth reaches them (see mapsDepthForChildren)
+  static std::atomic<uint64_t> s_depthMappingGeneration;
+
+ public:
   virtual void onLosingFocus(const winrt::Microsoft::ReactNative::LosingFocusEventArgs &args) noexcept;
   virtual void onGettingFocus(const winrt::Microsoft::ReactNative::GettingFocusEventArgs &args) noexcept;
   virtual void onLostFocus(const winrt::Microsoft::ReactNative::Composition::Input::RoutedEventArgs &args) noexcept;
