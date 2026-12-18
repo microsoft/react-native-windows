@@ -16,6 +16,7 @@ import type {
   GestureResponderEvent,
   LayoutChangeEvent,
   MouseEvent, // [Windows]
+  PointerEvent, // [Windows]
 } from '../../Types/CoreEventTypes';
 
 import View from '../../Components/View/View';
@@ -128,6 +129,8 @@ export type TouchableWithoutFeedbackPropsWindows = {
   onAccessibilityTap?: ?() => void,
   onMouseEnter?: ?(event: MouseEvent) => void,
   onMouseLeave?: ?(event: MouseEvent) => void,
+  onPointerDown?: ?(event: PointerEvent) => void,
+  onPointerUp?: ?(event: PointerEvent) => void,
   tabIndex?: ?number,
   tooltip?: ?Stringish,
 };
@@ -171,6 +174,8 @@ const PASSTHROUGH_PROPS = [
   'onAccessibilityTap', // [Windows]
   'onMouseEnter', // [Windows]
   'onMouseLeave', // [Windows]
+  'onPointerDown', // [Windows]
+  'onPointerUp', // [Windows]
   'tabIndex', // [Windows]
   'tooltip', // [Windows]
 ] as const;
