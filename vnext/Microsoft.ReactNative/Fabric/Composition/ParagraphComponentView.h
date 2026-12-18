@@ -38,6 +38,7 @@ struct ParagraphComponentView : ParagraphComponentViewT<ParagraphComponentView, 
   void updateState(facebook::react::State::Shared const &state, facebook::react::State::Shared const &oldState) noexcept
       override;
   void FinalizeUpdates(winrt::Microsoft::ReactNative::ComponentViewUpdateMask updateMask) noexcept override;
+  void parent(const winrt::Microsoft::ReactNative::ComponentView &parent) noexcept override;
   void OnRenderingDeviceLost() noexcept override;
   void onThemeChanged() noexcept override;
   facebook::react::SharedViewEventEmitter eventEmitterAtPoint(facebook::react::Point pt) noexcept override;
@@ -107,6 +108,8 @@ struct ParagraphComponentView : ParagraphComponentViewT<ParagraphComponentView, 
   void SetSelection(int32_t start, int32_t end) noexcept;
 
   winrt::com_ptr<::IDWriteTextLayout> m_textLayout;
+  winrt::Microsoft::ReactNative::ComponentView::LayoutMetricsChanged_revoker m_parentLayoutChanged;
+  float m_originRemainderPx{0};
   facebook::react::AttributedStringBox m_attributedStringBox;
   facebook::react::ParagraphAttributes m_paragraphAttributes;
 
