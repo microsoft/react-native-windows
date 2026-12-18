@@ -115,11 +115,10 @@ void WindowsTextLayoutManager::GetTextLayout(
         : outerFragment.textAttributes.fontSizeMultiplier;
   }
 
-  const auto fontFamily = outerFragment.textAttributes.fontFamily.empty()
-      ? L"Segoe UI"
-      : Microsoft::Common::Unicode::Utf8ToUtf16(outerFragment.textAttributes.fontFamily);
   winrt::check_hresult(Microsoft::ReactNative::DWriteFactory()->CreateTextFormat(
-      fontFamily.c_str(),
+      outerFragment.textAttributes.fontFamily.empty()
+          ? L"Segoe UI"
+          : Microsoft::Common::Unicode::Utf8ToUtf16(outerFragment.textAttributes.fontFamily).c_str(),
       nullptr, // Font collection (nullptr sets it to use the system font collection).
       static_cast<DWRITE_FONT_WEIGHT>(outerFragment.textAttributes.fontWeight.value_or(
           static_cast<facebook::react::FontWeight>(DWRITE_FONT_WEIGHT_REGULAR))),
@@ -305,12 +304,7 @@ void WindowsTextLayoutManager::GetTextLayout(
 
   if (hasLineHeight && !useAttachmentSpacing) {
     const auto baseline = Microsoft::ReactNative::GetLineBaseline(
-        *spTextLayout,
-        static_cast<UINT32>(str.size()),
-        fontFamily.c_str(),
-        lineHeight,
-        pointScaleFactor,
-        originRemainderPx);
+        *spTextLayout, static_cast<UINT32>(str.size()), lineHeight, pointScaleFactor, originRemainderPx);
     winrt::check_hresult(spTextLayout->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, lineHeight, baseline));
   }
 }
