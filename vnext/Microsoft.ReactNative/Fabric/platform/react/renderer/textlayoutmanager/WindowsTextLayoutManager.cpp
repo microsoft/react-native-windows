@@ -10,6 +10,7 @@
 #include <dwrite.h>
 #include <dwrite_1.h>
 #include <react/renderer/telemetry/TransactionTelemetry.h>
+#include <algorithm>
 #include "WindowsTextLayoutManager.h"
 
 #include <unicode.h>
@@ -128,11 +129,13 @@ void WindowsTextLayoutManager::GetTextLayout(
       spTextFormat.put()));
 
   const auto lineHeight = outerFragment.textAttributes.lineHeight;
-  if (std::isfinite(lineHeight) && lineHeight >= 0) {
-    winrt::check_hresult(spTextFormat->SetLineSpacing(
-        DWRITE_LINE_SPACING_METHOD_UNIFORM,
-        lineHeight,
-        Microsoft::ReactNative::GetLineBaseline(*spTextFormat, fontFamily.c_str(), lineHeight, pointScaleFactor)));
+  const bool hasLineHeight = std::isfinite(lineHeight) && lineHeight >= 0;
+  const bool useAttachmentSpacing = hasLineHeight &&
+      std::any_of(fragments.begin(), fragments.end(), [](const auto &fragment) { return fragment.isAttachment(); });
+  if (useAttachmentSpacing) {
+    // Inline objects need the final spacing for hit testing before all text runs have been styled.
+    winrt::check_hresult(
+        spTextFormat->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, lineHeight, lineHeight * 0.8f));
   }
 
   // Set reading direction (RTL/LTR) based on baseWritingDirection
@@ -297,6 +300,12 @@ void WindowsTextLayoutManager::GetTextLayout(
       }
       position += length;
     }
+  }
+
+  if (hasLineHeight && !useAttachmentSpacing) {
+    const auto baseline = Microsoft::ReactNative::GetLineBaseline(
+        *spTextLayout, static_cast<UINT32>(str.size()), fontFamily.c_str(), lineHeight, pointScaleFactor);
+    winrt::check_hresult(spTextLayout->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, lineHeight, baseline));
   }
 }
 
