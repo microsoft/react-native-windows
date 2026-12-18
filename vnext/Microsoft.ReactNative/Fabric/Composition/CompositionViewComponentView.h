@@ -141,6 +141,9 @@ struct ComponentView : public ComponentViewT<
   // Maps a point in the parent's coordinates into this view's own, undoing its frame offset and transform.
   // Returns nullopt if the transform draws no part of the view's plane at that point.
   std::optional<facebook::react::Point> localPointFromParent(facebook::react::Point pt) const noexcept;
+  // The point to hit test children with, given pt from the parent and this view's content point. Under depth that's
+  // the root point, which localPointFromParent maps from directly.
+  facebook::react::Point pointForChildren(facebook::react::Point pt, facebook::react::Point ptContent) const noexcept;
   // The matrix the visual is drawn with (see FinalizeTransform), in dips
   winrt::Windows::Foundation::Numerics::float4x4 drawnTransform() const noexcept;
   winrt::Windows::Foundation::Numerics::float4x4 m_drawnTransform{

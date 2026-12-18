@@ -177,21 +177,20 @@ facebook::react::Tag ParagraphComponentView::hitTest(
     facebook::react::Point &localPt,
     bool ignorePointerEvents) const noexcept {
   const auto ptLocalOrNone = localPointFromParent(pt);
-  if (!ptLocalOrNone)
-    return -1;
-  const auto ptLocal = *ptLocalOrNone;
   const auto &props = paragraphProps();
   const auto &vProps = *viewProps();
 
-  if (props.isSelectable && ptLocal.x >= 0 && ptLocal.x <= m_layoutMetrics.frame.size.width && ptLocal.y >= 0 &&
-      ptLocal.y <= m_layoutMetrics.frame.size.height) {
+  if (ptLocalOrNone && props.isSelectable && ptLocalOrNone->x >= 0 &&
+      ptLocalOrNone->x <= m_layoutMetrics.frame.size.width && ptLocalOrNone->y >= 0 &&
+      ptLocalOrNone->y <= m_layoutMetrics.frame.size.height) {
     // claims if pointer events are enabled for this component
     if (ignorePointerEvents || vProps.pointerEvents == facebook::react::PointerEventsMode::Auto ||
         vProps.pointerEvents == facebook::react::PointerEventsMode::BoxOnly) {
-      localPt = ptLocal;
+      localPt = *ptLocalOrNone;
       return Tag();
     }
   }
+  // Also when this view's plane is edge-on: children under depth may still be hit
   return Super::hitTest(pt, localPt, ignorePointerEvents);
 }
 

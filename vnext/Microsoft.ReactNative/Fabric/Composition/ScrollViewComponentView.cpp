@@ -1299,9 +1299,10 @@ facebook::react::Tag ScrollViewComponentView::hitTest(
     return -1;
   const auto ptViewport = *ptViewportOrNone;
 
-  facebook::react::Point ptContent{
-      ptViewport.x + m_scrollVisual->ScrollPosition().x / m_layoutMetrics.pointScaleFactor,
-      ptViewport.y + m_scrollVisual->ScrollPosition().y / m_layoutMetrics.pointScaleFactor};
+  auto ptContent = pointForChildren(
+      pt,
+      {ptViewport.x + m_scrollVisual->ScrollPosition().x / m_layoutMetrics.pointScaleFactor,
+       ptViewport.y + m_scrollVisual->ScrollPosition().y / m_layoutMetrics.pointScaleFactor});
 
   facebook::react::Tag targetTag = -1;
 

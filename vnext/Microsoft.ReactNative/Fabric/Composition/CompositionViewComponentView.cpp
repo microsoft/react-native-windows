@@ -1134,15 +1134,15 @@ std::optional<facebook::react::Point> ComponentView::localPointFromParent(facebo
   if (m_parent) {
     const auto parent = winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent);
     if (parent->mapsDepthForChildren()) {
-      // This view may be drawn off its parent's plane, so mapping the point one view at a time would miss it. Map it
-      // from the root instead, through everything this view is drawn with.
-      const auto parentToRoot = parent->contentToRootTransform();
+      // This view may be drawn off its parent's plane, which may even be edge-on, so mapping the point one view at a
+      // time would miss it. pt is the root point here (see pointForChildren): map it through everything this view is
+      // drawn with.
       return pointOnPlane(
           drawnTransform() *
               winrt::Windows::Foundation::Numerics::make_float4x4_translation(
                   m_layoutMetrics.frame.origin.x, m_layoutMetrics.frame.origin.y, 0) *
-              parentToRoot,
-          drawnPoint(parentToRoot, pt));
+              parent->contentToRootTransform(),
+          pt);
     }
   }
 
@@ -1153,6 +1153,20 @@ std::optional<facebook::react::Point> ComponentView::localPointFromParent(facebo
     return ptLocal;
   }
   return pointOnPlane(m_drawnTransform, ptLocal);
+}
+
+facebook::react::Point ComponentView::pointForChildren(facebook::react::Point pt, facebook::react::Point ptContent)
+    const noexcept {
+  if (!mapsDepthForChildren()) {
+    return ptContent;
+  }
+  // Children under depth are hit with the root point, which pt already is if the parent maps depth too. Otherwise the
+  // parent's chain is flat, so pt maps to the root exactly.
+  if (!m_parent) {
+    return pt;
+  }
+  const auto parent = winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent);
+  return parent->mapsDepthForChildren() ? pt : drawnPoint(parent->contentToRootTransform(), pt);
 }
 
 float4x4 ComponentView::contentToRootTransform() const noexcept {
@@ -1186,8 +1200,11 @@ bool ComponentView::mapsDepthForChildren() const noexcept {
 
 facebook::react::Point ComponentView::localPointFromRoot(facebook::react::Point pt) const noexcept {
   if (m_parent) {
-    pt = winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent)->contentPointFromRoot(
-        pt);
+    const auto parent = winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent);
+    // Under depth, map the root point directly: the parent's plane may be edge-on and have no point for it
+    if (!parent->mapsDepthForChildren()) {
+      pt = parent->contentPointFromRoot(pt);
+    }
   }
 
   if (const auto ptLocal = localPointFromParent(pt)) {
@@ -1387,18 +1404,20 @@ facebook::react::Tag ViewComponentView::hitTest(
     facebook::react::Point &localPt,
     bool ignorePointerEvents) const noexcept {
   const auto ptLocalOrNone = localPointFromParent(pt);
-  if (!ptLocalOrNone)
+  // Children under depth don't need a point on this view's plane, so they can still be hit when it is edge-on
+  if (!ptLocalOrNone && !mapsDepthForChildren())
     return -1;
-  facebook::react::Point ptLocal = *ptLocalOrNone;
+  const facebook::react::Point ptLocal = ptLocalOrNone.value_or(facebook::react::Point{});
 
   facebook::react::Tag targetTag = -1;
 
-  bool isPointInside = ptLocal.x >= 0 && ptLocal.x <= m_layoutMetrics.frame.size.width && ptLocal.y >= 0 &&
-      ptLocal.y <= m_layoutMetrics.frame.size.height;
+  bool isPointInside = ptLocalOrNone && ptLocal.x >= 0 && ptLocal.x <= m_layoutMetrics.frame.size.width &&
+      ptLocal.y >= 0 && ptLocal.y <= m_layoutMetrics.frame.size.height;
 
+  auto ptForChildren = pointForChildren(pt, ptLocal);
   if ((ignorePointerEvents || m_props->pointerEvents == facebook::react::PointerEventsMode::Auto ||
        m_props->pointerEvents == facebook::react::PointerEventsMode::BoxNone) &&
-      (isPointInside || !viewProps()->getClipsContentToBounds()) && anyHitTestHelper(targetTag, ptLocal, localPt))
+      (isPointInside || !viewProps()->getClipsContentToBounds()) && anyHitTestHelper(targetTag, ptForChildren, localPt))
     return targetTag;
 
   if ((ignorePointerEvents || m_props->pointerEvents == facebook::react::PointerEventsMode::Auto ||
