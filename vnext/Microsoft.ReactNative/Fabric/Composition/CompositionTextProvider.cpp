@@ -74,11 +74,22 @@ HRESULT __stdcall CompositionTextProvider::GetSelection(SAFEARRAY **pRetVal) {
 }
 
 HRESULT __stdcall CompositionTextProvider::GetVisibleRanges(SAFEARRAY **pRetVal) {
-  *pRetVal = SafeArrayCreateVector(VT_UNKNOWN, 0, 1);
+  if (!pRetVal)
+    return E_POINTER;
+  *pRetVal = nullptr;
   if (m_textRangeProvider == nullptr)
     return UIA_E_ELEMENTNOTAVAILABLE;
+  auto ranges = SafeArrayCreateVector(VT_UNKNOWN, 0, 1);
+  if (!ranges)
+    return E_OUTOFMEMORY;
   LONG pos = 0;
-  return SafeArrayPutElement(*pRetVal, &pos, m_textRangeProvider.get());
+  auto hr = SafeArrayPutElement(ranges, &pos, m_textRangeProvider.get());
+  if (FAILED(hr)) {
+    SafeArrayDestroy(ranges);
+    return hr;
+  }
+  *pRetVal = ranges;
+  return S_OK;
 }
 
 HRESULT __stdcall CompositionTextProvider::RangeFromChild(
