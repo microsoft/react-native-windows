@@ -38,30 +38,48 @@ TEST_CLASS (DWriteHelpersTests) {
     for (float size : {12.0f, 14.0f, 16.0f}) {
       auto format = CreateFormat(*factory, L"Segoe UI", size);
       winrt::com_ptr<IDWriteTextLayout> layout;
-      winrt::check_hresult(factory->CreateTextLayout(L"Save", 4, format.get(), 200, 60, layout.put()));
+      constexpr float rowHeight = 64;
+      winrt::check_hresult(factory->CreateTextLayout(L"Save", 4, format.get(), 200, rowHeight, layout.put()));
       DWRITE_LINE_METRICS natural{};
       UINT32 count{};
       winrt::check_hresult(layout->GetLineMetrics(&natural, 1, &count));
-      for (float scale : {1.0f, 1.5f, 2.0f}) {
-        const auto centered = std::floor((60 - natural.height) * scale / 2) / scale + natural.baseline;
-        for (float height : {16.0f, 20.0f, 24.0f, 40.0f}) {
+      for (float scale : {1.0f, 1.25f, 1.5f, 2.0f}) {
+        const auto centered = std::floor((rowHeight - natural.height) * scale / 2) / scale + natural.baseline;
+        for (float height : {16.0f, 20.0f, 20.5f, 21.0f, 22.0f, 23.75f, 24.0f, 40.0f}) {
           if (height < natural.height) {
             continue;
           }
-          const float baseline = Microsoft::ReactNative::GetLineBaseline(*format, L"Segoe UI", height, scale);
-          TestCheck(std::abs((60 - height) / 2 + baseline - centered) < 0.001f);
+          const float origin = std::floor((rowHeight - height) * scale / 2) / scale;
+          const float baseline = Microsoft::ReactNative::GetLineBaseline(*layout, 4, L"Segoe UI", height, scale);
+          TestCheck(std::abs(origin + baseline - centered) < 0.001f);
         }
       }
+    }
+  }
+
+  TEST_METHOD(MixedFontSizesKeepTheSameBaselineInEitherOrder) {
+    auto factory = CreateFactory();
+    for (float firstSize : {14.0f, 30.0f}) {
+      auto format = CreateFormat(*factory, L"Segoe UI", firstSize);
+      winrt::com_ptr<IDWriteTextLayout> layout;
+      winrt::check_hresult(factory->CreateTextLayout(L"\u00c9g\u00c9g", 4, format.get(), 200, 40, layout.put()));
+      winrt::check_hresult(layout->SetFontSize(firstSize == 14 ? 30.0f : 14.0f, {2, 2}));
+      const float baseline = Microsoft::ReactNative::GetLineBaseline(*layout, 4, L"Segoe UI", 40, 1);
+      TestCheck(baseline == 32);
+      winrt::check_hresult(layout->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, 40, baseline));
+      DWRITE_OVERHANG_METRICS overhang{};
+      winrt::check_hresult(layout->GetOverhangMetrics(&overhang));
+      TestCheck(overhang.top <= 0);
     }
   }
 
   TEST_METHOD(CompressedLineRetainsRoomForDescenders) {
     auto factory = CreateFactory();
     auto format = CreateFormat(*factory, L"Segoe UI", 20);
-    const auto baseline = Microsoft::ReactNative::GetLineBaseline(*format, L"Segoe UI", 20, 1);
-    winrt::check_hresult(format->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, 20, baseline));
     winrt::com_ptr<IDWriteTextLayout> layout;
     winrt::check_hresult(factory->CreateTextLayout(L"Project", 7, format.get(), 200, 20, layout.put()));
+    const auto baseline = Microsoft::ReactNative::GetLineBaseline(*layout, 7, L"Segoe UI", 20, 1);
+    winrt::check_hresult(layout->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, 20, baseline));
     DWRITE_OVERHANG_METRICS overhang{};
     winrt::check_hresult(layout->GetOverhangMetrics(&overhang));
     TestCheck(overhang.bottom < 1.0f);
@@ -70,12 +88,12 @@ TEST_CLASS (DWriteHelpersTests) {
   TEST_METHOD(ExtraLeadingIsSplitEvenlyBetweenLines) {
     auto factory = CreateFactory();
     auto format = CreateFormat(*factory, L"Consolas", 14);
-    const auto baseline = Microsoft::ReactNative::GetLineBaseline(*format, L"Consolas", 20, 1);
-    const auto expanded = Microsoft::ReactNative::GetLineBaseline(*format, L"Consolas", 40, 1);
-    TestCheck(std::abs(expanded - baseline - 10) < 0.001f);
-    winrt::check_hresult(format->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, 40, expanded));
     winrt::com_ptr<IDWriteTextLayout> layout;
     winrt::check_hresult(factory->CreateTextLayout(L"Ag\nAg", 5, format.get(), 200, 80, layout.put()));
+    const auto baseline = Microsoft::ReactNative::GetLineBaseline(*layout, 5, L"Consolas", 20, 1);
+    const auto expanded = Microsoft::ReactNative::GetLineBaseline(*layout, 5, L"Consolas", 40, 1);
+    TestCheck(std::abs(expanded - baseline - 10) < 0.001f);
+    winrt::check_hresult(layout->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, 40, expanded));
     DWRITE_LINE_METRICS lines[2]{};
     UINT32 count{};
     winrt::check_hresult(layout->GetLineMetrics(lines, 2, &count));
