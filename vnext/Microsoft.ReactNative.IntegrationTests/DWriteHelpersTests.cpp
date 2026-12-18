@@ -38,23 +38,32 @@ TEST_CLASS (DWriteHelpersTests) {
     for (float size : {12.0f, 14.0f, 16.0f}) {
       auto format = CreateFormat(*factory, L"Segoe UI", size);
       winrt::com_ptr<IDWriteTextLayout> layout;
-      constexpr float rowHeight = 64;
-      winrt::check_hresult(factory->CreateTextLayout(L"Save", 4, format.get(), 200, rowHeight, layout.put()));
+      winrt::check_hresult(factory->CreateTextLayout(L"Save", 4, format.get(), 200, 64, layout.put()));
       DWRITE_LINE_METRICS natural{};
       UINT32 count{};
       winrt::check_hresult(layout->GetLineMetrics(&natural, 1, &count));
-      for (float scale : {1.0f, 1.25f, 1.5f, 2.0f}) {
-        const auto centered = std::floor((rowHeight - natural.height) * scale / 2) / scale + natural.baseline;
-        for (float height : {16.0f, 20.0f, 20.5f, 21.0f, 22.0f, 23.75f, 24.0f, 40.0f}) {
-          if (height < natural.height) {
-            continue;
+      for (float rowHeight : {60.0f, 61.0f, 64.0f}) {
+        for (float scale : {1.0f, 1.25f, 1.5f, 2.0f}) {
+          const auto centered = std::floor((rowHeight - natural.height) * scale / 2) / scale + natural.baseline;
+          for (float height : {16.0f, 20.0f, 20.5f, 21.0f, 22.0f, 23.75f, 24.0f, 40.0f}) {
+            if (height < natural.height) {
+              continue;
+            }
+            const float origin = std::floor((rowHeight - height) * scale / 2) / scale;
+            const auto remainder =
+                Microsoft::ReactNative::GetCenteredLineOriginRemainderPx(rowHeight / 2, origin, height, scale);
+            const float baseline =
+                Microsoft::ReactNative::GetLineBaseline(*layout, 4, L"Segoe UI", height, scale, remainder);
+            TestCheck(std::abs(origin + baseline - centered) < 0.001f);
           }
-          const float origin = std::floor((rowHeight - height) * scale / 2) / scale;
-          const float baseline = Microsoft::ReactNative::GetLineBaseline(*layout, 4, L"Segoe UI", height, scale);
-          TestCheck(std::abs(origin + baseline - centered) < 0.001f);
         }
       }
     }
+  }
+
+  TEST_METHOD(NonCenteredLineIgnoresParentCenter) {
+    TestCheck(Microsoft::ReactNative::GetCenteredLineOriginRemainderPx(30.5f, 0, 20, 1) == 0);
+    TestCheck(Microsoft::ReactNative::GetCenteredLineOriginRemainderPx(30.5f, 21, 20, 1) == 0);
   }
 
   TEST_METHOD(MixedFontSizesKeepTheSameBaselineInEitherOrder) {
