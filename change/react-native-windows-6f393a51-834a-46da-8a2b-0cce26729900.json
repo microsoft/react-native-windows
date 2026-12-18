@@ -2,6 +2,6 @@
   "type": "prerelease",
   "comment": "Center Fabric text within an explicit lineHeight using DirectWrite font metrics instead of a fixed baseline ratio.",
   "packageName": "react-native-windows",
-  "email": "email not defined",
+  "email": "35609178+JasonVMo@users.noreply.github.com",
   "dependentChangeType": "patch"
 }
