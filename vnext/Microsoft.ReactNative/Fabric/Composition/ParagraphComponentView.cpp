@@ -8,7 +8,6 @@
 #include <react/renderer/textlayoutmanager/WindowsTextLayoutManager.h>
 
 #include <AutoDraw.h>
-#include <Fabric/DWriteHelpers.h>
 #include <Fabric/ReactTaggedView.h>
 #include <Utils/IcuUtils.h>
 #include <Utils/ValueUtils.h>
@@ -122,6 +121,7 @@ void ParagraphComponentView::updateState(
 
   m_attributedStringBox = facebook::react::AttributedStringBox(newState.getData().attributedString);
   m_paragraphAttributes = facebook::react::ParagraphAttributes(newState.getData().paragraphAttributes);
+  m_originRemainderPx = newState.getData().originRemainderPx;
 
   m_textLayout = nullptr;
 }
@@ -141,14 +141,6 @@ void ParagraphComponentView::FinalizeUpdates(
   ensureVisual();
   updateVisualBrush();
   Super::FinalizeUpdates(updateMask);
-}
-
-void ParagraphComponentView::parent(const winrt::Microsoft::ReactNative::ComponentView &parent) noexcept {
-  m_parentLayoutChanged.revoke();
-  Super::parent(parent);
-  if (parent) {
-    updateVisualBrush();
-  }
 }
 
 facebook::react::SharedViewEventEmitter ParagraphComponentView::eventEmitterAtPoint(
@@ -310,38 +302,6 @@ void ParagraphComponentView::OnRenderingDeviceLost() noexcept {
 
 void ParagraphComponentView::updateVisualBrush() noexcept {
   bool requireNewBrush{false};
-
-  float originRemainderPx = 0;
-  const auto &fragments = m_attributedStringBox.getValue().getFragments();
-  if (!fragments.empty() && std::isfinite(fragments.front().textAttributes.lineHeight)) {
-    // Fabric finalizes a new paragraph before mounting it. Wait for parent() to supply the row geometry.
-    if (!m_parent) {
-      return;
-    }
-    if (!m_parentLayoutChanged) {
-      // The row can resize by a pixel without changing the paragraph's rounded frame.
-      m_parentLayoutChanged =
-          m_parent.LayoutMetricsChanged(winrt::auto_revoke, [weak = get_weak()](const auto &, const auto &) {
-            if (auto self = weak.get()) {
-              self->updateVisualBrush();
-            }
-          });
-    }
-    if (auto row = m_parent.try_as<ComponentView>()) {
-      const auto content = row->layoutMetrics().getContentFrame();
-      originRemainderPx = ::Microsoft::ReactNative::GetCenteredLineOriginRemainderPx(
-          content.origin.y + content.size.height / 2,
-          m_layoutMetrics.frame.origin.y + m_layoutMetrics.contentInsets.top,
-          fragments.front().textAttributes.lineHeight,
-          m_layoutMetrics.pointScaleFactor);
-    }
-  } else {
-    m_parentLayoutChanged.revoke();
-  }
-  if (originRemainderPx != m_originRemainderPx) {
-    m_originRemainderPx = originRemainderPx;
-    m_textLayout = nullptr;
-  }
 
   // TODO
   // updateTextAlignment(paragraphProps.textAttributes.alignment);

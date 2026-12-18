@@ -178,6 +178,12 @@
       "issue": 15132
     },
     {
+      "type": "patch",
+      "file": "ReactCommon/TEMP_UntilReactCommonUpdate/react/renderer/components/text/platform/cxx/react/renderer/components/text/ParagraphState.h",
+      "baseFile": "packages/react-native/ReactCommon/react/renderer/components/text/platform/cxx/react/renderer/components/text/ParagraphState.h",
+      "baseHash": "69be16300d02664ee0b99456403c3c1638ce4545"
+    },
+    {
       "type": "derived",
       "file": "ReactCommon/TEMP_UntilReactCommonUpdate/react/renderer/components/view/AccessibilityPrimitives.h",
       "baseFile": "packages/react-native/ReactCommon/react/renderer/components/view/AccessibilityPrimitives.h",
