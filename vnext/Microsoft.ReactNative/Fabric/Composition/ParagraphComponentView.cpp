@@ -312,7 +312,7 @@ void ParagraphComponentView::updateVisualBrush() noexcept {
         m_layoutMetrics.frame.size.height - m_layoutMetrics.contentInsets.top - m_layoutMetrics.contentInsets.bottom;
 
     facebook::react::WindowsTextLayoutManager::GetTextLayout(
-        m_attributedStringBox, m_paragraphAttributes, constraints, m_textLayout);
+        m_attributedStringBox, m_paragraphAttributes, constraints, m_textLayout, m_layoutMetrics.pointScaleFactor);
 
     // Apply text alignment after creating the text layout
     if (m_textLayout) {

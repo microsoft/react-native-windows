@@ -77,7 +77,8 @@ void WindowsTextLayoutManager::GetTextLayout(
     const ParagraphAttributes &paragraphAttributes,
     Size size,
     winrt::com_ptr<IDWriteTextLayout> &spTextLayout,
-    TextMeasurement::Attachments &attachments) noexcept {
+    TextMeasurement::Attachments &attachments,
+    float pointScaleFactor) noexcept {
   const auto &attributedString = attributedStringBox.getValue();
   auto fragments = attributedString.getFragments();
 
@@ -112,10 +113,11 @@ void WindowsTextLayoutManager::GetTextLayout(
         : outerFragment.textAttributes.fontSizeMultiplier;
   }
 
+  const auto fontFamily = outerFragment.textAttributes.fontFamily.empty()
+      ? L"Segoe UI"
+      : Microsoft::Common::Unicode::Utf8ToUtf16(outerFragment.textAttributes.fontFamily);
   winrt::check_hresult(Microsoft::ReactNative::DWriteFactory()->CreateTextFormat(
-      outerFragment.textAttributes.fontFamily.empty()
-          ? L"Segoe UI"
-          : Microsoft::Common::Unicode::Utf8ToUtf16(outerFragment.textAttributes.fontFamily).c_str(),
+      fontFamily.c_str(),
       nullptr, // Font collection (nullptr sets it to use the system font collection).
       static_cast<DWRITE_FONT_WEIGHT>(outerFragment.textAttributes.fontWeight.value_or(
           static_cast<facebook::react::FontWeight>(DWRITE_FONT_WEIGHT_REGULAR))),
@@ -125,18 +127,12 @@ void WindowsTextLayoutManager::GetTextLayout(
       L"",
       spTextFormat.put()));
 
-  if (!isnan(outerFragment.textAttributes.lineHeight)) {
+  const auto lineHeight = outerFragment.textAttributes.lineHeight;
+  if (std::isfinite(lineHeight) && lineHeight >= 0) {
     winrt::check_hresult(spTextFormat->SetLineSpacing(
         DWRITE_LINE_SPACING_METHOD_UNIFORM,
-        outerFragment.textAttributes.lineHeight,
-        // Recommended ratio of baseline to lineSpacing is 80%
-        // https://learn.microsoft.com/en-us/windows/win32/api/dwrite/nf-dwrite-idwritetextformat-getlinespacing
-        // It is possible we need to load full font metrics to calculate a better baseline value.
-        // For a particular font, you can determine what lineSpacing and baseline should be by examining a
-        // DWRITE_FONT_METRICS method available from the GetMetrics method of IDWriteFont or IDWriteFontFace. For normal
-        // behavior, you'd set lineSpacing to the sum of ascent, descent and lineGap (adjusted for the em size, of
-        // course), and baseline to the ascent value.
-        outerFragment.textAttributes.lineHeight * 0.8f));
+        lineHeight,
+        Microsoft::ReactNative::GetLineBaseline(*spTextFormat, fontFamily.c_str(), lineHeight, pointScaleFactor)));
   }
 
   // Set reading direction (RTL/LTR) based on baseWritingDirection
@@ -308,7 +304,8 @@ void WindowsTextLayoutManager::GetTextLayout(
     const AttributedStringBox &attributedStringBox,
     const ParagraphAttributes &paragraphAttributes,
     LayoutConstraints layoutConstraints,
-    winrt::com_ptr<IDWriteTextLayout> &spTextLayout) noexcept {
+    winrt::com_ptr<IDWriteTextLayout> &spTextLayout,
+    float pointScaleFactor) noexcept {
   if (attributedStringBox.getValue().isEmpty())
     return;
 
@@ -320,9 +317,21 @@ void WindowsTextLayoutManager::GetTextLayout(
       minimumFontScale = requestedScale;
     }
     GetTextLayoutByAdjustingFontSizeToFit(
-        attributedStringBox, paragraphAttributes, layoutConstraints, spTextLayout, attachments, minimumFontScale);
+        attributedStringBox,
+        paragraphAttributes,
+        layoutConstraints,
+        spTextLayout,
+        attachments,
+        minimumFontScale,
+        pointScaleFactor);
   } else {
-    GetTextLayout(attributedStringBox, paragraphAttributes, layoutConstraints.maximumSize, spTextLayout, attachments);
+    GetTextLayout(
+        attributedStringBox,
+        paragraphAttributes,
+        layoutConstraints.maximumSize,
+        spTextLayout,
+        attachments,
+        pointScaleFactor);
   }
 }
 
@@ -332,7 +341,8 @@ void WindowsTextLayoutManager::GetTextLayoutByAdjustingFontSizeToFit(
     LayoutConstraints layoutConstraints,
     winrt::com_ptr<IDWriteTextLayout> &spTextLayout,
     TextMeasurement::Attachments &attachments,
-    float minimumFontScale) noexcept {
+    float minimumFontScale,
+    float pointScaleFactor) noexcept {
   /* This function constructs a text layout from the given parameters.
   If the generated text layout doesn't fit within the given layout constraints,
   it will reduce the font size and construct a new text layout. This process will
@@ -355,7 +365,13 @@ void WindowsTextLayoutManager::GetTextLayoutByAdjustingFontSizeToFit(
   float minimumFontSize = std::max(minimumFontScale * initialFontSize, 4.0f);
 
   // Initial measurement
-  GetTextLayout(attributedStringBox, paragraphAttributes, layoutConstraints.maximumSize, spTextLayout, attachments);
+  GetTextLayout(
+      attributedStringBox,
+      paragraphAttributes,
+      layoutConstraints.maximumSize,
+      spTextLayout,
+      attachments,
+      pointScaleFactor);
   if (spTextLayout) {
     winrt::check_hresult(spTextLayout->GetMetrics(&metrics));
   } else {
@@ -381,7 +397,13 @@ void WindowsTextLayoutManager::GetTextLayoutByAdjustingFontSizeToFit(
     attributedStringBox = facebook::react::AttributedStringBox(attributedStringToResize);
 
     // Re-measure the text layout
-    GetTextLayout(attributedStringBox, paragraphAttributes, layoutConstraints.maximumSize, spTextLayout, attachments);
+    GetTextLayout(
+        attributedStringBox,
+        paragraphAttributes,
+        layoutConstraints.maximumSize,
+        spTextLayout,
+        attachments,
+        pointScaleFactor);
     if (spTextLayout) {
       winrt::check_hresult(spTextLayout->GetMetrics(&metrics));
     } else {
@@ -409,7 +431,12 @@ TextMeasurement TextLayoutManager::measure(
 
     TextMeasurement::Attachments attachments;
     WindowsTextLayoutManager::GetTextLayout(
-        attributedStringBox, paragraphAttributes, layoutConstraints.maximumSize, spTextLayout, attachments);
+        attributedStringBox,
+        paragraphAttributes,
+        layoutConstraints.maximumSize,
+        spTextLayout,
+        attachments,
+        layoutContext.pointScaleFactor);
 
     if (spTextLayout) {
       auto maxHeight = std::numeric_limits<float>().max();
