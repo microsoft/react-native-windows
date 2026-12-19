@@ -20,6 +20,9 @@
 #include <react/utils/FloatComparison.h>
 
 #include <react/renderer/components/text/ParagraphState.h>
+#ifdef _WIN32
+#include <react/renderer/components/text/ParagraphLineOrigin.h>
+#endif
 
 #define assert_valid_size(size, layoutConstraints)  \
   react_native_assert(true)
@@ -172,15 +175,29 @@ void ParagraphShadowNode::updateStateIfNeeded(const Content& content) {
   auto& state = getStateData();
 
   react_native_assert(textLayoutManager_);
+#ifdef _WIN32
+  const auto& fragments = content.attributedString.getFragments();
+  const auto originRemainderPx =
+      !fragments.empty() && std::isfinite(fragments.front().textAttributes.lineHeight)
+      ? Microsoft::ReactNative::GetCenteredLineOriginRemainderPx(
+            &yogaNode_, getLayoutMetrics().pointScaleFactor)
+      : 0.0f;
+  if (state.attributedString == content.attributedString &&
+      state.originRemainderPx == originRemainderPx) {
+#else
   if (state.attributedString == content.attributedString) {
+#endif
     return;
   }
 
-  setStateData(
-      ParagraphState{
-          content.attributedString,
-          content.paragraphAttributes,
-          textLayoutManager_});
+  ParagraphState newState{
+      content.attributedString,
+      content.paragraphAttributes,
+      textLayoutManager_};
+#ifdef _WIN32
+  newState.originRemainderPx = originRemainderPx;
+#endif
+  setStateData(std::move(newState));
 }
 
 MeasuredPreparedTextLayout* ParagraphShadowNode::findUsableLayout() {

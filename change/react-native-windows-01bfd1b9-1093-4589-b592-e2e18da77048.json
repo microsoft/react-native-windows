@@ -1,0 +1,7 @@
+{
+  "type": "patch",
+  "comment": "Keep centered Fabric text aligned when the containing row has an odd physical pixel height.",
+  "packageName": "react-native-windows",
+  "email": "35609178+JasonVMo@users.noreply.github.com",
+  "dependentChangeType": "patch"
+}

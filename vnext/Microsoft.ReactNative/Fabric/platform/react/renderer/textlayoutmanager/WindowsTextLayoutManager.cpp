@@ -79,7 +79,8 @@ void WindowsTextLayoutManager::GetTextLayout(
     Size size,
     winrt::com_ptr<IDWriteTextLayout> &spTextLayout,
     TextMeasurement::Attachments &attachments,
-    float pointScaleFactor) noexcept {
+    float pointScaleFactor,
+    float originRemainderPx) noexcept {
   const auto &attributedString = attributedStringBox.getValue();
   auto fragments = attributedString.getFragments();
 
@@ -114,11 +115,10 @@ void WindowsTextLayoutManager::GetTextLayout(
         : outerFragment.textAttributes.fontSizeMultiplier;
   }
 
-  const auto fontFamily = outerFragment.textAttributes.fontFamily.empty()
-      ? L"Segoe UI"
-      : Microsoft::Common::Unicode::Utf8ToUtf16(outerFragment.textAttributes.fontFamily);
   winrt::check_hresult(Microsoft::ReactNative::DWriteFactory()->CreateTextFormat(
-      fontFamily.c_str(),
+      outerFragment.textAttributes.fontFamily.empty()
+          ? L"Segoe UI"
+          : Microsoft::Common::Unicode::Utf8ToUtf16(outerFragment.textAttributes.fontFamily).c_str(),
       nullptr, // Font collection (nullptr sets it to use the system font collection).
       static_cast<DWRITE_FONT_WEIGHT>(outerFragment.textAttributes.fontWeight.value_or(
           static_cast<facebook::react::FontWeight>(DWRITE_FONT_WEIGHT_REGULAR))),
@@ -304,7 +304,7 @@ void WindowsTextLayoutManager::GetTextLayout(
 
   if (hasLineHeight && !useAttachmentSpacing) {
     const auto baseline = Microsoft::ReactNative::GetLineBaseline(
-        *spTextLayout, static_cast<UINT32>(str.size()), fontFamily.c_str(), lineHeight, pointScaleFactor);
+        *spTextLayout, static_cast<UINT32>(str.size()), lineHeight, pointScaleFactor, originRemainderPx);
     winrt::check_hresult(spTextLayout->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, lineHeight, baseline));
   }
 }
@@ -314,7 +314,8 @@ void WindowsTextLayoutManager::GetTextLayout(
     const ParagraphAttributes &paragraphAttributes,
     LayoutConstraints layoutConstraints,
     winrt::com_ptr<IDWriteTextLayout> &spTextLayout,
-    float pointScaleFactor) noexcept {
+    float pointScaleFactor,
+    float originRemainderPx) noexcept {
   if (attributedStringBox.getValue().isEmpty())
     return;
 
@@ -333,7 +334,8 @@ void WindowsTextLayoutManager::GetTextLayout(
         spTextLayout,
         attachments,
         minimumFontScale,
-        pointScaleFactor);
+        pointScaleFactor,
+        originRemainderPx);
   } else {
     GetTextLayout(
         attributedStringBox,
@@ -341,7 +343,8 @@ void WindowsTextLayoutManager::GetTextLayout(
         layoutConstraints.maximumSize,
         spTextLayout,
         attachments,
-        pointScaleFactor);
+        pointScaleFactor,
+        originRemainderPx);
   }
 }
 
@@ -352,7 +355,8 @@ void WindowsTextLayoutManager::GetTextLayoutByAdjustingFontSizeToFit(
     winrt::com_ptr<IDWriteTextLayout> &spTextLayout,
     TextMeasurement::Attachments &attachments,
     float minimumFontScale,
-    float pointScaleFactor) noexcept {
+    float pointScaleFactor,
+    float originRemainderPx) noexcept {
   /* This function constructs a text layout from the given parameters.
   If the generated text layout doesn't fit within the given layout constraints,
   it will reduce the font size and construct a new text layout. This process will
@@ -381,7 +385,8 @@ void WindowsTextLayoutManager::GetTextLayoutByAdjustingFontSizeToFit(
       layoutConstraints.maximumSize,
       spTextLayout,
       attachments,
-      pointScaleFactor);
+      pointScaleFactor,
+      originRemainderPx);
   if (spTextLayout) {
     winrt::check_hresult(spTextLayout->GetMetrics(&metrics));
   } else {
@@ -413,7 +418,8 @@ void WindowsTextLayoutManager::GetTextLayoutByAdjustingFontSizeToFit(
         layoutConstraints.maximumSize,
         spTextLayout,
         attachments,
-        pointScaleFactor);
+        pointScaleFactor,
+        originRemainderPx);
     if (spTextLayout) {
       winrt::check_hresult(spTextLayout->GetMetrics(&metrics));
     } else {

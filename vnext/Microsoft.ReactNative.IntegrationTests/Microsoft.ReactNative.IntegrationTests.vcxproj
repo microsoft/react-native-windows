@@ -130,7 +130,16 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="DWriteHelpersTests.cpp" />
+    <ClCompile Include="DWriteHelpersTests.cpp">
+      <AdditionalIncludeDirectories>$(YogaDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <!-- ReactCommon's Yoga entry points use /Gz on x86. Keep Google Test and its /Gd PCH out of this file. -->
+    <ClCompile Include="ParagraphLayout.cpp">
+      <AdditionalIncludeDirectories>$(YogaDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <CallingConvention Condition="'$(Platform)' == 'Win32'">StdCall</CallingConvention>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles />
+    </ClCompile>
     <ClCompile Include="ExecuteJsiTests.cpp" />
     <ClCompile Include="JsiRuntimeTests.cpp" />
     <ClCompile Include="JsiSimpleTurboModuleTests.cpp" />
@@ -161,6 +170,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MockReactPackageProvider.h" />
+    <ClInclude Include="ParagraphLayout.h" />
     <ClInclude Include="$(ReactNativeDir)\ReactCommon\jsi\jsi\test\testlib.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="TestEventService.h" />
@@ -185,6 +195,9 @@
     <ProjectReference
       Include="$(ReactNativeWindowsDir)\Microsoft.ReactNative\Microsoft.ReactNative.vcxproj">
       <Project>{f7d32bd0-2749-483e-9a0d-1635ef7e3136}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ReactCommon\ReactCommon.vcxproj">
+      <Project>{a9d95a91-4db7-4f72-beb6-fe8a5c89bfbd}</Project>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
