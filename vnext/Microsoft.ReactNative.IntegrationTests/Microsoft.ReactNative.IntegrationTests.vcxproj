@@ -133,6 +133,13 @@
     <ClCompile Include="DWriteHelpersTests.cpp">
       <AdditionalIncludeDirectories>$(YogaDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
+    <!-- ReactCommon's Yoga entry points use /Gz on x86. Keep Google Test and its /Gd PCH out of this file. -->
+    <ClCompile Include="ParagraphLayout.cpp">
+      <AdditionalIncludeDirectories>$(YogaDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <CallingConvention Condition="'$(Platform)' == 'Win32'">StdCall</CallingConvention>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles />
+    </ClCompile>
     <ClCompile Include="ExecuteJsiTests.cpp" />
     <ClCompile Include="JsiRuntimeTests.cpp" />
     <!--
@@ -171,6 +178,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MockReactPackageProvider.h" />
+    <ClInclude Include="ParagraphLayout.h" />
     <ClInclude Include="$(ReactNativeDir)\ReactCommon\jsi\jsi\test\testlib.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="TestEventService.h" />
