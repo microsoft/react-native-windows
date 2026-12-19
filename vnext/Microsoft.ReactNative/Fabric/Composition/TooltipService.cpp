@@ -204,12 +204,12 @@ TooltipTracker::TooltipTracker(
     const winrt::Microsoft::ReactNative::ReactPropertyBag &properties,
     TooltipService *outer)
     : m_view(view), m_properties(properties), m_outer(outer) {
-  view.PointerEntered({this, &TooltipTracker::OnPointerEntered});
-  view.PointerExited({this, &TooltipTracker::OnPointerExited});
-  view.PointerMoved({this, &TooltipTracker::OnPointerMoved});
-  view.GotFocus({this, &TooltipTracker::OnGotFocus});
-  view.LostFocus({this, &TooltipTracker::OnLostFocus});
-  view.Unmounted({this, &TooltipTracker::OnUnmounted});
+  m_pointerEnteredRevoker = view.PointerEntered(winrt::auto_revoke, {this, &TooltipTracker::OnPointerEntered});
+  m_pointerExitedRevoker = view.PointerExited(winrt::auto_revoke, {this, &TooltipTracker::OnPointerExited});
+  m_pointerMovedRevoker = view.PointerMoved(winrt::auto_revoke, {this, &TooltipTracker::OnPointerMoved});
+  m_gotFocusRevoker = view.GotFocus(winrt::auto_revoke, {this, &TooltipTracker::OnGotFocus});
+  m_lostFocusRevoker = view.LostFocus(winrt::auto_revoke, {this, &TooltipTracker::OnLostFocus});
+  m_unmountedRevoker = view.Unmounted(winrt::auto_revoke, {this, &TooltipTracker::OnUnmounted});
 }
 
 TooltipTracker::~TooltipTracker() {

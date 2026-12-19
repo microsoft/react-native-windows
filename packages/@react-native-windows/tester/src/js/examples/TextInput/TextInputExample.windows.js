@@ -20,7 +20,14 @@ import ExampleTextInput from './ExampleTextInput';
 import TextInputSharedExamples from './TextInputSharedExamples';
 import * as React from 'react';
 import {useState} from 'react';
-import {StyleSheet, Switch, Text, View} from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  Switch,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 
 const ToggleDefaultPaddingExample = (): React.Node => {
   const [hasPadding, setHasPadding] = useState(false);
@@ -164,6 +171,27 @@ function PropagationSample() {
         ))}
       </View>
     </>
+  );
+}
+
+// The button takes focus, so the field blurs before the clear reaches it
+function ClearAfterBlurSample(): React.Node {
+  const inputRef = React.useRef<?React.ElementRef<typeof TextInput>>(null);
+  return (
+    <View>
+      <ExampleTextInput
+        ref={inputRef}
+        style={styles.singleLine}
+        testID="textinput-clear-after-blur"
+      />
+      {/* A Pressable, because clicking a Button doesn't take focus */}
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => inputRef.current?.clear()}
+        testID="textinput-clear-after-blur-button">
+        <Text>Clear</Text>
+      </Pressable>
+    </View>
   );
 }
 
@@ -964,6 +992,12 @@ const examples: Array<RNTesterModuleExample> = [
           />
         </View>
       );
+    },
+  },
+  {
+    title: 'Clear from a button that takes focus',
+    render: function (): React.Node {
+      return <ClearAfterBlurSample />;
     },
   },
   // Windows]

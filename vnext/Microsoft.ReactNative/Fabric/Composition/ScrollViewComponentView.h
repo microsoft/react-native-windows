@@ -98,7 +98,8 @@ struct ScrollViewComponentView : ScrollViewComponentViewT<ScrollViewComponentVie
   // inherently clip their content, so we skip the children container clipping logic.
   void updateChildrenClippingPath(
       facebook::react::LayoutMetrics const &layoutMetrics,
-      const facebook::react::ViewProps &viewProps) noexcept override;
+      const facebook::react::ViewProps &viewProps,
+      bool addingChildren) noexcept override;
 
  private:
   void updateDecelerationRate(float value) noexcept;

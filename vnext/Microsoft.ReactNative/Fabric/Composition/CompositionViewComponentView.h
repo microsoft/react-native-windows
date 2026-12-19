@@ -240,7 +240,8 @@ struct ViewComponentView : public ViewComponentViewT<
   virtual winrt::Microsoft::ReactNative::ViewProps ViewPropsInner() noexcept;
   virtual void updateChildrenClippingPath(
       facebook::react::LayoutMetrics const &layoutMetrics,
-      const facebook::react::ViewProps &viewProps) noexcept;
+      const facebook::react::ViewProps &viewProps,
+      bool addingChildren) noexcept;
 
  private:
   bool m_hasNonVisualChildren{false};

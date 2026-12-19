@@ -1241,8 +1241,9 @@ void WindowsTextInputComponentView::onLostFocus(
     auto emitter = std::static_pointer_cast<const facebook::react::WindowsTextInputEventEmitter>(m_eventEmitter);
     facebook::react::WindowsTextInputEventEmitter::OnEndEditing onEndEditingArgs;
 
-    // Set event arguments
-    onEndEditingArgs.eventCount = ++m_nativeEventCount;
+    // Losing focus does not change the text, so it must not advance the event count (iOS and Android don't either):
+    // JS never sees the new count, so the next setTextAndSelection from JS would be dropped as stale.
+    onEndEditingArgs.eventCount = m_nativeEventCount;
     onEndEditingArgs.text = GetTextFromRichEdit();
 
     // Emit the event
@@ -2080,7 +2081,11 @@ winrt::com_ptr<::IDWriteTextLayout> WindowsTextInputComponentView::CreatePlaceho
   constraints.maximumSize.height = static_cast<FLOAT>(m_imgHeight) / m_layoutMetrics.pointScaleFactor;
 
   facebook::react::WindowsTextLayoutManager::GetTextLayout(
-      facebook::react::AttributedStringBox(attributedString), {} /*TODO*/, constraints, textLayout);
+      facebook::react::AttributedStringBox(attributedString),
+      {} /*TODO*/,
+      constraints,
+      textLayout,
+      m_layoutMetrics.pointScaleFactor);
 
   return textLayout;
 }

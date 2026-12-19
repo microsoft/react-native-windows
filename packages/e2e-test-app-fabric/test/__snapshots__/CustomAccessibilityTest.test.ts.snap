@@ -58,13 +58,6 @@ exports[`Custom Accessibility Tests Verify custom native component has UIA label
             "Offset": "0, 0, 0",
             "Size": "998, 19",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -85,6 +78,7 @@ exports[`Custom Accessibility Tests Verify custom native component has UIA label
                   "Color": "rgba(0, 128, 0, 255)",
                 },
                 "Offset": "0, 0, 0",
+                "RelativeSizeAdjustment": "1, 1",
                 "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
