@@ -1,7 +1,0 @@
-{
-  "type": "prerelease",
-  "comment": "Integrate React Native November 23, 2026 nightly (0.90.0-nightly-20261123-3f00329b5).",
-  "packageName": "@react-native-windows/automation-channel",
-  "email": "anuagra@microsoft.com",
-  "dependentChangeType": "patch"
-}
