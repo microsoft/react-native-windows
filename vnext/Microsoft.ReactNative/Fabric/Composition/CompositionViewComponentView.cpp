@@ -233,6 +233,11 @@ void ComponentView::updateLayoutMetrics(
 
   base_type::updateLayoutMetrics(layoutMetrics, oldLayoutMetrics);
 
+  // The transform's pivot and any percentage translations depend on the view's size
+  if (layoutMetrics.frame.size != oldLayoutMetrics.frame.size && !viewProps()->transform.operations.empty()) {
+    m_FinalizeTransform = true;
+  }
+
   if (layoutMetrics != oldLayoutMetrics) {
     if (m_borderPrimitive) {
       m_borderPrimitive->markNeedsUpdate();
@@ -285,7 +290,12 @@ const facebook::react::LayoutMetrics &ComponentView::layoutMetrics() const noexc
 void ComponentView::FinalizeTransform(
     facebook::react::LayoutMetrics const &layoutMetrics,
     const facebook::react::ViewProps &viewProps) noexcept {
-  const auto resolveTransformMatrix = viewProps.resolveTransform(layoutMetrics);
+  // resolveTransform pivots about the view's center (where iOS and Android views pivot natively), but a visual's
+  // TransformMatrix pivots about its top-left corner, so move the pivot to the center.
+  const auto halfWidth = layoutMetrics.frame.size.width / 2;
+  const auto halfHeight = layoutMetrics.frame.size.height / 2;
+  const auto resolveTransformMatrix = facebook::react::Transform::Translate(halfWidth, halfHeight, 0) *
+      viewProps.resolveTransform(layoutMetrics) * facebook::react::Transform::Translate(-halfWidth, -halfHeight, 0);
   winrt::Windows::Foundation::Numerics::float4x4 transformMatrix;
   transformMatrix.m11 = resolveTransformMatrix.matrix[0];
   transformMatrix.m12 = resolveTransformMatrix.matrix[1];
@@ -822,7 +832,8 @@ void ComponentView::updateTransformProps(
   }
 
   // Transform - TODO doesn't handle multiple of the same kind of transform -- Doesn't handle hittesting updates
-  if (oldViewProps.transform != newViewProps.transform) {
+  if (oldViewProps.transform != newViewProps.transform ||
+      oldViewProps.transformOrigin != newViewProps.transformOrigin) {
     m_FinalizeTransform = true;
   }
 }
