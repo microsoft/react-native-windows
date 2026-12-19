@@ -117,6 +117,7 @@ void ParagraphComponentView::updateState(
 
   m_attributedStringBox = facebook::react::AttributedStringBox(newState.getData().attributedString);
   m_paragraphAttributes = facebook::react::ParagraphAttributes(newState.getData().paragraphAttributes);
+  m_originRemainderPx = newState.getData().originRemainderPx;
 
   m_textLayout = nullptr;
 }
@@ -310,7 +311,12 @@ void ParagraphComponentView::updateVisualBrush() noexcept {
         m_layoutMetrics.frame.size.height - m_layoutMetrics.contentInsets.top - m_layoutMetrics.contentInsets.bottom;
 
     facebook::react::WindowsTextLayoutManager::GetTextLayout(
-        m_attributedStringBox, m_paragraphAttributes, constraints, m_textLayout);
+        m_attributedStringBox,
+        m_paragraphAttributes,
+        constraints,
+        m_textLayout,
+        m_layoutMetrics.pointScaleFactor,
+        m_originRemainderPx);
 
     // Apply text alignment after creating the text layout
     if (m_textLayout) {
@@ -500,7 +506,7 @@ void ParagraphComponentView::DrawSelectionHighlight(
 }
 
 void ParagraphComponentView::DrawText() noexcept {
-  if (!m_drawingSurface || theme()->IsEmpty())
+  if (!m_textLayout || !m_drawingSurface || theme()->IsEmpty())
     return;
 
   if (m_layoutMetrics.frame.size.width == 0 || m_layoutMetrics.frame.size.height == 0) {
