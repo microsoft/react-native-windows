@@ -2,6 +2,75 @@
   "name": "react-native-windows",
   "entries": [
     {
+      "date": "Sat, 19 Dec 2026 04:52:39 GMT",
+      "version": "0.85.5",
+      "tag": "react-native-windows_v0.85.5",
+      "comments": {
+        "patch": [
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "f441ea7bf1d9714385384fbb11adb1d43f0f5a77",
+            "comment": "Remove C++ PackageReference workarounds in favor of native VS 18.7+ support (EnableNativePackageReferenceSupport)"
+          },
+          {
+            "author": "35609178+JasonVMo@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "f441ea7bf1d9714385384fbb11adb1d43f0f5a77",
+            "comment": "Keep centered Fabric text aligned when the containing row has an odd physical pixel height."
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "f441ea7bf1d9714385384fbb11adb1d43f0f5a77",
+            "comment": "Add opt-in HTTP client recovery for transient network errors"
+          },
+          {
+            "author": "35609178+JasonVMo@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "f441ea7bf1d9714385384fbb11adb1d43f0f5a77",
+            "comment": "Center Fabric text within an explicit lineHeight using DirectWrite font metrics instead of a fixed baseline ratio."
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "f441ea7bf1d9714385384fbb11adb1d43f0f5a77",
+            "comment": "Fix crash in Fabric TextInput when typing with the Japanese IME over selected text (TxDrawD2D failure during composition no longer terminates the app)"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "f441ea7bf1d9714385384fbb11adb1d43f0f5a77",
+            "comment": "Upgrade to ReactNative.V8Jsi.Windows 0.79.59"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "f441ea7bf1d9714385384fbb11adb1d43f0f5a77",
+            "comment": "Keep aborts silent when the timeout expires during client replacement"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/cli to v0.85.3",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/codegen to v0.85.2",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump react-native-platform-override to v0.85.3",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
       "date": "Thu, 03 Dec 2026 22:29:59 GMT",
       "version": "0.85.4",
       "tag": "react-native-windows_v0.85.4",
