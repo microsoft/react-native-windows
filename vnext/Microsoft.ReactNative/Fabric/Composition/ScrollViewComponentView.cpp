@@ -822,7 +822,8 @@ void ScrollViewComponentView::prepareForRecycle() noexcept {}
 
 void ScrollViewComponentView::updateChildrenClippingPath(
     facebook::react::LayoutMetrics const & /*layoutMetrics*/,
-    const facebook::react::ViewProps & /*viewProps*/) noexcept {
+    const facebook::react::ViewProps & /*viewProps*/,
+    bool /*addingChildren*/) noexcept {
   // No-op: ScrollView mounts children into m_scrollVisual (not Visual()),
   // and scroll visuals inherently clip their content.
 }

@@ -20,13 +20,6 @@ exports[`Touchable Tests Text components can be tappable 1`] = `
     "Offset": "0, 0, 0",
     "Size": "518, 19",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "Container Visual",
-      },
-    ],
   },
 }
 `;
@@ -75,13 +68,6 @@ exports[`Touchable Tests TouchableWithoutFeedback components should not give vis
             "Offset": "0, 0, 0",
             "Size": "506, 22",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -202,13 +188,6 @@ exports[`Touchable Tests Touchables can be defined in a set using accessibilityP
                     "Offset": "0, 0, 0",
                     "Size": "518, 20",
                     "Visual Type": "SpriteVisual",
-                    "__Children": [
-                      {
-                        "Offset": "0, 0, 0",
-                        "Size": "0, 0",
-                        "Visual Type": "Container Visual",
-                      },
-                    ],
                   },
                 ],
               },
@@ -235,13 +214,6 @@ exports[`Touchable Tests Touchables can be defined in a set using accessibilityP
                     "Offset": "0, 0, 0",
                     "Size": "518, 20",
                     "Visual Type": "SpriteVisual",
-                    "__Children": [
-                      {
-                        "Offset": "0, 0, 0",
-                        "Size": "0, 0",
-                        "Visual Type": "Container Visual",
-                      },
-                    ],
                   },
                 ],
               },
@@ -258,13 +230,6 @@ exports[`Touchable Tests Touchables can be defined in a set using accessibilityP
             "Offset": "0, 0, 0",
             "Size": "518, 19",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -320,13 +285,6 @@ exports[`Touchable Tests Touchables can be disabled 1`] = `
             "Opacity": 0.5,
             "Size": "168, 20",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -382,13 +340,6 @@ exports[`Touchable Tests Touchables can be disabled 2`] = `
             "Opacity": 0.5,
             "Size": "168, 20",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -441,13 +392,6 @@ exports[`Touchable Tests Touchables can contain a Text component 1`] = `
             "Offset": "0, 0, 0",
             "Size": "224, 22",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -498,13 +442,6 @@ exports[`Touchable Tests Touchables can contain an Image component 1`] = `
             "Offset": "0, 0, 0",
             "Size": "50, 50",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -557,13 +494,6 @@ exports[`Touchable Tests Touchables can delay events 1`] = `
             "Offset": "0, 0, 0",
             "Size": "56, 19",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -613,6 +543,7 @@ exports[`Touchable Tests Touchables can enable a hit slop region 1`] = `
           "Color": "rgba(255, 0, 0, 255)",
         },
         "Offset": "0, 0, 0",
+        "RelativeSizeAdjustment": "1, 1",
         "Size": "0, 0",
         "Visual Type": "SpriteVisual",
       },
@@ -625,13 +556,6 @@ exports[`Touchable Tests Touchables can enable a hit slop region 1`] = `
             "Offset": "0, 0, 0",
             "Size": "146, 20",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -687,13 +611,6 @@ exports[`Touchable Tests Touchables can register feedback events 1`] = `
             "Offset": "0, 0, 0",
             "Size": "56, 20",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -754,36 +671,45 @@ exports[`Touchable Tests Touchables can register feedback events 2`] = `
       },
       {
         "Offset": "1, 0, 0",
+        "RelativeSizeAdjustment": "1, 0",
         "Size": "-2, 1",
         "Visual Type": "SpriteVisual",
       },
       {
         "Offset": "-1, 0, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "1, 1",
         "Visual Type": "SpriteVisual",
       },
       {
         "Offset": "-1, 1, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
+        "RelativeSizeAdjustment": "0, 1",
         "Size": "1, -2",
         "Visual Type": "SpriteVisual",
       },
       {
         "Offset": "-1, -1, 0",
+        "RelativeOffsetAdjustment": "1, 1, 0",
         "Size": "1, 1",
         "Visual Type": "SpriteVisual",
       },
       {
         "Offset": "1, -1, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
+        "RelativeSizeAdjustment": "1, 0",
         "Size": "-2, 1",
         "Visual Type": "SpriteVisual",
       },
       {
         "Offset": "0, -1, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "1, 1",
         "Visual Type": "SpriteVisual",
       },
       {
         "Offset": "0, 1, 0",
+        "RelativeSizeAdjustment": "0, 1",
         "Size": "1, -2",
         "Visual Type": "SpriteVisual",
       },
@@ -796,13 +722,6 @@ exports[`Touchable Tests Touchables can register feedback events 2`] = `
             "Offset": "0, 0, 0",
             "Size": "476, 19",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -815,13 +734,6 @@ exports[`Touchable Tests Touchables can register feedback events 2`] = `
             "Offset": "0, 0, 0",
             "Size": "476, 20",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },

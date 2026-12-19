@@ -21,45 +21,75 @@ exports[`LegacyImageTest ImageRTLTest 1`] = `
           "Color": "rgba(255, 255, 0, 255)",
         },
         "Offset": "0, 0, 0",
+        "RelativeSizeAdjustment": "1, 1",
         "Size": "0, 0",
         "Visual Type": "SpriteVisual",
       },
       {
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, 0, 0",
         "Size": "20, 20",
         "Visual Type": "SpriteVisual",
       },
       {
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "20, 0, 0",
         "Size": "460, 10",
         "Visual Type": "SpriteVisual",
       },
       {
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-20, 0, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "20, 20",
         "Visual Type": "SpriteVisual",
       },
       {
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-10, 20, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "10, 260",
         "Visual Type": "SpriteVisual",
       },
       {
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-20, -20, 0",
+        "RelativeOffsetAdjustment": "1, 1, 0",
         "Size": "20, 20",
         "Visual Type": "SpriteVisual",
       },
       {
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "20, -10, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "460, 10",
         "Visual Type": "SpriteVisual",
       },
       {
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, -20, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "20, 20",
         "Visual Type": "SpriteVisual",
       },
       {
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, 20, 0",
         "Size": "10, 260",
         "Visual Type": "SpriteVisual",
@@ -89,7 +119,11 @@ exports[`LegacyImageTest ImageWithBorderTest 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(255, 255, 0, 255)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, 0, 0",
+        "RelativeSizeAdjustment": "1, 1",
         "Size": "0, 0",
         "Visual Type": "SpriteVisual",
       },
@@ -97,6 +131,9 @@ exports[`LegacyImageTest ImageWithBorderTest 1`] = `
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 255, 0, 85)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "0, 0, 0",
         "Size": "20, 20",
@@ -106,6 +143,9 @@ exports[`LegacyImageTest ImageWithBorderTest 1`] = `
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 255, 0, 85)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "20, 0, 0",
         "Size": "460, 10",
@@ -116,7 +156,11 @@ exports[`LegacyImageTest ImageWithBorderTest 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 255, 0, 85)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-20, 0, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "20, 20",
         "Visual Type": "SpriteVisual",
       },
@@ -125,7 +169,11 @@ exports[`LegacyImageTest ImageWithBorderTest 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 255, 0, 85)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-10, 20, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "10, 260",
         "Visual Type": "SpriteVisual",
       },
@@ -134,7 +182,11 @@ exports[`LegacyImageTest ImageWithBorderTest 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 255, 0, 85)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-20, -20, 0",
+        "RelativeOffsetAdjustment": "1, 1, 0",
         "Size": "20, 20",
         "Visual Type": "SpriteVisual",
       },
@@ -143,7 +195,11 @@ exports[`LegacyImageTest ImageWithBorderTest 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 255, 0, 85)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "20, -10, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "460, 10",
         "Visual Type": "SpriteVisual",
       },
@@ -152,7 +208,11 @@ exports[`LegacyImageTest ImageWithBorderTest 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 255, 0, 85)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, -20, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "20, 20",
         "Visual Type": "SpriteVisual",
       },
@@ -160,6 +220,9 @@ exports[`LegacyImageTest ImageWithBorderTest 1`] = `
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 255, 0, 85)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "0, 20, 0",
         "Size": "10, 260",
@@ -191,6 +254,7 @@ exports[`LegacyImageTest ImageWithoutBorderTest 1`] = `
           "Color": "rgba(255, 255, 0, 255)",
         },
         "Offset": "0, 0, 0",
+        "RelativeSizeAdjustment": "1, 1",
         "Size": "0, 0",
         "Visual Type": "SpriteVisual",
       },
@@ -220,45 +284,75 @@ exports[`LegacyImageTest ImageWithoutBorderTestOneMoreClick 1`] = `
           "Color": "rgba(255, 255, 0, 255)",
         },
         "Offset": "0, 0, 0",
+        "RelativeSizeAdjustment": "1, 1",
         "Size": "0, 0",
         "Visual Type": "SpriteVisual",
       },
       {
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, 0, 0",
         "Size": "20, 20",
         "Visual Type": "SpriteVisual",
       },
       {
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "20, 0, 0",
         "Size": "460, 10",
         "Visual Type": "SpriteVisual",
       },
       {
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-20, 0, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "20, 20",
         "Visual Type": "SpriteVisual",
       },
       {
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-10, 20, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "10, 260",
         "Visual Type": "SpriteVisual",
       },
       {
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-20, -20, 0",
+        "RelativeOffsetAdjustment": "1, 1, 0",
         "Size": "20, 20",
         "Visual Type": "SpriteVisual",
       },
       {
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "20, -10, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "460, 10",
         "Visual Type": "SpriteVisual",
       },
       {
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, -20, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "20, 20",
         "Visual Type": "SpriteVisual",
       },
       {
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, 20, 0",
         "Size": "10, 260",
         "Visual Type": "SpriteVisual",

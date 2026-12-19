@@ -57,7 +57,11 @@ exports[`Button Tests Buttons can be disabled 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(249, 249, 249, 77)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 0, 0",
+                "RelativeSizeAdjustment": "1, 1",
                 "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
@@ -65,6 +69,9 @@ exports[`Button Tests Buttons can be disabled 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 15)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "0, 0, 0",
                 "Size": "4, 4",
@@ -74,6 +81,9 @@ exports[`Button Tests Buttons can be disabled 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 15)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "4, 0, 0",
                 "Size": "510, 1",
@@ -84,7 +94,11 @@ exports[`Button Tests Buttons can be disabled 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 15)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -93,7 +107,11 @@ exports[`Button Tests Buttons can be disabled 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 15)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-1, 4, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 28",
                 "Visual Type": "SpriteVisual",
               },
@@ -102,7 +120,11 @@ exports[`Button Tests Buttons can be disabled 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 15)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, -5, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "4, 5",
                 "Visual Type": "SpriteVisual",
               },
@@ -111,7 +133,11 @@ exports[`Button Tests Buttons can be disabled 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 15)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "4, -2, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "510, 2",
                 "Visual Type": "SpriteVisual",
               },
@@ -120,7 +146,11 @@ exports[`Button Tests Buttons can be disabled 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 15)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, -5, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "4, 5",
                 "Visual Type": "SpriteVisual",
               },
@@ -128,6 +158,9 @@ exports[`Button Tests Buttons can be disabled 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 15)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "0, 4, 0",
                 "Size": "1, 28",
@@ -146,13 +179,6 @@ exports[`Button Tests Buttons can be disabled 1`] = `
             "Offset": "0, 0, 0",
             "Size": "500, 20",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -217,7 +243,11 @@ exports[`Button Tests Buttons can have accessibility labels 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 122, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 0, 0",
+                "RelativeSizeAdjustment": "1, 1",
                 "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
@@ -225,6 +255,9 @@ exports[`Button Tests Buttons can have accessibility labels 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 41)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "0, 0, 0",
                 "Size": "4, 4",
@@ -234,6 +267,9 @@ exports[`Button Tests Buttons can have accessibility labels 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 41)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "4, 0, 0",
                 "Size": "510, 1",
@@ -244,7 +280,11 @@ exports[`Button Tests Buttons can have accessibility labels 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 41)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -253,7 +293,11 @@ exports[`Button Tests Buttons can have accessibility labels 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 41)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-1, 4, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 28",
                 "Visual Type": "SpriteVisual",
               },
@@ -262,7 +306,11 @@ exports[`Button Tests Buttons can have accessibility labels 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 41)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, -5, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "4, 5",
                 "Visual Type": "SpriteVisual",
               },
@@ -271,7 +319,11 @@ exports[`Button Tests Buttons can have accessibility labels 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 41)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "4, -2, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "510, 2",
                 "Visual Type": "SpriteVisual",
               },
@@ -280,7 +332,11 @@ exports[`Button Tests Buttons can have accessibility labels 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 41)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, -5, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "4, 5",
                 "Visual Type": "SpriteVisual",
               },
@@ -288,6 +344,9 @@ exports[`Button Tests Buttons can have accessibility labels 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 41)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "0, 4, 0",
                 "Size": "1, 28",
@@ -306,13 +365,6 @@ exports[`Button Tests Buttons can have accessibility labels 1`] = `
             "Offset": "0, 0, 0",
             "Size": "500, 20",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -364,7 +416,11 @@ exports[`Button Tests Buttons can have accessibility props 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(255, 255, 255, 179)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, 0, 0",
+        "RelativeSizeAdjustment": "1, 1",
         "Size": "0, 0",
         "Visual Type": "SpriteVisual",
       },
@@ -372,6 +428,9 @@ exports[`Button Tests Buttons can have accessibility props 1`] = `
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "0, 0, 0",
         "Size": "4, 4",
@@ -381,6 +440,9 @@ exports[`Button Tests Buttons can have accessibility props 1`] = `
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "4, 0, 0",
         "Size": "510, 1",
@@ -391,7 +453,11 @@ exports[`Button Tests Buttons can have accessibility props 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-4, 0, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "4, 4",
         "Visual Type": "SpriteVisual",
       },
@@ -400,7 +466,11 @@ exports[`Button Tests Buttons can have accessibility props 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-1, 4, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "1, 28",
         "Visual Type": "SpriteVisual",
       },
@@ -409,7 +479,11 @@ exports[`Button Tests Buttons can have accessibility props 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-4, -5, 0",
+        "RelativeOffsetAdjustment": "1, 1, 0",
         "Size": "4, 5",
         "Visual Type": "SpriteVisual",
       },
@@ -418,7 +492,11 @@ exports[`Button Tests Buttons can have accessibility props 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "4, -2, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "510, 2",
         "Visual Type": "SpriteVisual",
       },
@@ -427,7 +505,11 @@ exports[`Button Tests Buttons can have accessibility props 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, -5, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "4, 5",
         "Visual Type": "SpriteVisual",
       },
@@ -435,6 +517,9 @@ exports[`Button Tests Buttons can have accessibility props 1`] = `
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "0, 4, 0",
         "Size": "1, 28",
@@ -449,13 +534,6 @@ exports[`Button Tests Buttons can have accessibility props 1`] = `
             "Offset": "0, 0, 0",
             "Size": "500, 20",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -521,7 +599,11 @@ exports[`Button Tests Buttons can have accessibility states 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(249, 249, 249, 77)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 0, 0",
+                "RelativeSizeAdjustment": "1, 1",
                 "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
@@ -529,6 +611,9 @@ exports[`Button Tests Buttons can have accessibility states 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 15)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "0, 0, 0",
                 "Size": "4, 4",
@@ -538,6 +623,9 @@ exports[`Button Tests Buttons can have accessibility states 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 15)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "4, 0, 0",
                 "Size": "510, 1",
@@ -548,7 +636,11 @@ exports[`Button Tests Buttons can have accessibility states 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 15)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -557,7 +649,11 @@ exports[`Button Tests Buttons can have accessibility states 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 15)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-1, 4, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 29",
                 "Visual Type": "SpriteVisual",
               },
@@ -566,7 +662,11 @@ exports[`Button Tests Buttons can have accessibility states 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 15)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, -5, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "4, 5",
                 "Visual Type": "SpriteVisual",
               },
@@ -575,7 +675,11 @@ exports[`Button Tests Buttons can have accessibility states 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 15)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "4, -2, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "510, 2",
                 "Visual Type": "SpriteVisual",
               },
@@ -584,7 +688,11 @@ exports[`Button Tests Buttons can have accessibility states 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 15)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, -5, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "4, 5",
                 "Visual Type": "SpriteVisual",
               },
@@ -592,6 +700,9 @@ exports[`Button Tests Buttons can have accessibility states 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 15)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "0, 4, 0",
                 "Size": "1, 29",
@@ -610,13 +721,6 @@ exports[`Button Tests Buttons can have accessibility states 1`] = `
             "Offset": "0, 0, 0",
             "Size": "500, 20",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -681,7 +785,11 @@ exports[`Button Tests Buttons can have custom colors 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 59, 48, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 0, 0",
+                "RelativeSizeAdjustment": "1, 1",
                 "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
@@ -689,6 +797,9 @@ exports[`Button Tests Buttons can have custom colors 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 41)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "0, 0, 0",
                 "Size": "4, 4",
@@ -698,6 +809,9 @@ exports[`Button Tests Buttons can have custom colors 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 41)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "4, 0, 0",
                 "Size": "510, 1",
@@ -708,7 +822,11 @@ exports[`Button Tests Buttons can have custom colors 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 41)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -717,7 +835,11 @@ exports[`Button Tests Buttons can have custom colors 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 41)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-1, 4, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 29",
                 "Visual Type": "SpriteVisual",
               },
@@ -726,7 +848,11 @@ exports[`Button Tests Buttons can have custom colors 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 41)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, -5, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "4, 5",
                 "Visual Type": "SpriteVisual",
               },
@@ -735,7 +861,11 @@ exports[`Button Tests Buttons can have custom colors 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 41)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "4, -2, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "510, 2",
                 "Visual Type": "SpriteVisual",
               },
@@ -744,7 +874,11 @@ exports[`Button Tests Buttons can have custom colors 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 41)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, -5, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "4, 5",
                 "Visual Type": "SpriteVisual",
               },
@@ -752,6 +886,9 @@ exports[`Button Tests Buttons can have custom colors 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 0, 41)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "0, 4, 0",
                 "Size": "1, 29",
@@ -770,13 +907,6 @@ exports[`Button Tests Buttons can have custom colors 1`] = `
             "Offset": "0, 0, 0",
             "Size": "500, 20",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -812,7 +942,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 1`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(255, 255, 255, 179)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, 0, 0",
+        "RelativeSizeAdjustment": "1, 1",
         "Size": "0, 0",
         "Visual Type": "SpriteVisual",
       },
@@ -820,6 +954,9 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 1`]
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "0, 0, 0",
         "Size": "4, 4",
@@ -829,6 +966,9 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 1`]
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "4, 0, 0",
         "Size": "510, 1",
@@ -839,7 +979,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 1`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-4, 0, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "4, 4",
         "Visual Type": "SpriteVisual",
       },
@@ -848,7 +992,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 1`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-1, 4, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "1, 28",
         "Visual Type": "SpriteVisual",
       },
@@ -857,7 +1005,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 1`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-4, -5, 0",
+        "RelativeOffsetAdjustment": "1, 1, 0",
         "Size": "4, 5",
         "Visual Type": "SpriteVisual",
       },
@@ -866,7 +1018,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 1`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "4, -2, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "510, 2",
         "Visual Type": "SpriteVisual",
       },
@@ -875,7 +1031,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 1`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, -5, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "4, 5",
         "Visual Type": "SpriteVisual",
       },
@@ -883,6 +1043,9 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 1`]
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "0, 4, 0",
         "Size": "1, 28",
@@ -897,13 +1060,6 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 1`]
             "Offset": "0, 0, 0",
             "Size": "500, 20",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -954,7 +1110,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 2`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(255, 255, 255, 179)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, 0, 0",
+        "RelativeSizeAdjustment": "1, 1",
         "Size": "0, 0",
         "Visual Type": "SpriteVisual",
       },
@@ -962,6 +1122,9 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 2`]
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "0, 0, 0",
         "Size": "4, 4",
@@ -971,6 +1134,9 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 2`]
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "4, 0, 0",
         "Size": "510, 1",
@@ -981,7 +1147,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 2`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-4, 0, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "4, 4",
         "Visual Type": "SpriteVisual",
       },
@@ -990,7 +1160,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 2`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-1, 4, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "1, 28",
         "Visual Type": "SpriteVisual",
       },
@@ -999,7 +1173,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 2`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-4, -5, 0",
+        "RelativeOffsetAdjustment": "1, 1, 0",
         "Size": "4, 5",
         "Visual Type": "SpriteVisual",
       },
@@ -1008,7 +1186,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 2`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "4, -2, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "510, 2",
         "Visual Type": "SpriteVisual",
       },
@@ -1017,7 +1199,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 2`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, -5, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "4, 5",
         "Visual Type": "SpriteVisual",
       },
@@ -1025,6 +1211,9 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 2`]
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "0, 4, 0",
         "Size": "1, 28",
@@ -1039,13 +1228,6 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 2`]
             "Offset": "0, 0, 0",
             "Size": "500, 20",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -1081,7 +1263,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 3`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(255, 255, 255, 179)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, 0, 0",
+        "RelativeSizeAdjustment": "1, 1",
         "Size": "0, 0",
         "Visual Type": "SpriteVisual",
       },
@@ -1089,6 +1275,9 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 3`]
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "0, 0, 0",
         "Size": "4, 4",
@@ -1098,6 +1287,9 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 3`]
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "4, 0, 0",
         "Size": "510, 1",
@@ -1108,7 +1300,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 3`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-4, 0, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "4, 4",
         "Visual Type": "SpriteVisual",
       },
@@ -1117,7 +1313,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 3`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-1, 4, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "1, 28",
         "Visual Type": "SpriteVisual",
       },
@@ -1126,7 +1326,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 3`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-4, -5, 0",
+        "RelativeOffsetAdjustment": "1, 1, 0",
         "Size": "4, 5",
         "Visual Type": "SpriteVisual",
       },
@@ -1135,7 +1339,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 3`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "4, -2, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "510, 2",
         "Visual Type": "SpriteVisual",
       },
@@ -1144,7 +1352,11 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 3`]
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, -5, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "4, 5",
         "Visual Type": "SpriteVisual",
       },
@@ -1152,6 +1364,9 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 3`]
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "0, 4, 0",
         "Size": "1, 28",
@@ -1166,13 +1381,6 @@ exports[`Button Tests Buttons can have custom focusable and accessible props 3`]
             "Offset": "0, 0, 0",
             "Size": "500, 20",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
@@ -1296,7 +1504,11 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(255, 59, 48, 255)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "0, 0, 0",
+                        "RelativeSizeAdjustment": "1, 1",
                         "Size": "0, 0",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1304,6 +1516,9 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                         "Brush": {
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
+                        },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
                         },
                         "Offset": "0, 0, 0",
                         "Size": "4, 4",
@@ -1313,6 +1528,9 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                         "Brush": {
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
+                        },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
                         },
                         "Offset": "4, 0, 0",
                         "Size": "51, 1",
@@ -1323,7 +1541,11 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "-4, 0, 0",
+                        "RelativeOffsetAdjustment": "1, 0, 0",
                         "Size": "4, 4",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1332,7 +1554,11 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "-1, 4, 0",
+                        "RelativeOffsetAdjustment": "1, 0, 0",
                         "Size": "1, 28",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1341,7 +1567,11 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "-4, -5, 0",
+                        "RelativeOffsetAdjustment": "1, 1, 0",
                         "Size": "4, 5",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1350,7 +1580,11 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "4, -2, 0",
+                        "RelativeOffsetAdjustment": "0, 1, 0",
                         "Size": "51, 2",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1359,7 +1593,11 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "0, -5, 0",
+                        "RelativeOffsetAdjustment": "0, 1, 0",
                         "Size": "4, 5",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1367,6 +1605,9 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                         "Brush": {
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
+                        },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
                         },
                         "Offset": "0, 4, 0",
                         "Size": "1, 28",
@@ -1385,13 +1626,6 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                     "Offset": "0, 0, 0",
                     "Size": "41, 20",
                     "Visual Type": "SpriteVisual",
-                    "__Children": [
-                      {
-                        "Offset": "0, 0, 0",
-                        "Size": "0, 0",
-                        "Visual Type": "Container Visual",
-                      },
-                    ],
                   },
                 ],
               },
@@ -1425,7 +1659,11 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(52, 199, 89, 255)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "0, 0, 0",
+                        "RelativeSizeAdjustment": "1, 1",
                         "Size": "0, 0",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1433,6 +1671,9 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                         "Brush": {
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
+                        },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
                         },
                         "Offset": "0, 0, 0",
                         "Size": "4, 4",
@@ -1442,6 +1683,9 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                         "Brush": {
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
+                        },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
                         },
                         "Offset": "4, 0, 0",
                         "Size": "54, 1",
@@ -1452,7 +1696,11 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "-4, 0, 0",
+                        "RelativeOffsetAdjustment": "1, 0, 0",
                         "Size": "4, 4",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1461,7 +1709,11 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "-1, 4, 0",
+                        "RelativeOffsetAdjustment": "1, 0, 0",
                         "Size": "1, 28",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1470,7 +1722,11 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "-4, -5, 0",
+                        "RelativeOffsetAdjustment": "1, 1, 0",
                         "Size": "4, 5",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1479,7 +1735,11 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "4, -2, 0",
+                        "RelativeOffsetAdjustment": "0, 1, 0",
                         "Size": "54, 2",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1488,7 +1748,11 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "0, -5, 0",
+                        "RelativeOffsetAdjustment": "0, 1, 0",
                         "Size": "4, 5",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1496,6 +1760,9 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                         "Brush": {
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
+                        },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
                         },
                         "Offset": "0, 4, 0",
                         "Size": "1, 28",
@@ -1514,13 +1781,6 @@ exports[`Button Tests Buttons can have flexbox styling 1`] = `
                     "Offset": "0, 0, 0",
                     "Size": "44, 20",
                     "Visual Type": "SpriteVisual",
-                    "__Children": [
-                      {
-                        "Offset": "0, 0, 0",
-                        "Size": "0, 0",
-                        "Visual Type": "Container Visual",
-                      },
-                    ],
                   },
                 ],
               },
@@ -1681,7 +1941,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(255, 59, 48, 255)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "0, 0, 0",
+                        "RelativeSizeAdjustment": "1, 1",
                         "Size": "0, 0",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1689,6 +1953,9 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                         "Brush": {
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
+                        },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
                         },
                         "Offset": "0, 0, 0",
                         "Size": "4, 4",
@@ -1698,6 +1965,9 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                         "Brush": {
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
+                        },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
                         },
                         "Offset": "4, 0, 0",
                         "Size": "51, 1",
@@ -1708,7 +1978,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "-4, 0, 0",
+                        "RelativeOffsetAdjustment": "1, 0, 0",
                         "Size": "4, 4",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1717,7 +1991,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "-1, 4, 0",
+                        "RelativeOffsetAdjustment": "1, 0, 0",
                         "Size": "1, 28",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1726,7 +2004,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "-4, -5, 0",
+                        "RelativeOffsetAdjustment": "1, 1, 0",
                         "Size": "4, 5",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1735,7 +2017,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "4, -2, 0",
+                        "RelativeOffsetAdjustment": "0, 1, 0",
                         "Size": "51, 2",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1744,7 +2030,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "0, -5, 0",
+                        "RelativeOffsetAdjustment": "0, 1, 0",
                         "Size": "4, 5",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1752,6 +2042,9 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                         "Brush": {
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
+                        },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
                         },
                         "Offset": "0, 4, 0",
                         "Size": "1, 28",
@@ -1770,13 +2063,6 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                     "Offset": "0, 0, 0",
                     "Size": "41, 20",
                     "Visual Type": "SpriteVisual",
-                    "__Children": [
-                      {
-                        "Offset": "0, 0, 0",
-                        "Size": "0, 0",
-                        "Visual Type": "Container Visual",
-                      },
-                    ],
                   },
                 ],
               },
@@ -1810,7 +2096,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 122, 255, 255)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "0, 0, 0",
+                        "RelativeSizeAdjustment": "1, 1",
                         "Size": "0, 0",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1818,6 +2108,9 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                         "Brush": {
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
+                        },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
                         },
                         "Offset": "0, 0, 0",
                         "Size": "4, 4",
@@ -1827,6 +2120,9 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                         "Brush": {
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
+                        },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
                         },
                         "Offset": "4, 0, 0",
                         "Size": "97, 1",
@@ -1837,7 +2133,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "-4, 0, 0",
+                        "RelativeOffsetAdjustment": "1, 0, 0",
                         "Size": "4, 4",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1846,7 +2146,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "-1, 4, 0",
+                        "RelativeOffsetAdjustment": "1, 0, 0",
                         "Size": "1, 28",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1855,7 +2159,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "-4, -5, 0",
+                        "RelativeOffsetAdjustment": "1, 1, 0",
                         "Size": "4, 5",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1864,7 +2172,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "4, -2, 0",
+                        "RelativeOffsetAdjustment": "0, 1, 0",
                         "Size": "97, 2",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1873,7 +2185,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "0, -5, 0",
+                        "RelativeOffsetAdjustment": "0, 1, 0",
                         "Size": "4, 5",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1881,6 +2197,9 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                         "Brush": {
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
+                        },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
                         },
                         "Offset": "0, 4, 0",
                         "Size": "1, 28",
@@ -1899,13 +2218,6 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                     "Offset": "0, 0, 0",
                     "Size": "87, 20",
                     "Visual Type": "SpriteVisual",
-                    "__Children": [
-                      {
-                        "Offset": "0, 0, 0",
-                        "Size": "0, 0",
-                        "Visual Type": "Container Visual",
-                      },
-                    ],
                   },
                 ],
               },
@@ -1939,7 +2251,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(52, 199, 89, 255)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "0, 0, 0",
+                        "RelativeSizeAdjustment": "1, 1",
                         "Size": "0, 0",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1947,6 +2263,9 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                         "Brush": {
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
+                        },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
                         },
                         "Offset": "0, 0, 0",
                         "Size": "4, 4",
@@ -1956,6 +2275,9 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                         "Brush": {
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
+                        },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
                         },
                         "Offset": "4, 0, 0",
                         "Size": "54, 1",
@@ -1966,7 +2288,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "-4, 0, 0",
+                        "RelativeOffsetAdjustment": "1, 0, 0",
                         "Size": "4, 4",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1975,7 +2301,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "-1, 4, 0",
+                        "RelativeOffsetAdjustment": "1, 0, 0",
                         "Size": "1, 28",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1984,7 +2314,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "-4, -5, 0",
+                        "RelativeOffsetAdjustment": "1, 1, 0",
                         "Size": "4, 5",
                         "Visual Type": "SpriteVisual",
                       },
@@ -1993,7 +2327,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "4, -2, 0",
+                        "RelativeOffsetAdjustment": "0, 1, 0",
                         "Size": "54, 2",
                         "Visual Type": "SpriteVisual",
                       },
@@ -2002,7 +2340,11 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
                         },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
+                        },
                         "Offset": "0, -5, 0",
+                        "RelativeOffsetAdjustment": "0, 1, 0",
                         "Size": "4, 5",
                         "Visual Type": "SpriteVisual",
                       },
@@ -2010,6 +2352,9 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                         "Brush": {
                           "Brush Type": "ColorBrush",
                           "Color": "rgba(0, 0, 0, 41)",
+                        },
+                        "Clip": {
+                          "Clip Type": "GeometricClip",
                         },
                         "Offset": "0, 4, 0",
                         "Size": "1, 28",
@@ -2028,13 +2373,6 @@ exports[`Button Tests Buttons can have flexbox styling with three buttons 1`] = 
                     "Offset": "0, 0, 0",
                     "Size": "44, 20",
                     "Visual Type": "SpriteVisual",
-                    "__Children": [
-                      {
-                        "Offset": "0, 0, 0",
-                        "Size": "0, 0",
-                        "Visual Type": "Container Visual",
-                      },
-                    ],
                   },
                 ],
               },
@@ -2089,7 +2427,11 @@ exports[`Button Tests Buttons have default styling 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(255, 255, 255, 179)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, 0, 0",
+        "RelativeSizeAdjustment": "1, 1",
         "Size": "0, 0",
         "Visual Type": "SpriteVisual",
       },
@@ -2097,6 +2439,9 @@ exports[`Button Tests Buttons have default styling 1`] = `
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "0, 0, 0",
         "Size": "4, 4",
@@ -2106,6 +2451,9 @@ exports[`Button Tests Buttons have default styling 1`] = `
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "4, 0, 0",
         "Size": "510, 1",
@@ -2116,7 +2464,11 @@ exports[`Button Tests Buttons have default styling 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-4, 0, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "4, 4",
         "Visual Type": "SpriteVisual",
       },
@@ -2125,7 +2477,11 @@ exports[`Button Tests Buttons have default styling 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-1, 4, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "1, 28",
         "Visual Type": "SpriteVisual",
       },
@@ -2134,7 +2490,11 @@ exports[`Button Tests Buttons have default styling 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "-4, -5, 0",
+        "RelativeOffsetAdjustment": "1, 1, 0",
         "Size": "4, 5",
         "Visual Type": "SpriteVisual",
       },
@@ -2143,7 +2503,11 @@ exports[`Button Tests Buttons have default styling 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "4, -2, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "510, 2",
         "Visual Type": "SpriteVisual",
       },
@@ -2152,7 +2516,11 @@ exports[`Button Tests Buttons have default styling 1`] = `
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, -5, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "4, 5",
         "Visual Type": "SpriteVisual",
       },
@@ -2160,6 +2528,9 @@ exports[`Button Tests Buttons have default styling 1`] = `
         "Brush": {
           "Brush Type": "ColorBrush",
           "Color": "rgba(0, 0, 0, 41)",
+        },
+        "Clip": {
+          "Clip Type": "GeometricClip",
         },
         "Offset": "0, 4, 0",
         "Size": "1, 28",
@@ -2174,13 +2545,6 @@ exports[`Button Tests Buttons have default styling 1`] = `
             "Offset": "0, 0, 0",
             "Size": "500, 20",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "Container Visual",
-              },
-            ],
           },
         ],
       },
