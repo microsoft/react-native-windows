@@ -2,6 +2,183 @@
   "name": "react-native-windows",
   "entries": [
     {
+      "date": "Sat, 19 Dec 2026 04:55:12 GMT",
+      "version": "0.0.0-canary.1067",
+      "tag": "react-native-windows_v0.0.0-canary.1067",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "223556219+Copilot@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Align custom TextInput helper declarations with current autoComplete and textAlign props"
+          },
+          {
+            "author": "bron@brontech.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Fix crash after removing the tooltip from a view that stays mounted"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Preserve Windows TouchableHighlight accessibility states and align disabled-state precedence with Pressability"
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Fix image events for image change during image load"
+          },
+          {
+            "author": "bron@brontech.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Pass onPointerDown and onPointerUp through TouchableOpacity, TouchableHighlight and TouchableWithoutFeedback"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Remove C++ PackageReference workarounds in favor of native VS 18.7+ support (EnableNativePackageReferenceSupport)"
+          },
+          {
+            "author": "bron@brontech.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Fix TextInput dropping text set from JS while it loses focus"
+          },
+          {
+            "author": "27441618+FaithfulAudio@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Fabric: mount child visuals above a View's background visual, so children mounted after the background exists are no longer drawn underneath it"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Upgrade to V8-JSI 0.79.59"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Integrate React Native November 30, 2026 nightly (0.90.0-nightly-20261130-868828f0d)."
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Expose access to RNWs CompositionGraphicsDevice"
+          },
+          {
+            "author": "khosany@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Prevent lazy TurboModules from being created without a runtime during shutdown"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Keep aborts silent when the timeout expires during client replacement"
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Expose native TextChanged, SelectedChanged events and get CaretRect on WindowsTextInputComponentView"
+          },
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Fix crash when unmounting a loaded Image on Fabric"
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Optimization: dont create clipping visual if there are no children"
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Export JS helpers to override TextInput component"
+          },
+          {
+            "author": "tiagoma@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Fail the load when a queue drops ReactInstanceWin's initialization task"
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Migrate internal composition usage off of the CompositionSwitcher APIs"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Add opt-in HTTP client recovery for transient network errors"
+          },
+          {
+            "author": "35609178+JasonVMo@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Center Fabric text within an explicit lineHeight using DirectWrite font metrics instead of a fixed baseline ratio."
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Fix crash in Fabric TextInput when typing with the Japanese IME over selected text (TxDrawD2D failure during composition no longer terminates the app)"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Apply origin policy checks when a same-origin request is redirected to another origin"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Integrate React Native November 23, 2026 nightly (0.90.0-nightly-20261123-3f00329b5)."
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/cli to v0.0.0-canary.298",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/codegen to v0.0.0-canary.136",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/find-dotnet-tools to v0.0.0-canary.5",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump react-native-platform-override to v0.0.0-canary.1026",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
       "date": "Thu, 19 Nov 2026 22:06:43 GMT",
       "version": "0.0.0-canary.1066",
       "tag": "react-native-windows_v0.0.0-canary.1066",

@@ -2,6 +2,51 @@
   "name": "react-native-platform-override",
   "entries": [
     {
+      "date": "Sat, 19 Dec 2026 04:55:14 GMT",
+      "version": "0.0.0-canary.1026",
+      "tag": "react-native-platform-override_v0.0.0-canary.1026",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "223556219+Copilot@users.noreply.github.com",
+            "package": "react-native-platform-override",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Force checkout of fetched React Native versions over stale files in the override cache"
+          },
+          {
+            "author": "223556219+Copilot@users.noreply.github.com",
+            "package": "react-native-platform-override",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Include root and workspace override manifests when validating or upgrading from a workspace root"
+          },
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "react-native-platform-override",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Update minimatch to ^11.0.9"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-platform-override",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Increase the timeout for local Git checkout regression tests on Windows CI."
+          },
+          {
+            "author": "223556219+Copilot@users.noreply.github.com",
+            "package": "react-native-platform-override",
+            "commit": "7e290f2b684cd152edaf3ee21e9ecb42b6b0f821",
+            "comment": "Support directory-relative exclusion globs for directory copy overrides across creation, validation, hashing, and upgrades"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-platform-override",
+            "comment": "Bump @react-native-windows/package-utils to v0.0.0-canary.101",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
       "date": "Wed, 04 Nov 2026 19:50:01 GMT",
       "version": "0.0.0-canary.1025",
       "tag": "react-native-platform-override_v0.0.0-canary.1025",
