@@ -3,41 +3,13 @@
 
 #include "pch.h"
 
+#include <limits>
 #include "../Microsoft.ReactNative/Fabric/DWriteHelpers.h"
-#include "../Microsoft.ReactNative/Fabric/platform/react/renderer/components/text/ParagraphLineOrigin.h"
+#include "ParagraphLayout.h"
 
 namespace ReactNativeIntegrationTests {
 
 namespace {
-
-struct ParagraphLayout {
-  YGConfigRef config = YGConfigNew();
-  YGNodeRef root = YGNodeNewWithConfig(config);
-  YGNodeRef row = YGNodeNewWithConfig(config);
-  YGNodeRef text = YGNodeNewWithConfig(config);
-
-  explicit ParagraphLayout(float scale) {
-    YGConfigSetPointScaleFactor(config, scale);
-    YGNodeInsertChild(root, row, 0);
-    YGNodeInsertChild(row, text, 0);
-    YGNodeStyleSetFlexDirection(row, YGFlexDirectionRow);
-    YGNodeStyleSetAlignItems(row, YGAlignCenter);
-    YGNodeSetNodeType(text, YGNodeTypeText);
-    YGNodeStyleSetWidth(text, 100);
-  }
-
-  ~ParagraphLayout() {
-    YGNodeFreeRecursive(root);
-    YGConfigFree(config);
-  }
-
-  float Layout(float rowHeight, float textHeight) {
-    YGNodeStyleSetHeight(row, rowHeight);
-    YGNodeStyleSetHeight(text, textHeight);
-    YGNodeCalculateLayout(root, 200, 120, YGDirectionLTR);
-    return Microsoft::ReactNative::GetCenteredLineOriginRemainderPx(text, YGConfigGetPointScaleFactor(config));
-  }
-};
 
 winrt::com_ptr<IDWriteFactory> CreateFactory() {
   winrt::com_ptr<IDWriteFactory> factory;
@@ -76,14 +48,14 @@ TEST_CLASS (DWriteHelpersTests) {
         ParagraphLayout tree{scale};
         for (float rowHeight : {60.0f, 61.0f, 61.5f, 64.0f}) {
           tree.Layout(rowHeight, natural.height);
-          const auto centered = YGNodeLayoutGetTop(tree.text) + natural.baseline;
+          const auto centered = tree.TextTop() + natural.baseline;
           for (float height : {16.0f, 20.0f, 20.5f, 21.0f, 22.0f, 23.75f, 24.0f, 40.0f}) {
             if (height < natural.height) {
               continue;
             }
             const auto remainder = tree.Layout(rowHeight, height);
             const float baseline = Microsoft::ReactNative::GetLineBaseline(*layout, 4, height, scale, remainder);
-            TestCheck(std::abs(YGNodeLayoutGetTop(tree.text) + baseline - centered) < 0.001f);
+            TestCheck(std::abs(tree.TextTop() + baseline - centered) < 0.001f);
           }
         }
       }
@@ -92,28 +64,69 @@ TEST_CLASS (DWriteHelpersTests) {
 
   TEST_METHOD(LayoutOnlyRowKeepsUnroundedCenterAndAsymmetricPadding) {
     ParagraphLayout tree{1.5f};
-    YGNodeStyleSetFlexDirection(tree.row, YGFlexDirectionColumn);
-    YGNodeStyleSetJustifyContent(tree.row, YGJustifyCenter);
-    YGNodeStyleSetPadding(tree.text, YGEdgeTop, 3);
-    YGNodeStyleSetPadding(tree.text, YGEdgeBottom, 1);
+    tree.SetDirection(YGFlexDirectionColumn);
+    tree.SetPadding(YGEdgeTop, 3);
+    tree.SetPadding(YGEdgeBottom, 1);
     const auto remainder = tree.Layout(61, 24);
-    TestCheck(std::abs(YGNodeLayoutGetHeight(tree.row) * 1.5f - 92) < 0.001f);
+    TestCheck(std::abs(tree.RowHeight() * 1.5f - 92) < 0.001f);
     TestCheck(std::abs(remainder - 0.75f) < 0.001f);
-    const auto top = YGNodeLayoutGetTop(tree.text);
+    const auto top = tree.TextTop();
     TestCheck(std::abs(tree.Layout(60.5f, 24) - 0.375f) < 0.001f);
-    TestCheck(YGNodeLayoutGetTop(tree.text) == top);
+    TestCheck(tree.TextTop() == top);
   }
 
   TEST_METHOD(ParentResizeDoesNotMoveTopAlignedOrAbsoluteText) {
     ParagraphLayout tree{1};
-    YGNodeStyleSetAlignSelf(tree.text, YGAlignFlexStart);
+    tree.SetAlignSelf(YGAlignFlexStart);
     TestCheck(tree.Layout(20, 20) == 0);
     TestCheck(tree.Layout(21, 20) == 0);
-    YGNodeStyleSetAlignSelf(tree.text, YGAlignAuto);
-    YGNodeStyleSetPositionType(tree.text, YGPositionTypeAbsolute);
-    YGNodeStyleSetPosition(tree.text, YGEdgeTop, 20);
+    tree.SetAlignSelf(YGAlignAuto);
+    tree.SetPositionType(YGPositionTypeAbsolute);
+    tree.SetPosition(YGEdgeTop, 20);
     TestCheck(tree.Layout(61, 21) == 0);
     TestCheck(tree.Layout(62, 21) == 0);
+  }
+
+  TEST_METHOD(VerticalAutoMarginsOverrideCenteringOnResize) {
+    for (auto direction : {YGFlexDirectionRow, YGFlexDirectionColumn}) {
+      for (auto edge : {YGEdgeBottom, YGEdgeVertical, YGEdgeAll}) {
+        ParagraphLayout tree{1};
+        tree.SetDirection(direction);
+        tree.SetMarginAuto(edge);
+        tree.SetMargin(YGEdgeTop, 0);
+        TestCheck(tree.Layout(20, 20) == 0);
+        const float top = tree.TextTop();
+        TestCheck(tree.Layout(21, 20) == 0);
+        TestCheck(tree.TextTop() == top);
+
+        tree.SetMargin(YGEdgeBottom, 0);
+        TestCheck(tree.Layout(21, 20) == 0.5f);
+        tree.SetMarginAuto(YGEdgeTop);
+        TestCheck(tree.Layout(21, 20) == 0);
+      }
+    }
+  }
+
+  TEST_METHOD(RelativeOffsetsAreAppliedBeforeRounding) {
+    ParagraphLayout tree{1};
+    tree.SetPosition(YGEdgeTop, 0.5f);
+    TestCheck(tree.Layout(61, 20) == 0);
+    TestCheck(tree.Layout(61, 21) == 0.5f);
+
+    tree.SetPosition(YGEdgeTop, std::numeric_limits<float>::quiet_NaN());
+    tree.SetPosition(YGEdgeBottom, 0.5f);
+    TestCheck(tree.Layout(61, 21) == 0.5f);
+
+    tree.SetDirection(YGFlexDirectionColumnReverse);
+    tree.SetPosition(YGEdgeTop, 0.25f);
+    TestCheck(tree.Layout(61, 21) == 0.75f);
+
+    tree.SetDirection(YGFlexDirectionRow);
+    tree.SetRowPadding(YGEdgeVertical, 5);
+    tree.SetPositionPercent(YGEdgeTop, 5);
+    TestCheck(tree.Layout(60, 20) == 0.5f);
+    tree.SetPositionType(YGPositionTypeStatic);
+    TestCheck(tree.Layout(60, 20) == 0);
   }
 
   TEST_METHOD(MixedFontSizesKeepTheSameBaselineInEitherOrder) {

@@ -10,7 +10,8 @@ namespace Microsoft::ReactNative {
 
 inline float GetCenteredLineOriginRemainderPx(YGNodeRef paragraph, float pointScaleFactor) noexcept {
   const auto parent = YGNodeGetOwner(paragraph);
-  if (!parent || pointScaleFactor <= 0 || YGNodeStyleGetPositionType(paragraph) == YGPositionTypeAbsolute ||
+  const auto positionType = YGNodeStyleGetPositionType(paragraph);
+  if (!parent || pointScaleFactor <= 0 || positionType == YGPositionTypeAbsolute ||
       YGNodeStyleGetFlexWrap(parent) != YGWrapNoWrap) {
     return 0;
   }
@@ -26,14 +27,49 @@ inline float GetCenteredLineOriginRemainderPx(YGNodeRef paragraph, float pointSc
     return 0;
   }
 
-  // Yoga centers the entire margin box before rounding. Raw paragraph height already includes both insets.
-  const auto inset = [&](YGEdge edge) {
-    return YGNodeLayoutGetPadding(parent, edge) + YGNodeLayoutGetBorder(parent, edge) +
-        YGNodeLayoutGetMargin(paragraph, edge);
+  // Yoga's style getters return the specified edge, not the resolved shorthand.
+  const auto verticalStyle = [paragraph](auto getter, YGEdge edge) {
+    auto value = getter(paragraph, edge);
+    if (value.unit == YGUnitUndefined) {
+      value = getter(paragraph, YGEdgeVertical);
+    }
+    return value.unit == YGUnitUndefined ? getter(paragraph, YGEdgeAll) : value;
   };
-  const float topPx = (YGNodeLayoutGetRawHeight(parent) - YGNodeLayoutGetRawHeight(paragraph) + inset(YGEdgeTop) -
-                       inset(YGEdgeBottom)) *
-      pointScaleFactor / 2;
+  if (verticalStyle(YGNodeStyleGetMargin, YGEdgeTop).unit == YGUnitAuto ||
+      verticalStyle(YGNodeStyleGetMargin, YGEdgeBottom).unit == YGUnitAuto) {
+    return 0;
+  }
+
+  const auto inset = [parent](YGEdge edge) {
+    return YGNodeLayoutGetPadding(parent, edge) + YGNodeLayoutGetBorder(parent, edge);
+  };
+  const float topInset = inset(YGEdgeTop);
+  const float innerHeight = YGNodeLayoutGetRawHeight(parent) - topInset - inset(YGEdgeBottom);
+  float offset = 0;
+  if (positionType == YGPositionTypeRelative) {
+    // Relative top takes precedence over bottom; percentages use the parent's inner height.
+    const auto top = verticalStyle(YGNodeStyleGetPosition, YGEdgeTop);
+    const bool useTop = top.unit != YGUnitUndefined && top.unit != YGUnitAuto;
+    const auto position = useTop ? top : verticalStyle(YGNodeStyleGetPosition, YGEdgeBottom);
+    if (position.unit == YGUnitPoint) {
+      offset = position.value;
+    } else if (position.unit == YGUnitPercent) {
+      offset = position.value * 0.01f * innerHeight;
+    }
+    if (!useTop) {
+      offset = -offset;
+    }
+    // In a reversed column Yoga positions the bottom edge first, then derives the top.
+    if (direction == YGFlexDirectionColumnReverse) {
+      offset = -offset;
+    }
+  }
+
+  // Yoga centers the entire margin box before rounding. Raw paragraph height already includes both insets.
+  const float topMargin = YGNodeLayoutGetMargin(paragraph, YGEdgeTop);
+  const float bottomMargin = YGNodeLayoutGetMargin(paragraph, YGEdgeBottom);
+  const float freeSpace = innerHeight - YGNodeLayoutGetRawHeight(paragraph) - topMargin - bottomMargin;
+  const float topPx = (topInset + topMargin + offset + freeSpace / 2) * pointScaleFactor;
   const float mountedTopPx = std::round(YGNodeLayoutGetTop(paragraph) * pointScaleFactor);
   return std::floor(topPx) == mountedTopPx ? topPx - mountedTopPx : 0;
 }
