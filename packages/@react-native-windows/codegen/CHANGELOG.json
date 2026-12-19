@@ -2,6 +2,21 @@
   "name": "@react-native-windows/codegen",
   "entries": [
     {
+      "date": "Sat, 19 Dec 2026 04:52:39 GMT",
+      "version": "0.85.2",
+      "tag": "@react-native-windows/codegen_v0.85.2",
+      "comments": {
+        "patch": [
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "@react-native-windows/codegen",
+            "commit": "f441ea7bf1d9714385384fbb11adb1d43f0f5a77",
+            "comment": "Update minimatch dependency"
+          }
+        ]
+      }
+    },
+    {
       "date": "Thu, 05 Nov 2026 01:38:55 GMT",
       "version": "0.85.1",
       "tag": "@react-native-windows/codegen_v0.85.1",

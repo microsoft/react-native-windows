@@ -1,8 +1,25 @@
 # Change Log - react-native-windows
 
-<!-- This log was last generated on Thu, 03 Dec 2026 22:29:59 GMT and should not be manually modified. -->
+<!-- This log was last generated on Sat, 19 Dec 2026 04:52:39 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.85.5
+
+Sat, 19 Dec 2026 04:52:39 GMT
+
+### Patches
+
+- Remove C++ PackageReference workarounds in favor of native VS 18.7+ support (EnableNativePackageReferenceSupport) (julio.rocha@microsoft.com)
+- Keep centered Fabric text aligned when the containing row has an odd physical pixel height. (35609178+JasonVMo@users.noreply.github.com)
+- Add opt-in HTTP client recovery for transient network errors (julio.rocha@microsoft.com)
+- Center Fabric text within an explicit lineHeight using DirectWrite font metrics instead of a fixed baseline ratio. (35609178+JasonVMo@users.noreply.github.com)
+- Fix crash in Fabric TextInput when typing with the Japanese IME over selected text (TxDrawD2D failure during composition no longer terminates the app) (anuagra@microsoft.com)
+- Upgrade to ReactNative.V8Jsi.Windows 0.79.59 (julio.rocha@microsoft.com)
+- Keep aborts silent when the timeout expires during client replacement (julio.rocha@microsoft.com)
+- Bump @react-native-windows/cli to v0.85.3
+- Bump @react-native-windows/codegen to v0.85.2
+- Bump react-native-platform-override to v0.85.3
 
 ## 0.85.4
 
