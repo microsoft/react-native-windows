@@ -1605,7 +1605,9 @@ std::pair<float, float> WindowsTextInputComponentView::GetContentSize() const no
       // huge positive value on ARM64 and shrank the natural height to about 0.
       -1};
 
-  SIZE naturalSize = {0, 0};
+  // TxGetNaturalSize wraps at the width passed in, in device pixels: the text area inside the padding.
+  // Passing 0 laid the text out one character per line.
+  SIZE naturalSize = {static_cast<LONG>(m_layoutMetrics.getContentFrame().size.width * scale), 0};
 
   HRESULT hr = m_textServices->TxGetNaturalSize(
       DVASPECT_CONTENT,
