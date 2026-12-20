@@ -1325,11 +1325,7 @@ void WindowsTextInputComponentView::updateProps(
   }
 
   if (!facebook::react::floatEquality(
-          oldTextInputProps.textAttributes.lineHeight, newTextInputProps.textAttributes.lineHeight) ||
-      oldTextInputProps.textAttributes.allowFontScaling != newTextInputProps.textAttributes.allowFontScaling ||
-      !facebook::react::floatEquality(
-          oldTextInputProps.textAttributes.maxFontSizeMultiplier,
-          newTextInputProps.textAttributes.maxFontSizeMultiplier)) {
+          oldTextInputProps.textAttributes.lineHeight, newTextInputProps.textAttributes.lineHeight)) {
     m_propBitsMask |= TXTBIT_PARAFORMATCHANGE;
     m_propBits |= TXTBIT_PARAFORMATCHANGE;
   }
@@ -1804,9 +1800,8 @@ void WindowsTextInputComponentView::onMounted() noexcept {
   auto fontSizeMultiplier = rootComponentView()->FontSizeMultiplier();
   if (m_fontSizeMultiplier != fontSizeMultiplier) {
     m_fontSizeMultiplier = fontSizeMultiplier;
-    // The line height scales with the font.
-    m_propBitsMask |= TXTBIT_CHARFORMATCHANGE | TXTBIT_PARAFORMATCHANGE;
-    m_propBits |= TXTBIT_CHARFORMATCHANGE | TXTBIT_PARAFORMATCHANGE;
+    m_propBitsMask |= TXTBIT_CHARFORMATCHANGE;
+    m_propBits |= TXTBIT_CHARFORMATCHANGE;
   }
   InternalFinalize();
 
@@ -2017,16 +2012,12 @@ void WindowsTextInputComponentView::UpdateParaFormat() noexcept {
   m_pf.cTabCount = 1;
   m_pf.rgxTabs[0] = lDefaultTab;
 
-  // Space lines exactly lineHeight apart, as Text does. RichEdit takes twips: 15 per DIP.
-  const auto &textAttributes = windowsTextInputProps().textAttributes;
-  float lineHeight = textAttributes.lineHeight;
+  // Space lines exactly lineHeight apart, as Text does and as the shadow node measures them: unscaled.
+  // RichEdit takes twips, 15 per DIP. Without a lineHeight, single spacing puts back the font's own,
+  // since RichEdit keeps the last spacing unless the mask names it (PFM_ALL doesn't).
+  m_pf.dwMask |= PFM_LINESPACING;
+  const float lineHeight = windowsTextInputProps().textAttributes.lineHeight;
   if (!std::isnan(lineHeight) && lineHeight > 0) {
-    if (textAttributes.allowFontScaling.value_or(windowsTextInputProps().allowFontScaling)) {
-      auto maxFontSizeMultiplier = textAttributes.maxFontSizeMultiplier;
-      lineHeight *= (maxFontSizeMultiplier >= 1.0f) ? std::min(maxFontSizeMultiplier, m_fontSizeMultiplier)
-                                                    : m_fontSizeMultiplier;
-    }
-    m_pf.dwMask |= PFM_LINESPACING; // not in PFM_ALL
     m_pf.bLineSpacingRule = 4; // dyLineSpacing is the exact height of each line
     m_pf.dyLineSpacing = static_cast<LONG>(lineHeight * 15);
   }
