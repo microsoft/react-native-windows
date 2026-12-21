@@ -61,6 +61,9 @@ struct EllipseImageHandler
             -> winrt::Microsoft::UI::Composition::CompositionBrush {
           auto device = winrt::Microsoft::ReactNative::Composition::CompositionUIService::GetCompositionGraphicsDevice(
               reactContext.Properties());
+          // Null when the graphics device is lost.
+          if (!device)
+            return nullptr;
           auto surface = device.CreateDrawingSurface(
               size,
               winrt::Microsoft::Graphics::DirectX::DirectXPixelFormat::B8G8R8A8UIntNormalized,

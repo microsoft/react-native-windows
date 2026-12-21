@@ -11,13 +11,18 @@ namespace Microsoft::ReactNative::Composition {
 
 // EndDraw must be paired with a successful BeginDraw, even when the caller
 // exits early. A failed BeginDraw (e.g. during device loss) has no target.
+// A null surface or brush (the drawing surface couldn't be created because the
+// graphics device was lost) also has no target.
 class NativeSurfaceDraw {
  public:
   NativeSurfaceDraw(
       const winrt::Microsoft::UI::Composition::CompositionDrawingSurface &surface,
       float scaleFactor,
-      POINT *offset) noexcept
-      : m_surface(surface.as<winrt::Microsoft::UI::Composition::ICompositionDrawingSurfaceInterop>()) {
+      POINT *offset) noexcept {
+    if (!surface) {
+      return;
+    }
+    m_surface = surface.as<winrt::Microsoft::UI::Composition::ICompositionDrawingSurfaceInterop>();
     if (SUCCEEDED(m_surface->BeginDraw(nullptr, __uuidof(ID2D1DeviceContext), m_target.put_void(), offset))) {
       m_target->SetDpi(scaleFactor * 96.0f, scaleFactor * 96.0f);
     }
@@ -28,7 +33,7 @@ class NativeSurfaceDraw {
       float scaleFactor,
       POINT *offset) noexcept
       : NativeSurfaceDraw(
-            brush.Surface().as<winrt::Microsoft::UI::Composition::CompositionDrawingSurface>(),
+            brush ? brush.Surface().try_as<winrt::Microsoft::UI::Composition::CompositionDrawingSurface>() : nullptr,
             scaleFactor,
             offset) {}
 

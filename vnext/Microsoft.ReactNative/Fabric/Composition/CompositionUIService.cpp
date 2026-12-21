@@ -53,7 +53,8 @@ winrt::Microsoft::ReactNative::ComponentView CompositionUIService::ComponentFrom
 winrt::Microsoft::UI::Composition::CompositionGraphicsDevice CompositionUIService::GetCompositionGraphicsDevice(
     const IReactPropertyBag &properties) noexcept {
   auto resources = ReactPropertyBag(properties).Get(DrawingResourcesPropertyId());
-  return resources ? resources.Value()->GraphicsDevice() : nullptr;
+  // Null when the graphics device can't be created (lost or being reset).
+  return resources ? resources.Value()->TryGraphicsDevice() : nullptr;
 }
 
 winrt::Windows::Foundation::IInspectable CompositionUIService::GetGraphicsInterop(
