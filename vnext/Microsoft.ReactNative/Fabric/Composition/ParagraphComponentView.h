@@ -107,6 +107,7 @@ struct ParagraphComponentView : ParagraphComponentViewT<ParagraphComponentView, 
   void SetSelection(int32_t start, int32_t end) noexcept;
 
   winrt::com_ptr<::IDWriteTextLayout> m_textLayout;
+  float m_originRemainderPx{0};
   facebook::react::AttributedStringBox m_attributedStringBox;
   facebook::react::ParagraphAttributes m_paragraphAttributes;
 

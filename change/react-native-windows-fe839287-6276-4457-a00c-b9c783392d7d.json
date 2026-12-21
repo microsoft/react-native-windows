@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Fix TextInput dropping text set from JS while it loses focus",
+  "packageName": "react-native-windows",
+  "email": "bron@brontech.com",
+  "dependentChangeType": "patch"
+}

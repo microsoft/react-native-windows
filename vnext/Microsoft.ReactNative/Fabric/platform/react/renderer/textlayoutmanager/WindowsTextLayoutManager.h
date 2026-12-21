@@ -40,13 +40,17 @@ class WindowsTextLayoutManager : public TextLayoutManager {
       const ParagraphAttributes &paragraphAttributes,
       Size size,
       winrt::com_ptr<IDWriteTextLayout> &spTextLayout,
-      TextMeasurement::Attachments &attachments) noexcept;
+      TextMeasurement::Attachments &attachments,
+      float pointScaleFactor = 1.0f,
+      float originRemainderPx = 0) noexcept;
 
   static void GetTextLayout(
       const AttributedStringBox &attributedStringBox,
       const ParagraphAttributes &paragraphAttributes,
       LayoutConstraints layoutConstraints,
-      winrt::com_ptr<IDWriteTextLayout> &spTextLayout) noexcept;
+      winrt::com_ptr<IDWriteTextLayout> &spTextLayout,
+      float pointScaleFactor = 1.0f,
+      float originRemainderPx = 0) noexcept;
 
   static void GetTextLayoutByAdjustingFontSizeToFit(
       AttributedStringBox attributedStringBox,
@@ -54,7 +58,9 @@ class WindowsTextLayoutManager : public TextLayoutManager {
       LayoutConstraints layoutConstraints,
       winrt::com_ptr<IDWriteTextLayout> &spTextLayout,
       TextMeasurement::Attachments &attachments,
-      float minimumFontScale) noexcept;
+      float minimumFontScale,
+      float pointScaleFactor = 1.0f,
+      float originRemainderPx = 0) noexcept;
 
   static winrt::hstring GetTransformedText(const AttributedStringBox &attributedStringBox);
 
