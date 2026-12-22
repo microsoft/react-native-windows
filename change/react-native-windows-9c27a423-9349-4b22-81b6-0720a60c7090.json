@@ -1,7 +1,0 @@
-{
-  "type": "prerelease",
-  "comment": "Fix crash when unmounting a loaded Image on Fabric",
-  "packageName": "react-native-windows",
-  "email": "vmorozov@microsoft.com",
-  "dependentChangeType": "patch"
-}
