@@ -1,7 +1,0 @@
-{
-  "type": "prerelease",
-  "comment": "Optimization: dont create clipping visual if there are no children",
-  "packageName": "react-native-windows",
-  "email": "30809111+acoates-ms@users.noreply.github.com",
-  "dependentChangeType": "patch"
-}

@@ -1,7 +1,0 @@
-{
-  "type": "prerelease",
-  "comment": "Pass onPointerDown and onPointerUp through TouchableOpacity, TouchableHighlight and TouchableWithoutFeedback",
-  "packageName": "react-native-windows",
-  "email": "bron@brontech.com",
-  "dependentChangeType": "patch"
-}

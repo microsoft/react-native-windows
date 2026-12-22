@@ -25,7 +25,7 @@
     "minimatch": "^11.0.9",
     "react": "^19.3.0",
     "react-native": "0.90.0-nightly-20261130-868828f0d",
-    "react-native-windows": "^0.0.0-canary.1066"
+    "react-native-windows": "^0.0.0-canary.1067"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
