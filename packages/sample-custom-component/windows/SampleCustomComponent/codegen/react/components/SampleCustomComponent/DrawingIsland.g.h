@@ -45,6 +45,12 @@ struct DrawingIslandEventEmitter {
   winrt::Microsoft::ReactNative::EventEmitter m_eventEmitter{nullptr};
 };
 
+// Defer WinRT UserData lookup until a generated handler is instantiated.
+template<typename TUserData, typename TView>
+winrt::com_ptr<TUserData> GetDrawingIslandUserData(const TView &view) noexcept {
+  return view.UserData().template as<TUserData>();
+}
+
 template<typename TUserData>
 struct BaseDrawingIsland {
 
@@ -128,27 +134,27 @@ void RegisterDrawingIslandNativeComponent(
         builder.SetUpdatePropsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::IComponentProps &newProps,
                                      const winrt::Microsoft::ReactNative::IComponentProps &oldProps) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetDrawingIslandUserData<TUserData>(view);
             userData->UpdateProps(view, newProps ? newProps.as<DrawingIslandProps>() : nullptr, oldProps ? oldProps.as<DrawingIslandProps>() : nullptr);
         });
 
         compBuilder.SetUpdateLayoutMetricsHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                       const winrt::Microsoft::ReactNative::LayoutMetrics &newLayoutMetrics,
                                       const winrt::Microsoft::ReactNative::LayoutMetrics &oldLayoutMetrics) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetDrawingIslandUserData<TUserData>(view);
             userData->UpdateLayoutMetrics(view, newLayoutMetrics, oldLayoutMetrics);
         });
 
         builder.SetUpdateEventEmitterHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::EventEmitter &eventEmitter) noexcept {
-          auto userData = view.UserData().as<TUserData>();
+          auto userData = GetDrawingIslandUserData<TUserData>(view);
           userData->UpdateEventEmitter(std::make_shared<DrawingIslandEventEmitter>(eventEmitter));
         });
 
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::FinalizeUpdate != &BaseDrawingIsland<TUserData>::FinalizeUpdate) {
             builder.SetFinalizeUpdateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      winrt::Microsoft::ReactNative::ComponentViewUpdateMask mask) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetDrawingIslandUserData<TUserData>(view);
             userData->FinalizeUpdate(view, mask);
           });
         } 
@@ -156,7 +162,7 @@ void RegisterDrawingIslandNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UpdateState != &BaseDrawingIsland<TUserData>::UpdateState) {
           builder.SetUpdateStateHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::IComponentState &newState) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetDrawingIslandUserData<TUserData>(view);
             userData->UpdateState(view, newState);
           });
         }
@@ -164,7 +170,7 @@ void RegisterDrawingIslandNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::MountChildComponentView != &BaseDrawingIsland<TUserData>::MountChildComponentView) {
           builder.SetMountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                       const winrt::Microsoft::ReactNative::MountChildComponentViewArgs &args) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetDrawingIslandUserData<TUserData>(view);
             return userData->MountChildComponentView(view, args);
           });
         }
@@ -172,7 +178,7 @@ void RegisterDrawingIslandNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::UnmountChildComponentView != &BaseDrawingIsland<TUserData>::UnmountChildComponentView) {
           builder.SetUnmountChildComponentViewHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                       const winrt::Microsoft::ReactNative::UnmountChildComponentViewArgs &args) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetDrawingIslandUserData<TUserData>(view);
             return userData->UnmountChildComponentView(view, args);
           });
         }
@@ -180,7 +186,7 @@ void RegisterDrawingIslandNativeComponent(
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::CreateAutomationPeer != &BaseDrawingIsland<TUserData>::CreateAutomationPeer) {
             builder.SetCreateAutomationPeerHandler([](const winrt::Microsoft::ReactNative::ComponentView &view,
                                      const winrt::Microsoft::ReactNative::CreateAutomationPeerArgs& args) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetDrawingIslandUserData<TUserData>(view);
             return userData->CreateAutomationPeer(view, args);
           });
         } 
@@ -195,7 +201,7 @@ void RegisterDrawingIslandNativeComponent(
 
         if CONSTEXPR_SUPPORTED_ON_VIRTUAL_FN_ADDRESS (&TUserData::CreateVisual != &BaseDrawingIsland<TUserData>::CreateVisual) {
           compBuilder.SetCreateVisualHandler([](const winrt::Microsoft::ReactNative::ComponentView &view) noexcept {
-            auto userData = view.UserData().as<TUserData>();
+            auto userData = GetDrawingIslandUserData<TUserData>(view);
             return userData->CreateVisual(view);
           });
         }
