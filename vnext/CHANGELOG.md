@@ -1,8 +1,18 @@
 # Change Log - react-native-windows
 
-<!-- This log was last generated on Thu, 17 Dec 2026 04:02:15 GMT and should not be manually modified. -->
+<!-- This log was last generated on Tue, 22 Dec 2026 22:19:58 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.81.48
+
+Tue, 22 Dec 2026 22:19:58 GMT
+
+### Patches
+
+- Center Fabric text within an explicit lineHeight using DirectWrite font metrics instead of a fixed baseline ratio. (35609178+JasonVMo@users.noreply.github.com)
+- Fix image events for image change during image load (30809111+acoates-ms@users.noreply.github.com)
+- Recover from GPU device loss (TDR/driver reset) in Fabric instead of crashing on the next surface creation, and redraw existing content (anuagra@microsoft.com)
 
 ## 0.81.47
 

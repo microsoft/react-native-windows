@@ -2,6 +2,33 @@
   "name": "react-native-windows",
   "entries": [
     {
+      "date": "Tue, 22 Dec 2026 22:19:58 GMT",
+      "version": "0.81.48",
+      "tag": "react-native-windows_v0.81.48",
+      "comments": {
+        "patch": [
+          {
+            "author": "35609178+JasonVMo@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "73059b9d9ead7e676bdd113b6019b38ca90d3962",
+            "comment": "Center Fabric text within an explicit lineHeight using DirectWrite font metrics instead of a fixed baseline ratio."
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "73059b9d9ead7e676bdd113b6019b38ca90d3962",
+            "comment": "Fix image events for image change during image load"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "73059b9d9ead7e676bdd113b6019b38ca90d3962",
+            "comment": "Recover from GPU device loss (TDR/driver reset) in Fabric instead of crashing on the next surface creation, and redraw existing content"
+          }
+        ]
+      }
+    },
+    {
       "date": "Thu, 17 Dec 2026 04:02:15 GMT",
       "version": "0.81.47",
       "tag": "react-native-windows_v0.81.47",
