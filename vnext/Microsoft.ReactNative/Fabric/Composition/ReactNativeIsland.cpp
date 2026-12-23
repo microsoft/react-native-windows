@@ -484,6 +484,10 @@ void ReactNativeIsland::InitRootView(
     UninitRootView();
   }
 
+  // UninitRootView() returns early when the previous instance had an error, so always rebind to the new context's
+  // graphics device here.
+  RevokeRenderingDeviceReplacedHandler();
+
   m_context = winrt::Microsoft::ReactNative::ReactContext(std::move(context));
   m_reactViewOptions = std::move(viewOptions);
   m_CompositionEventHandler = std::make_shared<::Microsoft::ReactNative::CompositionEventHandler>(m_context, *this);
