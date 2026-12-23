@@ -214,6 +214,7 @@ struct ReactNativeIsland
       const winrt::Microsoft::ReactNative::LayoutConstraints &layoutConstraints) const noexcept;
   void InitTextScaleMultiplier() noexcept;
   void InitRenderingDeviceReplacedHandler() noexcept;
+  void RevokeRenderingDeviceReplacedHandler() noexcept;
   void OnRenderingDeviceReplaced() noexcept;
   // CompositionGraphicsDevice does not support weak references, so auto_revoke cannot be used here.
   winrt::Microsoft::UI::Composition::CompositionGraphicsDevice m_renderingDeviceReplacedSource{nullptr};

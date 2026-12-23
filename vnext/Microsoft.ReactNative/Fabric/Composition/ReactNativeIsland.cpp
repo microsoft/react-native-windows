@@ -185,12 +185,7 @@ ReactNativeIsland::~ReactNativeIsland() noexcept {
     m_island.Close();
   }
 
-  if (m_renderingDeviceReplacedSource) {
-    try {
-      m_renderingDeviceReplacedSource.RenderingDeviceReplaced(m_renderingDeviceReplacedToken);
-    } catch (...) {
-    }
-  }
+  RevokeRenderingDeviceReplacedHandler();
 }
 
 ReactNative::IReactViewHost ReactNativeIsland::ReactViewHost() noexcept {
@@ -570,6 +565,9 @@ void ReactNativeIsland::UninitRootView() noexcept {
       uiManager->stopSurface(static_cast<facebook::react::SurfaceId>(RootTag()));
   }
 
+  // The next context may use a different graphics device, so rebind on the next init.
+  RevokeRenderingDeviceReplacedHandler();
+
   m_rootTag = -1;
   m_context = nullptr;
   m_reactViewOptions = nullptr;
@@ -828,8 +826,24 @@ void ReactNativeIsland::InitRenderingDeviceReplacedHandler() noexcept {
   }
 }
 
+void ReactNativeIsland::RevokeRenderingDeviceReplacedHandler() noexcept {
+  if (m_renderingDeviceReplacedSource) {
+    try {
+      m_renderingDeviceReplacedSource.RenderingDeviceReplaced(m_renderingDeviceReplacedToken);
+    } catch (...) {
+    }
+    m_renderingDeviceReplacedSource = nullptr;
+    m_renderingDeviceReplacedToken = {};
+  }
+}
+
 // Content drawn into surfaces using the previous rendering device is lost, so redraw it.
 void ReactNativeIsland::OnRenderingDeviceReplaced() noexcept {
+  // The redraw is posted, so the root view may have been uninitialized (clearing m_context) before it runs.
+  if (!m_context) {
+    return;
+  }
+
   if (auto rootView = GetComponentView()) {
     Mso::Functor<bool(const winrt::Microsoft::ReactNative::ComponentView &)> fn =
         [](const winrt::Microsoft::ReactNative::ComponentView &view) noexcept {
