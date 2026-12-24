@@ -184,6 +184,8 @@ ReactNativeIsland::~ReactNativeIsland() noexcept {
   if (m_island) {
     m_island.Close();
   }
+
+  RevokeRenderingDeviceReplacedHandler();
 }
 
 ReactNative::IReactViewHost ReactNativeIsland::ReactViewHost() noexcept {
@@ -482,10 +484,15 @@ void ReactNativeIsland::InitRootView(
     UninitRootView();
   }
 
+  // UninitRootView() returns early when the previous instance had an error, so always rebind to the new context's
+  // graphics device here.
+  RevokeRenderingDeviceReplacedHandler();
+
   m_context = winrt::Microsoft::ReactNative::ReactContext(std::move(context));
   m_reactViewOptions = std::move(viewOptions);
   m_CompositionEventHandler = std::make_shared<::Microsoft::ReactNative::CompositionEventHandler>(m_context, *this);
   m_CompositionEventHandler->Initialize();
+  InitRenderingDeviceReplacedHandler();
 
   ::Microsoft::ReactNative::DebuggerNotifications::SubscribeShowDebuggerPausedOverlay(
       m_context.Notifications().Handle(),
@@ -523,6 +530,7 @@ void ReactNativeIsland::AddFragmentCompositionEventHandler(
     m_CompositionEventHandler->Initialize();
     m_isInitialized = true;
   }
+  InitRenderingDeviceReplacedHandler();
 }
 
 void ReactNativeIsland::UpdateRootView() noexcept {
@@ -560,6 +568,9 @@ void ReactNativeIsland::UninitRootView() noexcept {
             winrt::Microsoft::ReactNative::ReactPropertyBag(m_context.Properties())))
       uiManager->stopSurface(static_cast<facebook::react::SurfaceId>(RootTag()));
   }
+
+  // The next context may use a different graphics device, so rebind on the next init.
+  RevokeRenderingDeviceReplacedHandler();
 
   m_rootTag = -1;
   m_context = nullptr;
@@ -785,6 +796,79 @@ void ReactNativeIsland::InitTextScaleMultiplier() noexcept {
               });
         }
       });
+}
+
+void ReactNativeIsland::InitRenderingDeviceReplacedHandler() noexcept {
+  if (m_renderingDeviceReplacedSource || !m_uiDispatcher || !m_context) {
+    return;
+  }
+
+  // Listen to the graphics device that the instance's composition context uses to create drawing surfaces.
+  winrt::com_ptr<::Microsoft::ReactNative::Composition::IMicrosoftCompositionCompositor> compContext;
+  if (auto context =
+          winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositionContext(
+              m_context.Properties().Handle())) {
+    context.try_as(compContext);
+  }
+  if (!compContext) {
+    return;
+  }
+
+  if (auto graphicsDevice = compContext->CompositionGraphicsDevice()) {
+    m_renderingDeviceReplacedToken = graphicsDevice.RenderingDeviceReplaced(
+        [wkThis = get_weak(), uiDispatcher = m_uiDispatcher](
+            const winrt::Microsoft::UI::Composition::CompositionGraphicsDevice &,
+            const winrt::Microsoft::UI::Composition::RenderingDeviceReplacedEventArgs &) {
+          // Raised synchronously from SetRenderingDevice, possibly off the UI thread, so defer the redraw.
+          uiDispatcher.Post([wkThis]() {
+            if (auto strongThis = wkThis.get()) {
+              strongThis->OnRenderingDeviceReplaced();
+            }
+          });
+        });
+    m_renderingDeviceReplacedSource = graphicsDevice;
+  }
+}
+
+void ReactNativeIsland::RevokeRenderingDeviceReplacedHandler() noexcept {
+  if (m_renderingDeviceReplacedSource) {
+    try {
+      m_renderingDeviceReplacedSource.RenderingDeviceReplaced(m_renderingDeviceReplacedToken);
+    } catch (...) {
+    }
+    m_renderingDeviceReplacedSource = nullptr;
+    m_renderingDeviceReplacedToken = {};
+  }
+}
+
+// Content drawn into surfaces using the previous rendering device is lost, so redraw it.
+void ReactNativeIsland::OnRenderingDeviceReplaced() noexcept {
+  // The redraw is posted, so the root view may have been uninitialized (clearing m_context) before it runs.
+  if (!m_context) {
+    return;
+  }
+
+  if (auto rootView = GetComponentView()) {
+    Mso::Functor<bool(const winrt::Microsoft::ReactNative::ComponentView &)> fn =
+        [](const winrt::Microsoft::ReactNative::ComponentView &view) noexcept {
+          if (auto compositionView =
+                  view.try_as<winrt::Microsoft::ReactNative::Composition::implementation::ComponentView>()) {
+            compositionView->OnRenderingDeviceLost();
+          }
+          return false;
+        };
+
+    winrt::Microsoft::ReactNative::ComponentView view{nullptr};
+    winrt::check_hresult(
+        rootView->QueryInterface(winrt::guid_of<winrt::Microsoft::ReactNative::ComponentView>(), winrt::put_abi(view)));
+    walkTree(view, true, fn);
+  }
+
+  if (m_debuggerUIIsland) {
+    m_debuggerUIIsland->Redraw();
+  }
+
+  UpdateLoadingVisualSize();
 }
 
 void ReactNativeIsland::ShowDebuggerUI(std::string message, const std::function<void()> &onResume) noexcept {

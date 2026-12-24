@@ -46,6 +46,8 @@ struct IWindowsCompositionDrawingSurfaceInner : public IUnknown {
 MSO_STRUCT_GUID(IMicrosoftCompositionCompositor, "B7B3E027-6A87-4946-B397-247AAB8634C6")
 struct IMicrosoftCompositionCompositor : public IUnknown {
   virtual winrt::Microsoft::UI::Composition::Compositor InnerCompositor() const noexcept = 0;
+  // The graphics device used to create drawing surfaces. Its rendering device is replaced if the GPU device is lost.
+  virtual winrt::Microsoft::UI::Composition::CompositionGraphicsDevice CompositionGraphicsDevice() noexcept = 0;
 };
 
 // Microsoft composition specific interface to extract the inner composition object
