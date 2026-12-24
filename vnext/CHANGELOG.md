@@ -1,8 +1,33 @@
 # Change Log - react-native-windows
 
-<!-- This log was last generated on Thu, 03 Dec 2026 22:29:59 GMT and should not be manually modified. -->
+<!-- This log was last generated on Thu, 24 Dec 2026 00:49:09 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.85.5
+
+Thu, 24 Dec 2026 00:49:09 GMT
+
+### Patches
+
+- Recover from GPU device loss (TDR/driver reset) in Fabric instead of crashing on the next surface creation, and redraw existing content (anuagra@microsoft.com)
+- Honor programmatic scrollTo when scrollEnabled={false}, matching iOS/Android (collindanielschneide@gmail.com)
+- Fix(fabric): dispatch touch/pen contacts with the W3C primary button (button 0, buttons 1) instead of button -1 / buttons 0, so pointer-event-driven press handling responds to finger taps the same as mouse left-clicks (collindanielschneide@gmail.com)
+- Fix crash in Fabric TextInput when typing with the Japanese IME over selected text (TxDrawD2D failure during composition no longer terminates the app) (anuagra@microsoft.com)
+- Fix single-line TextInput text drawn below center by measuring content with an unconstrained height (ryan.fowler@singlewire.com)
+- Upgrade to ReactNative.V8Jsi.Windows 0.79.59 (julio.rocha@microsoft.com)
+- Keep aborts silent when the timeout expires during client replacement (julio.rocha@microsoft.com)
+- Null-check the capturing component view before notifying OnPointerCaptureLost (crash when the capturing component was unmounted) (collindanielschneide@gmail.com)
+- Fix image events for image change during image load (30809111+acoates-ms@users.noreply.github.com)
+- Remove C++ PackageReference workarounds in favor of native VS 18.7+ support (EnableNativePackageReferenceSupport) (julio.rocha@microsoft.com)
+- Fix placeholder layout constraints fed physical px instead of DIPs; fix no-op NaN fontSize guard in CreatePlaceholderLayout (collindanielschneide@gmail.com)
+- Keep centered Fabric text aligned when the containing row has an odd physical pixel height. (35609178+JasonVMo@users.noreply.github.com)
+- Add opt-in HTTP client recovery for transient network errors (julio.rocha@microsoft.com)
+- Fix touch timestamps so PanResponder handles every move (ryan.fowler@singlewire.com)
+- Center Fabric text within an explicit lineHeight using DirectWrite font metrics instead of a fixed baseline ratio. (35609178+JasonVMo@users.noreply.github.com)
+- Bump @react-native-windows/cli to v0.85.3
+- Bump @react-native-windows/codegen to v0.85.2
+- Bump react-native-platform-override to v0.85.3
 
 ## 0.85.4
 

@@ -2,6 +2,21 @@
   "name": "@react-native-windows/find-repo-root",
   "entries": [
     {
+      "date": "Thu, 24 Dec 2026 00:49:10 GMT",
+      "version": "0.85.2",
+      "tag": "@react-native-windows/find-repo-root_v0.85.2",
+      "comments": {
+        "patch": [
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "@react-native-windows/find-repo-root",
+            "commit": "a42e6b939ac34b201d1874ae5f24ab3a21ab1764",
+            "comment": "Update minimatch dependency"
+          }
+        ]
+      }
+    },
+    {
       "date": "Thu, 05 Nov 2026 01:38:55 GMT",
       "version": "0.85.1",
       "tag": "@react-native-windows/find-repo-root_v0.85.1",
