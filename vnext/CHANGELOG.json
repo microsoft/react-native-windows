@@ -2,6 +2,123 @@
   "name": "react-native-windows",
   "entries": [
     {
+      "date": "Thu, 24 Dec 2026 00:49:09 GMT",
+      "version": "0.85.5",
+      "tag": "react-native-windows_v0.85.5",
+      "comments": {
+        "patch": [
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "a42e6b939ac34b201d1874ae5f24ab3a21ab1764",
+            "comment": "Recover from GPU device loss (TDR/driver reset) in Fabric instead of crashing on the next surface creation, and redraw existing content"
+          },
+          {
+            "author": "collindanielschneide@gmail.com",
+            "package": "react-native-windows",
+            "commit": "a42e6b939ac34b201d1874ae5f24ab3a21ab1764",
+            "comment": "Honor programmatic scrollTo when scrollEnabled={false}, matching iOS/Android"
+          },
+          {
+            "author": "collindanielschneide@gmail.com",
+            "package": "react-native-windows",
+            "commit": "a42e6b939ac34b201d1874ae5f24ab3a21ab1764",
+            "comment": "Fix(fabric): dispatch touch/pen contacts with the W3C primary button (button 0, buttons 1) instead of button -1 / buttons 0, so pointer-event-driven press handling responds to finger taps the same as mouse left-clicks"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "a42e6b939ac34b201d1874ae5f24ab3a21ab1764",
+            "comment": "Fix crash in Fabric TextInput when typing with the Japanese IME over selected text (TxDrawD2D failure during composition no longer terminates the app)"
+          },
+          {
+            "author": "ryan.fowler@singlewire.com",
+            "package": "react-native-windows",
+            "commit": "a42e6b939ac34b201d1874ae5f24ab3a21ab1764",
+            "comment": "Fix single-line TextInput text drawn below center by measuring content with an unconstrained height"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "a42e6b939ac34b201d1874ae5f24ab3a21ab1764",
+            "comment": "Upgrade to ReactNative.V8Jsi.Windows 0.79.59"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "a42e6b939ac34b201d1874ae5f24ab3a21ab1764",
+            "comment": "Keep aborts silent when the timeout expires during client replacement"
+          },
+          {
+            "author": "collindanielschneide@gmail.com",
+            "package": "react-native-windows",
+            "commit": "a42e6b939ac34b201d1874ae5f24ab3a21ab1764",
+            "comment": "Null-check the capturing component view before notifying OnPointerCaptureLost (crash when the capturing component was unmounted)"
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "a42e6b939ac34b201d1874ae5f24ab3a21ab1764",
+            "comment": "Fix image events for image change during image load"
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "a42e6b939ac34b201d1874ae5f24ab3a21ab1764",
+            "comment": "Remove C++ PackageReference workarounds in favor of native VS 18.7+ support (EnableNativePackageReferenceSupport)"
+          },
+          {
+            "author": "collindanielschneide@gmail.com",
+            "package": "react-native-windows",
+            "commit": "a42e6b939ac34b201d1874ae5f24ab3a21ab1764",
+            "comment": "Fix placeholder layout constraints fed physical px instead of DIPs; fix no-op NaN fontSize guard in CreatePlaceholderLayout"
+          },
+          {
+            "author": "35609178+JasonVMo@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "a42e6b939ac34b201d1874ae5f24ab3a21ab1764",
+            "comment": "Keep centered Fabric text aligned when the containing row has an odd physical pixel height."
+          },
+          {
+            "author": "julio.rocha@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "a42e6b939ac34b201d1874ae5f24ab3a21ab1764",
+            "comment": "Add opt-in HTTP client recovery for transient network errors"
+          },
+          {
+            "author": "ryan.fowler@singlewire.com",
+            "package": "react-native-windows",
+            "commit": "a42e6b939ac34b201d1874ae5f24ab3a21ab1764",
+            "comment": "Fix touch timestamps so PanResponder handles every move"
+          },
+          {
+            "author": "35609178+JasonVMo@users.noreply.github.com",
+            "package": "react-native-windows",
+            "commit": "a42e6b939ac34b201d1874ae5f24ab3a21ab1764",
+            "comment": "Center Fabric text within an explicit lineHeight using DirectWrite font metrics instead of a fixed baseline ratio."
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/cli to v0.85.3",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump @react-native-windows/codegen to v0.85.2",
+            "commit": "not available"
+          },
+          {
+            "author": "beachball",
+            "package": "react-native-windows",
+            "comment": "Bump react-native-platform-override to v0.85.3",
+            "commit": "not available"
+          }
+        ]
+      }
+    },
+    {
       "date": "Thu, 03 Dec 2026 22:29:59 GMT",
       "version": "0.85.4",
       "tag": "react-native-windows_v0.85.4",

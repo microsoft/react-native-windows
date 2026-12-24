@@ -10,11 +10,11 @@
 -->
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
-    <ReactNativeWindowsVersion>0.85.4</ReactNativeWindowsVersion>
+    <ReactNativeWindowsVersion>0.85.5</ReactNativeWindowsVersion>
     <ReactNativeWindowsMajor>0</ReactNativeWindowsMajor>
     <ReactNativeWindowsMinor>85</ReactNativeWindowsMinor>
-    <ReactNativeWindowsPatch>4</ReactNativeWindowsPatch>
+    <ReactNativeWindowsPatch>5</ReactNativeWindowsPatch>
     <ReactNativeWindowsCanary>false</ReactNativeWindowsCanary>
-    <ReactNativeWindowsCommitId>0d3e58bfd6d9abf040d7d12360855ae22268d082</ReactNativeWindowsCommitId>
+    <ReactNativeWindowsCommitId>a42e6b939ac34b201d1874ae5f24ab3a21ab1764</ReactNativeWindowsCommitId>
   </PropertyGroup>
 </Project>
