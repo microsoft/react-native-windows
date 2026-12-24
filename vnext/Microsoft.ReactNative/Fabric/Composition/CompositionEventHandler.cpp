@@ -907,50 +907,50 @@ void CompositionEventHandler::SetCursor(facebook::react::Cursor cursor, HCURSOR 
       auto pointerSource = winrt::Microsoft::UI::Input::InputPointerSource::GetForIsland(island);
 
       if (!hcur) {
-        winrt::Windows::UI::Core::CoreCursorType type = winrt::Windows::UI::Core::CoreCursorType::Arrow;
+        winrt::Microsoft::UI::Input::InputSystemCursorShape shape =
+            winrt::Microsoft::UI::Input::InputSystemCursorShape::Arrow;
         switch (cursor) {
           case facebook::react::Cursor::Pointer:
-            type = winrt::Windows::UI::Core::CoreCursorType::Hand;
+            shape = winrt::Microsoft::UI::Input::InputSystemCursorShape::Hand;
             break;
           case facebook::react::Cursor::Help:
-            type = winrt::Windows::UI::Core::CoreCursorType::Help;
+            shape = winrt::Microsoft::UI::Input::InputSystemCursorShape::Help;
             break;
           case facebook::react::Cursor::NotAllowed:
-            type = winrt::Windows::UI::Core::CoreCursorType::UniversalNo;
+            shape = winrt::Microsoft::UI::Input::InputSystemCursorShape::UniversalNo;
             break;
           case facebook::react::Cursor::Wait:
-            type = winrt::Windows::UI::Core::CoreCursorType::Wait;
+            shape = winrt::Microsoft::UI::Input::InputSystemCursorShape::Wait;
             break;
           case facebook::react::Cursor::Move:
-            type = winrt::Windows::UI::Core::CoreCursorType::SizeAll;
+            shape = winrt::Microsoft::UI::Input::InputSystemCursorShape::SizeAll;
             break;
           case facebook::react::Cursor::NESWResize:
-            type = winrt::Windows::UI::Core::CoreCursorType::SizeNortheastSouthwest;
+            shape = winrt::Microsoft::UI::Input::InputSystemCursorShape::SizeNortheastSouthwest;
             break;
           case facebook::react::Cursor::NSResize:
-            type = winrt::Windows::UI::Core::CoreCursorType::SizeNorthSouth;
+            shape = winrt::Microsoft::UI::Input::InputSystemCursorShape::SizeNorthSouth;
             break;
           case facebook::react::Cursor::NWSEResize:
-            type = winrt::Windows::UI::Core::CoreCursorType::SizeNorthwestSoutheast;
+            shape = winrt::Microsoft::UI::Input::InputSystemCursorShape::SizeNorthwestSoutheast;
             break;
           case facebook::react::Cursor::EWResize:
-            type = winrt::Windows::UI::Core::CoreCursorType::SizeWestEast;
+            shape = winrt::Microsoft::UI::Input::InputSystemCursorShape::SizeWestEast;
             break;
           case facebook::react::Cursor::Text:
-            type = winrt::Windows::UI::Core::CoreCursorType::IBeam;
+            shape = winrt::Microsoft::UI::Input::InputSystemCursorShape::IBeam;
             break;
           case facebook::react::Cursor::Progress:
-            type = winrt::Windows::UI::Core::CoreCursorType::Wait; // IDC_APPSTARTING not mapped to CoreCursor?
+            shape = winrt::Microsoft::UI::Input::InputSystemCursorShape::AppStarting;
             break;
           case facebook::react::Cursor::Crosshair:
-            type = winrt::Windows::UI::Core::CoreCursorType::Cross;
+            shape = winrt::Microsoft::UI::Input::InputSystemCursorShape::Cross;
             break;
           default:
             break;
         }
 
-        m_inputCursor = winrt::Microsoft::UI::Input::InputCursor::CreateFromCoreCursor(
-            winrt::Windows::UI::Core::CoreCursor(type, 0));
+        m_inputCursor = winrt::Microsoft::UI::Input::InputSystemCursor::Create(shape);
         m_hcursor = hcur;
       } else {
         auto cursorInterop = winrt::get_activation_factory<
