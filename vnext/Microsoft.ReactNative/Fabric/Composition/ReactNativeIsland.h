@@ -17,6 +17,11 @@
 #include "DebuggerUIIsland.h"
 #include "PortalComponentView.h"
 #include "ReactHost/React.h"
+#include "SpecializedControlVisuals.h"
+
+namespace Microsoft::ReactNative::Composition {
+struct NativeDrawingResources;
+} // namespace Microsoft::ReactNative::Composition
 
 namespace winrt::Microsoft::ReactNative::implementation {
 
@@ -93,8 +98,8 @@ struct ReactNativeIsland
   void SizeChanged(winrt::event_token const &token) noexcept;
   void NotifySizeChanged() noexcept;
 
-  void AddRenderedVisual(const winrt::Microsoft::ReactNative::Composition::Experimental::IVisual &visual) noexcept;
-  void RemoveRenderedVisual(const winrt::Microsoft::ReactNative::Composition::Experimental::IVisual &visual) noexcept;
+  void AddRenderedVisual(const comp::Visual &visual) noexcept;
+  void RemoveRenderedVisual(const comp::Visual &visual) noexcept;
   bool TrySetFocus() noexcept;
   HWND GetHwndForParenting() noexcept;
 
@@ -181,12 +186,13 @@ struct ReactNativeIsland
   winrt::Microsoft::ReactNative::IReactViewHost m_reactViewHost;
   winrt::Microsoft::ReactNative::ReactViewOptions m_reactViewOptions;
   std::shared_ptr<::Microsoft::ReactNative::CompositionEventHandler> m_CompositionEventHandler;
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual m_rootVisual{nullptr};
-  winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual m_loadingVisual{nullptr};
+  comp::Visual m_rootVisual{nullptr};
+  Composition::Experimental::IVisual m_internalRootVisual{nullptr};
+  comp::SpriteVisual m_loadingVisual{nullptr};
   winrt::Microsoft::UI::Content::ChildSiteLink m_debuggerChildSiteLink{nullptr};
   std::shared_ptr<DebuggerUIIsland> m_debuggerUIIsland;
-  winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual m_debuggerVisual{nullptr};
-  winrt::Microsoft::ReactNative::Composition::Experimental::IActivityVisual m_loadingActivityVisual{nullptr};
+  comp::SpriteVisual m_debuggerVisual{nullptr};
+  std::shared_ptr<::Microsoft::ReactNative::Composition::ActivityVisual> m_loadingActivityVisual;
   winrt::Microsoft::ReactNative::Composition::ICustomResourceLoader m_resources{nullptr};
   winrt::Microsoft::ReactNative::Composition::Theme m_theme{nullptr};
   winrt::Microsoft::ReactNative::Composition::Theme::ThemeChanged_revoker m_themeChangedRevoker;
@@ -206,13 +212,19 @@ struct ReactNativeIsland
   void UpdateRootVisualSize() noexcept;
   void UpdateLoadingVisualSize() noexcept;
   void UpdateDebuggerVisualSize() noexcept;
-  Composition::Experimental::IDrawingSurfaceBrush CreateLoadingVisualBrush() noexcept;
+  comp::CompositionSurfaceBrush CreateLoadingVisualBrush() noexcept;
   void ApplyConstraints(
       const winrt::Microsoft::ReactNative::LayoutConstraints &layoutConstraintsIn,
       facebook::react::LayoutConstraints &layoutConstraintsOut) const noexcept;
   facebook::react::Size MeasureLoading(
       const winrt::Microsoft::ReactNative::LayoutConstraints &layoutConstraints) const noexcept;
   void InitTextScaleMultiplier() noexcept;
+  void InitRenderingDeviceReplacedHandler() noexcept;
+  void OnRenderingDeviceReplaced() noexcept;
+  std::shared_ptr<::Microsoft::ReactNative::Composition::NativeDrawingResources> m_drawingResources;
+  // CompositionGraphicsDevice does not support weak references, so auto_revoke cannot be used here.
+  winrt::Microsoft::UI::Composition::CompositionGraphicsDevice m_renderingDeviceReplacedSource{nullptr};
+  winrt::event_token m_renderingDeviceReplacedToken{};
 };
 
 } // namespace winrt::Microsoft::ReactNative::implementation

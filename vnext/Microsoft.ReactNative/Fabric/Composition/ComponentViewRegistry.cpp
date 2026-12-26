@@ -40,52 +40,52 @@ void ComponentViewRegistry::Initialize(winrt::Microsoft::ReactNative::ReactConte
 ComponentViewDescriptor const &ComponentViewRegistry::dequeueComponentViewWithComponentHandle(
     facebook::react::ComponentHandle componentHandle,
     facebook::react::Tag tag,
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext) noexcept {
+    const comp::Compositor &compositor) noexcept {
   // TODO implement recycled components like core does
 
   winrt::Microsoft::ReactNative::ComponentView view{nullptr};
 
   if (componentHandle == facebook::react::ViewShadowNode::Handle()) {
     view = winrt::Microsoft::ReactNative::Composition::implementation::ViewComponentView::Create(
-        compContext, tag, m_context);
+        compositor, tag, m_context);
   } else if (componentHandle == facebook::react::ParagraphShadowNode::Handle()) {
     view = winrt::Microsoft::ReactNative::Composition::implementation::ParagraphComponentView::Create(
-        compContext, tag, m_context);
+        compositor, tag, m_context);
   } else if (componentHandle == facebook::react::ScrollViewShadowNode::Handle()) {
     view = winrt::Microsoft::ReactNative::Composition::implementation::ScrollViewComponentView::Create(
-        compContext, tag, m_context);
+        compositor, tag, m_context);
   } else if (componentHandle == facebook::react::ImageShadowNode::Handle()) {
     view = winrt::Microsoft::ReactNative::Composition::implementation::ImageComponentView::Create(
-        compContext, tag, m_context);
+        compositor, tag, m_context);
   } else if (componentHandle == facebook::react::WindowsTextInputShadowNode::Handle()) {
     view = winrt::Microsoft::ReactNative::Composition::implementation::WindowsTextInputComponentView::Create(
-        compContext, tag, m_context);
+        compositor, tag, m_context);
   } else if (componentHandle == facebook::react::SwitchShadowNode::Handle()) {
     view = winrt::Microsoft::ReactNative::Composition::implementation::SwitchComponentView::Create(
-        compContext, tag, m_context);
+        compositor, tag, m_context);
   } else if (componentHandle == facebook::react::ActivityIndicatorViewShadowNode::Handle()) {
     view = winrt::Microsoft::ReactNative::Composition::implementation::ActivityIndicatorComponentView::Create(
-        compContext, tag, m_context);
+        compositor, tag, m_context);
   } else if (componentHandle == facebook::react::RootShadowNode::Handle()) {
     view = winrt::Microsoft::ReactNative::Composition::implementation::RootComponentView::Create(
-        compContext, tag, m_context);
+        compositor, tag, m_context);
   } else if (
       componentHandle == facebook::react::RawTextShadowNode::Handle() ||
       componentHandle == facebook::react::TextShadowNode::Handle()) {
     // Review - Why do we get asked for ComponentViews for Text/RawText... do these get used?
     view = winrt::Microsoft::ReactNative::Composition::implementation::ViewComponentView::Create(
-        compContext, tag, m_context);
+        compositor, tag, m_context);
   } else if (componentHandle == facebook::react::UnimplementedNativeViewShadowNode::Handle()) {
     view = winrt::Microsoft::ReactNative::Composition::implementation::UnimplementedNativeViewComponentView::Create(
-        compContext, tag, m_context);
+        compositor, tag, m_context);
   } else if (componentHandle == facebook::react::DebuggingOverlayShadowNode::Handle()) {
     view = winrt::Microsoft::ReactNative::Composition::implementation::DebuggingOverlayComponentView::Create(
-        compContext, tag, m_context);
+        compositor, tag, m_context);
   } else {
     auto descriptor =
         WindowsComponentDescriptorRegistry::FromProperties(m_context.Properties())->GetDescriptor(componentHandle);
     view = winrt::get_self<winrt::Microsoft::ReactNative::Composition::ReactCompositionViewComponentBuilder>(descriptor)
-               ->CreateView(m_context.Handle(), tag, compContext);
+               ->CreateView(m_context.Handle(), tag, compositor);
   }
 
   auto it = m_registry.insert({tag, ComponentViewDescriptor{view}});

@@ -24,7 +24,11 @@ exports[`Pointer Button Tests onPointerDown reports correct button property on l
           "Brush Type": "ColorBrush",
           "Color": "rgba(255, 0, 255, 255)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, 0, 0",
+        "RelativeSizeAdjustment": "1, 1",
         "Size": "0, 0",
         "Visual Type": "SpriteVisual",
       },
@@ -57,7 +61,11 @@ exports[`Pointer Button Tests onPointerUp reports correct button property on lef
           "Brush Type": "ColorBrush",
           "Color": "rgba(255, 0, 255, 255)",
         },
+        "Clip": {
+          "Clip Type": "GeometricClip",
+        },
         "Offset": "0, 0, 0",
+        "RelativeSizeAdjustment": "1, 1",
         "Size": "0, 0",
         "Visual Type": "SpriteVisual",
       },

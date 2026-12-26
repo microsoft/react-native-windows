@@ -97,7 +97,7 @@ void RedirectHttpFilter::SetRequestFactory(std::weak_ptr<IWinRTHttpRequestFactor
 
 void RedirectHttpFilter::SetRedirectSource(
     winrt::com_ptr<Microsoft::React::Networking::IRedirectEventSource> const &eventSrc) noexcept {
-  m_redirEventSrc = eventSrc;
+  m_redirEventSrc = winrt::make_weak(eventSrc);
 }
 
 #pragma region IHttpBaseProtocolFilter
@@ -296,8 +296,10 @@ ResponseOperation RedirectHttpFilter::SendRequestAsync(HttpRequestMessage const 
       break;
     }
 
-    // Call event source's OnRedirecting before modifying request parameters.
-    if (coEventSrc && !coEventSrc->OnRedirecting(coRequest, response)) {
+    // Call event source's OnRedirecting before modifying request parameters. Resolve the weak reference to a
+    // strong one only for the duration of this call, to avoid keeping the event source (and the reference cycle
+    // it may be part of, e.g. via OriginPolicyHttpFilter) alive longer than necessary.
+    if (auto eventSrc = coEventSrc.get(); eventSrc && !eventSrc->OnRedirecting(coRequest, response)) {
       break;
     }
 

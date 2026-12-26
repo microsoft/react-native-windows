@@ -65,9 +65,6 @@
     <ClInclude Include="Modules\TestDeviceInfo.h">
       <Filter>Header Files\Modules</Filter>
     </ClInclude>
-    <ClInclude Include="TestCompositionContext.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="TestReactNativeHostHolder.h">
       <Filter>Header Files</Filter>
     </ClInclude>

@@ -7,12 +7,10 @@
 #include <RootViewSizeChangedEventArgs.g.h>
 #include <react/renderer/textlayoutmanager/WindowsTextLayoutManager.h>
 
-#include <AutoDraw.h>
 #include <DynamicWriter.h>
 #include <Fabric/FabricUIManagerModule.h>
 #include <IReactInstance.h>
 #include <Modules/ReactRootViewTagGenerator.h>
-#include <QuirkSettings.h>
 #include <ReactHost/MsoUtils.h>
 #include <ReactPropertyBag.h>
 #include <Utils/Helpers.h>
@@ -28,8 +26,7 @@
 #include "CompositionContextHelper.h"
 #include "CompositionHelpers.h"
 #include "CompositionRootAutomationProvider.h"
-#include "CompositionUIService.h"
-#include "ReactNativeHost.h"
+#include "NativeDrawing.h"
 #include "RootComponentView.h"
 #include "TextDrawing.h"
 
@@ -184,6 +181,13 @@ ReactNativeIsland::~ReactNativeIsland() noexcept {
   if (m_island) {
     m_island.Close();
   }
+
+  if (m_renderingDeviceReplacedSource) {
+    try {
+      m_renderingDeviceReplacedSource.RenderingDeviceReplaced(m_renderingDeviceReplacedToken);
+    } catch (...) {
+    }
+  }
 }
 
 ReactNative::IReactViewHost ReactNativeIsland::ReactViewHost() noexcept {
@@ -218,27 +222,30 @@ winrt::Microsoft::UI::Composition::Compositor ReactNativeIsland::Compositor() no
 }
 
 winrt::Microsoft::UI::Composition::Visual ReactNativeIsland::RootVisual() noexcept {
-  return winrt::Microsoft::ReactNative::Composition::Experimental::MicrosoftCompositionContextHelper::InnerVisual(
-      m_rootVisual);
+  return m_rootVisual;
 }
 
 winrt::Microsoft::ReactNative::Composition::Experimental::IVisual ReactNativeIsland::InternalRootVisual() noexcept {
-  return m_rootVisual;
+  if (!m_internalRootVisual && m_rootVisual) {
+    m_internalRootVisual = Composition::Experimental::MicrosoftCompositionContextHelper::CreateVisual(m_rootVisual);
+  }
+  return m_internalRootVisual;
 }
 
 void ReactNativeIsland::InternalRootVisual(
     winrt::Microsoft::ReactNative::Composition::Experimental::IVisual const &value) noexcept {
-  if (m_rootVisual != value) {
+  auto visual = Composition::Experimental::MicrosoftCompositionContextHelper::InnerVisual(value);
+  if (m_rootVisual != visual) {
     assert(!m_rootVisual);
-    m_rootVisual = value;
+    m_rootVisual = visual;
+    m_internalRootVisual = value;
     UpdateRootVisualSize();
   }
 }
 
-void ReactNativeIsland::AddRenderedVisual(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::IVisual &visual) noexcept {
+void ReactNativeIsland::AddRenderedVisual(const comp::Visual &visual) noexcept {
   assert(!m_hasRenderedVisual);
-  InternalRootVisual().InsertAt(visual, 0);
+  ::Microsoft::ReactNative::Composition::InsertVisualAt(m_rootVisual, visual, 0);
   m_hasRenderedVisual = true;
 
   if (m_mounted) {
@@ -248,12 +255,11 @@ void ReactNativeIsland::AddRenderedVisual(
   }
 }
 
-void ReactNativeIsland::RemoveRenderedVisual(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::IVisual &visual) noexcept {
+void ReactNativeIsland::RemoveRenderedVisual(const comp::Visual &visual) noexcept {
   if (m_isFragment)
     return;
   assert(m_hasRenderedVisual);
-  InternalRootVisual().Remove(visual);
+  m_rootVisual.as<comp::ContainerVisual>().Children().Remove(visual);
   m_hasRenderedVisual = false;
 }
 
@@ -286,12 +292,13 @@ void ReactNativeIsland::UpdateLoadingVisualSize() noexcept {
   if (m_loadingVisual) {
     auto drawingSurface = CreateLoadingVisualBrush();
     m_loadingVisual.Brush(drawingSurface);
-    m_loadingVisual.Offset({0.0f, -(loadingBarHeight * m_scaleFactor / 2.0f), 0.0f}, {0.0f, 0.5f, 0.0f});
+    m_loadingVisual.Offset({0.0f, -(loadingBarHeight * m_scaleFactor / 2.0f), 0.0f});
+    m_loadingVisual.RelativeOffsetAdjustment({0.0f, 0.5f, 0.0f});
     m_loadingVisual.Size({m_size.Width * m_scaleFactor, loadingBarHeight * m_scaleFactor});
-    m_loadingActivityVisual.Size(loadingActivitySize * m_scaleFactor);
+    m_loadingActivityVisual->Size(loadingActivitySize * m_scaleFactor);
     const float loadingActivityVerticalOffset = ((loadingBarHeight - (loadingActivitySize * 2)) * m_scaleFactor) / 2;
 
-    m_loadingActivityVisual.Offset(
+    m_loadingActivityVisual->Visual().Offset(
         {loadingActivityHorizontalOffset * m_scaleFactor, loadingActivityVerticalOffset, 0.0f});
   }
 }
@@ -486,6 +493,7 @@ void ReactNativeIsland::InitRootView(
   m_reactViewOptions = std::move(viewOptions);
   m_CompositionEventHandler = std::make_shared<::Microsoft::ReactNative::CompositionEventHandler>(m_context, *this);
   m_CompositionEventHandler->Initialize();
+  InitRenderingDeviceReplacedHandler();
 
   ::Microsoft::ReactNative::DebuggerNotifications::SubscribeShowDebuggerPausedOverlay(
       m_context.Notifications().Handle(),
@@ -523,6 +531,7 @@ void ReactNativeIsland::AddFragmentCompositionEventHandler(
     m_CompositionEventHandler->Initialize();
     m_isInitialized = true;
   }
+  InitRenderingDeviceReplacedHandler();
 }
 
 void ReactNativeIsland::UpdateRootView() noexcept {
@@ -572,7 +581,7 @@ void ReactNativeIsland::ClearLoadingUI() noexcept {
   if (!m_loadingVisual)
     return;
 
-  InternalRootVisual().Remove(m_loadingVisual);
+  m_rootVisual.as<comp::ContainerVisual>().Children().Remove(m_loadingVisual);
 
   m_loadingVisual = nullptr;
   m_loadingActivityVisual = nullptr;
@@ -686,24 +695,21 @@ void ReactNativeIsland::ShowInstanceError() noexcept {
   ClearLoadingUI();
 }
 
-Composition::Experimental::IDrawingSurfaceBrush ReactNativeIsland::CreateLoadingVisualBrush() noexcept {
-  auto compContext =
-      winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositionContext(
-          m_context.Properties().Handle());
-
+comp::CompositionSurfaceBrush ReactNativeIsland::CreateLoadingVisualBrush() noexcept {
   if (m_size.Height == 0 || m_size.Width == 0)
     return nullptr;
 
   winrt::Windows::Foundation::Size surfaceSize = {
       m_size.Width * m_scaleFactor, std::min(m_size.Height, loadingBarHeight) * m_scaleFactor};
-  auto drawingSurface = compContext.CreateDrawingSurfaceBrush(
+  auto drawingSurface = ::Microsoft::ReactNative::Composition::CreateDrawingSurfaceBrush(
+      m_compositor,
       surfaceSize,
       winrt::Windows::Graphics::DirectX::DirectXPixelFormat::B8G8R8A8UIntNormalized,
       winrt::Windows::Graphics::DirectX::DirectXAlphaMode::Premultiplied);
 
   POINT offset;
   {
-    ::Microsoft::ReactNative::Composition::AutoDrawDrawingSurface autoDraw(drawingSurface, m_scaleFactor, &offset);
+    ::Microsoft::ReactNative::Composition::NativeSurfaceDraw autoDraw(drawingSurface, m_scaleFactor, &offset);
     if (auto d2dDeviceContext = autoDraw.GetRenderTarget()) {
       d2dDeviceContext->Clear(D2D1::ColorF(D2D1::ColorF::Green));
 
@@ -748,25 +754,18 @@ void ReactNativeIsland::ShowInstanceLoading() noexcept {
   if (m_loadingVisual)
     return;
 
-  auto compContext =
-      winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositionContext(
-          m_context.Properties().Handle());
-
-  m_loadingVisual = compContext.CreateSpriteVisual();
-
-  auto foregroundBrush = compContext.CreateColorBrush({255, 255, 255, 255});
-
-  m_loadingActivityVisual = compContext.CreateActivityVisual();
-  m_loadingActivityVisual.Brush(foregroundBrush);
-  m_loadingVisual.InsertAt(m_loadingActivityVisual, 0);
+  m_loadingVisual = m_compositor.CreateSpriteVisual();
+  m_loadingActivityVisual = ::Microsoft::ReactNative::Composition::CreateActivityVisual(m_compositor);
+  m_loadingActivityVisual->Brush(m_compositor.CreateColorBrush({255, 255, 255, 255}));
+  m_loadingVisual.Children().InsertAtBottom(m_loadingActivityVisual->Visual());
 
   NotifySizeChanged();
   UpdateLoadingVisualSize();
 
   // ShowDebuggerUI(); // TEMP
 
-  InternalRootVisual().InsertAt(
-      m_loadingVisual, m_hasRenderedVisual ? (m_debuggerVisual ? 2 : 1) : (m_debuggerVisual ? 1 : 0));
+  ::Microsoft::ReactNative::Composition::InsertVisualAt(
+      m_rootVisual, m_loadingVisual, m_hasRenderedVisual ? (m_debuggerVisual ? 2 : 1) : (m_debuggerVisual ? 1 : 0));
 }
 
 void ReactNativeIsland::InitTextScaleMultiplier() noexcept {
@@ -787,22 +786,63 @@ void ReactNativeIsland::InitTextScaleMultiplier() noexcept {
       });
 }
 
+void ReactNativeIsland::InitRenderingDeviceReplacedHandler() noexcept {
+  if (m_drawingResources || !m_compositor || !m_uiDispatcher) {
+    return;
+  }
+
+  // Hold the drawing resources so this island keeps using (and listening to) the same graphics device.
+  m_drawingResources = ::Microsoft::ReactNative::Composition::GetDrawingResources(m_compositor);
+  if (auto graphicsDevice = m_drawingResources->GraphicsDevice()) {
+    m_renderingDeviceReplacedToken = graphicsDevice.RenderingDeviceReplaced(
+        [wkThis = get_weak(), uiDispatcher = m_uiDispatcher](
+            const winrt::Microsoft::UI::Composition::CompositionGraphicsDevice &,
+            const winrt::Microsoft::UI::Composition::RenderingDeviceReplacedEventArgs &) {
+          // Raised synchronously from SetRenderingDevice, possibly off the UI thread, so defer the redraw.
+          uiDispatcher.Post([wkThis]() {
+            if (auto strongThis = wkThis.get()) {
+              strongThis->OnRenderingDeviceReplaced();
+            }
+          });
+        });
+    m_renderingDeviceReplacedSource = graphicsDevice;
+  }
+}
+
+// Content drawn into surfaces using the previous rendering device is lost, so redraw it.
+void ReactNativeIsland::OnRenderingDeviceReplaced() noexcept {
+  if (auto rootView = GetComponentView()) {
+    Mso::Functor<bool(const winrt::Microsoft::ReactNative::ComponentView &)> fn =
+        [](const winrt::Microsoft::ReactNative::ComponentView &view) noexcept {
+          if (auto compositionView =
+                  view.try_as<winrt::Microsoft::ReactNative::Composition::implementation::ComponentView>()) {
+            compositionView->OnRenderingDeviceLost();
+          }
+          return false;
+        };
+
+    winrt::Microsoft::ReactNative::ComponentView view{nullptr};
+    winrt::check_hresult(
+        rootView->QueryInterface(winrt::guid_of<winrt::Microsoft::ReactNative::ComponentView>(), winrt::put_abi(view)));
+    walkTree(view, true, fn);
+  }
+
+  if (m_debuggerUIIsland) {
+    m_debuggerUIIsland->Redraw();
+  }
+
+  UpdateLoadingVisualSize();
+}
+
 void ReactNativeIsland::ShowDebuggerUI(std::string message, const std::function<void()> &onResume) noexcept {
   if (!m_debuggerVisual) {
-    auto compContext =
-        winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositionContext(
-            m_context.Properties().Handle());
-    m_debuggerVisual = compContext.CreateSpriteVisual();
+    m_debuggerVisual = m_compositor.CreateSpriteVisual();
 
-    m_debuggerChildSiteLink = winrt::Microsoft::UI::Content::ChildSiteLink::Create(
-        Island(),
-        winrt::Microsoft::ReactNative::Composition::Experimental::MicrosoftCompositionContextHelper::InnerVisual(
-            m_debuggerVisual)
-            .as<winrt::Microsoft::UI::Composition::ContainerVisual>());
+    m_debuggerChildSiteLink = winrt::Microsoft::UI::Content::ChildSiteLink::Create(Island(), m_debuggerVisual);
 
-    m_debuggerUIIsland = std::make_shared<DebuggerUIIsland>(m_compositor, compContext, Theme());
+    m_debuggerUIIsland = std::make_shared<DebuggerUIIsland>(m_compositor, Theme());
     m_debuggerUIIsland->Message(std::string(message));
-    m_debuggerVisual.RelativeSizeWithOffset({0.0f, 0.0f}, {1.0f, 1.0f});
+    m_debuggerVisual.RelativeSizeAdjustment({1.0f, 1.0f});
 
     m_debuggerUIIsland->Resumed(
         [wkThis = get_weak(), onResume](
@@ -813,7 +853,7 @@ void ReactNativeIsland::ShowDebuggerUI(std::string message, const std::function<
           }
         });
 
-    InternalRootVisual().InsertAt(m_debuggerVisual, m_hasRenderedVisual ? 1 : 0);
+    ::Microsoft::ReactNative::Composition::InsertVisualAt(m_rootVisual, m_debuggerVisual, m_hasRenderedVisual ? 1 : 0);
     m_debuggerUIIsland->Island().IsHitTestVisibleWhenTransparent(false);
     m_debuggerChildSiteLink.Connect(m_debuggerUIIsland->Island());
   }
@@ -910,9 +950,9 @@ winrt::Microsoft::UI::Content::ContentIsland ReactNativeIsland::Island() {
       throw e;
     }
 
-    InternalRootVisual(
-        winrt::Microsoft::ReactNative::Composition::Experimental::MicrosoftCompositionContextHelper::CreateVisual(
-            rootVisual));
+    assert(!m_rootVisual);
+    m_rootVisual = rootVisual;
+    UpdateRootVisualSize();
     m_island = winrt::Microsoft::UI::Content::ContentIsland::Create(rootVisual);
 
     auto focusController = winrt::Microsoft::UI::Input::InputFocusController::GetForIsland(m_island);

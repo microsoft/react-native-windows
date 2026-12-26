@@ -52,6 +52,13 @@ struct TooltipTracker {
   void DestroyTooltip() noexcept;
 
   TooltipService *m_outer;
+  // Revoked when the tracker is destroyed, as the view can outlive it (its tooltip prop is removed)
+  winrt::Microsoft::ReactNative::ComponentView::PointerEntered_revoker m_pointerEnteredRevoker;
+  winrt::Microsoft::ReactNative::ComponentView::PointerExited_revoker m_pointerExitedRevoker;
+  winrt::Microsoft::ReactNative::ComponentView::PointerMoved_revoker m_pointerMovedRevoker;
+  winrt::Microsoft::ReactNative::ComponentView::GotFocus_revoker m_gotFocusRevoker;
+  winrt::Microsoft::ReactNative::ComponentView::LostFocus_revoker m_lostFocusRevoker;
+  winrt::Microsoft::ReactNative::ComponentView::Unmounted_revoker m_unmountedRevoker;
   winrt::Windows::Foundation::Point m_pos;
   ::Microsoft::ReactNative::ReactTaggedView m_view;
   winrt::Microsoft::ReactNative::ITimer m_timer;

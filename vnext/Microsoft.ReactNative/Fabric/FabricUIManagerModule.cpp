@@ -14,7 +14,6 @@
 #include <Fabric/Composition/RootComponentView.h>
 #include <Fabric/FabricUIManagerModule.h>
 #include <Fabric/WindowsComponentDescriptorRegistry.h>
-#include <IReactContext.h>
 #include <IReactRootView.h>
 #include <JSI/jsi.h>
 #include <ReactCommon/RuntimeExecutor.h>
@@ -137,7 +136,7 @@ void FabricUIManager::startSurface(
 
   m_context.UIDispatcher().Post([self = shared_from_this(), surfaceId, rootView]() {
     auto &rootComponentViewDescriptor = self->m_registry.dequeueComponentViewWithComponentHandle(
-        facebook::react::RootShadowNode::Handle(), surfaceId, self->m_compContext);
+        facebook::react::RootShadowNode::Handle(), surfaceId, self->m_compositor);
 
     auto root = rootComponentViewDescriptor.view
                     .as<winrt::Microsoft::ReactNative::Composition::implementation::RootComponentView>();
@@ -248,7 +247,7 @@ void FabricUIManager::RCTPerformMountInstructions(
       case facebook::react::ShadowViewMutation::Create: {
         auto &newChildShadowView = mutation.newChildShadowView;
         auto &newChildViewDescriptor = m_registry.dequeueComponentViewWithComponentHandle(
-            newChildShadowView.componentHandle, newChildShadowView.tag, m_compContext);
+            newChildShadowView.componentHandle, newChildShadowView.tag, m_compositor);
         // observerCoordinator.registerViewComponentDescriptor(newChildViewDescriptor, surfaceId);
         break;
       }
@@ -423,11 +422,11 @@ void FabricUIManager::schedulerDidRequestPreliminaryViewAllocation(const faceboo
 
   /* -- No sense doing this until we recycle views... since this just throws away the view currently
   if (m_context.UIDispatcher().HasThreadAccess()) {
-    m_registry.dequeueComponentViewWithComponentHandle(shadowView.getComponentHandle(), surfaceId, m_compContext);
+    m_registry.dequeueComponentViewWithComponentHandle(shadowView.getComponentHandle(), surfaceId, m_compositor);
   } else {
     m_context.UIDispatcher().Post(
         [componentHandle = shadowView.getComponentHandle(), surfaceId, self = shared_from_this()]() {
-          self->m_registry.dequeueComponentViewWithComponentHandle(componentHandle, surfaceId, self->m_compContext);
+          self->m_registry.dequeueComponentViewWithComponentHandle(componentHandle, surfaceId, self->m_compositor);
         });
   }
   */
@@ -510,9 +509,8 @@ void FabricUIManager::schedulerDidClearPendingSnapshots() {}
 void FabricUIManager::Initialize(winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept {
   m_context = reactContext;
 
-  m_compContext =
-      winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositionContext(
-          reactContext.Properties().Handle());
+  m_compositor = winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositor(
+      reactContext.Properties().Handle());
 
   m_registry.Initialize(reactContext);
 

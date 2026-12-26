@@ -1,5 +1,5 @@
 {
-  "baseVersion": "0.90.0-nightly-20261123-3f00329b5",
+  "baseVersion": "0.90.0-nightly-20261130-868828f0d",
   "overrides": [
     {
       "type": "patch",

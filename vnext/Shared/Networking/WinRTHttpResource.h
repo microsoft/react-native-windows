@@ -14,6 +14,7 @@
 #include <winrt/Windows.Web.Http.h>
 
 // Standard Library
+#include <chrono>
 #include <mutex>
 
 namespace Microsoft::React::Networking {
@@ -22,7 +23,19 @@ class WinRTHttpResource : public IHttpResource,
                           public IHttpModuleProxy,
                           public IWinRTHttpRequestFactory,
                           public std::enable_shared_from_this<WinRTHttpResource> {
+ public:
+  using HttpClientFactory = std::function<winrt::Windows::Web::Http::IHttpClient()>;
+
+ private:
+  struct HttpClientSnapshot {
+    winrt::Windows::Web::Http::IHttpClient Client;
+    uint64_t Generation;
+  };
+
+  HttpClientFactory m_clientFactory;
   winrt::Windows::Web::Http::IHttpClient m_client;
+  uint64_t m_clientGeneration{0};
+  std::mutex m_clientFactoryMutex;
   std::mutex m_mutex;
   std::unordered_map<int64_t, ResponseOperation> m_responses;
 
@@ -43,7 +56,27 @@ class WinRTHttpResource : public IHttpResource,
 
   void TrackResponse(int64_t requestId, ResponseOperation response) noexcept;
 
-  void UntrackResponse(int64_t requestId) noexcept;
+  struct RetryStartResult {
+    ResponseOperation Operation{nullptr};
+    bool TimedOut{false};
+  };
+
+  // Dispatches a retry if requestId is still tracked as expected. Returns a null Operation if the request was aborted.
+  // If the deadline expired (e.g. while waiting for m_mutex), untracks the request without dispatching and sets
+  // TimedOut.
+  RetryStartResult TryStartRetry(
+      int64_t requestId,
+      ResponseOperation const &expected,
+      std::chrono::steady_clock::time_point deadline,
+      winrt::Windows::Web::Http::IHttpClient const &client,
+      winrt::Windows::Web::Http::HttpRequestMessage const &request);
+
+  // Removes the tracked operation for requestId. Returns false if nothing was removed (e.g. the request was aborted).
+  bool TryUntrackResponse(int64_t requestId) noexcept;
+
+  HttpClientSnapshot GetHttpClientSnapshot() noexcept;
+
+  bool TryReplaceHttpClient(uint64_t expectedGeneration);
 
   winrt::fire_and_forget PerformSendRequest(
       winrt::Windows::Web::Http::HttpMethod &&method,
@@ -54,6 +87,10 @@ class WinRTHttpResource : public IHttpResource,
   WinRTHttpResource() noexcept;
 
   WinRTHttpResource(winrt::Windows::Web::Http::IHttpClient &&client) noexcept;
+
+  WinRTHttpResource(winrt::Windows::Web::Http::IHttpClient &&client, HttpClientFactory clientFactory) noexcept;
+
+  void InitializeHttpClient();
 
 #pragma region IWinRTHttpRequestFactory
 

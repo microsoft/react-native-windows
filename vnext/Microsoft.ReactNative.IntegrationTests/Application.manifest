@@ -5,6 +5,10 @@
 
   <file name="Microsoft.ReactNative.dll">
     <activatableClass
+        name="Microsoft.ReactNative.Composition.CompositionUIService"
+        threadingModel="both"
+        xmlns="urn:schemas-microsoft-com:winrt.v1" />
+    <activatableClass
         name="Microsoft.ReactNative.ReactNativeHost"
         threadingModel="both"
         xmlns="urn:schemas-microsoft-com:winrt.v1" />

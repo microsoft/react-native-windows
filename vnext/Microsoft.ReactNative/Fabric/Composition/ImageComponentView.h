@@ -10,7 +10,6 @@
 #include <react/renderer/components/image/ImageShadowNode.h>
 #include <react/renderer/imagemanager/ImageResponseObserver.h>
 #include <wincodec.h>
-#include <winrt/Windows.UI.Composition.h>
 #include "CompositionHelpers.h"
 #include "CompositionViewComponentView.h"
 #include "ImageResponseImage.h"
@@ -20,8 +19,6 @@
 #include <react/renderer/components/view/ViewProps.h>
 #pragma warning(pop)
 #include "Composition.ImageComponentView.g.h"
-#include <Windows.Graphics.DirectX.Direct3D11.interop.h>
-#include <windows.ui.composition.interop.h>
 #include <winrt/Windows.Storage.Streams.h>
 
 namespace winrt::Microsoft::ReactNative::Composition::implementation {
@@ -32,7 +29,7 @@ struct ImageComponentView : ImageComponentViewT<ImageComponentView, ViewComponen
   using Super = ImageComponentViewT<ImageComponentView, ViewComponentView>;
 
   [[nodiscard]] static winrt::Microsoft::ReactNative::ComponentView Create(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept;
 
@@ -52,11 +49,10 @@ struct ImageComponentView : ImageComponentViewT<ImageComponentView, ViewComponen
 
   virtual std::string DefaultControlType() const noexcept;
   static facebook::react::SharedViewProps defaultProps() noexcept;
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual VisualToApplyBackgroundClipTo()
-      const noexcept override;
+  comp::Visual VisualToApplyBackgroundClipTo() const noexcept override;
 
   ImageComponentView(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext);
 
@@ -69,7 +65,8 @@ struct ImageComponentView : ImageComponentViewT<ImageComponentView, ViewComponen
   winrt::Microsoft::ReactNative::ViewProps ViewPropsInner() noexcept override;
 
  private:
-  struct WindowsImageResponseObserver : facebook::react::ImageResponseObserver {
+  struct WindowsImageResponseObserver : facebook::react::ImageResponseObserver,
+                                        std::enable_shared_from_this<WindowsImageResponseObserver> {
    public:
     WindowsImageResponseObserver(
         winrt::Microsoft::ReactNative::ReactContext const &reactContext,
@@ -79,6 +76,18 @@ struct ImageComponentView : ImageComponentViewT<ImageComponentView, ViewComponen
     void didReceiveFailure(const facebook::react::ImageLoadError &error) const override;
 
    private:
+    template <typename Callback>
+    void PostToView(Callback callback) const {
+      m_reactContext.UIDispatcher().Post(
+          [observer = weak_from_this(), wkImage = m_wkImage, callback = std::move(callback)] {
+            if (auto current = observer.lock()) {
+              if (auto view = wkImage.get(); view && view->m_imageResponseObserver == current) {
+                callback(*view);
+              }
+            }
+          });
+    }
+
     winrt::weak_ref<winrt::Microsoft::ReactNative::Composition::implementation::ImageComponentView> m_wkImage;
     winrt::Microsoft::ReactNative::ReactContext m_reactContext;
   };
@@ -95,7 +104,7 @@ struct ImageComponentView : ImageComponentViewT<ImageComponentView, ViewComponen
       facebook::react::ImageShadowNode::ConcreteState::Shared const &state) noexcept;
   bool themeEffectsImage() const noexcept;
 
-  winrt::Microsoft::ReactNative::Composition::Experimental::IDrawingSurfaceBrush m_drawingSurface;
+  comp::CompositionSurfaceBrush m_drawingSurface{nullptr};
   std::shared_ptr<ImageResponseImage> m_imageResponseImage;
   std::shared_ptr<WindowsImageResponseObserver> m_imageResponseObserver;
   bool m_requiresImageRedraw{true};

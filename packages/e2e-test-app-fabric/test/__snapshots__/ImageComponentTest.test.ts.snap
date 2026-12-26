@@ -220,16 +220,12 @@ exports[`Image Tests An Image can a border radius 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -239,16 +235,12 @@ exports[`Image Tests An Image can a border radius 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -258,16 +250,12 @@ exports[`Image Tests An Image can a border radius 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -277,6 +265,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
@@ -285,6 +276,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "0, 0, 0",
                 "Size": "14, 14",
@@ -295,6 +289,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "14, 0, 0",
                 "Size": "46, 4",
                 "Visual Type": "SpriteVisual",
@@ -304,7 +301,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -313,7 +314,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 4, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 36",
                 "Visual Type": "SpriteVisual",
               },
@@ -322,7 +327,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-24, -24, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "24, 24",
                 "Visual Type": "SpriteVisual",
               },
@@ -331,7 +340,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "4, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "36, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -340,7 +353,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -349,13 +366,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 14, 0",
                 "Size": "4, 46",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -368,6 +383,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "90, 64",
             "Visual Type": "SpriteVisual",
@@ -376,6 +394,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "0, 0, 0",
                 "Size": "14, 14",
@@ -386,6 +407,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "14, 0, 0",
                 "Size": "52, 4",
                 "Visual Type": "SpriteVisual",
@@ -395,7 +419,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-24, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "24, 24",
                 "Visual Type": "SpriteVisual",
               },
@@ -404,7 +432,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 24, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 6",
                 "Visual Type": "SpriteVisual",
               },
@@ -413,7 +445,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-34, -34, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "34, 34",
                 "Visual Type": "SpriteVisual",
               },
@@ -422,7 +458,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "44, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "12, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -431,7 +471,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, -44, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "44, 44",
                 "Visual Type": "SpriteVisual",
               },
@@ -440,13 +484,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 14, 0",
                 "Size": "4, 6",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -459,6 +501,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "90, 64",
             "Visual Type": "SpriteVisual",
@@ -467,6 +512,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "0, 0, 0",
                 "Size": "14, 14",
@@ -477,6 +525,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "14, 0, 0",
                 "Size": "52, 4",
                 "Visual Type": "SpriteVisual",
@@ -486,7 +537,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-24, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "24, 24",
                 "Visual Type": "SpriteVisual",
               },
@@ -495,7 +550,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 24, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 6",
                 "Visual Type": "SpriteVisual",
               },
@@ -504,7 +563,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-34, -34, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "34, 34",
                 "Visual Type": "SpriteVisual",
               },
@@ -513,7 +576,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "44, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "12, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -522,7 +589,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, -44, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "44, 44",
                 "Visual Type": "SpriteVisual",
               },
@@ -531,13 +602,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 14, 0",
                 "Size": "4, 6",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -550,6 +619,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "90, 64",
             "Visual Type": "SpriteVisual",
@@ -558,6 +630,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "0, 0, 0",
                 "Size": "14, 14",
@@ -568,6 +643,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "14, 0, 0",
                 "Size": "52, 4",
                 "Visual Type": "SpriteVisual",
@@ -577,7 +655,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-24, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "24, 24",
                 "Visual Type": "SpriteVisual",
               },
@@ -586,7 +668,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 24, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 6",
                 "Visual Type": "SpriteVisual",
               },
@@ -595,7 +681,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-34, -34, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "34, 34",
                 "Visual Type": "SpriteVisual",
               },
@@ -604,7 +694,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "44, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "12, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -613,7 +707,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, -44, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "44, 44",
                 "Visual Type": "SpriteVisual",
               },
@@ -622,13 +720,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(255, 0, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 14, 0",
                 "Size": "4, 6",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -641,6 +737,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
@@ -650,6 +749,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 0, 0",
                 "Size": "36, 36",
                 "Visual Type": "SpriteVisual",
@@ -658,6 +760,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "36, 0, 0",
                 "Size": "-8, 4",
@@ -668,7 +773,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-36, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "36, 36",
                 "Visual Type": "SpriteVisual",
               },
@@ -677,7 +786,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 36, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, -8",
                 "Visual Type": "SpriteVisual",
               },
@@ -686,7 +799,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-36, -36, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "36, 36",
                 "Visual Type": "SpriteVisual",
               },
@@ -695,7 +812,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "36, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "-8, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -704,7 +825,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, -36, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "36, 36",
                 "Visual Type": "SpriteVisual",
               },
@@ -713,13 +838,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 36, 0",
                 "Size": "4, -8",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -732,6 +855,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "90, 64",
             "Visual Type": "SpriteVisual",
@@ -741,6 +867,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
@@ -749,6 +878,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "4, 0, 0",
                 "Size": "82, 4",
@@ -759,7 +891,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -768,7 +904,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 4, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 26",
                 "Visual Type": "SpriteVisual",
               },
@@ -777,7 +917,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-34, -34, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "34, 34",
                 "Visual Type": "SpriteVisual",
               },
@@ -786,7 +930,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "4, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "52, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -795,7 +943,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -804,13 +956,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 4, 0",
                 "Size": "4, 56",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -823,6 +973,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "90, 64",
             "Visual Type": "SpriteVisual",
@@ -832,6 +985,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
@@ -840,6 +996,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "4, 0, 0",
                 "Size": "82, 4",
@@ -850,7 +1009,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -859,7 +1022,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 4, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 56",
                 "Visual Type": "SpriteVisual",
               },
@@ -868,7 +1035,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, -4, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -877,7 +1048,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "34, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "52, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -886,7 +1061,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, -34, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "34, 34",
                 "Visual Type": "SpriteVisual",
               },
@@ -895,13 +1074,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 4, 0",
                 "Size": "4, 26",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -925,42 +1102,46 @@ exports[`Image Tests An Image can a border radius 1`] = `
               },
               {
                 "Offset": "4, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-8, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 4, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -12",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, -8, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "4, 8",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "4, -8, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-8, 8",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -8, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "4, 8",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 4, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -12",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -984,42 +1165,46 @@ exports[`Image Tests An Image can a border radius 1`] = `
               },
               {
                 "Offset": "8, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-12, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 4, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -8",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, -4, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "8, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-12, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "8, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 4, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "8, -8",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -1032,6 +1217,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "90, 64",
             "Visual Type": "SpriteVisual",
@@ -1041,6 +1229,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
@@ -1049,6 +1240,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "4, 0, 0",
                 "Size": "52, 4",
@@ -1059,7 +1253,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-34, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "34, 34",
                 "Visual Type": "SpriteVisual",
               },
@@ -1068,7 +1266,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 34, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 26",
                 "Visual Type": "SpriteVisual",
               },
@@ -1077,7 +1279,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, -4, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -1086,7 +1292,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "4, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "82, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -1095,7 +1305,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -1104,13 +1318,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 4, 0",
                 "Size": "4, 56",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -1123,6 +1335,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "90, 64",
             "Visual Type": "SpriteVisual",
@@ -1131,6 +1346,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "0, 0, 0",
                 "Size": "34, 34",
@@ -1141,6 +1359,9 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "34, 0, 0",
                 "Size": "52, 4",
                 "Visual Type": "SpriteVisual",
@@ -1150,7 +1371,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -1159,7 +1384,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, 4, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 56",
                 "Visual Type": "SpriteVisual",
               },
@@ -1168,7 +1397,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-4, -4, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -1177,7 +1410,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "4, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "82, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -1186,7 +1423,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
@@ -1195,13 +1436,11 @@ exports[`Image Tests An Image can a border radius 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 0, 255, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 34, 0",
                 "Size": "4, 26",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -1225,42 +1464,46 @@ exports[`Image Tests An Image can a border radius 1`] = `
               },
               {
                 "Offset": "4, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-8, 8",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 8",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 8, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -12",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, -4, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "4, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-8, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 8, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -12",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -1296,13 +1539,6 @@ exports[`Image Tests An Image can be added to the accessibility tree 1`] = `
     "Offset": "0, 0, 0",
     "Size": "64, 64",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
-      },
-    ],
   },
 }
 `;
@@ -1361,13 +1597,6 @@ exports[`Image Tests An Image can be nested inside of a component 1`] = `
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -1380,13 +1609,6 @@ exports[`Image Tests An Image can be nested inside of a component 1`] = `
             "Offset": "0, 0, 0",
             "Size": "52, 19",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -1419,13 +1641,6 @@ exports[`Image Tests An Image can be rendered at a different size 1`] = `
     "Offset": "0, 0, 0",
     "Size": "60, 60",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
-      },
-    ],
   },
 }
 `;
@@ -1462,42 +1677,46 @@ exports[`Image Tests An Image can borders 1`] = `
       },
       {
         "Offset": "5, 0, 0",
+        "RelativeSizeAdjustment": "1, 0",
         "Size": "-10, 5",
         "Visual Type": "SpriteVisual",
       },
       {
         "Offset": "-5, 0, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
         "Size": "5, 5",
         "Visual Type": "SpriteVisual",
       },
       {
         "Offset": "-5, 5, 0",
+        "RelativeOffsetAdjustment": "1, 0, 0",
+        "RelativeSizeAdjustment": "0, 1",
         "Size": "5, -10",
         "Visual Type": "SpriteVisual",
       },
       {
         "Offset": "-5, -5, 0",
+        "RelativeOffsetAdjustment": "1, 1, 0",
         "Size": "5, 5",
         "Visual Type": "SpriteVisual",
       },
       {
         "Offset": "5, -5, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
+        "RelativeSizeAdjustment": "1, 0",
         "Size": "-10, 5",
         "Visual Type": "SpriteVisual",
       },
       {
         "Offset": "0, -5, 0",
+        "RelativeOffsetAdjustment": "0, 1, 0",
         "Size": "5, 5",
         "Visual Type": "SpriteVisual",
       },
       {
         "Offset": "0, 5, 0",
+        "RelativeSizeAdjustment": "0, 1",
         "Size": "5, -10",
-        "Visual Type": "SpriteVisual",
-      },
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
         "Visual Type": "SpriteVisual",
       },
     ],
@@ -1579,13 +1798,6 @@ exports[`Image Tests An Image can have a background color 1`] = `
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -1598,13 +1810,6 @@ exports[`Image Tests An Image can have a background color 1`] = `
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -1617,13 +1822,6 @@ exports[`Image Tests An Image can have a background color 1`] = `
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -1633,6 +1831,9 @@ exports[`Image Tests An Image can have a background color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
@@ -1642,6 +1843,9 @@ exports[`Image Tests An Image can have a background color 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 0, 0",
                 "Size": "28, 28",
                 "Visual Type": "SpriteVisual",
@@ -1650,6 +1854,9 @@ exports[`Image Tests An Image can have a background color 1`] = `
                 "Brush": {
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
+                },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
                 },
                 "Offset": "28, 0, 0",
                 "Size": "8, 3",
@@ -1660,7 +1867,11 @@ exports[`Image Tests An Image can have a background color 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-28, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "28, 28",
                 "Visual Type": "SpriteVisual",
               },
@@ -1669,7 +1880,11 @@ exports[`Image Tests An Image can have a background color 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-3, 28, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "3, 8",
                 "Visual Type": "SpriteVisual",
               },
@@ -1678,7 +1893,11 @@ exports[`Image Tests An Image can have a background color 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "-28, -28, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "28, 28",
                 "Visual Type": "SpriteVisual",
               },
@@ -1687,7 +1906,11 @@ exports[`Image Tests An Image can have a background color 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "28, -3, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "8, 3",
                 "Visual Type": "SpriteVisual",
               },
@@ -1696,7 +1919,11 @@ exports[`Image Tests An Image can have a background color 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, -28, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "28, 28",
                 "Visual Type": "SpriteVisual",
               },
@@ -1705,13 +1932,11 @@ exports[`Image Tests An Image can have a background color 1`] = `
                   "Brush Type": "ColorBrush",
                   "Color": "rgba(0, 128, 0, 255)",
                 },
+                "Clip": {
+                  "Clip Type": "GeometricClip",
+                },
                 "Offset": "0, 28, 0",
                 "Size": "3, 8",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -1749,13 +1974,6 @@ exports[`Image Tests An Image can have a can have alt text 1`] = `
     "Offset": "0, 0, 0",
     "Size": "64, 64",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
-      },
-    ],
   },
 }
 `;
@@ -1856,13 +2074,6 @@ exports[`Image Tests An Image can have a custom blur radius 1`] = `
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -1875,13 +2086,6 @@ exports[`Image Tests An Image can have a custom blur radius 1`] = `
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -1894,13 +2098,6 @@ exports[`Image Tests An Image can have a custom blur radius 1`] = `
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -1913,13 +2110,6 @@ exports[`Image Tests An Image can have a custom blur radius 1`] = `
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -1932,13 +2122,6 @@ exports[`Image Tests An Image can have a custom blur radius 1`] = `
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -1951,13 +2134,6 @@ exports[`Image Tests An Image can have a custom blur radius 1`] = `
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -1990,13 +2166,6 @@ exports[`Image Tests An Image can have a loading indicator visual 1`] = `
     "Offset": "0, 0, 0",
     "Size": "64, 64",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
-      },
-    ],
   },
 }
 `;
@@ -2263,16 +2432,12 @@ exports[`Image Tests An Image can have a tint color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "15, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2282,16 +2447,12 @@ exports[`Image Tests An Image can have a tint color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "15, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2301,16 +2462,12 @@ exports[`Image Tests An Image can have a tint color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "15, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2320,16 +2477,12 @@ exports[`Image Tests An Image can have a tint color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "15, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2342,13 +2495,6 @@ exports[`Image Tests An Image can have a tint color 1`] = `
             "Offset": "0, 0, 0",
             "Size": "518, 19",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2358,16 +2504,12 @@ exports[`Image Tests An Image can have a tint color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "15, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2377,16 +2519,12 @@ exports[`Image Tests An Image can have a tint color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "15, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2396,16 +2534,12 @@ exports[`Image Tests An Image can have a tint color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "15, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2415,16 +2549,12 @@ exports[`Image Tests An Image can have a tint color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "15, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2437,13 +2567,6 @@ exports[`Image Tests An Image can have a tint color 1`] = `
             "Offset": "0, 0, 0",
             "Size": "518, 20",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2453,16 +2576,12 @@ exports[`Image Tests An Image can have a tint color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "15, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2472,16 +2591,12 @@ exports[`Image Tests An Image can have a tint color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "15, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2491,16 +2606,12 @@ exports[`Image Tests An Image can have a tint color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "15, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2510,16 +2621,12 @@ exports[`Image Tests An Image can have a tint color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "15, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2532,13 +2639,6 @@ exports[`Image Tests An Image can have a tint color 1`] = `
             "Offset": "0, 0, 0",
             "Size": "518, 19",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2548,16 +2648,12 @@ exports[`Image Tests An Image can have a tint color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2567,16 +2663,12 @@ exports[`Image Tests An Image can have a tint color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2586,16 +2678,12 @@ exports[`Image Tests An Image can have a tint color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2605,16 +2693,12 @@ exports[`Image Tests An Image can have a tint color 1`] = `
         "Visual Type": "SpriteVisual",
         "__Children": [
           {
+            "Clip": {
+              "Clip Type": "GeometricClip",
+            },
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -2649,13 +2733,6 @@ exports[`Image Tests An Image can have an accessibilityLabel 1`] = `
     "Offset": "0, 0, 0",
     "Size": "64, 64",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
-      },
-    ],
   },
 }
 `;
@@ -2796,42 +2873,46 @@ exports[`Image Tests An Image can have border colors 1`] = `
               },
               {
                 "Offset": "4, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-8, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 4, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -8",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, -4, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "4, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-8, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 4, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -8",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -2855,42 +2936,46 @@ exports[`Image Tests An Image can have border colors 1`] = `
               },
               {
                 "Offset": "4, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-8, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 4, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -8",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, -4, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "4, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-8, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 4, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -8",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -2914,42 +2999,46 @@ exports[`Image Tests An Image can have border colors 1`] = `
               },
               {
                 "Offset": "4, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-8, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 4, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -8",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, -4, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "4, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-8, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 4, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -8",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -2973,42 +3062,46 @@ exports[`Image Tests An Image can have border colors 1`] = `
               },
               {
                 "Offset": "4, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-8, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 4, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -8",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, -4, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "4, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-8, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 4, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -8",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -3032,42 +3125,46 @@ exports[`Image Tests An Image can have border colors 1`] = `
               },
               {
                 "Offset": "4, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-8, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 4, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -8",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, -4, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "4, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-8, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 4, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -8",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -3091,42 +3188,46 @@ exports[`Image Tests An Image can have border colors 1`] = `
               },
               {
                 "Offset": "4, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-8, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, 4, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -8",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-4, -4, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "4, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-8, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -4, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "4, 4",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 4, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "4, -8",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -3239,13 +3340,6 @@ exports[`Image Tests An Image can have custom opacity 1`] = `
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -3259,13 +3353,6 @@ exports[`Image Tests An Image can have custom opacity 1`] = `
             "Opacity": 0.800000011920929,
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -3279,13 +3366,6 @@ exports[`Image Tests An Image can have custom opacity 1`] = `
             "Opacity": 0.6000000238418579,
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -3299,13 +3379,6 @@ exports[`Image Tests An Image can have custom opacity 1`] = `
             "Opacity": 0.4000000059604645,
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -3319,13 +3392,6 @@ exports[`Image Tests An Image can have custom opacity 1`] = `
             "Opacity": 0.20000000298023224,
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -3339,13 +3405,6 @@ exports[`Image Tests An Image can have custom opacity 1`] = `
             "Opacity": 0,
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -3384,13 +3443,6 @@ exports[`Image Tests An Image can have multiple sources 1`] = `
     "Offset": "0, 0, 0",
     "Size": "30, 30",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
-      },
-    ],
   },
 }
 `;
@@ -3427,13 +3479,6 @@ exports[`Image Tests An Image can have multiple sources through the srcSet prop 
     "Offset": "0, 0, 0",
     "Size": "64, 64",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
-      },
-    ],
   },
 }
 `;
@@ -3473,13 +3518,6 @@ exports[`Image Tests An Image can have onLayout behavior 1`] = `
     "Offset": "0, 0, 0",
     "Size": "30, 30",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
-      },
-    ],
   },
 }
 `;
@@ -3566,13 +3604,6 @@ exports[`Image Tests An Image can load a static image 1`] = `
             "Offset": "0, 0, 0",
             "Size": "15, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -3585,13 +3616,6 @@ exports[`Image Tests An Image can load a static image 1`] = `
             "Offset": "0, 0, 0",
             "Size": "15, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -3604,13 +3628,6 @@ exports[`Image Tests An Image can load a static image 1`] = `
             "Offset": "0, 0, 0",
             "Size": "15, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -3623,13 +3640,6 @@ exports[`Image Tests An Image can load a static image 1`] = `
             "Offset": "0, 0, 0",
             "Size": "15, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -3662,13 +3672,6 @@ exports[`Image Tests An Image can load an image through its source prop 1`] = `
     "Offset": "0, 0, 0",
     "Size": "64, 64",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
-      },
-    ],
   },
 }
 `;
@@ -3697,13 +3700,6 @@ exports[`Image Tests An Image can load an image through its src prop 1`] = `
     "Offset": "0, 0, 0",
     "Size": "64, 64",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
-      },
-    ],
   },
 }
 `;
@@ -3760,13 +3756,6 @@ exports[`Image Tests An Image component can render a blob image 1`] = `
     "Offset": "0, 0, 0",
     "Size": "64, 64",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
-      },
-    ],
   },
 }
 `;
@@ -4023,13 +4012,6 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
             "Offset": "0, 0, 0",
             "Size": "90, 16",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -4050,42 +4032,46 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -4101,13 +4087,6 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
             "Offset": "0, 0, 0",
             "Size": "90, 16",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -4128,42 +4107,46 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -4179,13 +4162,6 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
             "Offset": "0, 0, 0",
             "Size": "90, 16",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -4206,42 +4182,46 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -4257,13 +4237,6 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
             "Offset": "0, 0, 0",
             "Size": "90, 16",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -4284,42 +4257,46 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -4335,13 +4312,6 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
             "Offset": "0, 0, 0",
             "Size": "90, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -4362,42 +4332,46 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -4413,13 +4387,6 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
             "Offset": "0, 0, 0",
             "Size": "90, 16",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -4440,42 +4407,46 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -4491,13 +4462,6 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
             "Offset": "0, 0, 0",
             "Size": "90, 16",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -4518,42 +4482,46 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -4569,13 +4537,6 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
             "Offset": "0, 0, 0",
             "Size": "90, 16",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -4596,42 +4557,46 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -4647,13 +4612,6 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
             "Offset": "0, 0, 0",
             "Size": "90, 16",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -4674,42 +4632,46 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -4725,13 +4687,6 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
             "Offset": "0, 0, 0",
             "Size": "90, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -4752,42 +4707,46 @@ exports[`Image Tests An Image customized how it is rendered within the frame usi
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -4823,13 +4782,6 @@ exports[`Image Tests An Image supports abortPrefetch and resolveAssetSource 1`] 
     "Offset": "0, 0, 0",
     "Size": "64, 64",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
-      },
-    ],
   },
 }
 `;
@@ -4860,13 +4812,6 @@ exports[`Image Tests An Image supports accessibility actions 1`] = `
     "Offset": "0, 0, 0",
     "Size": "64, 64",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
-      },
-    ],
   },
 }
 `;
@@ -4899,13 +4844,6 @@ exports[`Image Tests An Image supports accessibility properties 1`] = `
     "Offset": "0, 0, 0",
     "Size": "64, 64",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
-      },
-    ],
   },
 }
 `;
@@ -4935,13 +4873,6 @@ exports[`Image Tests An Image supports interaction properties 1`] = `
     "Offset": "0, 0, 0",
     "Size": "64, 64",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
-      },
-    ],
   },
 }
 `;
@@ -4970,13 +4901,6 @@ exports[`Image Tests An Image supports style properties 1`] = `
     "Offset": "0, 0, 0",
     "Size": "64, 64",
     "Visual Type": "SpriteVisual",
-    "__Children": [
-      {
-        "Offset": "0, 0, 0",
-        "Size": "0, 0",
-        "Visual Type": "SpriteVisual",
-      },
-    ],
   },
 }
 `;
@@ -5051,13 +4975,6 @@ exports[`Image Tests Images can be defined as a set using accessibilityPosInSet 
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -5070,13 +4987,6 @@ exports[`Image Tests Images can be defined as a set using accessibilityPosInSet 
             "Offset": "0, 0, 0",
             "Size": "64, 64",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -5381,13 +5291,6 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
             "Offset": "0, 0, 0",
             "Size": "90, 16",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -5408,42 +5311,46 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -5459,13 +5366,6 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
             "Offset": "0, 0, 0",
             "Size": "90, 16",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -5486,42 +5386,46 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -5537,13 +5441,6 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
             "Offset": "0, 0, 0",
             "Size": "90, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -5564,42 +5461,46 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -5615,13 +5516,6 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
             "Offset": "0, 0, 0",
             "Size": "90, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -5642,42 +5536,46 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -5693,13 +5591,6 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
             "Offset": "0, 0, 0",
             "Size": "90, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -5720,42 +5611,46 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -5771,13 +5666,6 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
             "Offset": "0, 0, 0",
             "Size": "90, 16",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -5798,42 +5686,46 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -5849,13 +5741,6 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
             "Offset": "0, 0, 0",
             "Size": "90, 16",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -5876,42 +5761,46 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -5927,13 +5816,6 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
             "Offset": "0, 0, 0",
             "Size": "90, 16",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -5954,42 +5836,46 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -6005,13 +5891,6 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
             "Offset": "0, 0, 0",
             "Size": "90, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -6032,42 +5911,46 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -6083,13 +5966,6 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
             "Offset": "0, 0, 0",
             "Size": "90, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -6110,42 +5986,46 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -6161,13 +6041,6 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
             "Offset": "0, 0, 0",
             "Size": "90, 15",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -6188,42 +6061,46 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],
@@ -6239,13 +6116,6 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
             "Offset": "0, 0, 0",
             "Size": "90, 16",
             "Visual Type": "SpriteVisual",
-            "__Children": [
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
-                "Visual Type": "SpriteVisual",
-              },
-            ],
           },
         ],
       },
@@ -6266,42 +6136,46 @@ exports[`Image Tests Images have multiple resize modes 1`] = `
               },
               {
                 "Offset": "1, 0, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 0, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, 1, 0",
+                "RelativeOffsetAdjustment": "1, 0, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "-1, -1, 0",
+                "RelativeOffsetAdjustment": "1, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "1, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
+                "RelativeSizeAdjustment": "1, 0",
                 "Size": "-2, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, -1, 0",
+                "RelativeOffsetAdjustment": "0, 1, 0",
                 "Size": "1, 1",
                 "Visual Type": "SpriteVisual",
               },
               {
                 "Offset": "0, 1, 0",
+                "RelativeSizeAdjustment": "0, 1",
                 "Size": "1, -2",
-                "Visual Type": "SpriteVisual",
-              },
-              {
-                "Offset": "0, 0, 0",
-                "Size": "0, 0",
                 "Visual Type": "SpriteVisual",
               },
             ],

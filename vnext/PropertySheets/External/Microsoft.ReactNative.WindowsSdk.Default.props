@@ -25,6 +25,16 @@
     <WindowsTargetPlatformMinVersion Condition="'$(RnwNewArch)'=='true' And $([MSBuild]::VersionLessThan('$(WindowsTargetPlatformMinVersion)', '10.0.18362.0'))">10.0.18362.0</WindowsTargetPlatformMinVersion>
   </PropertyGroup>
 
+  <!--
+    Use Visual Studio's native PackageReference support for C++ projects (VS 18.7+).
+    This must be set before Microsoft.Cpp.props is imported, which is why it lives here.
+    Legacy projects still using packages.config are left on the packages.config restore style.
+    See https://devblogs.microsoft.com/cppblog/nuget-packagereference-for-c-projects-in-visual-studio/
+  -->
+  <PropertyGroup Label="NuGet" Condition="'$(MSBuildProjectExtension)' == '.vcxproj'">
+    <EnableNativePackageReferenceSupport Condition="'$(EnableNativePackageReferenceSupport)' == '' AND !Exists('$(MSBuildProjectDirectory)\packages.config')">true</EnableNativePackageReferenceSupport>
+  </PropertyGroup>
+
   <PropertyGroup Label="Globals" Condition="'$(MSBuildProjectExtension)' == '.csproj' Or '$(MSBuildProjectExtension)' == '.wapproj'">
     <TargetPlatformVersion Condition="'$(TargetPlatformVersion)'==''">10.0.22621.0</TargetPlatformVersion>
     <TargetPlatformMinVersion Condition="'$(TargetPlatformMinVersion)'==''">10.0.17763.0</TargetPlatformMinVersion>

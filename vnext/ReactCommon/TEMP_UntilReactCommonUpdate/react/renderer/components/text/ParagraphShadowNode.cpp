@@ -20,6 +20,9 @@
 #include <react/utils/FloatComparison.h>
 
 #include <react/renderer/components/text/ParagraphState.h>
+#ifdef _WIN32
+#include <react/renderer/components/text/ParagraphLineOrigin.h>
+#endif
 
 #define assert_valid_size(size, layoutConstraints)  \
   react_native_assert(true)
@@ -265,8 +268,19 @@ void ParagraphShadowNode::updateStateIfNeeded(const Content& content) {
           textLayoutManager_});
 #else
   auto layoutSize = getLayoutMetrics().getContentFrame().size;
+#ifdef _WIN32
+  const auto& fragments = content.attributedString.getFragments();
+  const auto originRemainderPx =
+      !fragments.empty() && std::isfinite(fragments.front().textAttributes.lineHeight)
+      ? Microsoft::ReactNative::GetCenteredLineOriginRemainderPx(
+            &yogaNode_, getLayoutMetrics().pointScaleFactor)
+      : 0.0f;
+#else
+  constexpr float originRemainderPx = 0;
+#endif
   if (state.attributedString == content.attributedString &&
-      state.layoutSize == layoutSize) {
+      state.layoutSize == layoutSize &&
+      state.originRemainderPx == originRemainderPx) {
     return;
   }
 
@@ -275,7 +289,8 @@ void ParagraphShadowNode::updateStateIfNeeded(const Content& content) {
           .attributedString = content.attributedString,
           .paragraphAttributes = content.paragraphAttributes,
           .layoutManager = textLayoutManager_,
-          .layoutSize = layoutSize});
+          .layoutSize = layoutSize,
+          .originRemainderPx = originRemainderPx});
 #endif
 }
 

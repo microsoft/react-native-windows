@@ -135,7 +135,6 @@
     <ReferenceCopyLocalPaths Include="$(OutDir)\..\React.Windows.Desktop.DLL\react-native-win32.dll" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="TestCompositionContext.h" />
     <ClInclude Include="Modules\TestAppState.h" />
     <ClInclude Include="Modules\TestDeviceInfo.h" />
     <ClInclude Include="Modules\TestDevSettingsModule.h" />

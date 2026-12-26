@@ -7,7 +7,7 @@
 
 #include <react/renderer/textlayoutmanager/WindowsTextLayoutManager.h>
 
-#include <AutoDraw.h>
+#include <Fabric/Composition/NativeDrawing.h>
 #include <Fabric/ReactTaggedView.h>
 #include <Utils/IcuUtils.h>
 #include <Utils/ValueUtils.h>
@@ -47,12 +47,12 @@ MakeDpiGuard(ID2D1RenderTarget &renderTarget, float newDpiX, float newDpiY) noex
 }
 
 ParagraphComponentView::ParagraphComponentView(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext)
     : Super(
           ParagraphComponentView::defaultProps(),
-          compContext,
+          compositor,
           tag,
           reactContext,
           // Disable Background (text draws its own) and FocusVisual (selection highlight is the focus indicator)
@@ -121,6 +121,7 @@ void ParagraphComponentView::updateState(
 
   m_attributedStringBox = facebook::react::AttributedStringBox(newState.getData().attributedString);
   m_paragraphAttributes = facebook::react::ParagraphAttributes(newState.getData().paragraphAttributes);
+  m_originRemainderPx = newState.getData().originRemainderPx;
 
   m_textLayout = nullptr;
 }
@@ -297,6 +298,7 @@ std::optional<int32_t> ParagraphComponentView::GetClampedTextPosition(facebook::
 
 void ParagraphComponentView::OnRenderingDeviceLost() noexcept {
   DrawText();
+  Super::OnRenderingDeviceLost();
 }
 
 void ParagraphComponentView::updateVisualBrush() noexcept {
@@ -312,7 +314,12 @@ void ParagraphComponentView::updateVisualBrush() noexcept {
         m_layoutMetrics.frame.size.height - m_layoutMetrics.contentInsets.top - m_layoutMetrics.contentInsets.bottom;
 
     facebook::react::WindowsTextLayoutManager::GetTextLayout(
-        m_attributedStringBox, m_paragraphAttributes, constraints, m_textLayout);
+        m_attributedStringBox,
+        m_paragraphAttributes,
+        constraints,
+        m_textLayout,
+        m_layoutMetrics.pointScaleFactor,
+        m_originRemainderPx);
 
     // Apply text alignment after creating the text layout
     if (m_textLayout) {
@@ -365,7 +372,8 @@ void ParagraphComponentView::updateVisualBrush() noexcept {
       winrt::Windows::Foundation::Size surfaceSize = {
           m_layoutMetrics.frame.size.width * m_layoutMetrics.pointScaleFactor,
           m_layoutMetrics.frame.size.height * m_layoutMetrics.pointScaleFactor};
-      m_drawingSurface = m_compContext.CreateDrawingSurfaceBrush(
+      m_drawingSurface = ::Microsoft::ReactNative::Composition::CreateDrawingSurfaceBrush(
+          m_compositor,
           surfaceSize,
           winrt::Windows::Graphics::DirectX::DirectXPixelFormat::B8G8R8A8UIntNormalized,
           winrt::Windows::Graphics::DirectX::DirectXAlphaMode::Premultiplied);
@@ -405,9 +413,9 @@ void ParagraphComponentView::updateVisualBrush() noexcept {
     // TODO Using brush alignment to align the text makes it blurry...
     if (m_drawingSurface) {
       m_drawingSurface.HorizontalAlignmentRatio(horizAlignment);
-      m_drawingSurface.Stretch(winrt::Microsoft::ReactNative::Composition::Experimental::CompositionStretch::None);
+      m_drawingSurface.Stretch(comp::CompositionStretch::None);
     }
-    Visual().as<Experimental::ISpriteVisual>().Brush(m_drawingSurface);
+    Visual().as<comp::SpriteVisual>().Brush(m_drawingSurface);
   }
 
   if (m_requireRedraw) {
@@ -506,7 +514,7 @@ void ParagraphComponentView::DrawSelectionHighlight(
 }
 
 void ParagraphComponentView::DrawText() noexcept {
-  if (!m_drawingSurface || theme()->IsEmpty())
+  if (!m_textLayout || !m_drawingSurface || theme()->IsEmpty())
     return;
 
   if (m_layoutMetrics.frame.size.width == 0 || m_layoutMetrics.frame.size.height == 0) {
@@ -516,7 +524,7 @@ void ParagraphComponentView::DrawText() noexcept {
 
   POINT offset;
   {
-    ::Microsoft::ReactNative::Composition::AutoDrawDrawingSurface autoDraw(
+    ::Microsoft::ReactNative::Composition::NativeSurfaceDraw autoDraw(
         m_drawingSurface, m_layoutMetrics.pointScaleFactor, &offset);
     if (auto d2dDeviceContext = autoDraw.GetRenderTarget()) {
       d2dDeviceContext->Clear(
@@ -930,10 +938,10 @@ std::pair<facebook::react::Cursor, HCURSOR> ParagraphComponentView::cursor() con
 }
 
 winrt::Microsoft::ReactNative::ComponentView ParagraphComponentView::Create(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept {
-  return winrt::make<ParagraphComponentView>(compContext, tag, reactContext);
+  return winrt::make<ParagraphComponentView>(compositor, tag, reactContext);
 }
 
 } // namespace winrt::Microsoft::ReactNative::Composition::implementation

@@ -11,13 +11,13 @@
 namespace winrt::Microsoft::ReactNative::Composition::implementation {
 
 PortalComponentView::PortalComponentView(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext,
     winrt::Microsoft::ReactNative::Composition::ReactCompositionViewComponentBuilder *builder)
     : base_type(tag, reactContext, builder) {
   m_rootComponentView = winrt::make_self<winrt::Microsoft::ReactNative::Composition::implementation::RootComponentView>(
-      compContext, *this, reactContext);
+      compositor, *this, reactContext);
 }
 
 PortalComponentView::~PortalComponentView() {}

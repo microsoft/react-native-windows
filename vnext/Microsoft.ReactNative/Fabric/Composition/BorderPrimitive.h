@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <CppWinRTIncludes.h>
 #include <Fabric/ComponentView.h>
 #include <Microsoft.ReactNative.Cxx/ReactContext.h>
 #include <react/renderer/components/view/ViewEventEmitter.h>
@@ -24,7 +25,7 @@ struct BorderPrimitive {
   // visuals for each view.
   BorderPrimitive(
       winrt::Microsoft::ReactNative::Composition::implementation::ComponentView &outer,
-      const winrt::Microsoft::ReactNative::Composition::Experimental::IVisual &rootVisual);
+      const comp::Visual &rootVisual);
 
   // This ctor creates a new root visual that can then be added to the visual tree
   BorderPrimitive(winrt::Microsoft::ReactNative::Composition::implementation::ComponentView &outer);
@@ -46,7 +47,7 @@ struct BorderPrimitive {
       const facebook::react::BorderMetrics &borderMetrics) noexcept;
 
   uint8_t numberOfVisuals() const noexcept;
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual RootVisual() const noexcept;
+  comp::Visual RootVisual() const noexcept;
 
   static facebook::react::BorderMetrics resolveAndAlignBorderMetrics(
       facebook::react::LayoutMetrics const &layoutMetrics,
@@ -57,25 +58,24 @@ struct BorderPrimitive {
       winrt::Microsoft::ReactNative::Composition::implementation::Theme *theme) noexcept;
 
   static winrt::com_ptr<ID2D1PathGeometry> GenerateRoundedRectPathGeometry(
-      winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       const facebook::react::RectangleCorners<facebook::react::CornerRadii> &baseRadius,
       const facebook::react::RectangleEdges<float> &inset,
       const facebook::react::RectangleEdges<float> &rectPathGeometry) noexcept;
 
  private:
-  std::array<winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual, SpecialBorderLayerCount>
-  FindSpecialBorderLayers() const noexcept;
+  std::array<comp::SpriteVisual, SpecialBorderLayerCount>
+      m_borderLayers{nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr};
 
   bool TryUpdateSpecialBorderLayers(
       winrt::Microsoft::ReactNative::Composition::implementation::Theme *theme,
-      std::array<winrt::Microsoft::ReactNative::Composition::Experimental::ISpriteVisual, SpecialBorderLayerCount>
-          &spBorderVisuals,
+      std::array<comp::SpriteVisual, SpecialBorderLayerCount> &spBorderVisuals,
       facebook::react::LayoutMetrics const &layoutMetrics,
       const facebook::react::BorderMetrics &borderMetrics) noexcept;
 
   uint8_t m_numBorderVisuals{0};
   winrt::Microsoft::ReactNative::Composition::implementation::ComponentView *m_outer;
-  winrt::Microsoft::ReactNative::Composition::Experimental::IVisual m_rootVisual{nullptr};
+  comp::Visual m_rootVisual{nullptr};
   bool m_needsUpdate : 1 {true};
   bool m_ownsRootVisual : 1 {false};
 };

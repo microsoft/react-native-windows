@@ -1,0 +1,23 @@
+diff --git a/lib/tasks/copyTask.js b/lib/tasks/copyTask.js
+index ce169de63250407d6cdccd25ddbe887d5bdafdb0..32d391df280a48e2dab658a2bb9901ee3c66564d 100644
+--- a/lib/tasks/copyTask.js
++++ b/lib/tasks/copyTask.js
+@@ -4,6 +4,7 @@ exports.copyTask = void 0;
+ const glob = require("glob");
+ const fse = require("fs-extra");
+ const path = require("path");
++const { pipeline } = require("stream");
+ const just_task_1 = require("just-task");
+ const parallelLimit = require("run-parallel-limit");
+ function copyTask(optionsOrPaths, dest, limit) {
+@@ -40,9 +41,7 @@ function copyTask(optionsOrPaths, dest, limit) {
+                     if (!fse.existsSync(path.dirname(destPath))) {
+                         fse.mkdirpSync(path.dirname(destPath));
+                     }
+-                    readStream.pipe(fse.createWriteStream(destPath));
+-                    readStream.on('error', err => cb(err));
+-                    readStream.on('end', cb);
++                    pipeline(readStream, fse.createWriteStream(destPath), cb);
+                 });
+             });
+         }

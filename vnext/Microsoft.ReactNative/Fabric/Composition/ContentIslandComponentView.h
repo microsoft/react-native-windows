@@ -50,7 +50,7 @@ struct ContentIslandComponentView : ContentIslandComponentViewT<ContentIslandCom
   void onGotFocus(const winrt::Microsoft::ReactNative::Composition::Input::RoutedEventArgs &args) noexcept override;
 
   ContentIslandComponentView(
-      const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+      const comp::Compositor &compositor,
       facebook::react::Tag tag,
       winrt::Microsoft::ReactNative::ReactContext const &reactContext,
       ReactCompositionViewComponentBuilder *builder);

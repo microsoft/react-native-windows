@@ -3,13 +3,12 @@
 #include "pch.h"
 #include "DebuggerUIIsland.h"
 
-#include <AutoDraw.h>
 #include <react/renderer/attributedstring/AttributedStringBox.h>
 #include <react/renderer/textlayoutmanager/WindowsTextLayoutManager.h>
 #include <winrt/Microsoft.UI.Composition.h>
 #include <winrt/Microsoft.UI.Content.h>
 #include <winrt/Microsoft.UI.Input.h>
-#include "CompositionContextHelper.h"
+#include "NativeDrawing.h"
 #include "TextDrawing.h"
 
 namespace winrt::Microsoft::ReactNative::implementation {
@@ -19,9 +18,8 @@ constexpr float debuggerTextMargin = 4.0f;
 
 DebuggerUIIsland::DebuggerUIIsland(
     const winrt::Microsoft::UI::Composition::Compositor &compositor,
-    winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
     winrt::Microsoft::ReactNative::Composition::Theme theme) noexcept
-    : m_compositor(compositor), m_compContext(compContext), m_theme(theme) {
+    : m_theme(theme), m_compositor(compositor) {
   m_backgroundVisual = m_compositor.CreateSpriteVisual();
   m_backgroundVisual.RelativeSizeAdjustment({1.0f, 1.0f});
 
@@ -78,14 +76,15 @@ void DebuggerUIIsland::Redraw() noexcept {
   winrt::Windows::Foundation::Size surfaceSize = {
       std::ceilf(std::min(constraints.maximumSize.width, tm.width + debuggerTextMargin * 2 * scaleFactor)),
       std::ceilf(std::min(constraints.maximumSize.height, tm.height + debuggerTextMargin * 2 * scaleFactor))};
-  auto drawingSurface = m_compContext.CreateDrawingSurfaceBrush(
+  auto drawingSurface = ::Microsoft::ReactNative::Composition::CreateDrawingSurfaceBrush(
+      m_compositor,
       surfaceSize,
       winrt::Windows::Graphics::DirectX::DirectXPixelFormat::B8G8R8A8UIntNormalized,
       winrt::Windows::Graphics::DirectX::DirectXAlphaMode::Premultiplied);
 
   POINT offset;
   {
-    ::Microsoft::ReactNative::Composition::AutoDrawDrawingSurface autoDraw(drawingSurface, scaleFactor, &offset);
+    ::Microsoft::ReactNative::Composition::NativeSurfaceDraw autoDraw(drawingSurface, scaleFactor, &offset);
     if (auto d2dDeviceContext = autoDraw.GetRenderTarget()) {
       d2dDeviceContext->Clear(D2D1::ColorF{1.0f, 1.0f, 0.76f, 1.0f});
 
@@ -103,10 +102,9 @@ void DebuggerUIIsland::Redraw() noexcept {
     }
 
     drawingSurface.HorizontalAlignmentRatio(0.0f);
-    drawingSurface.Stretch(winrt::Microsoft::ReactNative::Composition::Experimental::CompositionStretch::None);
+    drawingSurface.Stretch(comp::CompositionStretch::None);
 
-    m_TextVisual.Brush(winrt::Microsoft::ReactNative::Composition::Experimental::implementation::
-                           MicrosoftCompositionContextHelper::InnerBrush(drawingSurface));
+    m_TextVisual.Brush(drawingSurface);
     m_TextVisual.Size({surfaceSize.Width, surfaceSize.Height});
 
     m_debuggerHitRect = {

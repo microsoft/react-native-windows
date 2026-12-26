@@ -7,7 +7,6 @@
 
 const glob = require('glob');
 const path = require('path');
-const fs = require('fs');
 const {cleanTask, copyTask, series} = require('just-scripts');
 
 const rnDir = path.dirname(require.resolve('react-native/package.json'));
@@ -66,69 +65,8 @@ exports.copyTask = baseDir => {
     }),
 
     copyTask({paths: src('**/*+(.d.ts|.js|.png|.flow)'), dest: base('.')}),
-
-    () => {
-      exports.applyWindowsFlowFixes(baseDir);
-    },
   );
 };
-
-// Flow's cloneElement overloads do not accept React.MixedElement. The copied
-// AnimatedScrollView hits that on both Windows packages, so suppress it here
-// rather than only in the generated file that yarn build deletes.
-exports.applyWindowsFlowFixes = baseDir => {
-  const animatedScrollView = path.join(
-    baseDir,
-    'Libraries/Animated/components/AnimatedScrollView.js',
-  );
-  replaceOnce(
-    animatedScrollView,
-    '    const refreshControl = cloneElement(props.refreshControl, {\n',
-    '    // $FlowFixMe[incompatible-type] Flow cloneElement overloads do not accept MixedElement.\n' +
-      '    const refreshControl = cloneElement(props.refreshControl, {\n',
-  );
-
-  // Flow 0.316 flags extracting console methods. These files are recopied
-  // from React Native, so the suppression has to live in the copy step.
-  const logBox = path.join(baseDir, 'Libraries/LogBox/LogBox.js');
-  replaceOnce(
-    logBox,
-    '        originalConsoleWarn = console.warn.bind(console);\n',
-    '        // $FlowFixMe[method-unbinding]\n' +
-      '        originalConsoleWarn = console.warn.bind(console);\n',
-  );
-
-  const logError = path.join(baseDir, 'Libraries/Utilities/logError.js');
-  replaceOnce(
-    logError,
-    '    console.error.apply(console, args);\n',
-    '    // $FlowFixMe[method-unbinding]\n' +
-      '    console.error.apply(console, args);\n',
-  );
-
-  const localSetup = path.join(baseDir, 'jest/local-setup.js');
-  replaceOnce(
-    localSetup,
-    '// $FlowFixMe[incompatible-type]\nconst consoleError: (...data: ReadonlyArray<unknown>) => void = console.error;\n',
-    '// $FlowFixMe[incompatible-type]\n// $FlowFixMe[method-unbinding]\nconst consoleError: (...data: ReadonlyArray<unknown>) => void = console.error;\n',
-  );
-  replaceOnce(
-    localSetup,
-    '// $FlowFixMe[incompatible-type]\nconst consoleWarn: (...data: ReadonlyArray<unknown>) => void = console.warn;\n',
-    '// $FlowFixMe[incompatible-type]\n// $FlowFixMe[method-unbinding]\nconst consoleWarn: (...data: ReadonlyArray<unknown>) => void = console.warn;\n',
-  );
-};
-
-function replaceOnce(filePath, oldText, newText) {
-  const text = fs.readFileSync(filePath, 'utf8');
-  const count = text.split(oldText).length - 1;
-  if (count !== 1) {
-    throw new Error(
-      `Expected 1 occurrence of Windows type anchor in ${filePath}, found ${count}`,
-    );
-  }
-  fs.writeFileSync(filePath, text.replace(oldText, newText));
-}
 
 exports.cleanTask = baseDir => {
   const base = file => path.join(baseDir, file);

@@ -11,12 +11,12 @@
 namespace winrt::Microsoft::ReactNative::Composition::implementation {
 
 DebuggingOverlayComponentView::DebuggingOverlayComponentView(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext)
     : base_type(
           {}, // default ViewProps
-          compContext,
+          compositor,
           tag,
           reactContext,
           ComponentViewFeatures::Default &
@@ -38,10 +38,10 @@ void DebuggingOverlayComponentView::UnmountChildComponentView(
 }
 
 winrt::Microsoft::ReactNative::ComponentView DebuggingOverlayComponentView::Create(
-    const winrt::Microsoft::ReactNative::Composition::Experimental::ICompositionContext &compContext,
+    const comp::Compositor &compositor,
     facebook::react::Tag tag,
     winrt::Microsoft::ReactNative::ReactContext const &reactContext) noexcept {
-  return winrt::make<DebuggingOverlayComponentView>(compContext, tag, reactContext);
+  return winrt::make<DebuggingOverlayComponentView>(compositor, tag, reactContext);
 }
 
 REACT_STRUCT(ElementRectangle)
@@ -85,16 +85,17 @@ void DebuggingOverlayComponentView::HandleCommand(
 
     if (auto root = rootComponentView()) {
       auto rootVisual = root->OuterVisual();
-      auto brush = m_compContext.CreateColorBrush({204, 200, 230, 255});
+      auto brush = m_compositor.CreateColorBrush({204, 200, 230, 255});
       float scaleFactor = m_layoutMetrics.pointScaleFactor;
       for (auto &element : elements) {
-        auto overlayVisual = m_compContext.CreateSpriteVisual();
+        auto overlayVisual = m_compositor.CreateSpriteVisual();
         overlayVisual.Size({element.width * scaleFactor, element.height * scaleFactor});
         overlayVisual.Offset({element.x * scaleFactor, element.y * scaleFactor, 0.0f});
         overlayVisual.Brush(brush);
 
-        rootVisual.InsertAt(overlayVisual, root->overlayIndex() + m_activeOverlays);
-        ++m_activeOverlays;
+        ::Microsoft::ReactNative::Composition::InsertVisualAt(
+            rootVisual, overlayVisual, root->overlayIndex() + static_cast<uint32_t>(m_activeOverlays.size()));
+        m_activeOverlays.push_back(overlayVisual);
       }
     }
     return;
@@ -103,11 +104,11 @@ void DebuggingOverlayComponentView::HandleCommand(
     if (auto root = rootComponentView()) {
       auto rootVisual = root->OuterVisual();
 
-      while (m_activeOverlays != 0) {
-        --m_activeOverlays;
-        auto visual = rootVisual.GetAt(root->overlayIndex() + m_activeOverlays);
-        rootVisual.Remove(visual);
+      auto children = rootVisual.as<comp::ContainerVisual>().Children();
+      for (const auto &visual : m_activeOverlays) {
+        children.Remove(visual);
       }
+      m_activeOverlays.clear();
     }
     return;
   }

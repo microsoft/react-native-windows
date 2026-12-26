@@ -202,7 +202,7 @@ export default class MSBuildTools {
     const minVersion =
       process.env.MinimumVisualStudioVersion ||
       process.env.VisualStudioVersion ||
-      '18.6.0';
+      '18.7.0';
     const vsInstallation = findLatestVsInstall({
       requires,
       minVersion,

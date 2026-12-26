@@ -1023,6 +1023,33 @@ describe('TextInput Tests', () => {
       },
     );
   });
+  test('TextInputs clear from a button that takes focus', async () => {
+    await searchBox('Clear from a button');
+
+    const component = await app.findElementByTestID(
+      'textinput-clear-after-blur',
+    );
+    const clear = await app.findElementByTestID(
+      'textinput-clear-after-blur-button',
+    );
+    const hasFocus = async () =>
+      (await component.getAttribute('HasKeyboardFocus')).toLowerCase() ===
+      'true';
+
+    await setTextInputValue(component, 'Hello World');
+    expect(await hasFocus()).toBe(true);
+
+    // The button takes focus, so the field blurs before the clear reaches it
+    await clear.click();
+    await app.waitUntil(async () => !(await hasFocus()), {
+      timeout: 5000,
+      timeoutMsg: 'Pressing the button did not move focus off the field.',
+    });
+    await app.waitUntil(async () => (await component.getText()) === '', {
+      timeout: 5000,
+      timeoutMsg: 'Clearing from the button left text in the field.',
+    });
+  });
   test('TextInput triggers onPressIn and updates state text', async () => {
     // Scroll the example into view
     await searchBox('onPressIn');

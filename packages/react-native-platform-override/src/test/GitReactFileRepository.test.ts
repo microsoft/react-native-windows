@@ -87,4 +87,5 @@ test.each([false, true])(
       ).toBe('keep me');
     });
   },
+  30_000,
 );

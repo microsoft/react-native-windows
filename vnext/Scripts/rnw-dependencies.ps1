@@ -112,7 +112,8 @@ $wingetver = "1.7.11261";
 
 # The minimum VS version to check for
 # Note: For install to work, whatever min version you specify here must be met by the current package available on winget.
-$vsver = "18.6.1";
+# 18.7 is the first version with native PackageReference support for C++ projects.
+$vsver = "18.7";
 
 # The exact .NET SDK version to check for
 $dotnetver = "10.0";

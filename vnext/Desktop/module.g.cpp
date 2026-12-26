@@ -9,6 +9,7 @@ void* winrt_make_Microsoft_ReactNative_Color();
 void* winrt_make_Microsoft_ReactNative_ReactNativeIsland();
 void *winrt_make_Microsoft_ReactNative_Composition_ImageFailedResponse();
 void *winrt_make_Microsoft_ReactNative_Composition_StreamImageResponse();
+void *winrt_make_Microsoft_ReactNative_Composition_UriBrushFactoryImageResponse();
 void *winrt_make_Microsoft_ReactNative_Composition_Experimental_UriBrushFactoryImageResponse();
 void *winrt_make_Microsoft_ReactNative_Composition_Experimental_MicrosoftCompositionContextHelper();
 void *winrt_make_Microsoft_ReactNative_Composition_Experimental_SystemCompositionContextHelper();
@@ -57,6 +58,9 @@ void* __stdcall winrt_get_activation_factory([[maybe_unused]] std::wstring_view 
     }
     if (requal(name, L"Microsoft.ReactNative.Composition.Experimental.UriBrushFactoryImageResponse")) {
       return winrt_make_Microsoft_ReactNative_Composition_Experimental_UriBrushFactoryImageResponse();
+    }
+    if (requal(name, L"Microsoft.ReactNative.Composition.UriBrushFactoryImageResponse")) {
+      return winrt_make_Microsoft_ReactNative_Composition_UriBrushFactoryImageResponse();
     }
     if (requal(name, L"Microsoft.ReactNative.Composition.Experimental.MicrosoftCompositionContextHelper")) {
       return winrt_make_Microsoft_ReactNative_Composition_Experimental_MicrosoftCompositionContextHelper();

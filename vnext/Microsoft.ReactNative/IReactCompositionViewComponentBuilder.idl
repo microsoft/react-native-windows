@@ -49,7 +49,8 @@ namespace Microsoft.ReactNative.Composition
 
     [experimental]
     [webhosthidden]
-    DOC_STRING("This interface is for use when running react-native-windows using a custom compositor. "
+    DOC_STRING("Compatibility interface for mounting children into a wrapped Microsoft.UI.Composition.Visual. "
+      "New components should use SetVisualToMountChildrenIntoHandler instead. "
       "This interface will be removed in future versions")
     interface IReactCompositionViewComponentInternalBuilder
     {

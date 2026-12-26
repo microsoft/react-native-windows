@@ -10,6 +10,7 @@
 #include <Fabric/Composition/CompositionUIService.h>
 #include <Utils/ThemeUtils.h>
 #include <winrt/Windows.UI.ViewManagement.h>
+#include "CompositionContextHelper.h"
 #include "ReactPropertyBag.h"
 #include "winrt/Microsoft.ReactNative.Composition.h"
 
@@ -40,9 +41,7 @@ Theme::Theme(
     const winrt::Microsoft::ReactNative::ReactContext &reactContext,
     const winrt::Microsoft::ReactNative::Composition::ICustomResourceLoader &customResourceLoader) noexcept
     : m_customResourceLoader(customResourceLoader) {
-  m_compositionContext =
-      winrt::Microsoft::ReactNative::Composition::implementation::CompositionUIService::GetCompositionContext(
-          reactContext.Properties().Handle());
+  m_compositor = CompositionUIService::GetCompositor(reactContext.Properties().Handle());
 
   if (customResourceLoader) {
     m_resourceChangedRevoker = customResourceLoader.ResourcesChanged(
@@ -444,16 +443,15 @@ winrt::Windows::UI::Color Theme::PlatformColor(const std::string &platformColor)
 
 winrt::Microsoft::ReactNative::Composition::Experimental::IBrush Theme::InternalPlatformBrush(
     winrt::hstring platformColor) noexcept {
-  return PlatformBrush(winrt::to_string(platformColor));
+  auto brush = PlatformBrush(winrt::to_string(platformColor));
+  return brush ? Experimental::implementation::MicrosoftCompositionContextHelper::WrapBrush(brush) : nullptr;
 }
 
 winrt::Microsoft::UI::Composition::CompositionBrush Theme::PlatformBrush(winrt::hstring platformColor) noexcept {
-  return winrt::Microsoft::ReactNative::Composition::Experimental::MicrosoftCompositionContextHelper::InnerBrush(
-      PlatformBrush(winrt::to_string(platformColor)));
+  return PlatformBrush(winrt::to_string(platformColor));
 }
 
-winrt::Microsoft::ReactNative::Composition::Experimental::IBrush Theme::PlatformBrush(
-    const std::string &platformColor) noexcept {
+comp::CompositionBrush Theme::PlatformBrush(const std::string &platformColor) noexcept {
   if (m_emptyTheme)
     return nullptr;
 
@@ -462,15 +460,14 @@ winrt::Microsoft::ReactNative::Composition::Experimental::IBrush Theme::Platform
 
   winrt::Windows::UI::Color color;
   if (TryGetPlatformColor(platformColor, color)) {
-    auto brush = m_compositionContext.CreateColorBrush(color);
-    m_platformColorBrushCache[platformColor] = brush;
+    auto brush = m_compositor.CreateColorBrush(color);
+    m_platformColorBrushCache.emplace(platformColor, brush);
     return brush;
   }
   return nullptr;
 }
 
-winrt::Microsoft::ReactNative::Composition::Experimental::IBrush Theme::Brush(
-    const facebook::react::Color &color) noexcept {
+comp::CompositionBrush Theme::Brush(const facebook::react::Color &color) noexcept {
   if (m_emptyTheme)
     return nullptr;
 
@@ -487,8 +484,8 @@ winrt::Microsoft::ReactNative::Composition::Experimental::IBrush Theme::Brush(
     return cachedEntry->second;
   }
 
-  auto brush = m_compositionContext.CreateColorBrush(color.m_color);
-  m_colorBrushCache[h] = brush;
+  auto brush = m_compositor.CreateColorBrush(color.m_color);
+  m_colorBrushCache.emplace(h, brush);
   return brush;
 }
 

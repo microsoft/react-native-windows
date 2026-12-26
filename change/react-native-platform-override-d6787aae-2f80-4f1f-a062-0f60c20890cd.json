@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Increase the timeout for local Git checkout regression tests on Windows CI.",
+  "packageName": "react-native-platform-override",
+  "email": "anuagra@microsoft.com",
+  "dependentChangeType": "patch"
+}

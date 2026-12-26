@@ -23,12 +23,12 @@ exports[`SwitchTests Change events can be detected, event bottom 1`] = `
       {
         "Offset": "5.5, 5.5, 0",
         "Size": "40, 20",
-        "Visual Type": "Visual",
+        "Visual Type": "Container Visual",
         "__Children": [
           {
             "Offset": "4, 4, 0",
             "Size": "12, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -61,12 +61,12 @@ exports[`SwitchTests Change events can be detected, event regression top 1`] = `
       {
         "Offset": "5.5, 5.5, 0",
         "Size": "40, 20",
-        "Visual Type": "Visual",
+        "Visual Type": "Container Visual",
         "__Children": [
           {
             "Offset": "24, 4, 0",
             "Size": "12, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -98,12 +98,12 @@ exports[`SwitchTests Change events can be detected, event top 1`] = `
       {
         "Offset": "5.5, 5.5, 0",
         "Size": "40, 20",
-        "Visual Type": "Visual",
+        "Visual Type": "Container Visual",
         "__Children": [
           {
             "Offset": "4, 4, 0",
             "Size": "12, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -136,12 +136,12 @@ exports[`SwitchTests Change events can be detected, events regression bottom 1`]
       {
         "Offset": "5.5, 5.5, 0",
         "Size": "40, 20",
-        "Visual Type": "Visual",
+        "Visual Type": "Container Visual",
         "__Children": [
           {
             "Offset": "24, 4, 0",
             "Size": "12, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -173,12 +173,12 @@ exports[`SwitchTests Controlled switch 1`] = `
       {
         "Offset": "5.5, 5.5, 0",
         "Size": "40, 20",
-        "Visual Type": "Visual",
+        "Visual Type": "Container Visual",
         "__Children": [
           {
             "Offset": "4, 4, 0",
             "Size": "12, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -210,12 +210,12 @@ exports[`SwitchTests Custom colors can be provided, initial false 1`] = `
       {
         "Offset": "5.5, 5.5, 0",
         "Size": "40, 20",
-        "Visual Type": "Visual",
+        "Visual Type": "Container Visual",
         "__Children": [
           {
             "Offset": "4, 4, 0",
             "Size": "12, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -248,12 +248,12 @@ exports[`SwitchTests Custom colors can be provided, initial true 1`] = `
       {
         "Offset": "5.5, 5.5, 0",
         "Size": "40, 20",
-        "Visual Type": "Visual",
+        "Visual Type": "Container Visual",
         "__Children": [
           {
             "Offset": "24, 4, 0",
             "Size": "12, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -286,12 +286,12 @@ exports[`SwitchTests Switches can be disabled, initial false 1`] = `
       {
         "Offset": "5.5, 5.5, 0",
         "Size": "40, 20",
-        "Visual Type": "Visual",
+        "Visual Type": "Container Visual",
         "__Children": [
           {
             "Offset": "4, 4, 0",
             "Size": "12, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -324,12 +324,12 @@ exports[`SwitchTests Switches can be disabled, initial false 2`] = `
       {
         "Offset": "5.5, 5.5, 0",
         "Size": "40, 20",
-        "Visual Type": "Visual",
+        "Visual Type": "Container Visual",
         "__Children": [
           {
             "Offset": "4, 4, 0",
             "Size": "12, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -363,12 +363,12 @@ exports[`SwitchTests Switches can be disabled, initial true 1`] = `
       {
         "Offset": "5.5, 5.5, 0",
         "Size": "40, 20",
-        "Visual Type": "Visual",
+        "Visual Type": "Container Visual",
         "__Children": [
           {
             "Offset": "24, 4, 0",
             "Size": "12, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -400,12 +400,12 @@ exports[`SwitchTests Switches can be set to true/false, initial false 1`] = `
       {
         "Offset": "5.5, 5.5, 0",
         "Size": "40, 20",
-        "Visual Type": "Visual",
+        "Visual Type": "Container Visual",
         "__Children": [
           {
             "Offset": "4, 4, 0",
             "Size": "12, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -438,12 +438,12 @@ exports[`SwitchTests Switches can be set to true/false, initial false 2`] = `
       {
         "Offset": "5.5, 5.5, 0",
         "Size": "40, 20",
-        "Visual Type": "Visual",
+        "Visual Type": "Container Visual",
         "__Children": [
           {
             "Offset": "22, 3, 0",
             "Size": "14, 14",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -476,12 +476,12 @@ exports[`SwitchTests Switches can be set to true/false, initial true 1`] = `
       {
         "Offset": "5.5, 5.5, 0",
         "Size": "40, 20",
-        "Visual Type": "Visual",
+        "Visual Type": "Container Visual",
         "__Children": [
           {
             "Offset": "24, 4, 0",
             "Size": "12, 12",
-            "Visual Type": "Visual",
+            "Visual Type": "Container Visual",
           },
         ],
       },
@@ -595,12 +595,12 @@ exports[`SwitchTests Switches can have customized accessibility 1`] = `
               {
                 "Offset": "5.5, 5.5, 0",
                 "Size": "40, 20",
-                "Visual Type": "Visual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "24, 4, 0",
                     "Size": "12, 12",
-                    "Visual Type": "Visual",
+                    "Visual Type": "Container Visual",
                   },
                 ],
               },
@@ -621,12 +621,12 @@ exports[`SwitchTests Switches can have customized accessibility 1`] = `
               {
                 "Offset": "5.5, 5.5, 0",
                 "Size": "40, 20",
-                "Visual Type": "Visual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "24, 4, 0",
                     "Size": "12, 12",
-                    "Visual Type": "Visual",
+                    "Visual Type": "Container Visual",
                   },
                 ],
               },
@@ -647,12 +647,12 @@ exports[`SwitchTests Switches can have customized accessibility 1`] = `
               {
                 "Offset": "5.5, 5.5, 0",
                 "Size": "40, 20",
-                "Visual Type": "Visual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "4, 4, 0",
                     "Size": "12, 12",
-                    "Visual Type": "Visual",
+                    "Visual Type": "Container Visual",
                   },
                 ],
               },
@@ -673,12 +673,12 @@ exports[`SwitchTests Switches can have customized accessibility 1`] = `
               {
                 "Offset": "5.5, 5.5, 0",
                 "Size": "40, 20",
-                "Visual Type": "Visual",
+                "Visual Type": "Container Visual",
                 "__Children": [
                   {
                     "Offset": "24, 4, 0",
                     "Size": "12, 12",
-                    "Visual Type": "Visual",
+                    "Visual Type": "Container Visual",
                   },
                 ],
               },

@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Fix crash after removing the tooltip from a view that stays mounted",
+  "packageName": "react-native-windows",
+  "email": "bron@brontech.com",
+  "dependentChangeType": "patch"
+}

@@ -129,6 +129,8 @@
         V8AppPlatform;
       " />
       <_VarsNuGet Include="
+        EnableNativePackageReferenceSupport;
+        SkipImportNuGetBuildTargets;
         AssetTargetFallback;
         IncludeFrameworkReferencesFromNuGet;
         NuGetPackageRoot;
