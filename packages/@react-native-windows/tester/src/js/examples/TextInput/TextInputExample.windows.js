@@ -195,6 +195,28 @@ function ClearAfterBlurSample(): React.Node {
   );
 }
 
+const MULTILINE_VALUE =
+  'A multiline TextInput holding this value should be as tall as a Text holding it.';
+
+// A multiline TextInput with a value, sized by its text, beside a Text with the same text
+function MultilineValueSample(): React.Node {
+  const [value, setValue] = useState(MULTILINE_VALUE);
+  return (
+    <View style={{flexDirection: 'row', alignItems: 'flex-start'}}>
+      <TextInput
+        multiline
+        value={value}
+        onChangeText={setValue}
+        style={styles.multilineValue}
+        testID="textinput-multiline-value"
+      />
+      <Text style={styles.multilineValue} testID="text-multiline-value">
+        {MULTILINE_VALUE}
+      </Text>
+    </View>
+  );
+}
+
 function SpellCheckSample() {
   const [spellCheckEnabled, setSpellCheckEnabled] = useState(true);
   return (
@@ -225,6 +247,12 @@ const styles = StyleSheet.create({
   },
   singleLine: {
     fontSize: 16,
+  },
+  multilineValue: {
+    width: 150,
+    fontSize: 16,
+    padding: 0,
+    borderWidth: 0,
   },
   singleLineWithHeightTextInput: {
     height: 30,
@@ -998,6 +1026,12 @@ const examples: Array<RNTesterModuleExample> = [
     title: 'Clear from a button that takes focus',
     render: function (): React.Node {
       return <ClearAfterBlurSample />;
+    },
+  },
+  {
+    title: 'Multiline with a value',
+    render: function (): React.Node {
+      return <MultilineValueSample />;
     },
   },
   // Windows]

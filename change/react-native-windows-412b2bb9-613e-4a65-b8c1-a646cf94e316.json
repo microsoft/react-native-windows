@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Fix multiline TextInput with a value measuring its text twice",
+  "packageName": "react-native-windows",
+  "email": "bron@brontech.com",
+  "dependentChangeType": "patch"
+}

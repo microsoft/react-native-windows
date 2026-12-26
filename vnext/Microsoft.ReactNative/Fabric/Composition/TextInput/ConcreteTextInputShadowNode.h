@@ -58,22 +58,6 @@ class ConcreteTextInputShadowNode
       attributedString = getPlaceholderAttributedString(layoutContext);
     }
 
-    // BaseTextShadowNode only gets children. We must detect and prepend text
-    // value attributes manually.
-    if (!Super::getConcreteProps().text.empty()) {
-      auto textAttributes = facebook::react::TextAttributes::defaultTextAttributes();
-      textAttributes.apply(Super::getConcreteProps().textAttributes);
-      auto fragment = facebook::react::AttributedString::Fragment{};
-      fragment.string = Super::getConcreteProps().text;
-      fragment.textAttributes = textAttributes;
-      // If the TextInput opacity is 0 < n < 1, the opacity of the TextInput and
-      // text value's background will stack. This is a hack/workaround to prevent
-      // that effect.
-      fragment.textAttributes.backgroundColor = facebook::react::clearColor();
-      fragment.parentShadowView = facebook::react::ShadowView(*this);
-      attributedString.prependFragment(std::move(fragment));
-    }
-
     facebook::react::TextLayoutContext textLayoutContext;
     textLayoutContext.pointScaleFactor = layoutContext.pointScaleFactor;
 
