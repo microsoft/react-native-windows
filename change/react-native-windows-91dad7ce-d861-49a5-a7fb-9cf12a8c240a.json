@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Limit a Modal to its parent window's size rather than 90% of the screen",
+  "packageName": "react-native-windows",
+  "email": "bron@brontech.com",
+  "dependentChangeType": "patch"
+}

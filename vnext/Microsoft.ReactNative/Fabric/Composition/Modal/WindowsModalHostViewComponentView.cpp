@@ -137,6 +137,10 @@ struct ModalHostView : public winrt::implements<ModalHostView, winrt::Windows::F
         (newViewProps.hideTitleBar != oldViewProps.hideTitleBar ||
          newViewProps.hideBorder != oldViewProps.hideBorder)) {
       UpdateTitleBarAndBorder();
+      // The maximum size leaves room for the title bar and borders
+      UpdateConstraints();
+      // The window keeps its outer size, so fit its client area to the content again
+      AdjustWindowSizeToContent(view);
     }
 
     ::Microsoft::ReactNativeSpecs::BaseModalHostView<ModalHostView>::UpdateProps(view, newProps, oldProps);
@@ -240,6 +244,13 @@ struct ModalHostView : public winrt::implements<ModalHostView, winrt::Windows::F
     ++m_themeSubscriptionGeneration;
   }
 
+  void AdjustWindowSizeToContent(const winrt::Microsoft::ReactNative::ComponentView &view) noexcept {
+    auto children = view.as<winrt::Microsoft::ReactNative::Composition::PortalComponentView>().ContentRoot().Children();
+    if (children.Size()) {
+      AdjustWindowSize(children.GetAt(0).LayoutMetrics());
+    }
+  }
+
   void AdjustWindowSize(const winrt::Microsoft::ReactNative::LayoutMetrics &layoutMetrics) noexcept {
     if (!m_rnWindow) {
       return;
@@ -260,6 +271,16 @@ struct ModalHostView : public winrt::implements<ModalHostView, winrt::Windows::F
     // Size the client area directly
     m_rnWindow.AppWindow().ResizeClient({clientWidthPx, clientHeightPx});
 
+    // ResizeClient works out the frame from the window's styles, which keep the caption when the title bar is hidden,
+    // so correct the outer size by whatever difference is left in the client area
+    RECT clientRect{};
+    if (GetClientRect(GetWindowFromWindowId(m_rnWindow.AppWindow().Id()), &clientRect) &&
+        (clientRect.right != clientWidthPx || clientRect.bottom != clientHeightPx)) {
+      const auto size = m_rnWindow.AppWindow().Size();
+      m_rnWindow.AppWindow().Resize(
+          {size.Width + clientWidthPx - clientRect.right, size.Height + clientHeightPx - clientRect.bottom});
+    }
+
     // Center the window on its parent
     RECT parentRC;
     GetWindowRect(m_parentHwnd, &parentRC);
@@ -268,8 +289,47 @@ struct ModalHostView : public winrt::implements<ModalHostView, winrt::Windows::F
     int32_t xCor = parentRC.left + (parentRC.right - parentRC.left - outerSize.Width) / 2;
     int32_t yCor = parentRC.top + (parentRC.bottom - parentRC.top - outerSize.Height) / 2;
 
+    // Keep the whole window, including its title bar, within the work area
+    const RECT workArea = GetParentWorkArea();
+    xCor = std::max<int32_t>(workArea.left, std::min<int32_t>(xCor, workArea.right - outerSize.Width));
+    yCor = std::max<int32_t>(workArea.top, std::min<int32_t>(yCor, workArea.bottom - outerSize.Height));
+
     m_rnWindow.AppWindow().Move({xCor, yCor});
   };
+
+  // The work area of the monitor that the parent window is on, in physical pixels
+  RECT GetParentWorkArea() const noexcept {
+    MONITORINFO monitorInfo{};
+    monitorInfo.cbSize = sizeof(monitorInfo);
+    GetMonitorInfo(MonitorFromWindow(m_parentHwnd, MONITOR_DEFAULTTONEAREST), &monitorInfo);
+    return monitorInfo.rcWork;
+  }
+
+  // How much larger the modal's window is than its client area, in physical pixels. Measured, as the window's styles
+  // are the same with and without a title bar.
+  SIZE GetNonClientSize() const noexcept {
+    const auto hwnd = GetWindowFromWindowId(m_rnWindow.AppWindow().Id());
+    RECT windowRect{};
+    RECT clientRect{};
+    GetWindowRect(hwnd, &windowRect);
+    GetClientRect(hwnd, &clientRect);
+    if (clientRect.right > 0 && clientRect.bottom > 0) {
+      return {
+          windowRect.right - windowRect.left - clientRect.right,
+          windowRect.bottom - windowRect.top - clientRect.bottom};
+    }
+
+    // Before the window is first sized there is nothing to measure, so derive it from the styles. With the title bar
+    // hidden this includes the caption, which only leaves the content a little less room.
+    RECT frame{};
+    AdjustWindowRectExForDpi(
+        &frame,
+        static_cast<DWORD>(GetWindowLongPtr(hwnd, GWL_STYLE)),
+        FALSE /*bMenu*/,
+        static_cast<DWORD>(GetWindowLongPtr(hwnd, GWL_EXSTYLE)),
+        GetDpiForWindow(hwnd));
+    return {frame.right - frame.left, frame.bottom - frame.top};
+  }
 
   void ShowOnUIThread(const winrt::Microsoft::ReactNative::ComponentView &view) {
     if (!m_mounted)
@@ -506,9 +566,7 @@ struct ModalHostView : public winrt::implements<ModalHostView, winrt::Windows::F
 
     UpdateConstraints();
 
-    if (portal.ContentRoot().Children().Size()) {
-      AdjustWindowSize(portal.ContentRoot().Children().GetAt(0).LayoutMetrics());
-    }
+    AdjustWindowSizeToContent(view);
   }
 
   void UpdateConstraints() noexcept {
@@ -520,9 +578,21 @@ struct ModalHostView : public winrt::implements<ModalHostView, winrt::Windows::F
 
     winrt::Microsoft::ReactNative::LayoutConstraints constraints;
     constraints.MinimumSize = {0, 0};
-    // Constrain the size of the modal to 90% of the screen size
-    constraints.MaximumSize = {
-        static_cast<float>((workArea.Width / scale) * 0.9), static_cast<float>((workArea.Height / scale) * 0.9)};
+    // Constrain the size of the modal to its parent window, so it never spills past the app, and to what fits in the
+    // work area along with the modal's own title bar and borders. Without a parent window, fall back to 90% of the
+    // screen size.
+    RECT parentClientRect;
+    if (m_parentHwnd && GetClientRect(m_parentHwnd, &parentClientRect) && parentClientRect.right > 0 &&
+        parentClientRect.bottom > 0) {
+      const RECT parentWorkArea = GetParentWorkArea();
+      const SIZE nonClientSize = GetNonClientSize();
+      constraints.MaximumSize = {
+          std::min(parentClientRect.right, parentWorkArea.right - parentWorkArea.left - nonClientSize.cx) / scale,
+          std::min(parentClientRect.bottom, parentWorkArea.bottom - parentWorkArea.top - nonClientSize.cy) / scale};
+    } else {
+      constraints.MaximumSize = {
+          static_cast<float>((workArea.Width / scale) * 0.9), static_cast<float>((workArea.Height / scale) * 0.9)};
+    }
     constraints.LayoutDirection = winrt::Microsoft::ReactNative::LayoutDirection::Undefined;
 
     auto layoutDirection = m_rnWindow.ReactNativeIsland().Island().LayoutDirection();
