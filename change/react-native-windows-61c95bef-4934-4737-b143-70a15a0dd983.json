@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Fix TextInput ignoring lineHeight",
+  "packageName": "react-native-windows",
+  "email": "bron@brontech.com",
+  "dependentChangeType": "patch"
+}
