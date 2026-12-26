@@ -58,6 +58,9 @@ struct RootComponentView : RootComponentViewT<RootComponentView, ViewComponentVi
   winrt::Microsoft::ReactNative::ReactNativeIsland ReactNativeIsland() noexcept;
 
   facebook::react::Point getClientOffset() const noexcept override;
+  facebook::react::Point localPointFromRoot(facebook::react::Point pt) const noexcept override;
+  winrt::Windows::Foundation::Numerics::float4x4 contentToRootTransform() const noexcept override;
+  bool mapsDepthForChildren() const noexcept override;
 
   HRESULT GetFragmentRoot(IRawElementProviderFragmentRoot **pRetVal) noexcept;
   winrt::Microsoft::ReactNative::implementation::ClipState getClipState() noexcept override;
