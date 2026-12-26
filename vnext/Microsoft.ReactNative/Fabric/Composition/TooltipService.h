@@ -27,6 +27,9 @@ struct TooltipTracker {
   void OnPointerExited(
       const winrt::Windows::Foundation::IInspectable &sender,
       const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs &args) noexcept;
+  void OnPointerPressed(
+      const winrt::Windows::Foundation::IInspectable &sender,
+      const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs &args) noexcept;
   void OnGotFocus(
       const winrt::Windows::Foundation::IInspectable &sender,
       const winrt::Microsoft::ReactNative::Composition::Input::RoutedEventArgs &args) noexcept;
@@ -56,6 +59,7 @@ struct TooltipTracker {
   winrt::Microsoft::ReactNative::ComponentView::PointerEntered_revoker m_pointerEnteredRevoker;
   winrt::Microsoft::ReactNative::ComponentView::PointerExited_revoker m_pointerExitedRevoker;
   winrt::Microsoft::ReactNative::ComponentView::PointerMoved_revoker m_pointerMovedRevoker;
+  winrt::Microsoft::ReactNative::ComponentView::PointerPressed_revoker m_pointerPressedRevoker;
   winrt::Microsoft::ReactNative::ComponentView::GotFocus_revoker m_gotFocusRevoker;
   winrt::Microsoft::ReactNative::ComponentView::LostFocus_revoker m_lostFocusRevoker;
   winrt::Microsoft::ReactNative::ComponentView::Unmounted_revoker m_unmountedRevoker;
