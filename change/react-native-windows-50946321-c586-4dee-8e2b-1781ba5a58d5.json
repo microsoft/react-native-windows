@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Close a tooltip when its view is pressed",
+  "packageName": "react-native-windows",
+  "email": "bron@brontech.com",
+  "dependentChangeType": "patch"
+}

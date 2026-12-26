@@ -12,6 +12,7 @@
 #include <winrt/Microsoft.ReactNative.Composition.h>
 #include <winrt/Windows.UI.ViewManagement.h>
 #include "NativeDrawing.h"
+#include "RootComponentView.h"
 #include "TextDrawing.h"
 #include "dwmapi.h"
 
@@ -207,6 +208,7 @@ TooltipTracker::TooltipTracker(
   m_pointerEnteredRevoker = view.PointerEntered(winrt::auto_revoke, {this, &TooltipTracker::OnPointerEntered});
   m_pointerExitedRevoker = view.PointerExited(winrt::auto_revoke, {this, &TooltipTracker::OnPointerExited});
   m_pointerMovedRevoker = view.PointerMoved(winrt::auto_revoke, {this, &TooltipTracker::OnPointerMoved});
+  m_pointerPressedRevoker = view.PointerPressed(winrt::auto_revoke, {this, &TooltipTracker::OnPointerPressed});
   m_gotFocusRevoker = view.GotFocus(winrt::auto_revoke, {this, &TooltipTracker::OnGotFocus});
   m_lostFocusRevoker = view.LostFocus(winrt::auto_revoke, {this, &TooltipTracker::OnLostFocus});
   m_unmountedRevoker = view.Unmounted(winrt::auto_revoke, {this, &TooltipTracker::OnUnmounted});
@@ -279,6 +281,16 @@ void TooltipTracker::OnPointerExited(
   m_outer->NotifyDismiss(this);
 }
 
+// As in WinUI, a press closes the tooltip, or stops one about to show, until the pointer next enters the view.
+void TooltipTracker::OnPointerPressed(
+    const winrt::Windows::Foundation::IInspectable & /*sender*/,
+    const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs & /*args*/) noexcept {
+  m_focusTooltip = false;
+  DestroyTimer();
+  DestroyTooltip();
+  m_outer->NotifyDismiss(this);
+}
+
 void TooltipTracker::OnGotFocus(
     const winrt::Windows::Foundation::IInspectable & /*sender*/,
     const winrt::Microsoft::ReactNative::Composition::Input::RoutedEventArgs & /*args*/) noexcept {
@@ -298,6 +310,12 @@ void TooltipTracker::OnGotFocus(
   }
   auto selfView =
       winrt::get_self<winrt::Microsoft::ReactNative::Composition::implementation::ViewComponentView>(viewCompView);
+
+  // As in WinUI, only keyboard focus shows a tooltip, so the press that closed one does not bring it back.
+  if (selfView->rootComponentView()->focusState() != winrt::Microsoft::ReactNative::FocusState::Keyboard) {
+    return;
+  }
+
   RECT rc = selfView->getClientRect();
   auto scaleFactor = view.LayoutMetrics().PointScaleFactor;
   if (scaleFactor <= 0) {
