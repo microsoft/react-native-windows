@@ -240,6 +240,13 @@ void TooltipTracker::OnPointerEntered(
     return;
 
   auto pp = args.GetCurrentPoint(-1);
+
+  // A pen that touches down without hovering first, or a drag with a button held, enters already pressed; as in WinUI,
+  // neither starts a tooltip.
+  if (pp.IsInContact()) {
+    return;
+  }
+
   m_pos = pp.Position();
 
   // Claim the single tooltip slot, dismissing any other tracker's pending or visible tooltip.
