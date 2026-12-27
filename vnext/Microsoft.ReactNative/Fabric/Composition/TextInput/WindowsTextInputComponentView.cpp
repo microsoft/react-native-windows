@@ -826,6 +826,8 @@ bool WindowsTextInputComponentView::IsDoubleClick(uint32_t pointerId) {
 
 void WindowsTextInputComponentView::OnPointerPressed(
     const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs &args) noexcept {
+  RaisePointerPressed(args);
+
   UINT msg = 0;
   LPARAM lParam = 0;
   WPARAM wParam = 0;

@@ -261,6 +261,11 @@ struct ComponentView
       const winrt::Microsoft::ReactNative::Composition::Input::ContextMenuKeyEventArgs &args) noexcept;
 
  protected:
+  // Raises PointerPressed on this view only, for an OnPointerPressed override that handles the press without calling
+  // the base, so listeners such as the tooltip still see it.
+  void RaisePointerPressed(
+      const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs &args) noexcept;
+
   winrt::com_ptr<winrt::Microsoft::ReactNative::Composition::ReactCompositionViewComponentBuilder> m_builder;
   bool m_mounted : 1 {false};
   const facebook::react::Tag m_tag;

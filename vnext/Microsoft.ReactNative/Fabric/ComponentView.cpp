@@ -563,10 +563,15 @@ void ComponentView::OnPointerExited(
 
 void ComponentView::OnPointerPressed(
     const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs &args) noexcept {
-  m_pointerPressedEvent(*this, args);
+  RaisePointerPressed(args);
   if (m_parent && !args.Handled()) {
     winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent)->OnPointerPressed(args);
   }
+}
+
+void ComponentView::RaisePointerPressed(
+    const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs &args) noexcept {
+  m_pointerPressedEvent(*this, args);
 }
 
 void ComponentView::OnPointerReleased(

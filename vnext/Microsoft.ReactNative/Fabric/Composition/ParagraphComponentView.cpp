@@ -583,6 +583,7 @@ void ParagraphComponentView::OnPointerPressed(
   // Ignores right-click
   if (pp.Properties().PointerUpdateKind() ==
       winrt::Microsoft::ReactNative::Composition::Input::PointerUpdateKind::RightButtonPressed) {
+    RaisePointerPressed(args);
     args.Handled(true);
     return;
   }
@@ -595,6 +596,8 @@ void ParagraphComponentView::OnPointerPressed(
   std::optional<int32_t> charPosition = GetTextPositionAtPoint(localPt);
 
   if (charPosition) {
+    RaisePointerPressed(args);
+
     if (auto root = rootComponentView()) {
       root->ClearCurrentTextSelection();
     }
