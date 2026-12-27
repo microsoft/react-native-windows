@@ -37,6 +37,22 @@ if (process.env[TOKEN_ENV]) {
 // Without a feed token the uplink liveness check fails, so publish local packages regardless of uplink state.
 lines.push('publish:', '  allow_offline: true');
 
+// Match .yarnrc.yml's age gate and preapprovals, plus every first-party package published to Verdaccio.
+lines.push(
+  'filters:',
+  "  '@verdaccio/package-filter':",
+  '    minAgeDays: 8',
+  '    allow:',
+  '      - package: react-native-windows',
+  '      - package: react-native-windows-init',
+  '      - package: react-native-platform-override',
+  "      - scope: '@react-native-windows'",
+  "      - scope: '@rnw-scripts'",
+  "      - scope: '@office-iss'",
+  '      - package: react-native',
+  "      - scope: '@react-native'",
+);
+
 lines.push(
   'packages:',
   "  '@*/*':",
