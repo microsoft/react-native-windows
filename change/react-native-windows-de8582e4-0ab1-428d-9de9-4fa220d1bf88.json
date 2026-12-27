@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Transform views about their center (or transformOrigin) instead of their top-left corner",
+  "packageName": "react-native-windows",
+  "email": "bron@brontech.com",
+  "dependentChangeType": "patch"
+}
