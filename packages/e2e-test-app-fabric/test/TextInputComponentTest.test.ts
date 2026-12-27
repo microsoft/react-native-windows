@@ -1050,6 +1050,20 @@ describe('TextInput Tests', () => {
       timeoutMsg: 'Clearing from the button left text in the field.',
     });
   });
+  test('A multiline TextInput with a value is as tall as its text', async () => {
+    await searchBox('Multiline with a value');
+
+    const component = await app.findElementByTestID(
+      'textinput-multiline-value',
+    );
+    await component.waitForDisplayed({timeout: 5000});
+    const text = await app.findElementByTestID('text-multiline-value');
+
+    // The field measured its value twice over, so it stood twice as tall as the Text
+    const {height} = await component.getSize();
+    const {height: textHeight} = await text.getSize();
+    expect(Math.abs(height - textHeight)).toBeLessThanOrEqual(1);
+  });
   test('TextInput triggers onPressIn and updates state text', async () => {
     // Scroll the example into view
     await searchBox('onPressIn');

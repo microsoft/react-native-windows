@@ -92546,6 +92546,45 @@ exports[`snapshotAllPages TextInput 53`] = `
 </View>
 `;
 
+exports[`snapshotAllPages TextInput 54`] = `
+<View
+  style={
+    {
+      "alignItems": "flex-start",
+      "flexDirection": "row",
+    }
+  }
+>
+  <TextInput
+    multiline={true}
+    onChangeText={[Function]}
+    style={
+      {
+        "borderWidth": 0,
+        "fontSize": 16,
+        "padding": 0,
+        "width": 150,
+      }
+    }
+    testID="textinput-multiline-value"
+    value="A multiline TextInput holding this value should be as tall as a Text holding it."
+  />
+  <Text
+    style={
+      {
+        "borderWidth": 0,
+        "fontSize": 16,
+        "padding": 0,
+        "width": 150,
+      }
+    }
+    testID="text-multiline-value"
+  >
+    A multiline TextInput holding this value should be as tall as a Text holding it.
+  </Text>
+</View>
+`;
+
 exports[`snapshotAllPages TextInputs with key prop 1`] = `
 <View>
   <TextInput
