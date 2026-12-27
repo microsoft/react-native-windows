@@ -83,6 +83,9 @@ class ConcreteAbiViewComponentDescriptor : public BaseT {
       const facebook::react::ShadowNode &sourceShadowNode,
       const facebook::react::ShadowNodeFragment &fragment) const override {
     auto shadowNode = std::make_shared<ShadowNodeT>(sourceShadowNode, fragment);
+    // As ConcreteComponentDescriptor does: dirties the layout of measurable nodes, such as portals. Without it, a state
+    // update (a modal's new constraints) is not laid out until something else changes the node.
+    shadowNode->completeClone(sourceShadowNode, fragment);
     shadowNode->Proxy(
         winrt::make<winrt::Microsoft::ReactNative::implementation::YogaLayoutableShadowNode<ConcreteStateData>>(
             shadowNode));
