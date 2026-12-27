@@ -624,7 +624,8 @@ facebook::react::AttributedString WindowsTextInputComponentView::getAttributedSt
         italic == tomTrue ? facebook::react::FontStyle::Italic : facebook::react::FontStyle::Normal;
     float spacing;
     winrt::check_hresult(font->GetSpacing(&spacing));
-    textAttributes.letterSpacing = spacing;
+    // TOM reports points; letterSpacing is in DIPs.
+    textAttributes.letterSpacing = spacing * (4.0f / 3.0f);
 
     LONG underline;
     LONG strikethrough;
@@ -1922,7 +1923,8 @@ CHARFORMAT2W WindowsTextInputComponentView::GetCharFormat(
   // set letter spacing
   float letterSpacing = textAttributes.letterSpacing;
   cfNew.dwMask |= CFM_SPACING;
-  cfNew.sSpacing = std::isnan(letterSpacing) ? 0 : static_cast<SHORT>(letterSpacing * 20); // Convert to TWIPS
+  // 15 twips per DIP, as for yHeight above.
+  cfNew.sSpacing = std::isnan(letterSpacing) ? 0 : static_cast<SHORT>(letterSpacing * 15);
 
   cfNew.dwMask |= CFM_COLOR | CFM_BACKCOLOR;
   cfNew.dwEffects |= CFE_AUTOCOLOR | CFE_AUTOBACKCOLOR;
