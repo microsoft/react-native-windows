@@ -6,6 +6,8 @@
 
 #include "CompositionViewComponentView.h"
 
+#include <cmath>
+#include <limits>
 #include <vector>
 
 #include <Fabric/AbiState.h>
@@ -312,6 +314,10 @@ void ComponentView::FinalizeTransform(
   if (centerPointPropSet) {
     centerPointPropSet.InsertMatrix4x4(L"transform", transformMatrix);
   }
+  if (mapsByDepth(transformMatrix) != mapsByDepth(m_drawnTransform)) {
+    ++s_depthMappingGeneration;
+  }
+  m_drawnTransform = transformMatrix;
 
   EnsureTransformMatrixFacade();
   m_FinalizeTransform = false;
@@ -1087,6 +1093,135 @@ facebook::react::SharedViewEventEmitter ComponentView::eventEmitterAtPoint(faceb
   return m_eventEmitter;
 }
 
+namespace {
+
+using float4x4 = winrt::Windows::Foundation::Numerics::float4x4;
+
+// The point of a transformed plane (z = 0) that is drawn at pt, or nullopt if no part of the plane is drawn there.
+std::optional<facebook::react::Point> pointOnPlane(const float4x4 &transform, facebook::react::Point pt) noexcept {
+  // A point {x, y} of the plane is drawn at {X / W, Y / W}, where
+  //                           | a b c |
+  //   {X, Y, W} = {x, y, 1} * | d e f |
+  //                           | g h i |
+  // is the transform of the plane. Invert that, including the perspective divide.
+  const double a = transform.m11, b = transform.m12, c = transform.m14;
+  const double d = transform.m21, e = transform.m22, f = transform.m24;
+  const double g = transform.m41, h = transform.m42, i = transform.m44;
+
+  const auto determinant = a * (e * i - f * h) + b * (f * g - d * i) + c * (d * h - e * g);
+  if (std::abs(determinant) < std::numeric_limits<float>::epsilon()) {
+    // Scaled to nothing, or turned edge-on
+    return std::nullopt;
+  }
+
+  const auto x = (pt.x * (e * i - f * h) + pt.y * (f * g - d * i) + (d * h - e * g)) / determinant;
+  const auto y = (pt.x * (c * h - b * i) + pt.y * (a * i - c * g) + (b * g - a * h)) / determinant;
+  const auto w = (pt.x * (b * f - c * e) + pt.y * (c * d - a * f) + (a * e - b * d)) / determinant;
+  if (w <= 0) {
+    // Only the part of the plane that is behind the viewer projects to this point
+    return std::nullopt;
+  }
+
+  return facebook::react::Point{static_cast<facebook::react::Float>(x / w), static_cast<facebook::react::Float>(y / w)};
+}
+
+// Where the point pt of a transformed plane (z = 0) is drawn
+facebook::react::Point drawnPoint(const float4x4 &transform, facebook::react::Point pt) noexcept {
+  const double w = pt.x * transform.m14 + pt.y * transform.m24 + transform.m44;
+  return {
+      static_cast<facebook::react::Float>((pt.x * transform.m11 + pt.y * transform.m21 + transform.m41) / w),
+      static_cast<facebook::react::Float>((pt.x * transform.m12 + pt.y * transform.m22 + transform.m42) / w)};
+}
+
+} // namespace
+
+float4x4 ComponentView::drawnTransform() const noexcept {
+  return m_drawnTransform;
+}
+
+std::optional<facebook::react::Point> ComponentView::localPointFromParent(facebook::react::Point pt) const noexcept {
+  if (m_parent) {
+    const auto parent = winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent);
+    if (parent->mapsDepthForChildren()) {
+      // This view may be drawn off its parent's plane, which may even be edge-on, so mapping the point one view at a
+      // time would miss it. pt is the root point here (see pointForChildren): map it through everything this view is
+      // drawn with.
+      return pointOnPlane(
+          drawnTransform() *
+              winrt::Windows::Foundation::Numerics::make_float4x4_translation(
+                  m_layoutMetrics.frame.origin.x, m_layoutMetrics.frame.origin.y, 0) *
+              parent->contentToRootTransform(),
+          pt);
+    }
+  }
+
+  const facebook::react::Point ptLocal{pt.x - m_layoutMetrics.frame.origin.x, pt.y - m_layoutMetrics.frame.origin.y};
+
+  // Use the matrix the visual is drawn with, so that what is hit is what is on screen.
+  if (winrt::Windows::Foundation::Numerics::is_identity(m_drawnTransform)) {
+    return ptLocal;
+  }
+  return pointOnPlane(m_drawnTransform, ptLocal);
+}
+
+facebook::react::Point ComponentView::pointForChildren(facebook::react::Point pt, facebook::react::Point ptContent)
+    const noexcept {
+  if (!mapsDepthForChildren()) {
+    return ptContent;
+  }
+  // Children under depth are hit with the root point, which pt already is if the parent maps depth too. Otherwise the
+  // parent's chain is flat, so pt maps to the root exactly.
+  if (!m_parent) {
+    return pt;
+  }
+  const auto parent = winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent);
+  return parent->mapsDepthForChildren() ? pt : drawnPoint(parent->contentToRootTransform(), pt);
+}
+
+float4x4 ComponentView::contentToRootTransform() const noexcept {
+  const auto localToParent = drawnTransform() *
+      winrt::Windows::Foundation::Numerics::make_float4x4_translation(
+                                 m_layoutMetrics.frame.origin.x, m_layoutMetrics.frame.origin.y, 0);
+  if (!m_parent) {
+    return localToParent;
+  }
+  return localToParent *
+      winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent)->contentToRootTransform();
+}
+
+bool ComponentView::mapsByDepth(const float4x4 &transform) noexcept {
+  // Depth reaches X, Y or W of where a point is drawn through the third row
+  return transform.m31 != 0 || transform.m32 != 0 || transform.m34 != 0;
+}
+
+bool ComponentView::mapsDepthForChildren() const noexcept {
+  // Hit testing asks this of every view it visits, so remember the answer until a transform or the tree changes
+  const auto generation = s_depthMappingGeneration.load();
+  if (m_depthMappingGeneration != generation) {
+    m_mapsDepthForChildren = mapsByDepth(m_drawnTransform) ||
+        (m_parent &&
+         winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent)
+             ->mapsDepthForChildren());
+    m_depthMappingGeneration = generation;
+  }
+  return m_mapsDepthForChildren;
+}
+
+facebook::react::Point ComponentView::localPointFromRoot(facebook::react::Point pt) const noexcept {
+  if (m_parent) {
+    const auto parent = winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(m_parent);
+    // Under depth, map the root point directly: the parent's plane may be edge-on and have no point for it
+    if (!parent->mapsDepthForChildren()) {
+      pt = parent->contentPointFromRoot(pt);
+    }
+  }
+
+  if (const auto ptLocal = localPointFromParent(pt)) {
+    return *ptLocal;
+  }
+  return {pt.x - m_layoutMetrics.frame.origin.x, pt.y - m_layoutMetrics.frame.origin.y};
+}
+
 bool ComponentView::anyHitTestHelper(
     facebook::react::Tag &targetTag,
     facebook::react::Point &ptContent,
@@ -1282,16 +1417,21 @@ facebook::react::Tag ViewComponentView::hitTest(
     facebook::react::Point pt,
     facebook::react::Point &localPt,
     bool ignorePointerEvents) const noexcept {
-  facebook::react::Point ptLocal{pt.x - m_layoutMetrics.frame.origin.x, pt.y - m_layoutMetrics.frame.origin.y};
+  const auto ptLocalOrNone = localPointFromParent(pt);
+  // Children under depth don't need a point on this view's plane, so they can still be hit when it is edge-on
+  if (!ptLocalOrNone && !mapsDepthForChildren())
+    return -1;
+  const facebook::react::Point ptLocal = ptLocalOrNone.value_or(facebook::react::Point{});
 
   facebook::react::Tag targetTag = -1;
 
-  bool isPointInside = ptLocal.x >= 0 && ptLocal.x <= m_layoutMetrics.frame.size.width && ptLocal.y >= 0 &&
-      ptLocal.y <= m_layoutMetrics.frame.size.height;
+  bool isPointInside = ptLocalOrNone && ptLocal.x >= 0 && ptLocal.x <= m_layoutMetrics.frame.size.width &&
+      ptLocal.y >= 0 && ptLocal.y <= m_layoutMetrics.frame.size.height;
 
+  auto ptForChildren = pointForChildren(pt, ptLocal);
   if ((ignorePointerEvents || m_props->pointerEvents == facebook::react::PointerEventsMode::Auto ||
        m_props->pointerEvents == facebook::react::PointerEventsMode::BoxNone) &&
-      (isPointInside || !viewProps()->getClipsContentToBounds()) && anyHitTestHelper(targetTag, ptLocal, localPt))
+      (isPointInside || !viewProps()->getClipsContentToBounds()) && anyHitTestHelper(targetTag, ptForChildren, localPt))
     return targetTag;
 
   if ((ignorePointerEvents || m_props->pointerEvents == facebook::react::PointerEventsMode::Auto ||

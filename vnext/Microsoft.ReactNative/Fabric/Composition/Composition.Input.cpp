@@ -608,11 +608,15 @@ winrt::Microsoft::ReactNative::Composition::Input::PointerPoint PointerRoutedEve
   const auto &viewRegistry = fabricuiManager->GetViewRegistry();
   auto targetComponentViewDescriptor = viewRegistry.componentViewDescriptorWithTag(tag);
 
-  auto clientRect =
+  const auto position = m_pointerPoint.Position();
+  const auto localPoint =
       winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(targetComponentViewDescriptor.view)
-          ->getClientRect();
+          ->localPointFromRoot({position.X, position.Y});
 
-  return m_pointerPoint.GetOffsetPoint({static_cast<float>(clientRect.left), static_cast<float>(clientRect.top)});
+  // The offset is in physical pixels
+  const auto scaleFactor = targetComponentViewDescriptor.view.LayoutMetrics().PointScaleFactor;
+  return m_pointerPoint.GetOffsetPoint(
+      {(position.X - localPoint.x) * scaleFactor, (position.Y - localPoint.y) * scaleFactor});
 }
 
 winrt::Microsoft::ReactNative::Composition::Input::Pointer PointerRoutedEventArgs::Pointer() const noexcept {

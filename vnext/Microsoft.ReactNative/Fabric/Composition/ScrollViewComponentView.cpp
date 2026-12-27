@@ -1301,11 +1301,15 @@ facebook::react::Tag ScrollViewComponentView::hitTest(
     facebook::react::Point pt,
     facebook::react::Point &localPt,
     bool ignorePointerEvents) const noexcept {
-  facebook::react::Point ptViewport{pt.x - m_layoutMetrics.frame.origin.x, pt.y - m_layoutMetrics.frame.origin.y};
+  const auto ptViewportOrNone = localPointFromParent(pt);
+  if (!ptViewportOrNone)
+    return -1;
+  const auto ptViewport = *ptViewportOrNone;
 
-  facebook::react::Point ptContent{
-      ptViewport.x + m_scrollVisual->ScrollPosition().x / m_layoutMetrics.pointScaleFactor,
-      ptViewport.y + m_scrollVisual->ScrollPosition().y / m_layoutMetrics.pointScaleFactor};
+  auto ptContent = pointForChildren(
+      pt,
+      {ptViewport.x + m_scrollVisual->ScrollPosition().x / m_layoutMetrics.pointScaleFactor,
+       ptViewport.y + m_scrollVisual->ScrollPosition().y / m_layoutMetrics.pointScaleFactor});
 
   facebook::react::Tag targetTag = -1;
 
@@ -1339,6 +1343,21 @@ facebook::react::Point ScrollViewComponentView::getClientOffset() const noexcept
           parentOffset.x,
       m_layoutMetrics.frame.origin.y * m_layoutMetrics.pointScaleFactor - m_scrollVisual->ScrollPosition().y +
           parentOffset.y};
+}
+
+facebook::react::Point ScrollViewComponentView::contentPointFromRoot(facebook::react::Point pt) const noexcept {
+  const auto ptViewport = localPointFromRoot(pt);
+  return {
+      ptViewport.x + m_scrollVisual->ScrollPosition().x / m_layoutMetrics.pointScaleFactor,
+      ptViewport.y + m_scrollVisual->ScrollPosition().y / m_layoutMetrics.pointScaleFactor};
+}
+
+winrt::Windows::Foundation::Numerics::float4x4 ScrollViewComponentView::contentToRootTransform() const noexcept {
+  return winrt::Windows::Foundation::Numerics::make_float4x4_translation(
+             -m_scrollVisual->ScrollPosition().x / m_layoutMetrics.pointScaleFactor,
+             -m_scrollVisual->ScrollPosition().y / m_layoutMetrics.pointScaleFactor,
+             0) *
+      Super::contentToRootTransform();
 }
 
 std::string ScrollViewComponentView::DefaultControlType() const noexcept {

@@ -279,6 +279,7 @@ void ComponentView::parent(const winrt::Microsoft::ReactNative::ComponentView &p
     m_rootView = nullptr;
     auto oldParent = m_parent;
     m_parent = parent;
+    ++s_depthMappingGeneration;
     if (!parent) {
       if (oldRootView && oldRootView->GetFocusedComponent() == *this) {
         oldRootView->TrySetFocusedComponent(
@@ -362,6 +363,26 @@ facebook::react::Point ComponentView::getClientOffset() const noexcept {
   assert(false);
   return {};
 }
+
+facebook::react::Point ComponentView::localPointFromRoot(facebook::react::Point pt) const noexcept {
+  assert(false);
+  return pt;
+}
+
+facebook::react::Point ComponentView::contentPointFromRoot(facebook::react::Point pt) const noexcept {
+  return localPointFromRoot(pt);
+}
+
+winrt::Windows::Foundation::Numerics::float4x4 ComponentView::contentToRootTransform() const noexcept {
+  assert(false);
+  return winrt::Windows::Foundation::Numerics::float4x4::identity();
+}
+
+bool ComponentView::mapsDepthForChildren() const noexcept {
+  return false;
+}
+
+std::atomic<uint64_t> ComponentView::s_depthMappingGeneration{1};
 
 void ComponentView::onLostFocus(
     const winrt::Microsoft::ReactNative::Composition::Input::RoutedEventArgs &args) noexcept {
