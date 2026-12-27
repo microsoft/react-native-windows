@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Fix multiline TextInput onContentSizeChange reporting its text one letter wide",
+  "packageName": "react-native-windows",
+  "email": "bron@brontech.com",
+  "dependentChangeType": "patch"
+}
