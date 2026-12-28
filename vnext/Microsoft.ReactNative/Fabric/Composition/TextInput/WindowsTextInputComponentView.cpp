@@ -1328,6 +1328,8 @@ void WindowsTextInputComponentView::updateProps(
           oldTextInputProps.textAttributes.lineHeight, newTextInputProps.textAttributes.lineHeight)) {
     m_propBitsMask |= TXTBIT_PARAFORMATCHANGE;
     m_propBits |= TXTBIT_PARAFORMATCHANGE;
+    // The line height changes the content height, which centers single-line text
+    m_recalculateContentVerticalOffset = true;
   }
 
   if (oldTextInputProps.secureTextEntry != newTextInputProps.secureTextEntry) {
