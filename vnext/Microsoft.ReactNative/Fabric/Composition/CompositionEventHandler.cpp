@@ -18,6 +18,7 @@
 #include "ParagraphComponentView.h"
 #include "ReactNativeIsland.h"
 #include "RootComponentView.h"
+#include "TooltipService.h"
 
 namespace ABI::Microsoft::UI::Input {
 struct IInputCursor;
@@ -1339,6 +1340,9 @@ void CompositionEventHandler::onPointerPressed(
   if (!rootView)
     return;
   rootView->UseKeyboardForProgrammaticFocus(false);
+
+  // Before dispatch, as the view that takes the press may not bubble it to the view with the tooltip
+  winrt::Microsoft::ReactNative::TooltipService::GetCurrent(m_context.Properties())->DismissActive();
 
   // Clears any active text selection when left pointer is pressed
   if (pointerPoint.Properties().PointerUpdateKind() != Composition::Input::PointerUpdateKind::RightButtonPressed) {

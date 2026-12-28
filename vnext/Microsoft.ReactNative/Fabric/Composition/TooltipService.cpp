@@ -208,7 +208,6 @@ TooltipTracker::TooltipTracker(
   m_pointerEnteredRevoker = view.PointerEntered(winrt::auto_revoke, {this, &TooltipTracker::OnPointerEntered});
   m_pointerExitedRevoker = view.PointerExited(winrt::auto_revoke, {this, &TooltipTracker::OnPointerExited});
   m_pointerMovedRevoker = view.PointerMoved(winrt::auto_revoke, {this, &TooltipTracker::OnPointerMoved});
-  m_pointerPressedRevoker = view.PointerPressed(winrt::auto_revoke, {this, &TooltipTracker::OnPointerPressed});
   m_gotFocusRevoker = view.GotFocus(winrt::auto_revoke, {this, &TooltipTracker::OnGotFocus});
   m_lostFocusRevoker = view.LostFocus(winrt::auto_revoke, {this, &TooltipTracker::OnLostFocus});
   m_unmountedRevoker = view.Unmounted(winrt::auto_revoke, {this, &TooltipTracker::OnUnmounted});
@@ -283,16 +282,6 @@ void TooltipTracker::OnPointerExited(
           winrt::Microsoft::ReactNative::Composition::Input::PointerDeviceType::Mouse &&
       args.Pointer().PointerDeviceType() != winrt::Microsoft::ReactNative::Composition::Input::PointerDeviceType::Pen)
     return;
-  DestroyTimer();
-  DestroyTooltip();
-  m_outer->NotifyDismiss(this);
-}
-
-// As in WinUI, a press closes the tooltip, or stops one about to show, until the pointer next enters the view.
-void TooltipTracker::OnPointerPressed(
-    const winrt::Windows::Foundation::IInspectable & /*sender*/,
-    const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs & /*args*/) noexcept {
-  m_focusTooltip = false;
   DestroyTimer();
   DestroyTooltip();
   m_outer->NotifyDismiss(this);
@@ -469,6 +458,14 @@ void TooltipService::NotifyShow(TooltipTracker *tracker) noexcept {
 
 void TooltipService::NotifyDismiss(TooltipTracker *tracker) noexcept {
   if (m_activeTracker == tracker) {
+    m_activeTracker = nullptr;
+  }
+}
+
+// As in WinUI, a press closes the tooltip, or stops one about to show, until the pointer next enters the view.
+void TooltipService::DismissActive() noexcept {
+  if (m_activeTracker) {
+    m_activeTracker->DismissForExternalRequest();
     m_activeTracker = nullptr;
   }
 }

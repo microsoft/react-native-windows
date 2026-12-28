@@ -27,9 +27,6 @@ struct TooltipTracker {
   void OnPointerExited(
       const winrt::Windows::Foundation::IInspectable &sender,
       const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs &args) noexcept;
-  void OnPointerPressed(
-      const winrt::Windows::Foundation::IInspectable &sender,
-      const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs &args) noexcept;
   void OnGotFocus(
       const winrt::Windows::Foundation::IInspectable &sender,
       const winrt::Microsoft::ReactNative::Composition::Input::RoutedEventArgs &args) noexcept;
@@ -59,7 +56,6 @@ struct TooltipTracker {
   winrt::Microsoft::ReactNative::ComponentView::PointerEntered_revoker m_pointerEnteredRevoker;
   winrt::Microsoft::ReactNative::ComponentView::PointerExited_revoker m_pointerExitedRevoker;
   winrt::Microsoft::ReactNative::ComponentView::PointerMoved_revoker m_pointerMovedRevoker;
-  winrt::Microsoft::ReactNative::ComponentView::PointerPressed_revoker m_pointerPressedRevoker;
   winrt::Microsoft::ReactNative::ComponentView::GotFocus_revoker m_gotFocusRevoker;
   winrt::Microsoft::ReactNative::ComponentView::LostFocus_revoker m_lostFocusRevoker;
   winrt::Microsoft::ReactNative::ComponentView::Unmounted_revoker m_unmountedRevoker;
@@ -80,6 +76,9 @@ struct TooltipService {
   void NotifyShow(TooltipTracker *tracker) noexcept;
   // Clears the active-tracker slot if it still points at `tracker`.
   void NotifyDismiss(TooltipTracker *tracker) noexcept;
+  // Closes the active tooltip, or stops it about to show. Called for every press, whichever view handles it, so a
+  // press on a child that does not bubble it (TextInput, selectable Text) still closes its ancestor's tooltip.
+  void DismissActive() noexcept;
 
   static std::shared_ptr<TooltipService> GetCurrent(
       const winrt::Microsoft::ReactNative::ReactPropertyBag &properties) noexcept;
