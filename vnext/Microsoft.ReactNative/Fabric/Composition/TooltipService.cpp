@@ -241,8 +241,11 @@ void TooltipTracker::OnPointerEntered(
   auto pp = args.GetCurrentPoint(-1);
 
   // A pen that touches down without hovering first, or a drag with a button held, enters already pressed; as in WinUI,
-  // neither starts a tooltip.
-  if (pp.IsInContact()) {
+  // neither starts a tooltip. The buttons are checked too, as IsInContact is always false for the HWND path's
+  // WM_MOUSEMOVE.
+  auto props = pp.Properties();
+  if (pp.IsInContact() || props.IsLeftButtonPressed() || props.IsRightButtonPressed() ||
+      props.IsMiddleButtonPressed() || props.IsXButton1Pressed() || props.IsXButton2Pressed()) {
     return;
   }
 
