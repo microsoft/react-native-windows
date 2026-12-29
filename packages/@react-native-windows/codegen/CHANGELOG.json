@@ -2,6 +2,33 @@
   "name": "@react-native-windows/codegen",
   "entries": [
     {
+      "date": "Tue, 29 Dec 2026 23:47:00 GMT",
+      "version": "0.0.0-canary.136",
+      "tag": "@react-native-windows/codegen_v0.0.0-canary.136",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "@react-native-windows/codegen",
+            "commit": "2684f8d65b2e0c77102434d5313777f864181207",
+            "comment": "Update to TypeScript 6"
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "@react-native-windows/codegen",
+            "commit": "2684f8d65b2e0c77102434d5313777f864181207",
+            "comment": "Remove C5245 warning in generated code"
+          },
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "@react-native-windows/codegen",
+            "commit": "2684f8d65b2e0c77102434d5313777f864181207",
+            "comment": "Update minimatch to ^11.0.9"
+          }
+        ]
+      }
+    },
+    {
       "date": "Wed, 04 Nov 2026 19:50:02 GMT",
       "version": "0.0.0-canary.135",
       "tag": "@react-native-windows/codegen_v0.0.0-canary.135",

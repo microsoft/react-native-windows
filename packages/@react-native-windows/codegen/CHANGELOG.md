@@ -1,8 +1,18 @@
 # Change Log - @react-native-windows/codegen
 
-<!-- This log was last generated on Wed, 04 Nov 2026 19:50:02 GMT and should not be manually modified. -->
+<!-- This log was last generated on Tue, 29 Dec 2026 23:47:00 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.0.0-canary.136
+
+Tue, 29 Dec 2026 23:47:00 GMT
+
+### Changes
+
+- Update to TypeScript 6 (30809111+acoates-ms@users.noreply.github.com)
+- Remove C5245 warning in generated code (30809111+acoates-ms@users.noreply.github.com)
+- Update minimatch to ^11.0.9 (vmorozov@microsoft.com)
 
 ## 0.0.0-canary.135
 
