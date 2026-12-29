@@ -1,7 +1,0 @@
-{
-  "type": "prerelease",
-  "comment": "Update minimatch to ^11.0.9",
-  "packageName": "@react-native-windows/codegen",
-  "email": "vmorozov@microsoft.com",
-  "dependentChangeType": "patch"
-}

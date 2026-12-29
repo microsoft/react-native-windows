@@ -2,6 +2,27 @@
   "name": "@react-native-windows/find-repo-root",
   "entries": [
     {
+      "date": "Tue, 29 Dec 2026 23:47:01 GMT",
+      "version": "0.0.0-canary.104",
+      "tag": "@react-native-windows/find-repo-root_v0.0.0-canary.104",
+      "comments": {
+        "prerelease": [
+          {
+            "author": "vmorozov@microsoft.com",
+            "package": "@react-native-windows/find-repo-root",
+            "commit": "2684f8d65b2e0c77102434d5313777f864181207",
+            "comment": "Update minimatch to ^11.0.9"
+          },
+          {
+            "author": "30809111+acoates-ms@users.noreply.github.com",
+            "package": "@react-native-windows/find-repo-root",
+            "commit": "2684f8d65b2e0c77102434d5313777f864181207",
+            "comment": "Update to TypeScript 6"
+          }
+        ]
+      }
+    },
+    {
       "date": "Wed, 04 Nov 2026 19:50:01 GMT",
       "version": "0.0.0-canary.103",
       "tag": "@react-native-windows/find-repo-root_v0.0.0-canary.103",
