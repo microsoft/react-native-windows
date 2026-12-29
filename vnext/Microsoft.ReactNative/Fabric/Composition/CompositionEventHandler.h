@@ -82,6 +82,15 @@ class CompositionEventHandler : public std::enable_shared_from_this<CompositionE
       facebook::react::Point &ptLocal) const noexcept;
   bool releasePointerCapture(PointerId pointerId, facebook::react::Tag tag) noexcept;
 
+  // True if the gesture for pointerId lost its capture owner: either the owner unmounted without releasing capture,
+  // or another pointer took capture after that happened (see m_orphanedPointers).
+  bool IsPointerOrphaned(PointerId pointerId, const std::shared_ptr<FabricUIManager> &fabricuiManager) const noexcept;
+  // Drops any orphaned capture for this pointer and cancels its gesture.
+  void CancelOrphanedPointer(
+      const winrt::Microsoft::ReactNative::Composition::Input::PointerPoint &pointerPoint,
+      winrt::Windows::System::VirtualKeyModifiers keyModifiers,
+      const std::shared_ptr<FabricUIManager> &fabricuiManager) noexcept;
+
   facebook::react::SurfaceId SurfaceId() const noexcept;
   winrt::Microsoft::ReactNative::Composition::implementation::RootComponentView *RootComponentView() const noexcept;
 
@@ -186,6 +195,9 @@ class CompositionEventHandler : public std::enable_shared_from_this<CompositionE
 
   facebook::react::Tag m_pointerCapturingComponentTag{-1}; // Component that has captured input
   std::unordered_set<PointerId> m_capturedPointers;
+  // Pointers whose capture owner unmounted and whose capture was then taken by another pointer. Their gesture is
+  // cancelled on release instead of being delivered to whatever is under the pointer.
+  std::unordered_set<PointerId> m_orphanedPointers;
   HCURSOR m_hcursor{nullptr};
   bool m_hcursorOwned{false}; // If we create the cursor, so we need to destroy it
   facebook::react::Cursor m_currentCursor{facebook::react::Cursor::Auto};
