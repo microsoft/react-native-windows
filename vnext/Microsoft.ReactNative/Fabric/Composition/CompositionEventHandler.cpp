@@ -1096,17 +1096,66 @@ void CompositionEventHandler::getTargetPointerArgs(
 
   if (m_capturedPointers.count(pointerId)) {
     assert(m_pointerCapturingComponentTag != -1);
-    tag = m_pointerCapturingComponentTag;
 
-    auto targetComponentView = fabricuiManager->GetViewRegistry().componentViewDescriptorWithTag(tag).view;
-    auto clientRect = winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(targetComponentView)
-                          ->getClientRect();
-    if (auto strongRootView = m_wkRootView.get()) {
-      ptLocal.x = ptScaled.x - (clientRect.left / strongRootView.ScaleFactor());
-      ptLocal.y = ptScaled.y - (clientRect.top / strongRootView.ScaleFactor());
+    // The capturing component may have been unmounted without releasing capture,
+    // in which case its tag is no longer in the registry. Fall back to hit-testing
+    // rather than looking up the erased tag. onPointerReleased cancels the orphaned
+    // gesture and drops the capture.
+    if (auto targetComponentView =
+            fabricuiManager->GetViewRegistry().findComponentViewWithTag(m_pointerCapturingComponentTag)) {
+      tag = m_pointerCapturingComponentTag;
+      auto clientRect =
+          winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(targetComponentView)
+              ->getClientRect();
+      if (auto strongRootView = m_wkRootView.get()) {
+        ptLocal.x = ptScaled.x - (clientRect.left / strongRootView.ScaleFactor());
+        ptLocal.y = ptScaled.y - (clientRect.top / strongRootView.ScaleFactor());
+      }
+      return;
     }
-  } else {
-    tag = rootView->hitTest(ptScaled, ptLocal);
+  }
+
+  tag = rootView->hitTest(ptScaled, ptLocal);
+}
+
+bool CompositionEventHandler::IsPointerOrphaned(
+    PointerId pointerId,
+    const std::shared_ptr<FabricUIManager> &fabricuiManager) const noexcept {
+  if (m_orphanedPointers.count(pointerId)) {
+    return true;
+  }
+  return m_capturedPointers.count(pointerId) &&
+      !fabricuiManager->GetViewRegistry().findComponentViewWithTag(m_pointerCapturingComponentTag);
+}
+
+void CompositionEventHandler::CancelOrphanedPointer(
+    const winrt::Microsoft::ReactNative::Composition::Input::PointerPoint &pointerPoint,
+    winrt::Windows::System::VirtualKeyModifiers keyModifiers,
+    const std::shared_ptr<FabricUIManager> &fabricuiManager) noexcept {
+  PointerId pointerId = pointerPoint.PointerId();
+  m_orphanedPointers.erase(pointerId);
+
+  if (m_capturedPointers.count(pointerId) &&
+      !fabricuiManager->GetViewRegistry().findComponentViewWithTag(m_pointerCapturingComponentTag)) {
+    // Release first, through the island so it also releases any native (HWND) mouse capture. That can
+    // synchronously run onPointerCaptureLost, which may already cancel the touch, so look it up afterwards.
+    auto pointer = winrt::make<winrt::Microsoft::ReactNative::Composition::Input::implementation::Pointer>(
+        pointerPoint.PointerDeviceType(), pointerId);
+    if (auto strongRootView = m_wkRootView.get()) {
+      winrt::get_self<winrt::Microsoft::ReactNative::implementation::ReactNativeIsland>(strongRootView)
+          ->ReleasePointerCapture(pointer, m_pointerCapturingComponentTag);
+    } else {
+      releasePointerCapture(pointerId, m_pointerCapturingComponentTag);
+    }
+  }
+
+  auto orphanedTouch = m_activeTouches.find(pointerId);
+  if (orphanedTouch != m_activeTouches.end()) {
+    ActiveTouch cancelledTouchCopy = std::move(orphanedTouch->second);
+    m_activeTouches.erase(orphanedTouch);
+    if (cancelledTouchCopy.eventEmitter) {
+      DispatchSynthesizedTouchCancelForActiveTouch(cancelledTouchCopy, pointerPoint, keyModifiers);
+    }
   }
 }
 
@@ -1170,6 +1219,8 @@ bool CompositionEventHandler::CancelActiveTouchForPointerInternal(
     PointerId pointerId,
     const winrt::Microsoft::ReactNative::Composition::Input::PointerPoint &pointerPoint,
     winrt::Windows::System::VirtualKeyModifiers keyModifiers) noexcept {
+  m_orphanedPointers.erase(pointerId);
+
   auto activeTouch = m_activeTouches.find(pointerId);
   if (activeTouch == m_activeTouches.end()) {
     return false;
@@ -1198,6 +1249,16 @@ void CompositionEventHandler::onPointerMoved(
 
   if (std::shared_ptr<FabricUIManager> fabricuiManager =
           ::Microsoft::ReactNative::FabricUIManager::FromProperties(m_context.Properties())) {
+    if (IsPointerOrphaned(pointerId, fabricuiManager)) {
+      // The gesture's capture owner is gone and the gesture is cancelled on release. Don't deliver its moves to
+      // whatever is under the pointer, which would also drive hover state for views the gesture never targeted.
+      if (m_activeTouches.count(pointerId)) {
+        return;
+      }
+      // No gesture left to cancel (e.g. it was already cancelled elsewhere); drop the stale state and carry on.
+      CancelOrphanedPointer(pointerPoint, keyModifiers, fabricuiManager);
+    }
+
     facebook::react::Tag tag = -1;
     facebook::react::Point ptLocal, ptScaled;
     getTargetPointerArgs(fabricuiManager, pointerPoint, tag, ptScaled, ptLocal);
@@ -1344,6 +1405,16 @@ void CompositionEventHandler::onPointerPressed(
 
   PointerId pointerId = pointerPoint.PointerId();
 
+  // A new press for a pointer whose capture owner unmounted (e.g. a right-click while the left button is still held
+  // after the capturing view unmounted) starts a new gesture. Retire the stale capture first so the new gesture's
+  // release isn't treated as orphaned.
+  if (std::shared_ptr<FabricUIManager> fabricuiManager =
+          ::Microsoft::ReactNative::FabricUIManager::FromProperties(m_context.Properties())) {
+    if (IsPointerOrphaned(pointerId, fabricuiManager)) {
+      CancelOrphanedPointer(pointerPoint, keyModifiers, fabricuiManager);
+    }
+  }
+
   auto staleTouch = m_activeTouches.find(pointerId);
 
   if (staleTouch != m_activeTouches.end()) {
@@ -1477,14 +1548,22 @@ void CompositionEventHandler::onPointerReleased(
     return;
   rootView->UseKeyboardForProgrammaticFocus(false);
 
-  auto activeTouch = m_activeTouches.find(pointerId);
+  std::shared_ptr<FabricUIManager> fabricuiManager =
+      ::Microsoft::ReactNative::FabricUIManager::FromProperties(m_context.Properties());
 
+  // If the component that captured this pointer was unmounted mid-gesture, cancel the gesture instead of
+  // delivering the release to whatever is now under the pointer, and drop the orphaned capture.
+  if (fabricuiManager && IsPointerOrphaned(pointerId, fabricuiManager)) {
+    CancelOrphanedPointer(pointerPoint, keyModifiers, fabricuiManager);
+    return;
+  }
+
+  auto activeTouch = m_activeTouches.find(pointerId);
   if (activeTouch == m_activeTouches.end()) {
     return;
   }
 
-  if (std::shared_ptr<FabricUIManager> fabricuiManager =
-          ::Microsoft::ReactNative::FabricUIManager::FromProperties(m_context.Properties())) {
+  if (fabricuiManager) {
     facebook::react::Tag tag = -1;
     facebook::react::Point ptLocal, ptScaled;
     getTargetPointerArgs(fabricuiManager, pointerPoint, tag, ptScaled, ptLocal);
@@ -1513,29 +1592,36 @@ void CompositionEventHandler::onPointerReleased(
 bool CompositionEventHandler::CapturePointer(
     const winrt::Microsoft::ReactNative::Composition::Input::Pointer &pointer,
     facebook::react::Tag tag) noexcept {
+  const auto capturingPointerId = static_cast<PointerId>(pointer.PointerId());
   if (m_pointerCapturingComponentTag != -1) {
+    auto displacedPointers = std::move(m_capturedPointers);
     m_capturedPointers.clear();
 
     if (std::shared_ptr<FabricUIManager> fabricuiManager =
             ::Microsoft::ReactNative::FabricUIManager::FromProperties(m_context.Properties())) {
+      // The previously-capturing component may have been unmounted without releasing
+      // capture, so its tag may no longer be in the registry. findComponentViewWithTag
+      // returns null in that case; skip the notify. The tag is overwritten below.
       auto targetComponentView =
-          fabricuiManager->GetViewRegistry().componentViewDescriptorWithTag(m_pointerCapturingComponentTag).view;
-
-      // Guard against a stale capturing tag. If the previously-capturing component
-      // was unmounted (e.g. list/ScrollView virtualization recycled it during a pan)
-      // without releasing capture, componentViewDescriptorWithTag returns a
-      // descriptor whose .view is null - and the unguarded get_self(...) call then
-      // dereferences null and crashes the process (0xc0000005). Skip the notify when
-      // the view is gone; the tag is overwritten just below.
+          fabricuiManager->GetViewRegistry().findComponentViewWithTag(m_pointerCapturingComponentTag);
       if (targetComponentView) {
         winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(targetComponentView)
             ->OnPointerCaptureLost();
+      } else {
+        // Other pointers still in a gesture with the unmounted owner keep their orphaned status, so their release
+        // is cancelled rather than delivered to whatever is under them.
+        for (auto displacedPointerId : displacedPointers) {
+          if (displacedPointerId != capturingPointerId && m_activeTouches.count(displacedPointerId)) {
+            m_orphanedPointers.insert(displacedPointerId);
+          }
+        }
       }
     }
   }
+  m_orphanedPointers.erase(capturingPointerId);
 
   m_pointerCapturingComponentTag = tag;
-  m_capturedPointers.insert(pointer.PointerId());
+  m_capturedPointers.insert(capturingPointerId);
   return true;
 }
 
@@ -1556,12 +1642,9 @@ bool CompositionEventHandler::releasePointerCapture(PointerId pointerId, faceboo
 
     if (std::shared_ptr<FabricUIManager> fabricuiManager =
             ::Microsoft::ReactNative::FabricUIManager::FromProperties(m_context.Properties())) {
+      // Same stale-tag handling as CapturePointer above.
       auto targetComponentView =
-          fabricuiManager->GetViewRegistry().componentViewDescriptorWithTag(m_pointerCapturingComponentTag).view;
-
-      // Same stale-tag null-view guard as CapturePointer above: a pointer release
-      // after the capturing component was unmounted would otherwise dereference a
-      // null view and crash (0xc0000005).
+          fabricuiManager->GetViewRegistry().findComponentViewWithTag(m_pointerCapturingComponentTag);
       if (targetComponentView) {
         winrt::get_self<winrt::Microsoft::ReactNative::implementation::ComponentView>(targetComponentView)
             ->OnPointerCaptureLost();
