@@ -15,6 +15,7 @@
 #include <boost/algorithm/string.hpp>
 
 // Windows API
+#include <Windows.h>
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Web.Http.Filters.h>
@@ -291,6 +292,29 @@ TEST_CLASS (OriginPolicyHttpFilterTest) {
 
       Assert::AreEqual(2, static_cast<int>(response.Headers().Size()));
     }
+  }
+
+  // A server that takes a request and never answers must not keep its connection once the request is canceled.
+  TEST_METHOD(CancelReachesInnerRequest) {
+    winrt::handle canceled{CreateEvent(nullptr, /*bManualReset*/ TRUE, /*bInitialState*/ FALSE, nullptr)};
+    auto mockFilter = winrt::make<MockHttpBaseFilter>();
+    mockFilter.as<MockHttpBaseFilter>()->Mocks.SendRequestAsync =
+        [&canceled](HttpRequestMessage const &) -> ResponseOperation {
+      auto token = co_await winrt::get_cancellation_token();
+      token.callback([&canceled] { SetEvent(canceled.get()); });
+      co_await winrt::resume_on_signal(canceled.get());
+
+      co_return HttpResponseMessage{};
+    };
+
+    auto request = HttpRequestMessage(HttpMethod::Get(), Uri{L"http://somehost"});
+    request.Properties().Insert(L"RequestArgs", winrt::make<RequestArgs>());
+
+    auto filter = winrt::make<OriginPolicyHttpFilter>("http://somehost", mockFilter);
+    auto sendOp = filter.as<OriginPolicyHttpFilter>()->SendRequestAsync(request);
+    sendOp.Cancel();
+
+    Assert::AreEqual(static_cast<DWORD>(WAIT_OBJECT_0), WaitForSingleObject(canceled.get(), 5000));
   }
 
   TEST_METHOD(ValidatePreflightResponseHeadersCaseMismatchSucceeds) {

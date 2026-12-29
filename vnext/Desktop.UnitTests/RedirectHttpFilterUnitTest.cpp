@@ -213,6 +213,26 @@ TEST_CLASS (RedirectHttpFilterUnitTest) {
     Assert::AreEqual(L"Response Content", content.c_str());
   }
 
+  // A server that takes a request and never answers must not keep its connection once the request is canceled.
+  TEST_METHOD(CancelReachesInnerRequest) {
+    winrt::handle canceled{CreateEvent(nullptr, /*bManualReset*/ TRUE, /*bInitialState*/ FALSE, nullptr)};
+    auto mockFilter = winrt::make<MockHttpBaseFilter>();
+    mockFilter.as<MockHttpBaseFilter>()->Mocks.SendRequestAsync =
+        [&canceled](HttpRequestMessage const &) -> ResponseOperation {
+      auto token = co_await winrt::get_cancellation_token();
+      token.callback([&canceled] { SetEvent(canceled.get()); });
+      co_await winrt::resume_on_signal(canceled.get());
+
+      co_return HttpResponseMessage{};
+    };
+
+    auto filter = winrt::make<RedirectHttpFilter>(IHttpFilter{mockFilter}, IHttpFilter{mockFilter}, winrt::hstring{});
+    auto sendOp = filter.SendRequestAsync(HttpRequestMessage{HttpMethod::Get(), Uri{L"http://localhost"}});
+    sendOp.Cancel();
+
+    Assert::AreEqual(static_cast<DWORD>(WAIT_OBJECT_0), WaitForSingleObject(canceled.get(), 5000));
+  }
+
   TEST_METHOD(ManualRedirectSucceeds) {
     auto url1 = L"http://initialhost";
     auto url2 = L"http://redirecthost";
