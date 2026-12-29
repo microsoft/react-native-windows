@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Fix crash when a pointer-capturing view is unmounted mid-gesture, and honor scrollEnabled={false} for scrollbar thumb drag",
+  "packageName": "react-native-windows",
+  "email": "anuagra@microsoft.com",
+  "dependentChangeType": "patch"
+}
