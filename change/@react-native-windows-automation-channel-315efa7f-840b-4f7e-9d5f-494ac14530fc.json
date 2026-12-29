@@ -1,7 +1,0 @@
-{
-  "type": "patch",
-  "comment": "Update minimatch dependency",
-  "packageName": "@react-native-windows/automation-channel",
-  "email": "vmorozov@microsoft.com",
-  "dependentChangeType": "patch"
-}

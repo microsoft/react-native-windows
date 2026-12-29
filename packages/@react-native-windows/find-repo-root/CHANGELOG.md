@@ -1,8 +1,16 @@
 # Change Log - @react-native-windows/find-repo-root
 
-<!-- This log was last generated on Thu, 05 Nov 2026 01:38:55 GMT and should not be manually modified. -->
+<!-- This log was last generated on Thu, 24 Dec 2026 00:49:10 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.85.2
+
+Thu, 24 Dec 2026 00:49:10 GMT
+
+### Patches
+
+- Update minimatch dependency (vmorozov@microsoft.com)
 
 ## 0.85.1
 
