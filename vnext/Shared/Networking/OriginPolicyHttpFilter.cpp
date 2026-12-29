@@ -924,7 +924,17 @@ ResponseOperation OriginPolicyHttpFilter::SendRequestAsync(HttpRequestMessage co
         baseFilter.AllowAutoRedirect(false);
       }
 
-      auto preflightResponse = co_await SendPreflightAsync(coRequest);
+      // The inner filter is shared by later requests, so redirects come back on however the preflight ends,
+      // including when the request is canceled during it.
+      HttpResponseMessage preflightResponse{nullptr};
+      try {
+        preflightResponse = co_await SendPreflightAsync(coRequest);
+      } catch (...) {
+        if (baseFilter) {
+          baseFilter.AllowAutoRedirect(true);
+        }
+        throw;
+      }
 
       if (baseFilter) {
         baseFilter.AllowAutoRedirect(true);
