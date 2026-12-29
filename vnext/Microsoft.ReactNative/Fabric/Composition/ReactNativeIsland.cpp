@@ -489,6 +489,10 @@ void ReactNativeIsland::InitRootView(
     UninitRootView();
   }
 
+  // UninitRootView() returns early when the previous instance had an error, leaving the flag set. The new context
+  // always needs its own surface.
+  m_isJSViewAttached = false;
+
   m_context = winrt::Microsoft::ReactNative::ReactContext(std::move(context));
   m_reactViewOptions = std::move(viewOptions);
   m_CompositionEventHandler = std::make_shared<::Microsoft::ReactNative::CompositionEventHandler>(m_context, *this);
@@ -570,6 +574,7 @@ void ReactNativeIsland::UninitRootView() noexcept {
       uiManager->stopSurface(static_cast<facebook::react::SurfaceId>(RootTag()));
   }
 
+  m_isJSViewAttached = false;
   m_rootTag = -1;
   m_context = nullptr;
   m_reactViewOptions = nullptr;
@@ -591,6 +596,13 @@ void ReactNativeIsland::EnsureLoadingUI() noexcept {}
 
 void ReactNativeIsland::ShowInstanceLoaded() noexcept {
   VerifyElseCrash(!m_isFragment);
+
+  // UpdateRootView() can run more than once while Loaded: when loading finishes between InitRootView() being queued
+  // and running, or when a debugger attaches. Only start one surface per context.
+  if (m_isJSViewAttached) {
+    return;
+  }
+
   if (m_rootVisual) {
     ClearLoadingUI();
 
