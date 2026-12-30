@@ -1,8 +1,17 @@
 # Change Log - react-native-windows
 
-<!-- This log was last generated on Thu, 24 Dec 2026 00:49:09 GMT and should not be manually modified. -->
+<!-- This log was last generated on Wed, 30 Dec 2026 23:06:12 GMT and should not be manually modified. -->
 
 <!-- Start content -->
+
+## 0.85.6
+
+Wed, 30 Dec 2026 23:06:12 GMT
+
+### Patches
+
+- Fix ReactNativeIsland starting the surface twice when loading finishes during InitRootView, and SetProperties crash after UninitRootView (anuagra@microsoft.com)
+- Fix crash when a pointer-capturing view is unmounted mid-gesture, and honor scrollEnabled={false} for scrollbar thumb drag (anuagra@microsoft.com)
 
 ## 0.85.5
 
