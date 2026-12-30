@@ -2,6 +2,27 @@
   "name": "react-native-windows",
   "entries": [
     {
+      "date": "Wed, 30 Dec 2026 23:07:39 GMT",
+      "version": "0.81.49",
+      "tag": "react-native-windows_v0.81.49",
+      "comments": {
+        "patch": [
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "1b4cc02bd5242ce689d7bcb5ba60af2a7079f263",
+            "comment": "Fix ReactNativeIsland starting the surface twice when loading finishes during InitRootView, and SetProperties crash after UninitRootView"
+          },
+          {
+            "author": "anuagra@microsoft.com",
+            "package": "react-native-windows",
+            "commit": "1b4cc02bd5242ce689d7bcb5ba60af2a7079f263",
+            "comment": "Fix crash when a pointer-capturing view is unmounted mid-gesture, and honor scrollEnabled={false} for scrollbar thumb drag"
+          }
+        ]
+      }
+    },
+    {
       "date": "Tue, 22 Dec 2026 22:19:58 GMT",
       "version": "0.81.48",
       "tag": "react-native-windows_v0.81.48",
