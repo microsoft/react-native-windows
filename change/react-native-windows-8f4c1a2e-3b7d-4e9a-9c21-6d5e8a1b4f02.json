@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Use InputSystemCursor instead of CoreCursor in CompositionEventHandler::SetCursor and map Progress to AppStarting",
+  "packageName": "react-native-windows",
+  "email": "antoniodiegoluz@gmail.com",
+  "dependentChangeType": "patch"
+}
