@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Fix request bodies from a request body handler (Blob) being sent with leading zero bytes",
+  "packageName": "react-native-windows",
+  "email": "akhandagrwl-29@users.noreply.github.com",
+  "dependentChangeType": "patch"
+}

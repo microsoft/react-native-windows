@@ -230,7 +230,8 @@ IAsyncOperation<HttpRequestMessage> WinRTHttpResource::CreateRequest(
         co_return nullptr;
       }
       auto &bytes = blob["bytes"].AsArray();
-      auto byteVector = vector<uint8_t>(bytes.size());
+      vector<uint8_t> byteVector;
+      byteVector.reserve(bytes.size());
       for (auto &byte : bytes) {
         byteVector.push_back(static_cast<uint8_t>(byte.AsUInt8()));
       }
