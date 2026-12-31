@@ -661,6 +661,9 @@ void OriginPolicyHttpFilter::ValidateResponse(HttpResponseMessage const &respons
 ResponseOperation OriginPolicyHttpFilter::SendPreflightAsync(HttpRequestMessage const &request) const {
   auto coRequest = request;
 
+  // Pass a cancellation on to the inner request. Otherwise it keeps its connection until the server answers.
+  (co_await winrt::get_cancellation_token()).enable_propagation();
+
   HttpRequestMessage preflightRequest;
 
   // Section 4.8.2 https://fetch.spec.whatwg.org/#cors-preflight-fetch
@@ -885,6 +888,9 @@ bool OriginPolicyHttpFilter::OnRedirecting(
 ResponseOperation OriginPolicyHttpFilter::SendRequestAsync(HttpRequestMessage const &request) {
   auto coRequest = request;
 
+  // Pass a cancellation on to the inner request. Otherwise it keeps its connection until the server answers.
+  (co_await winrt::get_cancellation_token()).enable_propagation();
+
   // Set initial origin policy to global runtime option.
   request.Properties().Insert(L"OriginPolicy", winrt::box_value(GetRuntimeOptionInt("Http.OriginPolicy")));
 
@@ -918,7 +924,17 @@ ResponseOperation OriginPolicyHttpFilter::SendRequestAsync(HttpRequestMessage co
         baseFilter.AllowAutoRedirect(false);
       }
 
-      auto preflightResponse = co_await SendPreflightAsync(coRequest);
+      // The inner filter is shared by later requests, so redirects come back on however the preflight ends,
+      // including when the request is canceled during it.
+      HttpResponseMessage preflightResponse{nullptr};
+      try {
+        preflightResponse = co_await SendPreflightAsync(coRequest);
+      } catch (...) {
+        if (baseFilter) {
+          baseFilter.AllowAutoRedirect(true);
+        }
+        throw;
+      }
 
       if (baseFilter) {
         baseFilter.AllowAutoRedirect(true);

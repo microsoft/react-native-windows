@@ -15,6 +15,7 @@
 #include <boost/algorithm/string.hpp>
 
 // Windows API
+#include <Windows.h>
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Web.Http.Filters.h>
@@ -291,6 +292,99 @@ TEST_CLASS (OriginPolicyHttpFilterTest) {
 
       Assert::AreEqual(2, static_cast<int>(response.Headers().Size()));
     }
+  }
+
+  // A server that takes a request and never answers must not keep its connection once the request is canceled.
+  TEST_METHOD(CancelReachesInnerRequest) {
+    winrt::handle canceled{CreateEvent(nullptr, /*bManualReset*/ TRUE, /*bInitialState*/ FALSE, nullptr)};
+    auto mockFilter = winrt::make<MockHttpBaseFilter>();
+    mockFilter.as<MockHttpBaseFilter>()->Mocks.SendRequestAsync =
+        [&canceled](HttpRequestMessage const &) -> ResponseOperation {
+      auto token = co_await winrt::get_cancellation_token();
+      token.callback([&canceled] { SetEvent(canceled.get()); });
+      co_await winrt::resume_on_signal(canceled.get());
+
+      co_return HttpResponseMessage{};
+    };
+
+    auto request = HttpRequestMessage(HttpMethod::Get(), Uri{L"http://somehost"});
+    request.Properties().Insert(L"RequestArgs", winrt::make<RequestArgs>());
+
+    auto filter = winrt::make<OriginPolicyHttpFilter>("http://somehost", mockFilter);
+    auto sendOp = filter.as<OriginPolicyHttpFilter>()->SendRequestAsync(request);
+    sendOp.Cancel();
+
+    Assert::AreEqual(static_cast<DWORD>(WAIT_OBJECT_0), WaitForSingleObject(canceled.get(), 5000));
+  }
+
+  // A non-simple cross-origin request canceled during its preflight cancels the preflight's OPTIONS request too.
+  TEST_METHOD(CancelDuringPreflightReachesPreflightRequest) {
+    winrt::handle canceled{CreateEvent(nullptr, /*bManualReset*/ TRUE, /*bInitialState*/ FALSE, nullptr)};
+    auto mockFilter = winrt::make<MockHttpBaseFilter>();
+    mockFilter.as<MockHttpBaseFilter>()->Mocks.SendRequestAsync =
+        [&canceled](HttpRequestMessage const &request) -> ResponseOperation {
+      if (request.Method().Method() == L"OPTIONS") {
+        auto token = co_await winrt::get_cancellation_token();
+        token.callback([&canceled] { SetEvent(canceled.get()); });
+        co_await winrt::resume_on_signal(canceled.get());
+      }
+
+      co_return HttpResponseMessage{};
+    };
+
+    SetRuntimeOptionInt("Http.OriginPolicy", static_cast<int32_t>(OriginPolicy::CrossOriginResourceSharing));
+    auto filter = winrt::make<OriginPolicyHttpFilter>(string{s_crossOriginUrl}, mockFilter);
+    auto sendOp = filter.as<OriginPolicyHttpFilter>()->SendRequestAsync(MakeNonSimpleCrossOriginRequest());
+    sendOp.Cancel();
+
+    Assert::AreEqual(static_cast<DWORD>(WAIT_OBJECT_0), WaitForSingleObject(canceled.get(), 5000));
+  }
+
+  // Redirects are turned off for a preflight only. Canceled during one, the request still turns them back on for the
+  // requests that share the inner filter.
+  TEST_METHOD(CancelDuringPreflightRestoresAutoRedirect) {
+    winrt::handle preflightSent{CreateEvent(nullptr, /*bManualReset*/ TRUE, /*bInitialState*/ FALSE, nullptr)};
+    winrt::handle canceled{CreateEvent(nullptr, /*bManualReset*/ TRUE, /*bInitialState*/ FALSE, nullptr)};
+    winrt::handle restored{CreateEvent(nullptr, /*bManualReset*/ TRUE, /*bInitialState*/ FALSE, nullptr)};
+    std::vector<bool> autoRedirectValues;
+    auto mockFilter = winrt::make<MockHttpBaseFilter>();
+    auto &mocks = mockFilter.as<MockHttpBaseFilter>()->Mocks;
+    mocks.SetAllowAutoRedirect = [&autoRedirectValues, &restored](bool value) {
+      autoRedirectValues.push_back(value);
+      if (value) {
+        SetEvent(restored.get());
+      }
+    };
+    mocks.SendRequestAsync = [&preflightSent, &canceled](HttpRequestMessage const &request) -> ResponseOperation {
+      if (request.Method().Method() == L"OPTIONS") {
+        auto token = co_await winrt::get_cancellation_token();
+        token.callback([&canceled] { SetEvent(canceled.get()); });
+        SetEvent(preflightSent.get());
+        co_await winrt::resume_on_signal(canceled.get());
+      }
+
+      co_return HttpResponseMessage{};
+    };
+
+    SetRuntimeOptionInt("Http.OriginPolicy", static_cast<int32_t>(OriginPolicy::CrossOriginResourceSharing));
+    auto filter = winrt::make<OriginPolicyHttpFilter>(string{s_crossOriginUrl}, mockFilter);
+    auto sendOp = filter.as<OriginPolicyHttpFilter>()->SendRequestAsync(MakeNonSimpleCrossOriginRequest());
+    Assert::AreEqual(static_cast<DWORD>(WAIT_OBJECT_0), WaitForSingleObject(preflightSent.get(), 5000));
+    sendOp.Cancel();
+    Assert::AreEqual(static_cast<DWORD>(WAIT_OBJECT_0), WaitForSingleObject(canceled.get(), 5000));
+
+    // A canceled operation counts as completed at once, before the filter has finished with it, so wait for the
+    // redirects to come back on rather than for the operation.
+    Assert::AreEqual(static_cast<DWORD>(WAIT_OBJECT_0), WaitForSingleObject(restored.get(), 5000));
+    Assert::IsFalse(autoRedirectValues.front());
+  }
+
+  // A PUT is not a simple method, so under full CORS a cross-origin one is preflighted.
+  static HttpRequestMessage MakeNonSimpleCrossOriginRequest() {
+    auto request = HttpRequestMessage(HttpMethod::Put(), Uri{L"http://" + wstring{s_mockServerHost}});
+    request.Properties().Insert(L"RequestArgs", winrt::make<RequestArgs>());
+
+    return request;
   }
 
   TEST_METHOD(ValidatePreflightResponseHeadersCaseMismatchSucceeds) {

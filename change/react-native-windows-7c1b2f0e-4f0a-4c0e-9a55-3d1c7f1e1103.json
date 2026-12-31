@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Cancel the underlying HTTP request when a fetch is aborted or times out",
+  "packageName": "react-native-windows",
+  "email": "2912683+brondavies@users.noreply.github.com",
+  "dependentChangeType": "patch"
+}

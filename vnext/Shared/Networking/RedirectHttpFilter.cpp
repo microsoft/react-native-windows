@@ -236,6 +236,9 @@ ResponseOperation RedirectHttpFilter::SendRequestAsync(HttpRequestMessage const 
   auto coRequestFactory = m_requestFactory;
   auto coEventSrc = m_redirEventSrc;
 
+  // Pass a cancellation on to the inner request. Otherwise it keeps its connection until the server answers.
+  (co_await winrt::get_cancellation_token()).enable_propagation();
+
   method = coRequest.Method();
   auto originalUri = coRequest.RequestUri();
 
