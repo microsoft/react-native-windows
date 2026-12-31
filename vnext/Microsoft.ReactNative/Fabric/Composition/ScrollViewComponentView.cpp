@@ -344,8 +344,24 @@ struct ScrollBarComponent {
                    : controls::ControlAnimation::ScrollBarThumbHorizontal);
   }
 
+  // Dragging the thumb is a user scroll, so it must honor scrollEnabled={false}.
+  // ScrollViewComponentView::scrollTo intentionally does not check scrollEnabled,
+  // so that programmatic scrolls still work.
+  static bool isScrollEnabled(
+      const winrt::Microsoft::ReactNative::Composition::ScrollViewComponentView &outer) noexcept {
+    return std::static_pointer_cast<const facebook::react::ScrollViewProps>(
+               winrt::get_self<ScrollViewComponentView>(outer)->viewProps())
+        ->scrollEnabled;
+  }
+
   void handleMoveThumb(const winrt::Microsoft::ReactNative::Composition::Input::PointerRoutedEventArgs &args) {
     if (auto outer = m_wkOuter.get()) {
+      // Checked per move, so it also covers scrollEnabled changing mid-drag.
+      if (!isScrollEnabled(outer)) {
+        args.Handled(true);
+        return;
+      }
+
       auto pt = args.GetCurrentPoint(outer.Tag());
       auto pos = pt.Position();
 
@@ -399,6 +415,8 @@ struct ScrollBarComponent {
             args.Handled(true);
             break;
           case ScrollbarHitRegion::Thumb: {
+            // Still capture and track while scrollEnabled is false, so the matching release stays with this
+            // ScrollView; handleMoveThumb just doesn't scroll.
             outer.CapturePointer(args.Pointer());
             m_nTrackInputOffset = static_cast<int>((m_vertical ? pos.Y : pos.X) * m_scaleFactor) - m_thumbPos;
             controls::SetControlAnimation(m_thumbVisual.visual, controls::ControlAnimation::None);
