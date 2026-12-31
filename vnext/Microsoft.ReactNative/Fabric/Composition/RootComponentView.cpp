@@ -118,7 +118,9 @@ void RootComponentView::UseKeyboardForProgrammaticFocus(bool value) noexcept {
   m_useKeyboardForProgrammaticFocus = value;
 }
 
-bool RootComponentView::NavigateFocus(const winrt::Microsoft::ReactNative::FocusNavigationRequest &request) noexcept {
+bool RootComponentView::NavigateFocus(
+    const winrt::Microsoft::ReactNative::FocusNavigationRequest &request,
+    winrt::Microsoft::ReactNative::FocusState focusState) noexcept {
   if (request.Reason() == winrt::Microsoft::ReactNative::FocusNavigationReason::Restore) {
     if (m_focusedComponent)
       return true;
@@ -133,7 +135,7 @@ bool RootComponentView::NavigateFocus(const winrt::Microsoft::ReactNative::Focus
         request.Reason() == winrt::Microsoft::ReactNative::FocusNavigationReason::First
             ? winrt::Microsoft::ReactNative::FocusNavigationDirection::First
             : winrt::Microsoft::ReactNative::FocusNavigationDirection::Last,
-        winrt::Microsoft::ReactNative::FocusState::Programmatic);
+        focusState);
   }
   return view != nullptr;
 }
@@ -185,9 +187,11 @@ bool RootComponentView::TrySetFocusedComponent(
 
 bool RootComponentView::TryMoveFocus(bool next, winrt::Microsoft::ReactNative::FocusState focusState) noexcept {
   if (!m_focusedComponent) {
-    return NavigateFocus(winrt::Microsoft::ReactNative::FocusNavigationRequest(
-        next ? winrt::Microsoft::ReactNative::FocusNavigationReason::First
-             : winrt::Microsoft::ReactNative::FocusNavigationReason::Last));
+    return NavigateFocus(
+        winrt::Microsoft::ReactNative::FocusNavigationRequest(
+            next ? winrt::Microsoft::ReactNative::FocusNavigationReason::First
+                 : winrt::Microsoft::ReactNative::FocusNavigationReason::Last),
+        focusState);
   }
 
   Mso::Functor<bool(const winrt::Microsoft::ReactNative::ComponentView &)> fn =
@@ -227,9 +231,11 @@ bool RootComponentView::TryMoveFocus(bool next, winrt::Microsoft::ReactNative::F
   }
 
   // Wrap focus around if nothing outside the island takes focus
-  return NavigateFocus(winrt::Microsoft::ReactNative::FocusNavigationRequest(
-      next ? winrt::Microsoft::ReactNative::FocusNavigationReason::First
-           : winrt::Microsoft::ReactNative::FocusNavigationReason::Last));
+  return NavigateFocus(
+      winrt::Microsoft::ReactNative::FocusNavigationRequest(
+          next ? winrt::Microsoft::ReactNative::FocusNavigationReason::First
+               : winrt::Microsoft::ReactNative::FocusNavigationReason::Last),
+      focusState);
 }
 
 HRESULT RootComponentView::GetFragmentRoot(IRawElementProviderFragmentRoot **pRetVal) noexcept {

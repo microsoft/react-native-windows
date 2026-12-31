@@ -76,6 +76,9 @@ struct TooltipService {
   void NotifyShow(TooltipTracker *tracker) noexcept;
   // Clears the active-tracker slot if it still points at `tracker`.
   void NotifyDismiss(TooltipTracker *tracker) noexcept;
+  // Closes the active tooltip, or stops it about to show. Called for every press, whichever view handles it, so a
+  // press on a child that does not bubble it (TextInput, selectable Text) still closes its ancestor's tooltip.
+  void DismissActive() noexcept;
 
   static std::shared_ptr<TooltipService> GetCurrent(
       const winrt::Microsoft::ReactNative::ReactPropertyBag &properties) noexcept;

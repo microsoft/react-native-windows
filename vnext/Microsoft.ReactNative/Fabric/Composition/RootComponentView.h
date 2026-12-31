@@ -38,7 +38,10 @@ struct RootComponentView : RootComponentViewT<RootComponentView, ViewComponentVi
       winrt::Microsoft::ReactNative::FocusState focusState,
       bool forceNoSelectionIfCannotMove = false) noexcept;
 
-  bool NavigateFocus(const winrt::Microsoft::ReactNative::FocusNavigationRequest &request) noexcept;
+  bool NavigateFocus(
+      const winrt::Microsoft::ReactNative::FocusNavigationRequest &request,
+      winrt::Microsoft::ReactNative::FocusState focusState =
+          winrt::Microsoft::ReactNative::FocusState::Programmatic) noexcept;
 
   bool TryMoveFocus(bool next, winrt::Microsoft::ReactNative::FocusState focusState) noexcept;
 

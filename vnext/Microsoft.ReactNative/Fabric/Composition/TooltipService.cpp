@@ -12,6 +12,7 @@
 #include <winrt/Microsoft.ReactNative.Composition.h>
 #include <winrt/Windows.UI.ViewManagement.h>
 #include "NativeDrawing.h"
+#include "RootComponentView.h"
 #include "TextDrawing.h"
 #include "dwmapi.h"
 
@@ -238,6 +239,16 @@ void TooltipTracker::OnPointerEntered(
     return;
 
   auto pp = args.GetCurrentPoint(-1);
+
+  // A pen that touches down without hovering first, or a drag with a button held, enters already pressed; as in WinUI,
+  // neither starts a tooltip. The buttons are checked too, as IsInContact is always false for the HWND path's
+  // WM_MOUSEMOVE.
+  auto props = pp.Properties();
+  if (pp.IsInContact() || props.IsLeftButtonPressed() || props.IsRightButtonPressed() ||
+      props.IsMiddleButtonPressed() || props.IsXButton1Pressed() || props.IsXButton2Pressed()) {
+    return;
+  }
+
   m_pos = pp.Position();
 
   // Claim the single tooltip slot, dismissing any other tracker's pending or visible tooltip.
@@ -298,6 +309,12 @@ void TooltipTracker::OnGotFocus(
   }
   auto selfView =
       winrt::get_self<winrt::Microsoft::ReactNative::Composition::implementation::ViewComponentView>(viewCompView);
+
+  // As in WinUI, only keyboard focus shows a tooltip, so the press that closed one does not bring it back.
+  if (selfView->rootComponentView()->focusState() != winrt::Microsoft::ReactNative::FocusState::Keyboard) {
+    return;
+  }
+
   RECT rc = selfView->getClientRect();
   auto scaleFactor = view.LayoutMetrics().PointScaleFactor;
   if (scaleFactor <= 0) {
@@ -444,6 +461,14 @@ void TooltipService::NotifyShow(TooltipTracker *tracker) noexcept {
 
 void TooltipService::NotifyDismiss(TooltipTracker *tracker) noexcept {
   if (m_activeTracker == tracker) {
+    m_activeTracker = nullptr;
+  }
+}
+
+// As in WinUI, a press closes the tooltip, or stops one about to show, until the pointer next enters the view.
+void TooltipService::DismissActive() noexcept {
+  if (m_activeTracker) {
+    m_activeTracker->DismissForExternalRequest();
     m_activeTracker = nullptr;
   }
 }
