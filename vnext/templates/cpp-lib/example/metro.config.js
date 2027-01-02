@@ -33,6 +33,8 @@ const rnwRootNodeModules = path.resolve(rnwPath, '..', 'node_modules');
 const rnwPackages = path.resolve(rnwPath, '..', 'packages');
 // devMode]{{/devMode}}
 
+const defaultConfig = getDefaultConfig(__dirname);
+
 /**
  * Metro configuration
  * https://facebook.github.io/metro/docs/configuration
@@ -68,7 +70,11 @@ const config = {
           ),
         };
       }
-      return context.resolveRequest(context, moduleName, platform);
+      // Setting resolveRequest replaces the default one, which redirects
+      // react-native imports to react-native-windows.
+      const resolveRequest =
+        defaultConfig.resolver.resolveRequest ?? context.resolveRequest;
+      return resolveRequest(context, moduleName, platform);
     },
     blocklist: 
       modules.map(
@@ -108,4 +114,4 @@ const config = {
   },
 };
 
-module.exports = mergeConfig(getDefaultConfig(__dirname), config);
+module.exports = mergeConfig(defaultConfig, config);
