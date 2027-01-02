@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Keep the default Metro resolver in the app and library templates",
+  "packageName": "react-native-windows",
+  "email": "16294244+Levyks@users.noreply.github.com",
+  "dependentChangeType": "patch"
+}
